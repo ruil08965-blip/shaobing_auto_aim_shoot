@@ -1,0 +1,78 @@
+# ROS 2 / colcon build outputs
+/build/
+/install/
+/log/
+**/build/
+**/install/
+**/log/
+
+# CMake generated files
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/CTestTestfile.cmake
+**/install_manifest.txt
+**/compile_commands.json
+cmake-build-*/
+
+# Compiled objects and crash dumps
+*.o
+*.obj
+*.a
+*.la
+*.lo
+*.d
+*.gcda
+*.gcno
+*.gcov
+core
+core.*
+
+# Python caches and local environments
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# ROS runtime recordings
+*.bag
+*.db3
+*.mcap
+rosbag2_*/
+
+# IDE and local tooling
+.vscode/
+.idea/
+.agents/
+.codex/
+.clangd/
+/.nested-git-backups/
+
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.bak
+*.bke
+
+# Local logs
+*.log
+
+# Local secrets and machine-specific environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Project-generated files
+/pb2025_robot_description/resource/xmacro/pb2025_sentry_robot.sdf
+/pb_sentry/rm_localization/point_lio/Log/*.txt

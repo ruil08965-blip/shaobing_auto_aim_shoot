@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4"
+      main_tree_to_execute="BehaviorTree">
+  <BehaviorTree ID="BehaviorTree">
+    <ReactiveSequence>
+      <SubTarget topic_name="/armor_solver/target"
+                 qos_profile="sensor"
+                 target="{target}"/>
+      <WhileDoElse name="Whether gimbal_scan/chassis_spin">
+        <IsTarget message="{target}"/>
+        <RobotControl stop_gimbal_scan="True"
+                      chassis_spin_vel="1000"/>
+        <RobotControl stop_gimbal_scan="False"
+                      chassis_spin_vel="1000"/>
+      </WhileDoElse>
+    </ReactiveSequence>
+  </BehaviorTree>
+
+  <!-- Description of Node Models (used by Groot) -->
+  <TreeNodesModel>
+    <Action ID="IsTarget"
+            editable="true">
+      <input_port name="message"
+                  default="{target}"/>
+    </Action>
+    <Action ID="RobotControl"
+            editable="true">
+      <input_port name="stop_gimbal_scan"
+                  default="True"/>
+      <input_port name="chassis_spin_vel"
+                  default="False"/>
+    </Action>
+    <Action ID="SubTarget"
+            editable="true">
+      <input_port name="topic_name"
+                  default="/armor_solver/target"/>
+      <input_port name="qos_profile"
+                  default="sensor"/>
+      <output_port name="target"
+                   default="{target}"/>
+    </Action>
+  </TreeNodesModel>
+
+</root>

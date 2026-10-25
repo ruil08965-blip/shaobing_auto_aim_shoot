@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4"
+      main_tree_to_execute="BehaviorTree">
+  <BehaviorTree ID="BehaviorTree">
+    <ReactiveSequence>
+      <SubAllRobotHP topic_name="robot_hp"
+                     robot_hp="{robot_hp}"/>
+      <SubTarget topic_name="/armor_solver/target"
+                 qos_profile="sensor"
+                 target="{target}"/>
+      <SubRobotStatus topic_name="robot_status"
+                      robot_status="{robot_status}"/>
+      <SubGameStatus topic_name="game_status"
+                     game_status="{game_status}"/>
+      <SubRobotHeat topic_name="robot_heat"
+                    robot_heat="{robot_heat}"/>
+      <SubRobotHurt topic_name="robot_damage"
+                    robot_attacked="{robot_damage}"/>
+      <WhileDoElse>
+        <IsGameTime name="IsGameStart"
+                    message="{game_status}"
+                    game_progress="4"
+                    lower_remain_time="0"
+                    higher_remain_time="300"/>
+        <ReactiveSequence>
+          <WhileDoElse name="Whether gimbal_scan/chassis_spin">
+            <IsTarget message="{target}"/>
+            <RobotControl stop_gimbal_scan="True"
+                          chassis_spin_vel="1500"
+                          mode="2"/>
+            <RobotControl stop_gimbal_scan="False"
+                          chassis_spin_vel="1500"
+                          mode="2"/>
+          </WhileDoElse>
+          <WhileDoElse>
+            <Sequence>
+              <IsStatusOK message_1="{robot_status}"
+                          message_2="{robot_heat}"
+                          hp_threshold="100"
+                          heat_threshold="350"/>
+              <Inverter>
+                <IsArea current_area="{area}"
+                        set_area="SupplyArea"/>
+              </Inverter>
+            </Sequence>
+            <WhileDoElse>
+              <Sequence>
+                <IsAttaked message="{robot_damage}"/>
+                <IsArea current_area="{area}"
+                        set_area="Center"/>
+              </Sequence>
+              <AsyncSequence name="Dodge">
+                <GetCurrentLocation current_location="{current_location}"/>
+                <MoveAround expected_nearby_goal_count="3"
+                            expected_dis="0.3"
+                            message="{current_location}"/>
+              </AsyncSequence>
+              <Sequence>
+                <WhileDoElse>
+                  <IsArea current_area="{area}"
+                          set_area="Center"/>
+                  <RobotControl stop_gimbal_scan="True"
+                                chassis_spin_vel="1500"
+                                mode="1"/>
+                  <RobotControl stop_gimbal_scan="True"
+                                chassis_spin_vel="1500"
+                                mode="1"/>
+                </WhileDoElse>
+                <Sequence>
+                  <PubNav2Goal goal="1.2;0;0"
+                               topic_name="goal_pose"/>
+                  <SetArea set_area="Center"
+                           area="{area}"/>
+                </Sequence>
+              </Sequence>
+            </WhileDoElse>
+            <Sequence>
+              <RobotControl stop_gimbal_scan="True"
+                            chassis_spin_vel="1500"
+                            mode="1"/>
+              <PubNav2Goal goal="-0.1;0.1;0"
+                           topic_name="goal_pose"/>
+              <SetArea set_area="SupplyArea"
+                       area="{area}"/>
+            </Sequence>
+          </WhileDoElse>
+          <Sequence>
+            <IsArea current_area="{area}"
+                    set_area="SupplyArea"/>
+            <IsStatusOK message_1="{robot_status}"
+                        message_2="{robot_heat}"
+                        hp_threshold="400"
+                        heat_threshold="350"/>
+            <SetArea set_area="out_supply_area"
+                     area="{area}"/>
+          </Sequence>
+        </ReactiveSequence>
+        <ReactiveSequence>
+          <RobotControl stop_gimbal_scan="True"
+                        chassis_spin_vel="1500"
+                        mode="0"/>
+          <SetArea set_area="home"
+                   area="{area}"/>
+        </ReactiveSequence>
+      </WhileDoElse>
+    </ReactiveSequence>
+  </BehaviorTree>
+
+  <!-- Description of Node Models (used by Groot) -->
+  <TreeNodesModel>
+    <Action ID="GetCurrentLocation"
+            editable="true">
+      <output_port name="current_location"
+                   default="{current_location}"/>
+    </Action>
+    <Action ID="IsArea"
+            editable="true">
+      <input_port name="current_area"
+                  default="{area}"/>
+      <input_port name="set_area"
+                  default="SupplyArea"/>
+    </Action>
+    <Action ID="IsAttaked"
+            editable="true">
+      <input_port name="message"
+                  default="{robot_status}"/>
+    </Action>
+    <Action ID="IsGameTime"
+            editable="true">
+      <input_port name="message"
+                  default="{game_status}"/>
+      <input_port name="game_progress"
+                  default="4"/>
+      <input_port name="lower_remain_time"
+                  default="0"/>
+      <input_port name="higher_remain_time"
+                  default="300"/>
+    </Action>
+    <Action ID="IsStatusOK"
+            editable="true">
+      <input_port name="message_1"
+                  default="{robot_status}"/>
+      <input_port name="message_2"
+                  default="{robot_heat}"/>
+      <input_port name="hp_threshold"
+                  default="100"/>
+      <input_port name="heat_threshold"
+                  default="350"/>
+    </Action>
+    <Action ID="IsTarget"
+            editable="true">
+      <input_port name="message"
+                  default="{target}"/>
+    </Action>
+    <Action ID="MoveAround"
+            editable="true">
+      <input_port name="expected_nearby_goal_count"
+                  default="5"/>
+      <input_port name="expected_dis"
+                  default="0.3"/>
+      <input_port name="message"
+                  default="{current_location}"/>
+    </Action>
+    <Action ID="PubNav2Goal"
+            editable="true">
+      <input_port name="goal"
+                  default="0;0;0"/>
+      <input_port name="topic_name"
+                  default="__default__placeholder__"/>
+    </Action>
+    <Action ID="RobotControl"
+            editable="true">
+      <input_port name="stop_gimbal_scan"
+                  default="True"/>
+      <input_port name="chassis_spin_vel"
+                  default="1500"/>
+      <input_port name="mode"
+                  default="0"/>
+    </Action>
+    <Action ID="SetArea"
+            editable="true">
+      <input_port name="set_area"
+                  default="home"/>
+      <output_port name="area"
+                   default="{area}"/>
+    </Action>
+    <Action ID="SubAllRobotHP"
+            editable="true">
+      <input_port name="topic_name"
+                  default="robot_hp"/>
+      <output_port name="robot_hp"
+                   default="{robot_hp}"/>
+    </Action>
+    <Action ID="SubGameStatus"
+            editable="true">
+      <input_port name="topic_name"
+                  default="game_status"/>
+      <output_port name="game_status"
+                   default="{game_status}"/>
+    </Action>
+    <Action ID="SubRobotHeat"
+            editable="true">
+      <input_port name="topic_name"
+                  default="robot_heat"/>
+      <output_port name="robot_heat"
+                   default="{robot_heat}"/>
+    </Action>
+    <Action ID="SubRobotHurt"
+            editable="true">
+      <input_port name="topic_name"
+                  default="robot_damage"/>
+      <output_port name="robot_attacked"
+                   default="{robot_damage}"/>
+    </Action>
+    <Action ID="SubRobotStatus"
+            editable="true">
+      <input_port name="topic_name"
+                  default="robot_status"/>
+      <output_port name="robot_status"
+                   default="{robot_status}"/>
+    </Action>
+    <Action ID="SubTarget"
+            editable="true">
+      <input_port name="topic_name"
+                  default="/armor_solver/target"/>
+      <input_port name="qos_profile"
+                  default="sensor"/>
+      <output_port name="target"
+                   default="{target}"/>
+    </Action>
+  </TreeNodesModel>
+
+</root>

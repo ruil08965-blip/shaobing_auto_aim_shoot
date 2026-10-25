@@ -1,0 +1,52 @@
+/**:
+  ros__parameters:
+    debug: true  
+    target_frame: odom
+    detect_color: 0
+    binary_thres: 90
+
+    use_pca: true # 使用PCA算法矫正灯条的角点
+    use_ba: true # 使用BA优化算法求解装甲板的Yaw角 
+
+    light.min_ratio: 0.0001
+    light.max_ratio: 1.0
+    light.max_angle: 40.0
+    light.color_diff_thresh: 20
+    armor.min_light_ratio: 0.8
+    armor.min_small_center_distance: 0.8
+    armor.max_small_center_distance: 3.5
+    armor.min_large_center_distance: 3.5
+    armor.max_large_center_distance: 8.0
+    armor.max_angle: 35.0
+
+    classifier_threshold: 0.7
+    ignore_classes: ["negative"]
+
+
+
+
+# /**:
+# ros__parameters:
+# debug: true                          # 开启调试模式，会发布可视化图像、打印日志
+# target_frame: odom                   # TF目标坐标系，输出位姿相对于 odom
+# detect_color: 0                      # 0识别红色装甲，1识别蓝色装甲
+# binary_thres: 90                     # 二值化阈值，亮度超过该值才保留（灯条提取）
+# use_pca: true                        # PCA矫正灯条角点，修正灯条倾斜带来的坐标偏差
+# use_ba: true                         # BA光束平差优化，求解更精准的装甲板yaw偏航角
+
+# # 灯条筛选参数
+# light.min_ratio: 0.0001              # 灯条最小长宽比下限
+# light.max_ratio: 1.0                 # 灯条最大长宽比上限
+# light.max_angle: 40.0                # 灯条倾斜最大允许角度(°)，超过直接丢弃
+# light.color_diff_thresh: 20          # 颜色差值阈值，区分红蓝灯条
+
+# # 装甲板配对参数（两个灯条拼成装甲）
+# armor.min_light_ratio: 0.8           # 两个灯条长宽比不能差距过大
+# armor.min_small_center_distance: 0.8 # 小装甲板：灯条中心最小距离
+# armor.max_small_center_distance: 3.5 # 小装甲板：灯条中心最大距离
+# armor.min_large_center_distance: 3.5 # 大装甲板：灯条中心最小距离
+# armor.max_large_center_distance: 8.0 # 大装甲板：灯条中心最大距离
+# armor.max_angle: 35.0                # 两个灯条夹角上限，超出不组成装甲
+
+# classifier_threshold: 0.7            # 分类器置信度阈值，大于0.7才认为有效装甲
+# ignore_classes: ["negative"]         # 忽略negative负样本类别，不输出
