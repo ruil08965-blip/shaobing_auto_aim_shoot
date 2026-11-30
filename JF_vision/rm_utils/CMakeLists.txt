@@ -14,10 +14,12 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # find package
 find_package(ament_cmake REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(eigen3_cmake_module REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
 find_package(OpenCV 4 REQUIRED)
 find_package(Ceres REQUIRED)
 find_package(rcpputils REQUIRED)
@@ -46,11 +48,13 @@ add_library(${PROJECT_NAME} SHARED
 )
 
 set(dependencies
+  ament_index_cpp
   rclcpp
   rcpputils
   Eigen3
   eigen3_cmake_module
   geometry_msgs
+  std_msgs
   Ceres
   OpenCV
 )

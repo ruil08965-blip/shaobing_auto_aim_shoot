@@ -21,9 +21,9 @@
 #include "protocol/protocol.h"
 
 namespace roborts_sdk {
-Handle::Handle(std::string serial_port): init_(false) {
+Handle::Handle(std::string serial_port, int baud_rate): init_(false) {
   serial_port_ = serial_port;
-  device_ = std::make_shared<SerialDevice>(serial_port_, 921600);
+  device_ = std::make_shared<SerialDevice>(serial_port_, baud_rate);
   protocol_ = std::make_shared<Protocol>(device_);
 
 }

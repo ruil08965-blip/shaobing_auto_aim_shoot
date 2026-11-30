@@ -24,20 +24,13 @@ ament_auto_find_build_dependencies()
 ###########
 
 ament_auto_add_library(${PROJECT_NAME} SHARED
-DIRECTORY src
-)
-
-rclcpp_components_register_node(${PROJECT_NAME}
-  PLUGIN fyt::serial_driver::SerialDriverNode
-  EXECUTABLE ${PROJECT_NAME}_node
+  src/virtual_serial_node.cpp
 )
 
 rclcpp_components_register_node(${PROJECT_NAME}
   PLUGIN fyt::serial_driver::VirtualSerialNode
   EXECUTABLE virtual_serial_node
 )
-
-target_include_directories(${PROJECT_NAME}_node PUBLIC include)
 
 #############
 ## Testing ##
@@ -51,10 +44,6 @@ if(BUILD_TESTING)
     ament_cmake_cpplint
   )
   ament_lint_auto_find_test_dependencies()
-  find_package(ament_cmake_gtest)
-
-  ament_add_gtest(test_fixed_packet_tool test/test_fixed_packet_tool.cpp)
-  target_link_libraries(test_fixed_packet_tool ${PROJECT_NAME})
 endif()
 
 #############

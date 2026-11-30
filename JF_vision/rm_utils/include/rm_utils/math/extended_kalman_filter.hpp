@@ -21,13 +21,15 @@
 #define RM_UTILS_KALMAN_FILTER_HPP_
 
 // std
+#include <cmath>
 #include <functional>
 // Eigen
 #include <Eigen/Dense>
 // ceres
 #include <ceres/jet.h>
 
-namespace fyt {
+namespace fyt
+{
 
 // Extended Kalman Filter with auto differentiation
 // N_X: state vector dimension
@@ -35,7 +37,8 @@ namespace fyt {
 // PredicFunc: process nonlinear vector function
 // MeasureFunc: observation nonlinear vector function
 template <int N_X, int N_Z, class PredicFunc, class MeasureFunc>
-class ExtendedKalmanFilter {
+class ExtendedKalmanFilter
+{
 public:
   ExtendedKalmanFilter() = default;
 
@@ -47,27 +50,42 @@ public:
   using MatrixZ1 = Eigen::Matrix<double, N_Z, 1>;
 
   using UpdateQFunc = std::function<MatrixXX()>;
-  using UpdateRFunc = std::function<MatrixZZ(const MatrixZ1 &z)>;
+  using UpdateRFunc = std::function<MatrixZZ(const MatrixZ1 & z)>;
 
-  explicit ExtendedKalmanFilter(const PredicFunc &f,
-                                const MeasureFunc &h,
-                                const UpdateQFunc &u_q,
-                                const UpdateRFunc &u_r,
-                                const MatrixXX &P0) noexcept
-  : f(f), h(h), update_Q(u_q), update_R(u_r), P_post(P0) {
+  explicit ExtendedKalmanFilter(
+    const PredicFunc & f, const MeasureFunc & h, const UpdateQFunc & u_q, const UpdateRFunc & u_r,
+    const MatrixXX & P0) noexcept
+  : f(f), h(h), update_Q(u_q), update_R(u_r), P_pri(P0), P_post(P0), P_initial(P0)
+  {
     F = MatrixXX::Zero();
     H = MatrixZX::Zero();
   }
 
   // Set the initial state
-  void setState(const MatrixX1 &x0) noexcept { x_post = x0; }
+  void setState(const MatrixX1 & x0) noexcept
+  {
+    x_post = x0;
+    x_pri = x0;
+  }
 
-  void setPredictFunc(const PredicFunc &f) noexcept { this->f = f; }
+  // A new target starts with its own uncertainty, not the preceding target's.
+  void reset(const MatrixX1 & x0) noexcept
+  {
+    setState(x0);
+    P_post = P_initial;
+    P_pri = P_initial;
+  }
 
-  void setMeasureFunc(const MeasureFunc &h) noexcept { this->h = h; }
+  const MatrixXX & covariance() const noexcept { return P_post; }
+  const MatrixX1 & posterior() const noexcept { return x_post; }
+
+  void setPredictFunc(const PredicFunc & f) noexcept { this->f = f; }
+
+  void setMeasureFunc(const MeasureFunc & h) noexcept { this->h = h; }
 
   // Compute a predicted state
-  MatrixX1 predict() noexcept {
+  MatrixX1 predict() noexcept
+  {
     ceres::Jet<double, N_X> x_e_jet[N_X];
     for (int i = 0; i < N_X; ++i) {
       x_e_jet[i].a = x_post[i];
@@ -85,12 +103,14 @@ public:
     Q = update_Q();
     P_pri = F * P_post * F.transpose() + Q;
     x_post = x_pri;
+    P_post = P_pri;
 
     return x_pri;
   }
 
   // Update the estimated state based on measurement
-  MatrixX1 update(const MatrixZ1 &z) noexcept {
+  MatrixX1 update(const MatrixZ1 & z) noexcept
+  {
     ceres::Jet<double, N_X> x_p_jet[N_X];
     for (int i = 0; i < N_X; i++) {
       x_p_jet[i].a = x_pri[i];
@@ -107,9 +127,57 @@ public:
 
     R = update_R(z);
     K = P_pri * H.transpose() * (H * P_pri * H.transpose() + R).inverse();
-    x_post = x_post + K * (z - z_pri);
-    P_post = (MatrixXX::Identity() - K * H) * P_pri;
+    x_post = x_pri + K * (z - z_pri);
+    const MatrixXX correction = MatrixXX::Identity() - K * H;
+    P_post = correction * P_pri * correction.transpose() + K * R * K.transpose();
     return x_post;
+  }
+
+  // 门控更新：先计算归一化创新平方 NIS = nu^T S^-1 nu（S = H P_pri H^T + R）。
+  // 超过阈值或数值无效时不写入状态/协方差，返回 accepted=false 与观测到的 NIS。
+  // 原有 update() 行为保持不变；本方法供解算侧拦截异常测量（默认关闭）。
+  struct GateResult
+  {
+    bool accepted = false;
+    double nis = -1.0;
+    MatrixX1 state;
+  };
+
+  GateResult updateGated(const MatrixZ1 & z, double nis_threshold) noexcept
+  {
+    GateResult result;
+    if (!std::isfinite(nis_threshold) || nis_threshold <= 0.0) return result;
+
+    ceres::Jet<double, N_X> x_p_jet[N_X];
+    for (int i = 0; i < N_X; i++) {
+      x_p_jet[i].a = x_pri[i];
+      x_p_jet[i].v[i] = 1;
+    }
+    ceres::Jet<double, N_X> z_p_jet[N_Z];
+    h(x_p_jet, z_p_jet);
+
+    MatrixZ1 z_pri;
+    for (int i = 0; i < N_Z; i++) {
+      z_pri[i] = z_p_jet[i].a;
+      H.block(i, 0, 1, N_X) = z_p_jet[i].v.transpose();
+    }
+
+    R = update_R(z);
+    const MatrixZ1 innovation = z - z_pri;
+    const MatrixZZ innovation_covariance = H * P_pri * H.transpose() + R;
+    if (!innovation.allFinite() || !innovation_covariance.allFinite()) return result;
+    const MatrixZZ inverse = innovation_covariance.inverse();
+    if (!inverse.allFinite()) return result;
+    result.nis = (innovation.transpose() * inverse * innovation)(0, 0);
+    if (!std::isfinite(result.nis) || result.nis > nis_threshold) return result;
+
+    K = P_pri * H.transpose() * inverse;
+    x_post = x_pri + K * innovation;
+    const MatrixXX correction = MatrixXX::Identity() - K * H;
+    P_post = correction * P_pri * correction.transpose() + K * R * K.transpose();
+    result.state = x_post;
+    result.accepted = true;
+    return result;
   }
 
 private:
@@ -130,6 +198,7 @@ private:
   MatrixXX P_pri;
   // Posteriori error estimate covariance matrix
   MatrixXX P_post;
+  MatrixXX P_initial;
 
   // Kalman gain
   MatrixXZ K;

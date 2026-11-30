@@ -8,9 +8,9 @@
 
 namespace fake_vel_transform
 {
-const std::string CMD_VEL_TOPIC = "/cmd_vel";
-const std::string AFTER_TF_CMD_VEL = "/cmd_vel_chassis";
-const std::string TRAJECTORY_TOPIC = "/local_plan";
+const char CMD_VEL_TOPIC[] = "/cmd_vel";
+const char AFTER_TF_CMD_VEL[] = "/cmd_vel_chassis";
+const char TRAJECTORY_TOPIC[] = "/local_plan";
 const int TF_PUBLISH_FREQUENCY = 20;  // base_link to base_link_fake. Frequency in Hz.
 
 FakeVelTransform::FakeVelTransform(const rclcpp::NodeOptions & options)

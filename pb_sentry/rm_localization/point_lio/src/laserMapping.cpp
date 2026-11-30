@@ -1,3 +1,5 @@
+#include <filesystem>
+#include <stdexcept>
 // #include <so3_math.h>
 #include <malloc.h>
 #include <pcl/filters/voxel_grid.h>
@@ -26,7 +28,7 @@ using namespace std;
 
 const float MOV_THRESHOLD = 1.5f;
 
-string root_dir = ROOT_DIR;
+string root_dir;
 
 int time_log_counter = 0;  //, publish_count = 0;
 
@@ -225,7 +227,7 @@ void publish_frame_world(
     if (pcl_wait_save->size() > 0 && pcd_save_interval > 0 && scan_wait_num >= pcd_save_interval) {
       pcd_index++;
       string all_points_dir(
-        string(string(ROOT_DIR) + "PCD/scans_") + to_string(pcd_index) + string(".pcd"));
+        string(root_dir + "PCD/scans_") + to_string(pcd_index) + string(".pcd"));
       pcl::PCDWriter pcd_writer;
       cout << "current scan saved to /PCD/" << all_points_dir << endl;
       pcd_writer.writeBinary(all_points_dir, *pcl_wait_save);
@@ -352,6 +354,11 @@ int main(int argc, char ** argv)
   auto nh = std::make_shared<rclcpp::Node>("laserMapping");
   // rclcpp::AsyncSpinner spinner(0);
   // spinner.start();
+  const auto output_path = std::filesystem::absolute(
+    nh->declare_parameter<std::string>("output_dir", "./point_lio_output"));
+  std::filesystem::create_directories(output_path / "Log");
+  std::filesystem::create_directories(output_path / "PCD");
+  root_dir = output_path.string() + "/";
   readParameters(nh);
   cout << "lidar_type: " << lidar_type << endl;
   ivox_ = std::make_shared<IVoxType>(ivox_options_);
@@ -399,6 +406,7 @@ int main(int argc, char ** argv)
   FILE * fp;
   string pos_log_dir = root_dir + "/Log/pos_log.txt";
   fp = fopen(pos_log_dir.c_str(), "w");
+  if (!fp) throw std::runtime_error("Cannot open output log: " + pos_log_dir);
   open_file();
 
   /*** ROS subscribe initialization ***/
@@ -1065,7 +1073,7 @@ int main(int argc, char ** argv)
      2. noted that pcd save will influence the real-time performences **/
   if (pcl_wait_save->size() > 0 && pcd_save_en) {
     string file_name = string("scans.pcd");
-    string all_points_dir(string(string(ROOT_DIR) + "PCD/") + file_name);
+    string all_points_dir(string(root_dir + "PCD/") + file_name);
     pcl::PCDWriter pcd_writer;
     pcd_writer.writeBinary(all_points_dir, *pcl_wait_save);
   }

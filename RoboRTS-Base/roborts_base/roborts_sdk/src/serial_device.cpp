@@ -137,7 +137,7 @@ bool SerialDevice::ConfigDevice() {
 
 /* config waiting time & min number of char */
   new_termios_.c_cc[VTIME] = 1;
-  new_termios_.c_cc[VMIN] = 18;
+  new_termios_.c_cc[VMIN] = 1;
 
   /* using the raw data mode */
   new_termios_.c_lflag &= ~(ICANON | ECHO | ECHOE | ISIG);

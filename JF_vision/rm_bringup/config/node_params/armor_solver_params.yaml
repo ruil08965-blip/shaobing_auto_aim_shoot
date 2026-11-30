@@ -2,46 +2,58 @@
   ros__parameters:
     debug: true
     target_frame: odom
+    min_armor_distance: 0.25
     max_armor_distance: 10.0
 
     ekf:
-      sigma2_q_x: 0.05
-      sigma2_q_y: 0.05
-      sigma2_q_z: 0.05
-      sigma2_q_yaw: 5.0
+      sigma2_q_x: 15.0 # 匹配实车机动加速度(~3.9 m/s^2)，消除原本 0.05 造成的数百毫秒滤波拖尾
+      sigma2_q_y: 15.0
+      sigma2_q_z: 8.0 # 放开 z 轴位置跟随增益（90%响应由 440ms 降至 ~100ms），盲推冲顶交由 max_z_velocity 拦截
+      sigma2_q_yaw: 15.0
       sigma2_q_r: 80.0
 
       r_x: 3e-4
       r_y: 4e-4
-      r_z: 9e-4
+      r_z: 4e-4
       r_yaw: 5e-3
+      r_pos_min: 2e-4 # 物理最小位置方差（~1.4cm 标准差），杜绝 y≈0 / z≈0 近轴零方差炸速度
 
     tracker:
       max_match_distance: 0.5
       max_match_yaw_diff: 1.0
 
       tracking_thres: 2
-      lost_time_thres: 1.0
-    
+      lost_time_thres: 0.35 # 丢目标短时滑行上限（秒），避免盲飞过久穿过原点甩头
+      max_prediction_gap: 0.25 # Reinitialize after a long image-stream interruption.
+      nis_gate_enabled: true # 配合地板方差开启 4 维 NIS 创新门控，拦截离群 PnP 跳点
+      nis_threshold: 20.0 # 4 维 chi-square 宽松门限，防误拒同时拦大跳点
+      armor_jump_guard: true # 换板跳变需同时满足位置残差与 yaw 跳变上限。
+      max_armor_jump_yaw: 2.8274 # 162 度；真实换板跳变应小于该值。
+      max_linear_velocity: 6.0 # EKF 水平线速度限幅 (m/s)
+      max_z_velocity: 0.40 # EKF 竖直线速度限幅 (m/s)，兼顾上下快速跟手与拦截 TEMP_LOST 飞天盲推
+      max_angular_velocity: 15.0 # EKF 旋转角速度限幅 (rad/s)
+
+    filter:
+      alpha: 0.35 # 250Hz 下仅 ~7.4ms 低通滞后，既消散步进噪点又更跟手
+
     solver:
+      shooting_range_width: 0.160 # Physical LED board width, metres.
+      shooting_range_height: 0.160 # Physical LED board height, metres.
       prediction_delay: 0.0
       controller_delay: 0.0
-      max_tracking_v_yaw: 60.0 #转速(rad/s)大于这个值时瞄准机器人中心 
-      side_angle: 20.0 
+      max_tracking_v_yaw: 60.0 # 转速(rad/s)大于这个值时瞄准机器人中心
+      side_angle: 20.0
       bullet_speed: 21.0
-      compenstator_type: "ideal"
-      gravity: 10.0
+      compensator_type: "ideal"
+      gravity: 0.0 # 调试期保持 0.0 便于核对装调零位；实弹射击时改为 9.8
       resistance: 0.092
       iteration_times: 20 # 补偿的迭代次数
-      # ["距离下限, 距离上限, 高度下限, 高度下限, pitch轴补偿值"]
-      pitch_offset: [
-        "5.0 6.0 -1.0 0.4 3.0",
-        "5.0 6.0  0.4 0.8 3.0",
-        "5.0 6.0  0.8 1.2 3.0",
-        "6.0 7.0 -1.0 0.4 3.0",
-        "6.0 7.0  0.4 0.8 3.0",
-        "6.0 7.0  0.8 1.2 3.0",
-        "7.0 8.0 -1.0 0.4 0.0",
-        "7.0 8.0  0.4 0.8 0.0",
-        "7.0 8.0  0.8 1.2 0.0",
-      ]
+      min_xy_distance: 0.15 # 水平面最小安全距离(m)，杜绝过天顶(x≈0,y≈0)时 atan2 瞬间翻转 180°
+      max_aim_yaw_error_deg: 90.0 # 单前向相机前半球门控(度)，90°以内正常放行，拦截指向云台后方的异常解
+      max_acquire_yaw_step_deg: 90.0 # 重锁/恢复首帧允许的最大一步捕获偏航角(度)，90°以内零延迟直达、超限防甩头
+      max_yaw_rate_deg_s: 540.0 # 连续追踪单步防异常瞬跳限速（度/秒）
+      max_pitch_rate_deg_s: 360.0
+      # 实弹标定后取消注释并填入 6 列偏移: "距离下限 距离上限 高度下限 高度上限 pitch偏移(度) yaw偏移(度)"
+      # angle_offset: [
+      #   "5.0 6.0 -1.0 0.4 0.0 0.0",
+      # ]

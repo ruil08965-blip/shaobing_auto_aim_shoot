@@ -26,6 +26,10 @@ public:
             {
                 std::string line_str;
                 std::getline(file_stream, line_str, '\n');
+                if (line_str.find_first_not_of(" \t\r") == std::string::npos)
+                {
+                    continue;
+                }
                 std::stringstream line_stream;
                 line_stream << line_str;
                 std::vector<double> data;

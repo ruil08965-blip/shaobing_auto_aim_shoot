@@ -19,6 +19,10 @@ find_package(sensor_msgs REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(livox_ros_driver2 REQUIRED)
 find_package(Boost REQUIRED COMPONENTS chrono)
+find_package(Protobuf REQUIRED)
+add_executable(read_scan_csv src/csv_main.cpp)
+target_include_directories(read_scan_csv PRIVATE include)
+install(TARGETS read_scan_csv DESTINATION lib/${PROJECT_NAME})
 ament_auto_find_build_dependencies()
 
 ###########
@@ -40,8 +44,8 @@ ament_auto_add_library(ros2_livox SHARED
 target_link_libraries(ros2_livox
     RayPlugin
     GpuRayPlugin
-    libprotobuf.so.9
-    libboost_chrono.so.1.71.0
+    protobuf::libprotobuf
+    Boost::chrono
 )
 
 #############

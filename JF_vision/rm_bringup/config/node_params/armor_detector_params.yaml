@@ -2,51 +2,188 @@
   ros__parameters:
     debug: true  
     target_frame: odom
-    detect_color: 0
-    binary_thres: 90
+    detect_color: 1 # 0: red, 1: blue
+    # 160x160mm red/blue LED digit panels; measured contour-envelope corners.
+    use_ba: false # New target mounting pitch is unmeasured; do not impose old 15-degree prior.
+    timing:
+      enabled: true
+      interval: 2.0 # Low-rate stage summaries; no per-frame logs.
+    preview:
+      width: 1280
+      height: 720
+      max_fps: 75.0 # 720p preview only; camera capture and detection remain uncapped.
+    digit:
+      foreground_mode: color # Red/blue emissive digits; mode selects the target colour.
+      value_min: 158 # 过滤手部/桌面弱蓝反光以保持紧致 active_roi（极端俯仰断弧交由主路径卫星归并拼回）。
+      saturation_max: 90
+      color_difference_min: 25 # Selected channel minus max(green, opposite colour).
+      color_close_kernel: 7 # Odd, 1..15; 保持 7 避免远处小数字 3 内部开口被闭运算糊死。
+      color_seed_ratio: 0.78 # LED 点阵屏视角衰减容差（peak=255 时门限 199，5x5 支撑仍抑制泛光）。
+      local_seed_enabled: true # Per-neighborhood peak prevents distant bright lights from erasing dimmer targets.
+      local_seed_radius_px: 80 # Local peak neighborhood radius in pixels (16..512).
+      gravity_aligned_box: true # IMU world-up 4-direction scan; eliminates curved-digit minAreaRect tilt jumps.
+      min_area: 200
+      min_side: 6 # 照顾远处大偏航角变窄目标（尤其数字 1）
+      max_candidates: 64
+      max_area_fraction: 0.60
+      max_aspect_ratio: 5.0
+      allowed_numbers: ["1", "3", "7"]
+      min_fill_ratio: 0.15
+      max_fill_ratio: 0.90
+      min_number_aspect_ratio: 0.20
+      min_number_1_aspect_ratio: 0.145 # 1 is narrower; keep 3's original 0.20 threshold.
+      max_number_aspect_ratio: 1.88 # Preserve existing tilt filter tolerance for the new glyph.
+      max_number_7_aspect_ratio: 2.40 # 92/72 times the original width; 1/3 retain 1.88.
+    registration:
+      enabled: false # Restore the previous per-frame digit-envelope method; no template/ECC.
+      number_id: "3"
+      template_path: "package://armor_detector/docs/led_3_mask.png"
+      # Fixed target-space order: P0 BL, P1 TL, P2 TR, P3 BR. Never sort in screen space.
+      reference_corners: [28.0, 554.0, 28.0, 24.0, 335.0, 24.0, 335.0, 554.0]
+      max_candidates: 8
+      max_working_side: 192
+      iterations: 35
+      min_ecc: 0.80
+      min_iou: 0.65
+      min_foreground_precision: 0.80
+      min_foreground_recall: 0.80
+      max_contour_distance_fraction: 0.03
+      min_quadrant_support: 0.60
+    tracking:
+      enabled: false # Per-frame 2D output. Downstream armor_solver tracking remains active.
+      min_observations: 2
+      confirm_time: 0.04
+      loss_timeout: 0.25
+      reset_gap: 0.75
+      center_gate_px: 12.0
+      center_gate_scale: 0.75
+      max_scale_ratio: 1.8
+      corner_gate_scale: 0.35
+      ambiguity_margin: 0.12
+      prediction_horizon: 0.10
+      search_padding: 2.0
+      full_search_interval: 0.25
+    selection:
+      enabled: true # Keep multiple candidates; publish/draw up to three verified current targets.
+      max_targets: 3 # Independent confirmed tracks, supported range 1..3.
+      motion_enabled: true # Lightweight image-plane Kalman association; old tracking stays off.
+      prediction_horizon: 0.10 # Seconds since the last accepted real observation.
+      recovery_timeout: 0.20 # After a missed frame: unique match near the bounded horizon endpoint.
+      max_prediction_scale: 2.0 # Maximum predicted displacement in previous quad diagonals.
+      measurement_noise_px: 2.0 # Center measurement standard deviation, pixels.
+      acceleration_noise: 3000.0 # Image-plane acceleration standard deviation, pixels/s^2.
+      min_observations: 1 # First valid candidate is admitted without another image.
+      confirm_time: 0.0 # No fixed 40ms confirmation wait.
+      lost_timeout: 0.25
+      center_gate_scale: 0.6
+      center_gate_px: 12.0
+      max_scale_ratio: 1.8
+      ambiguity_margin: 0.10
+    # Both boards: 160mm square. Digit dimensions inferred by subtracting margins.
+    # Default digit 3 centre is 6mm left of board centre. PnP origin is board centre.
+    geometry:
+      number_ids: ["1", "3", "7"]
+      board_width: 0.160
+      board_height: 0.160
+      digit_width: 0.072
+      digit_height: 0.144
+      margin_left: 0.038
+      margin_right: 0.050
+      margin_top: 0.008
+      margin_bottom: 0.008
+      # Digit 1: 160 - 37.9 - 70 = 52.1mm wide, centre 16.05mm left.
+      digit_1:
+        board_width: 0.160
+        board_height: 0.160
+        digit_width: 0.0521
+        digit_height: 0.144
+        margin_left: 0.0379
+        margin_right: 0.070
+        margin_top: 0.008
+        margin_bottom: 0.008
 
-    use_pca: true # 使用PCA算法矫正灯条的角点
-    use_ba: true # 使用BA优化算法求解装甲板的Yaw角 
+      # Red and blue 7 share this geometry: 160 - 30 - 38 = 92mm.
+      digit_7:
+        board_width: 0.160
+        board_height: 0.160
+        digit_width: 0.092
+        digit_height: 0.144
+        margin_left: 0.030
+        margin_right: 0.038
+        margin_top: 0.008
+        margin_bottom: 0.008
 
-    light.min_ratio: 0.0001
-    light.max_ratio: 1.0
-    light.max_angle: 40.0
-    light.color_diff_thresh: 20
-    armor.min_light_ratio: 0.8
-    armor.min_small_center_distance: 0.8
-    armor.max_small_center_distance: 3.5
-    armor.min_large_center_distance: 3.5
-    armor.max_large_center_distance: 8.0
-    armor.max_angle: 35.0
-
-    classifier_threshold: 0.7
+    classifier_model: "package://armor_detector/model/lenet_led.onnx"
+    classifier_labels: "package://armor_detector/model/label_led.txt"
+    classifier_threshold: 0.75
+    classifier_deskew: true # Direct small-patch deskew, four orientations in one batched inference.
+    classifier_upright_only: true # With gravity_aligned_box, run turns=0 only: 4x faster and prevents 180-deg flip on digit 1.
+    classifier_batch_size: 3 # Candidates from ONE image; flush remainders now, never wait for frames.
+    angle_rescue:
+      enabled: true # Only after no primary detections; <=2 candidates, one same-frame batch.
     ignore_classes: ["negative"]
 
+    # Orientation options are read at startup. Angles are degrees, time is seconds.
+    # LEFT/RIGHT describe the model +X normal relative to the horizontal sight ray.
+    # yaw_display_sign changes labels only, never the published pose quaternion.
+    pose:
+      armor_pitch_deg: 15.0
+      outpost_pitch_deg: -15.0
+      max_roll_deg: 15.0
+      max_valid_roll_deg: 78.0 # 放行大滚转（±75°），仍 100% 拦死 90°~180° 倒翻解
+      max_valid_pitch_deg: 82.0 # 放行大俯仰（±80°），仍拦死 90° 退化平躺解
+      min_distance_m: 0.25 # 物理测距下限（米）
+      max_distance_m: 15.0 # 物理测距上限（米，覆盖远距离装甲板）
+      refinement_iterations: 20
+      max_reprojection_error_px: 4.0 # 远距离小靶基础容差
+      max_reprojection_error_ratio: 0.04 # 尺度自适应容差=max(4px, 4%*框对角线)，避免近距斜角误拒
+      pixel_noise_std: 0.6
+      max_yaw_std_deg: 10.0
+      min_error_gap_px: 0.15
+      min_relative_error_gap: 0.25
+      front_threshold_deg: 5.0
+      min_edge_length_px: 6.0
+      history_timeout: 0.2
+      association_distance: 0.35
+      history_max_error_increase_px: 0.15
+      history_max_yaw_delta_deg: 35.0
+      yaw_display_sign: 1.0
 
-
-
-# /**:
-# ros__parameters:
-# debug: true                          # 开启调试模式，会发布可视化图像、打印日志
-# target_frame: odom                   # TF目标坐标系，输出位姿相对于 odom
-# detect_color: 0                      # 0识别红色装甲，1识别蓝色装甲
-# binary_thres: 90                     # 二值化阈值，亮度超过该值才保留（灯条提取）
-# use_pca: true                        # PCA矫正灯条角点，修正灯条倾斜带来的坐标偏差
-# use_ba: true                         # BA光束平差优化，求解更精准的装甲板yaw偏航角
-
-# # 灯条筛选参数
-# light.min_ratio: 0.0001              # 灯条最小长宽比下限
-# light.max_ratio: 1.0                 # 灯条最大长宽比上限
-# light.max_angle: 40.0                # 灯条倾斜最大允许角度(°)，超过直接丢弃
-# light.color_diff_thresh: 20          # 颜色差值阈值，区分红蓝灯条
-
-# # 装甲板配对参数（两个灯条拼成装甲）
-# armor.min_light_ratio: 0.8           # 两个灯条长宽比不能差距过大
-# armor.min_small_center_distance: 0.8 # 小装甲板：灯条中心最小距离
-# armor.max_small_center_distance: 3.5 # 小装甲板：灯条中心最大距离
-# armor.min_large_center_distance: 3.5 # 大装甲板：灯条中心最小距离
-# armor.max_large_center_distance: 8.0 # 大装甲板：灯条中心最大距离
-# armor.max_angle: 35.0                # 两个灯条夹角上限，超出不组成装甲
-
-# classifier_threshold: 0.7            # 分类器置信度阈值，大于0.7才认为有效装甲
-# ignore_classes: ["negative"]         # 忽略negative负样本类别，不输出
+    # 阶段1：角点质量门与 PnP 位姿连续性（识别链外的新阶段；修改后重启检测器）。
+    stabilization:
+      corner_gate_enabled: true
+      suspect_policy: "skip" # skip=跳过本帧测量交下游短时预测；pass=透传原始四角做 A/B 对照
+      gate_min_edge_px: 6.0
+      gate_min_area_px: 200.0 # 与 digit.min_area 对齐，避免误杀远距离窄数字 1
+      gate_border_tolerance_px: 4.0 # 允许带横滚角时完整目标倾斜外包矩形的虚拟角点微超画幅边
+      gate_max_dt_s: 0.12 # 超过该间隔视为新轨，不做时序检查（秒）
+      gate_history_timeout_s: 0.25
+      gate_max_single_corner_residual_ratio: 0.10 # 最大残差/框对角线
+      gate_single_corner_median_multiplier: 3.0
+      gate_max_edge_change_ratio: 0.25 # 重力四方向框稳定后收紧，早拦偶发单边裂开/反光粘连
+      gate_max_area_change_ratio: 0.35
+      gate_center_gate_px: 16.0
+      gate_center_gate_scale: 0.8
+      gate_ambiguity_margin: 0.10
+      gate_max_consecutive_rejections: 2 # 同一目标最多连续跳过 2 帧，之后强制放行并重建历史；0=全部放行仅统计
+      corner_filter_enabled: true
+      filter_tau_static_ms: 18.0 # 靶心低延迟静态平滑（配合 IMU 旋转补偿，消除旧 400ms 拖尾）
+      filter_tau_shape_static_ms: 55.0 # 形状通道（四角相对中心偏移）略强平滑，稳住 PnP 测距与姿态
+      filter_hold_px: 0.0 # 关闭硬死区避免粘滑跳变；重力四方向框已消除 minAreaRect 低频呼吸
+      filter_tau_fast_ms: 4.0
+      filter_speed_low_diag_per_s: 0.12
+      filter_speed_high_diag_per_s: 2.0
+      filter_rot_ref_rad_s: 1.5 # 原地快速自转触发快速跟随
+      filter_scale_ref_per_s: 1.0 # 快速逼近/远离触发快速跟随
+      filter_motion_filter_tau_ms: 100.0
+      filter_reset_gap_s: 0.25
+      filter_max_lag_ratio: 0.35
+      show_raw_corners: false # 默认关闭：灰框是"原始检测"对照，本身必然抖，容易误看成前端在抖；需要对比时改 true
+      preview_refine_used_corners: false # 不对绿框做预览端重新找边；绿框=实际送PnP的四角
+      pnp_continuity_enabled: true
+      pnp_max_dt_s: 0.20
+      pnp_max_position_step_m: 0.45 # 兼容快速大角度摆板及远距测距微抖，不误闪 CONT 灰框
+      pnp_max_speed_mps: 6.0
+      pnp_max_yaw_step_deg: 65.0 # 允许大幅快速偏转，仍严格拦截 90°~180° 翻转跳解
+      pnp_max_yaw_rate_deg_s: 720.0 # 允许真实高速小陀螺
+      pnp_max_consecutive_rejections: 3 # 一致性校验安全阀：3帧自身一致后重建历史，消除 200ms 死锁盲区

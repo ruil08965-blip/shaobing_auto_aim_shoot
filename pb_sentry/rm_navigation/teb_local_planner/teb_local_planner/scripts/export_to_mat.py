@@ -1,14 +1,17 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 # This small script subscribes to the FeedbackMsg message of teb_local_planner
 # and exports data to a mat file.
 # publish_feedback must be turned on such that the planner publishes this information.
 # Author: christoph.roesmann@tu-dortmund.de
 
-import rospy, math
-from teb_local_planner.msg import FeedbackMsg, TrajectoryMsg, TrajectoryPointMsg
+import os as _ros_example_os
+import teb_ros2_compat as rospy
+from teb_ros2_compat import seconds
+import math
+from teb_msgs.msg import FeedbackMsg, TrajectoryMsg, TrajectoryPointMsg
 from geometry_msgs.msg import PolygonStamped, Point32, Quaternion
-from tf.transformations import euler_from_quaternion
+from teb_ros2_compat import euler_from_quaternion
 import numpy as np
 import scipy.io as sio
 import time
@@ -34,7 +37,7 @@ def feedback_callback(data):
 #      (roll,pitch,yaw) = euler_from_quaternion([point.pose.orientation.x,point.pose.orientation.y,point.pose.orientation.z,point.pose.orientation.w])
 #      pose = {'x': point.pose.position.x, 'y': point.pose.position.y, 'theta': yaw}
 #      velocity = {'v': point.velocity.linear.x, 'omega': point.velocity.angular.z}
-#      time_from_start = point.time_from_start.to_sec()
+#      time_from_start = seconds(point.time_from_start)
 #      trajectory.append({'pose': pose, 'velocity': velocity, 'time_from_start': time_from_start})
       
     # store as all-in-one mat
@@ -46,14 +49,14 @@ def feedback_callback(data):
       arr[2,index] = yaw
       arr[3,index] = point.velocity.linear.x
       arr[4,index] = point.velocity.angular.z
-      arr[5,index] = point.time_from_start.to_sec()
+      arr[5,index] = seconds(point.time_from_start)
       
 #   trajectories.append({'raw': trajectory, 'mat': arr})
     trajectories.append({'data': arr, 'legend': ['x','y','theta','v','omega','t']})
   
   # copy obstacles
   obstacles = []
-  for obst_id, obst in enumerate(data.obstacle_msg.obstacles):
+  for obst_id, obst in enumerate(data.obstacles_msg.obstacles):
     #polygon = []
     #for point in obst.polygon.points:
     #  polygon.append({'x': point.x, 'y': point.y, 'z': point.z})
@@ -61,8 +64,8 @@ def feedback_callback(data):
     for index, point in enumerate(obst.polygon.points):
       obst_arr[0, index] = point.x
       obst_arr[1, index] = point.y
-      obst_arr[2, index] = data.obstacle_msg.velocities[obst_id].twist.linear.x
-      obst_arr[3, index] = data.obstacle_msg.velocities[obst_id].twist.linear.y
+      obst_arr[2, index] = obst.velocities.twist.linear.x
+      obst_arr[3, index] = obst.velocities.twist.linear.y
 
     #obstacles.append(polygon)
     obstacles.append({'data': obst_arr, 'legend': ['x','y', 'v_x', 'v_y']})
@@ -72,7 +75,7 @@ def feedback_callback(data):
   mat = {'selected_trajectory_idx': data.selected_trajectory_idx, 'trajectories': trajectories, 'obstacles': obstacles}
 
   timestr = time.strftime("%Y%m%d_%H%M%S")
-  filename = '/home/albers/MasterThesis/Matlab/Homotopie/test_optim_node/' + 'teb_data_' + timestr + '.mat'
+  filename = _ros_example_os.path.join(_ros_example_os.environ.get('TEB_EXPORT_DIR', _ros_example_os.getcwd()), 'teb_data_' + timestr + '.mat')
   
   rospy.loginfo("Saving mat-file '%s'.", filename)
   sio.savemat(filename, mat)
@@ -87,7 +90,7 @@ def feedback_exporter():
   rospy.init_node("export_to_mat", anonymous=True)
   
   
-  topic_name = "/test_optim_node/teb_feedback" # define feedback topic here!
+  topic_name = "/teb_feedback" # define feedback topic here!
 
   rospy.Subscriber(topic_name, FeedbackMsg, feedback_callback, queue_size = 1) 
 

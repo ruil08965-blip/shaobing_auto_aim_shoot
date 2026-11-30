@@ -1,7 +1,7 @@
 ################################################################################
 # CMake
 ################################################################################
-cmake_minimum_required(VERSION 2.8 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.10)
 
 ################################################################################
 # Packages
@@ -55,3 +55,7 @@ target_link_libraries(obstacle12 ${GAZEBO_LIBRARIES})
 
 add_library(obstacles SHARED obstacles.cc)
 target_link_libraries(obstacles ${GAZEBO_LIBRARIES})
+
+install(TARGETS obstacle1 obstacle2 obstacle3 obstacle4 obstacle5 obstacle6
+  obstacle7 obstacle8 obstacle9 obstacle10 obstacle11 obstacle12 obstacles
+  LIBRARY DESTINATION lib)

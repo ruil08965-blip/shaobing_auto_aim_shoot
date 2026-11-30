@@ -1,15 +1,18 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 # Author: christoph.roesmann@tu-dortmund.de
 
-import rospy, math
+import os as _ros_example_os
+import teb_ros2_compat as rospy
+from teb_ros2_compat import seconds
+import math
 from geometry_msgs.msg import PoseStamped
 from nav_msgs.msg import Path
 
 
 def publish_via_points_msg():
-  pub = rospy.Publisher('/test_optim_node/via_points', Path, queue_size=1)
   rospy.init_node("test_via_points_msg")
+  pub = rospy.Publisher('/via_points', Path, queue_size=1)
 
 
   via_points_msg = Path() 

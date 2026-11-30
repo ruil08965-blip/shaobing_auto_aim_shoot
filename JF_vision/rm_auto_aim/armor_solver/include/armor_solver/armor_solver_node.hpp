@@ -16,7 +16,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 #ifndef ARMOR_SOLVER_SOLVER_NODE_HPP_
 #define ARMOR_SOLVER_SOLVER_NODE_HPP_
 
@@ -31,6 +30,7 @@
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 #include <visualization_msgs/msg/marker_array.hpp>
 // std
+#include <chrono>
 #include <memory>
 #include <string>
 #include <vector>
@@ -44,43 +44,53 @@
 #include "rm_utils/heartbeat.hpp"
 #include "rm_utils/logger/log.hpp"
 
-namespace fyt::auto_aim {
+namespace fyt::auto_aim
+{
 using tf2_filter = tf2_ros::MessageFilter<rm_interfaces::msg::Armors>;
-class ArmorSolverNode : public rclcpp::Node {
+class ArmorSolverNode : public rclcpp::Node
+{
 public:
-  explicit ArmorSolverNode(const rclcpp::NodeOptions &options);
+  explicit ArmorSolverNode(const rclcpp::NodeOptions & options);
 
 private:
   void armorsCallback(const rm_interfaces::msg::Armors::SharedPtr armors_ptr);
 
   void initMarkers() noexcept;
 
-  void publishMarkers(const rm_interfaces::msg::Target &target_msg,
-                      const rm_interfaces::msg::GimbalCmd &gimbal_cmd) noexcept;
+  void publishMarkers(
+    const rm_interfaces::msg::Target & target_msg,
+    const rm_interfaces::msg::GimbalCmd & gimbal_cmd) noexcept;
 
+  void setModeCallback(
+    const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+    std::shared_ptr<rm_interfaces::srv::SetMode::Response> response);
 
-  void setModeCallback(const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
-                       std::shared_ptr<rm_interfaces::srv::SetMode::Response> response);
+  void TargetCallback(const rm_interfaces::msg::Target & msg);
 
-  void TargetCallback(const rm_interfaces::msg::Target &msg);
-  
+  void fillHoldGimbalCmd(rm_interfaces::msg::GimbalCmd & cmd) noexcept;
+
   bool debug_mode_;
 
   // Heartbeat
   HeartBeatPublisher::SharedPtr heartbeat_;
 
   // The time when the last message was received
-  rclcpp::Time last_time_;
-  double dt_;
+  std::chrono::steady_clock::time_point last_match_wall_ = std::chrono::steady_clock::now();
 
   // Armor tracker
   double s2qx_, s2qy_, s2qz_, s2qyaw_, s2qr_, s2qd_zc_;
   double r_x_, r_y_, r_z_, r_yaw_;
+  double r_pos_min_{2e-4};
+  double min_armor_distance_{0.25};
+  double max_armor_distance_{10.0};
   double lost_time_thres_;
+  bool target_is_temp_lost_{false};
   std::unique_ptr<Tracker> tracker_;
 
   // Armor Solver
   std::unique_ptr<Solver> solver_;
+  double last_hold_yaw_deg_{0.0};
+  double last_hold_pitch_deg_{0.0};
 
   // Subscriber with tf2 message_filter
   std::string target_frame_;
@@ -94,13 +104,14 @@ private:
 
   // Measurement publisher
   rclcpp::Publisher<rm_interfaces::msg::Measurement>::SharedPtr measure_pub_;
+  rclcpp::Publisher<rm_interfaces::msg::TrackerDiagnostics>::SharedPtr diagnostic_pub_;
 
   // Publisher
   rclcpp::Publisher<rm_interfaces::msg::Target>::SharedPtr target_pub_;
   rclcpp::Publisher<rm_interfaces::msg::GimbalCmd>::SharedPtr gimbal_pub_;
   rclcpp::TimerBase::SharedPtr pub_timer_;
   void timerCallback();
-  
+
   // Enable/Disable Armor Solver
   bool enable_;
   rclcpp::Service<rm_interfaces::srv::SetMode>::SharedPtr set_mode_srv_;

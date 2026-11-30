@@ -68,15 +68,15 @@ class Chassis: public Module{
    * @brief Chassis speed control callback in ROS
    * @param vel Chassis speed control data
    */
-  void ChassisSpeedCtrlCallback(const geometry_msgs::msg::Twist::ConstPtr &vel);
+  void ChassisSpeedCtrlCallback(const geometry_msgs::msg::Twist::ConstSharedPtr &vel);
 
-  void ChassisSpeedWCtrlCallback(const rm_decision_interfaces::msg::RobotControl::ConstPtr &msg);
-  void ChassisSpeedXYCtrlCallback(const geometry_msgs::msg::Twist::ConstPtr &vel);
+  void ChassisSpeedWCtrlCallback(const rm_decision_interfaces::msg::RobotControl::ConstSharedPtr &msg);
+  void ChassisSpeedXYCtrlCallback(const geometry_msgs::msg::Twist::ConstSharedPtr &vel);
   /**
    * @brief Chassis speed and acceleration control callback in ROS
    * @param vel_acc Chassis speed and acceleration control data
    */
-  //void ChassisSpeedAccCtrlCallback(const roborts_msgs::TwistAccel::ConstPtr &vel_acc);
+  //void ChassisSpeedAccCtrlCallback(const roborts_msgs::TwistAccel::ConstSharedPtr &vel_acc);
 
   //! sdk version client
   std::shared_ptr<roborts_sdk::Client<roborts_sdk::cmd_version_id,

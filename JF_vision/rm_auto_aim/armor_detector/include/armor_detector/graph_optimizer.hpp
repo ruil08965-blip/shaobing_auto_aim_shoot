@@ -17,60 +17,41 @@
 #ifndef ARMOR_DETECTOR_GRAPH_OPTIMIZER_HPP_
 #define ARMOR_DETECTOR_GRAPH_OPTIMIZER_HPP_
 
-// std
-#include <array>
-// g2o
-#include <g2o/core/auto_differentiation.h>
-#include <g2o/core/base_binary_edge.h>
 #include <g2o/core/base_unary_edge.h>
 #include <g2o/core/base_vertex.h>
-#include <g2o/core/optimization_algorithm.h>
-#include <g2o/core/optimization_algorithm_factory.h>
-#include <g2o/core/sparse_optimizer.h>
-// 3rd party
-#include <Eigen/Dense>
-#include <g2o/types/slam3d/vertex_pointxyz.h>
+
+#include <Eigen/Core>
 #include <opencv2/core.hpp>
-#include <sophus/se3.hpp>
-#include <sophus/so3.hpp>
-// project
-#include "armor_detector/types.hpp"
 
-namespace fyt::auto_aim {
-// Vertex of graph optimization algorithm for the yaw angle
-class VertexYaw : public g2o::BaseVertex<1, double> {
+namespace fyt::auto_aim
+{
+// Both IPPE hypotheses optimize yaw and translation with identical freedom.
+class VertexArmorPose : public g2o::BaseVertex<4, Eigen::Vector4d>
+{
 public:
-  EIGEN_MAKE_ALIGNED_OPERATOR_NEW;
-
-  VertexYaw() = default;
-  virtual void setToOriginImpl() override { _estimate = 0; }
-  virtual void oplusImpl(const double *update) override;
-
-  virtual bool read(std::istream &in) override { return true; }
-  virtual bool write(std::ostream &out) const override { return true; }
+  EIGEN_MAKE_ALIGNED_OPERATOR_NEW
+  void setToOriginImpl() override;
+  void oplusImpl(const double * update) override;
+  bool read(std::istream &) override { return false; }
+  bool write(std::ostream &) const override { return false; }
 };
 
-// Edge of graph optimization algorithm for reporjection error calculation using
-// yaw angle and observation
-class EdgeProjection : public g2o::BaseBinaryEdge<2, Eigen::Vector2d, VertexYaw,
-                                                  g2o::VertexPointXYZ> {
+class EdgeProjection : public g2o::BaseUnaryEdge<2, Eigen::Vector2d, VertexArmorPose>
+{
 public:
-  EIGEN_MAKE_ALIGNED_OPERATOR_NEW;
-  using InfoMatrixType = Eigen::Matrix<double, 2, 2>;
-
-  EdgeProjection(const Sophus::SO3d &R_camera_imu, const Sophus::SO3d &R_pitch,
-                 const Eigen::Vector3d &t, const Eigen::Matrix3d &K);
-  virtual void computeError() override;
-
-  virtual bool read(std::istream &in) override { return true; }
-  virtual bool write(std::ostream &out) const override { return true; }
+  EIGEN_MAKE_ALIGNED_OPERATOR_NEW
+  EdgeProjection(
+    const Eigen::Vector3d & point, const Eigen::Matrix3d & R_camera_world, double pitch,
+    const cv::Mat & camera_matrix, const cv::Mat & distortion);
+  void computeError() override;
+  bool read(std::istream &) override { return false; }
+  bool write(std::ostream &) const override { return false; }
 
 private:
-  Sophus::SO3d R_camera_imu_;
-  Sophus::SO3d R_pitch_;
-  Eigen::Vector3d t_;
-  Eigen::Matrix3d K_;
+  Eigen::Vector3d point_;
+  Eigen::Matrix3d R_camera_world_;
+  double pitch_;
+  cv::Mat camera_matrix_, distortion_;
 };
-
-} // namespace fyt::auto_aim
-#endif // ARMOR_DETECTOR_GRAPH_OPTIMIZER_HPP_
+}  // namespace fyt::auto_aim
+#endif

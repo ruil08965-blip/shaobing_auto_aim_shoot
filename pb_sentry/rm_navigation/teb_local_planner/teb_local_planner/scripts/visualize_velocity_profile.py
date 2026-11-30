@@ -1,12 +1,15 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 # This small script subscribes to the FeedbackMsg message of teb_local_planner
 # and plots the current velocity.
 # publish_feedback must be turned on such that the planner publishes this information.
 # Author: christoph.roesmann@tu-dortmund.de
 
-import rospy, math
-from teb_local_planner.msg import FeedbackMsg, TrajectoryMsg, TrajectoryPointMsg
+import os as _ros_example_os
+import teb_ros2_compat as rospy
+from teb_ros2_compat import seconds
+import math
+from teb_msgs.msg import FeedbackMsg, TrajectoryMsg, TrajectoryPointMsg
 from geometry_msgs.msg import PolygonStamped, Point32
 import numpy as np
 import matplotlib.pyplot as plotter
@@ -38,7 +41,7 @@ def velocity_plotter():
   global trajectory
   rospy.init_node("visualize_velocity_profile", anonymous=True)
   
-  topic_name = "/test_optim_node/teb_feedback"
+  topic_name = "/teb_feedback"
   topic_name = rospy.get_param('~feedback_topic', topic_name)
   rospy.Subscriber(topic_name, FeedbackMsg, feedback_callback, queue_size = 1) # define feedback topic here!
 
@@ -59,7 +62,7 @@ def velocity_plotter():
     omega = []
     
     for point in trajectory:
-      t.append(point.time_from_start.to_sec())
+      t.append(seconds(point.time_from_start))
       v.append(point.velocity.linear.x)
       omega.append(point.velocity.angular.z)
           

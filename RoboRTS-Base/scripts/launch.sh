@@ -1,4 +1,5 @@
-#!/bin/bash
-CATKIN_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/../.." >/dev/null 2>&1 && pwd )"
-echo "[INFO] Start to launch the roborts_base_node."
-/bin/bash -c "source ${CATKIN_DIR}/devel/setup.bash && roslaunch roborts_base base.launch"
+#!/usr/bin/env bash
+set -e
+roborts_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+source "$roborts_root/scripts/env_auto_aim.bash"
+exec ros2 launch roborts_base base.launch.py "$@"

@@ -9,6 +9,7 @@ from launch_ros.actions import Node
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, Command
 from launch.conditions import LaunchConfigurationEquals, LaunchConfigurationNotEquals, IfCondition
+from nav2_common.launch import RewrittenYaml
 
 
 def generate_launch_description():
@@ -19,6 +20,7 @@ def generate_launch_description():
     # Create the launch configuration variables
     world = LaunchConfiguration('world')
     use_sim_time = LaunchConfiguration('use_sim_time')
+    output_dir = LaunchConfiguration('output_dir')
     use_lio_rviz = LaunchConfiguration('lio_rviz')
     use_nav_rviz = LaunchConfiguration('nav_rviz')
 
@@ -52,12 +54,20 @@ def generate_launch_description():
 
     ################################### navigation2 parameters start ##################################
     nav2_map_dir = PathJoinSubstitution([rm_nav_bringup_dir, 'map', world]), ".yaml"
-    nav2_params_file_dir = os.path.join(rm_nav_bringup_dir, 'config', 'reality', 'nav2_params_real.yaml')
+    nav2_params_file_dir = RewrittenYaml(
+        source_file=os.path.join(rm_nav_bringup_dir, 'config', 'reality', 'nav2_params_real.yaml'),
+        param_rewrites={
+            'default_nav_to_pose_bt_xml': os.path.join(rm_nav_bringup_dir, 'behavior_trees', 'navigate_to_pose_w_replanning_and_recovery.xml'),
+            'default_nav_through_poses_bt_xml': os.path.join(rm_nav_bringup_dir, 'behavior_trees', 'navigate_through_poses_w_replanning_and_recovery.xml'),
+            'filter_mask_server.ros__parameters.yaml_filename': os.path.join(rm_nav_bringup_dir, 'map', 'rmul_2025_mask.yaml'),
+        },
+        convert_types=True,
+    )
     ################################### navigation2 parameters end ####################################
 
     ################################ icp_registration parameters start ################################
     icp_pcd_dir = PathJoinSubstitution([rm_nav_bringup_dir, 'PCD', world]), ".pcd"
-    icp_registration_params_dir = os.path.join(rm_nav_bringup_dir, 'config', 'simulation', 'icp_registration_sim.yaml')
+    icp_registration_params_dir = os.path.join(rm_nav_bringup_dir, 'config', 'reality', 'icp_registration_real.yaml')
     ################################# icp_registration parameters end #################################
 
     ############################# pointcloud_downsampling parameters start ############################
@@ -71,7 +81,7 @@ def generate_launch_description():
     publish_freq  = 10.0 # freqency of publish, 5.0, 10.0, 20.0, 50.0, etc.
     output_type   = 0
     frame_id      = 'livox_frame'
-    lvx_file_path = '/home/livox/livox_test.lvx'
+    lvx_file_path = ''  # Unused for live LiDAR input (data_src=0).
     cmdline_bd_code = 'livox0000000001'
 
     cur_path = os.path.split(os.path.realpath(__file__))[0] + '/'
@@ -91,6 +101,11 @@ def generate_launch_description():
     ]
     ####################### Livox_ros_driver2 parameters end #########################
 
+    declare_output_dir_cmd = DeclareLaunchArgument(
+        'output_dir',
+        default_value=os.path.join(os.getcwd(), 'log', 'lio'),
+        description='Writable directory for LIO Log and PCD output')
+
     declare_use_sim_time_cmd = DeclareLaunchArgument(
         'use_sim_time',
         default_value='False',
@@ -108,7 +123,7 @@ def generate_launch_description():
 
     declare_world_cmd = DeclareLaunchArgument(
         'world',
-        default_value='328',
+        default_value='RMUL',
         description='Select world (map file, pcd file, world file share the same name prefix as the this parameter)')
 
     declare_mode_cmd = DeclareLaunchArgument(
@@ -118,7 +133,7 @@ def generate_launch_description():
     
     declare_LIO_cmd = DeclareLaunchArgument(
         'lio',
-        default_value='fast_lio',
+        default_value='fastlio',
         description='Choose lio alogrithm: fastlio or pointlio')
 
     declare_localization_cmd = DeclareLaunchArgument(
@@ -217,7 +232,7 @@ def generate_launch_description():
                 executable='fastlio_mapping',
                 parameters=[
                     fastlio_mid360_params,
-                    {use_sim_time: use_sim_time}
+                    {'use_sim_time': use_sim_time, 'output_dir': output_dir}
                 ],
                 output='screen'
             ),
@@ -240,6 +255,7 @@ def generate_launch_description():
                 parameters=[
                     pointlio_mid360_params,
                     {'use_sim_time': use_sim_time,
+                    'output_dir': output_dir,
                     'use_imu_as_input': False,  # Change to True to use IMU as input of Point-LIO
                     'prop_at_freq_of_imu': True,
                     'check_satu': True,
@@ -306,7 +322,7 @@ def generate_launch_description():
 
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(os.path.join(navigation2_launch_dir, 'map_server_launch.py')),
-                condition = LaunchConfigurationNotEquals('localization', 'slam_toolbox'),
+                condition = LaunchConfigurationEquals('localization', 'icp'),
                 launch_arguments={
                     'use_sim_time': use_sim_time,
                     'map': nav2_map_dir,
@@ -348,6 +364,7 @@ def generate_launch_description():
     ld = LaunchDescription()
 
     # Declare the launch options
+    ld.add_action(declare_output_dir_cmd)
     ld.add_action(declare_use_sim_time_cmd)
     ld.add_action(declare_use_lio_rviz_cmd)
     ld.add_action(declare_nav_rviz_cmd)

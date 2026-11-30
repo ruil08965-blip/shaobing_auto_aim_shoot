@@ -227,7 +227,7 @@ bool Protocol::Take(const CommandInfo *command_info,
     }
 
     //1 time copy
-    memcpy(message_header, &(container.message_header), sizeof(message_header));
+    memcpy(message_header, &(container.message_header), sizeof(MessageHeader));
     memcpy(message_data, &(container.message_data), command_info->length);
 
     return true;

@@ -58,8 +58,9 @@ bt_navigator:
     odom_topic: /Odometry
     bt_loop_duration: 10
     default_server_timeout: 20
-    default_nav_to_pose_bt_xml: /home/ubuntu4/rm_ws/src/pb_sentry/rm_nav_bringup/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml
-    default_nav_through_poses_bt_xml: /home/ubuntu4/rm_ws/src/pb_sentry/rm_nav_bringup/behavior_trees/navigate_through_poses_w_replanning_and_recovery.xml
+    # Resolved from the installed rm_nav_bringup package by bringup_real.launch.py.
+    default_nav_to_pose_bt_xml: ""
+    default_nav_through_poses_bt_xml: ""
     plugin_lib_names:
     - nav2_compute_path_to_pose_action_bt_node
     - nav2_compute_path_through_poses_action_bt_node
@@ -453,7 +454,7 @@ filter_mask_server:
     use_sim_time: true
     frame_id: "map"
     topic_name: "/keepout_filter_mask"
-    yaml_filename: "/home/ubuntu4/rm_ws/src/pb_sentry/rm_nav_bringup/map/rmul_2025_mask.yaml"
+    yaml_filename: ""
 velocity_smoother:
   ros__parameters:
     smoothing_frequency: 20.0

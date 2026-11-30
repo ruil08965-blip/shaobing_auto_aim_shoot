@@ -1,14 +1,24 @@
 
 import os
+import shlex
 import sys
 import yaml
 from ament_index_python.packages import get_package_share_directory
-from launch.substitutions import Command
+from launch.substitutions import Command, LaunchConfiguration
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription, TimerAction
+from launch.actions import DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription, OpaqueFunction, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from ament_index_python.packages import get_package_share_directory
 sys.path.append(os.path.join(get_package_share_directory('rm_bringup'), 'launch'))
+
+
+def validate_video_path(context):
+    path = LaunchConfiguration('video_path').perform(context)
+    path = os.path.abspath(os.path.expanduser(path)) if path else ''
+    if not path or not os.path.isfile(path):
+        raise ValueError('video_play=true requires video_path:=/path/to/an/existing/video')
+    context.launch_configurations['video_path'] = path
+    return []
 
 
 def generate_launch_description():
@@ -22,12 +32,12 @@ def generate_launch_description():
         get_package_share_directory('rm_bringup'), 'config', 'launch_params.yaml')))
 
     SetParameter(name='rune',value=launch_params['rune']),
-    robot_gimbal_description = Command(['xacro ', os.path.join(
-        get_package_share_directory('rm_robot_description'), 'urdf', 'rm_gimbal.urdf.xacro'),
+    robot_gimbal_description = Command(['xacro ', shlex.quote(os.path.join(
+        get_package_share_directory('rm_robot_description'), 'urdf', 'rm_gimbal.urdf.xacro')),
         ' xyz:=', launch_params['odom2camera']['xyz'], ' rpy:=', launch_params['odom2camera']['rpy']])
     
-    robot_navigation_description = Command(['xacro ', os.path.join(
-        get_package_share_directory('rm_robot_description'), 'urdf', 'sentry.urdf.xacro')])
+    robot_navigation_description = Command(['xacro ', shlex.quote(os.path.join(
+        get_package_share_directory('rm_robot_description'), 'urdf', 'sentry.urdf.xacro'))])
 
     robot_gimbal_publisher = Node(
         package='robot_state_publisher',
@@ -81,7 +91,7 @@ def generate_launch_description():
             package='rm_camera_driver',
             plugin='fyt::camera_driver::VideoPlayerNode',
             name='video_player',
-            parameters=[get_params('video_player')],
+            parameters=[get_params('video_player'), {'path': LaunchConfiguration('video_path')}],
             extra_arguments=[{'use_intra_process_comms': True}]
         )
     else:
@@ -94,28 +104,6 @@ def generate_launch_description():
         )
 
 
-    # 串口
-    # if launch_params['virtual_serial']:
-    #     serial_driver_node = Node(
-    #         package='rm_serial_driver',
-    #         executable='virtual_serial_node',
-    #         name='virtual_serial',
-    #         output='both',
-    #         emulate_tty=True,
-    #         parameters=[get_params('virtual_serial')],
-    #         ros_arguments=['--ros-args', '-p', 'has_rune:=true' if launch_params['rune'] else 'has_rune:=false'],
-    #     )
-    # else:
-    #     serial_driver_node = Node(
-    #         package='rm_serial_driver',
-    #         executable='rm_serial_driver_node',
-    #         name='serial_driver',
-    #         output='both',
-    #         emulate_tty=True,
-    #         parameters=[get_params('serial_driver')],
-    #         ros_arguments=['--ros-args', ],
-    #     )
-        
     # 装甲板识别
     armor_detector_node = ComposableNode(
         package='armor_detector', 
@@ -183,12 +171,6 @@ def generate_launch_description():
             period=2.0,
             actions=[container],
         )
-
-    # 延迟启动
-    # delay_serial_node = TimerAction(
-    #     period=1.5,
-    #     actions=[serial_driver_node],
-    # )
 
     delay_armor_solver_node = TimerAction(
         period=2.0,
@@ -282,15 +264,18 @@ def generate_launch_description():
             launch_arguments={
             }.items()
         )
-    launch_description_list = [
+    launch_description_list = [DeclareLaunchArgument(
+        'video_path', default_value='', description='Video input path when video_play is enabled')]
+    if launch_params['video_play']:
+        launch_description_list.append(OpaqueFunction(function=validate_video_path))
+    launch_description_list.extend([
         robot_gimbal_publisher,
         push_namespace,
-        # delay_serial_node,
         delay_cam_detector_node,
         delay_armor_solver_node,
         roborts,
         bt_tree
-        ]
+        ])
     launch_description_list.extend(launch_actions)
     if launch_params['rune']:
         launch_description_list.append(delay_rune_solver_node)

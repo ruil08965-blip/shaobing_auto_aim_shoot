@@ -43,10 +43,10 @@ find_package(rosidl_default_generators REQUIRED)
 # check apr
 find_package(PkgConfig)
 pkg_check_modules(APR apr-1)
-if (APR_FOUND)
+if(APR_FOUND)
   message(${APR_INCLUDE_DIRS})
   message(${APR_LIBRARIES})
-endif (APR_FOUND)
+endif()
 
 # generate custom msg headers
 set(LIVOX_INTERFACES livox_interfaces2)
@@ -58,7 +58,7 @@ rosidl_generate_interfaces(${LIVOX_INTERFACES}
 )
 
 ## make sure the livox_lidar_sdk_shared library is installed
-find_library(LIVOX_LIDAR_SDK_LIBRARY liblivox_lidar_sdk_shared.so /usr/local/lib REQUIRED)
+find_library(LIVOX_LIDAR_SDK_LIBRARY NAMES livox_lidar_sdk_shared REQUIRED)
 
 ##
 find_path(LIVOX_LIDAR_SDK_INCLUDE_DIR
@@ -131,13 +131,29 @@ rclcpp_components_register_node(${PROJECT_NAME}
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
+  # RapidJSON is third-party code with its own license and formatting rules.
+  file(GLOB_RECURSE AMENT_LINT_AUTO_FILE_EXCLUDE
+    "${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/*")
+  # Use ROS uncrustify for this driver. Google cpplint prescribes conflicting
+  # namespace indentation and include/guard conventions for the upstream SDK.
+  list(APPEND AMENT_LINT_AUTO_EXCLUDE ament_cmake_cpplint)
   # the following line skips the linter which checks for copyrights
   # uncomment the line when a copyright and license is not present in all source files
   #set(ament_cmake_copyright_FOUND TRUE)
   # the following line skips cpplint (only works in a git repo)
   # uncomment the line when this package is not in a git repo
   #set(ament_cmake_cpplint_FOUND TRUE)
+  # Analyze C++ headers and GoogleTest macros using their actual language/model.
+  list(APPEND AMENT_LINT_AUTO_EXCLUDE ament_cmake_cppcheck)
+  find_package(ament_cmake_cppcheck REQUIRED)
+  ament_cppcheck(LANGUAGE "c++" LIBRARIES googletest
+    INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    EXCLUDE ${AMENT_LINT_AUTO_FILE_EXCLUDE} "3rdparty/*" "*/3rdparty/*")
   ament_lint_auto_find_test_dependencies()
+  find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_imu_queue test/test_imu_queue.cpp src/comm/lidar_imu_data_queue.cpp)
+  target_include_directories(test_imu_queue PRIVATE src)
+
 endif()
 
 ament_auto_package(INSTALL_TO_SHARE

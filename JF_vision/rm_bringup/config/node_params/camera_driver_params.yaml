@@ -1,5 +1,8 @@
 /**:
   ros__parameters:
     camera_info_url: package://rm_bringup/config/camera_info.yaml
-    exposure_time: 3000.0
-    gain: 28.0
+    image_width: 1440 # Native full sensor, with the original calibration and complete field of view.
+    image_height: 1080
+    frame_rate: 0.0 # Disable the camera's former 60fps limiter.
+    exposure_time: 3000.0 # microseconds; initial value for white printed digits
+    gain: 2.0 # this MV-CA016-10UC reports a hardware range of 0..17.0166

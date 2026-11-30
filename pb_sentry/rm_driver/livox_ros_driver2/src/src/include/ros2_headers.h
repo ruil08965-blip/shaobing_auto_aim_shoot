@@ -43,10 +43,16 @@
 #define DRIVER_ERROR(node, ...) RCLCPP_ERROR((node).get_logger(), __VA_ARGS__)
 #define DRIVER_FATAL(node, ...) RCLCPP_FATAL((node).get_logger(), __VA_ARGS__)
 
-#define DRIVER_DEBUG_EXTRA(node, EXTRA, ...) RCLCPP_DEBUG_##EXTRA((node).get_logger(), __VA_ARGS__)
-#define DRIVER_INFO_EXTRA(node, EXTRA, ...) RCLCPP_INFO_##EXTRA((node).get_logger(), __VA_ARGS__)
-#define DRIVER_WARN_EXTRA(node, EXTRA, ...) RCLCPP_WARN_##EXTRA((node).get_logger(), __VA_ARGS__)
-#define DRIVER_ERROR_EXTRA(node, EXTRA, ...) RCLCPP_ERROR_##EXTRA((node).get_logger(), __VA_ARGS__)
-#define DRIVER_FATAL_EXTRA(node, EXTRA, ...) RCLCPP_FATAL_##EXTRA((node).get_logger(), __VA_ARGS__)
+#define DRIVER_DEBUG_EXTRA(node, EXTRA, ...) RCLCPP_DEBUG_ ## EXTRA( \
+    (node).get_logger(), \
+    __VA_ARGS__)
+#define DRIVER_INFO_EXTRA(node, EXTRA, ...) RCLCPP_INFO_ ## EXTRA((node).get_logger(), __VA_ARGS__)
+#define DRIVER_WARN_EXTRA(node, EXTRA, ...) RCLCPP_WARN_ ## EXTRA((node).get_logger(), __VA_ARGS__)
+#define DRIVER_ERROR_EXTRA(node, EXTRA, ...) RCLCPP_ERROR_ ## EXTRA( \
+    (node).get_logger(), \
+    __VA_ARGS__)
+#define DRIVER_FATAL_EXTRA(node, EXTRA, ...) RCLCPP_FATAL_ ## EXTRA( \
+    (node).get_logger(), \
+    __VA_ARGS__)
 
 #endif // ROS2_HEADERS_H_

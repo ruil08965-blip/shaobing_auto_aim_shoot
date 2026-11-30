@@ -24,65 +24,54 @@
 #include "referee_system.h"
 #include "rclcpp/rclcpp.hpp"
 
-// using SDKModuleFactory = ModuleFactory<roborts_base::Module,
-//                                        std::shared_ptr<roborts_sdk::Handle>>;
 int main(int argc, char **argv)
 {
   GLogWrapper glog_wrapper(argv[0]);
   rclcpp::init(argc, argv);
-  rclcpp::executors::MultiThreadedExecutor executor;
   auto node = rclcpp::Node::make_shared("roborts_base");
-  // init config from ros parameter
-  // roborts_base::Config config;
-  // config.GetParam();
-  // create sdk handler
-  // auto handle = std::make_shared<roborts_sdk::Handle>(config.serial_port);
-  auto handle = std::make_shared<roborts_sdk::Handle>("/dev/ttyCBoard");
-  if (!handle->Init())
+  const auto serial_port = node->declare_parameter<std::string>("serial_port", "/dev/ttyACM0");
+  const auto baud_rate = node->declare_parameter<int>("baud_rate", 115200);
+  const auto module_names = node->declare_parameter<std::vector<std::string>>(
+    "load_module", std::vector<std::string>{"gimbal"});
+
+  for (const auto &name : module_names) {
+    if (name != "gimbal" && name != "chassis" && name != "referee_system") {
+      RCLCPP_ERROR(node->get_logger(), "Unknown module: %s", name.c_str());
+      rclcpp::shutdown();
+      return 1;
+    }
+  }
+  RCLCPP_INFO(node->get_logger(), "Opening %s at %d baud", serial_port.c_str(),
+              static_cast<int>(baud_rate));
+  auto handle = std::make_shared<roborts_sdk::Handle>(serial_port, baud_rate);
+  if (!handle->Init()) {
+    rclcpp::shutdown();
     return 1;
-  // list registed module
-  rclcpp::Rate loop_rate(1000);
-  // auto registed_module = SDKModuleFactory::GetModuleName();
-  // for (auto registed_module_name : registed_module)
-  // {
-  //   RCLCPP_INFO_STREAM(node->get_logger(),"Module "
-  //                   << CL_BOLDGREEN << registed_module_name << CL_RESET
-  //                   << " has been registed.");
-  // }
-  // load modules according to configuration
-  // std::unordered_map<std::string, std::unique_ptr<roborts_base::Module>> load_module_dict;
-  // for (auto load_module_name : config.load_module)
-  // {
-  //   auto module = ModuleFactory<roborts_base::Module,
-  //                               std::shared_ptr<roborts_sdk::Handle>>::CreateModule(load_module_name, handle);
-  //   if (module == nullptr)
-  //   {
-  //     RCLCPP_WARN(node->get_logger(), "Module %s can not be loaded as you haven't register it.",
-  //                    load_module_name.c_str());
-  //     continue;
-  //   }
-  //   // load_module_dict[load_module_name] = std::move(module);
-  //   executor.add_node(module);
-    
-  //   // load_module_dict[load_module_name] = std::move(module);
-  //   RCLCPP_INFO_STREAM(node->get_logger(),"Module "
-  //                   << CL_BOLDBLUE << load_module_name << CL_RESET
-  //                   << " has been loaded.");
-  // }
-  auto chassis = std::make_shared<roborts_base::Chassis>(handle);
-  auto gimbal = std::make_shared<roborts_base::Gimbal>(handle);
-  auto refereesystem = std::make_shared<roborts_base::RefereeSystem>(handle);
+  }
+
+  rclcpp::executors::MultiThreadedExecutor executor;
   executor.add_node(node);
-  executor.add_node(chassis);
-  executor.add_node(gimbal);
-  executor.add_node(refereesystem);
-  // spin
-  while (rclcpp::ok())
-  {
+  std::vector<std::shared_ptr<roborts_base::Module>> modules;
+  for (const auto &name : module_names) {
+    std::shared_ptr<roborts_base::Module> module;
+    if (name == "gimbal") {
+      module = std::make_shared<roborts_base::Gimbal>(handle);
+    } else if (name == "chassis") {
+      module = std::make_shared<roborts_base::Chassis>(handle);
+    } else {
+      module = std::make_shared<roborts_base::RefereeSystem>(handle);
+    }
+    executor.add_node(module);
+    modules.push_back(module);
+    RCLCPP_INFO(node->get_logger(), "Loaded module: %s", name.c_str());
+  }
+
+  rclcpp::Rate loop_rate(1000);
+  while (rclcpp::ok()) {
     handle->Spin();
     executor.spin_some();
     loop_rate.sleep();
   }
-  
   rclcpp::shutdown();
+  return 0;
 }

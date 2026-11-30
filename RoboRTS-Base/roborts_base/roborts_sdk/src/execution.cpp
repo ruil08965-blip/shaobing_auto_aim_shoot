@@ -27,20 +27,28 @@ std::shared_ptr<Handle> Executor::GetHandle() {
 }
 
 void Executor::ExecuteSubscription(const std::shared_ptr<SubscriptionBase>& subscription) {
-  auto message_header = subscription->CreateMessageHeader();
-  std::shared_ptr<void> message = subscription->CreateMessage();
+  auto latest_header = subscription->CreateMessageHeader();
+  std::shared_ptr<void> latest_message = subscription->CreateMessage();
+  auto next_header = subscription->CreateMessageHeader();
+  std::shared_ptr<void> next_message = subscription->CreateMessage();
 
-  bool ret = GetHandle()->GetProtocol()->Take(
-      subscription->GetCommandInfo().get(),
-      message_header.get(),
-      message.get());
-  if (ret) {
-    subscription->HandleMessage(message_header, message);
-  } else {
-//      DLOG_ERROR<<"take message failed!";
+  bool has_message = false;
+  // 排空环形缓冲区中的历史积压帧，只用最新一帧触发回调发布 TF，消除 50~100ms 队列滞后。
+  for (int drained = 0; drained < 128; ++drained) {
+    bool ret = GetHandle()->GetProtocol()->Take(
+        subscription->GetCommandInfo().get(),
+        next_header.get(),
+        next_message.get());
+    if (!ret) {
+      break;
+    }
+    latest_header.swap(next_header);
+    latest_message.swap(next_message);
+    has_message = true;
   }
-  //TODO: add return message;
-  //subscription->return_message(message);
+  if (has_message) {
+    subscription->HandleMessage(latest_header, latest_message);
+  }
 }
 void Executor::ExecuteService(const std::shared_ptr<ServiceBase>& service) {
   auto request_header = service->CreateRequestHeader();

@@ -1,4 +1,5 @@
 #include "rm_behavior_tree/rm_behavior_tree.h"
+#include "ament_index_cpp/get_package_share_directory.hpp"
 
 #include "behaviortree_cpp/bt_factory.h"
 #include "behaviortree_cpp/loggers/groot2_publisher.h"
@@ -12,10 +13,9 @@ int main(int argc, char ** argv)
 
   std::string bt_xml_path;
   auto node = std::make_shared<rclcpp::Node>("rm_behavior_tree");
-  node->declare_parameter<std::string>(
-    "style", "./rm_decision_ws/rm_behavior_tree/rm_behavior_tree.xml");
-  node->get_parameter_or<std::string>(
-    "style", bt_xml_path, "./rm_decision_ws/rm_behavior_tree/config/attack_left.xml");
+  bt_xml_path = node->declare_parameter<std::string>(
+    "style", ament_index_cpp::get_package_share_directory("rm_behavior_tree") +
+    "/config/RMUL_2026.xml");
 
   std::cout << "Start RM_Behavior_Tree" << '\n';
   RCLCPP_INFO(node->get_logger(), "Load bt_xml: \e[1;42m %s \e[0m", bt_xml_path.c_str());

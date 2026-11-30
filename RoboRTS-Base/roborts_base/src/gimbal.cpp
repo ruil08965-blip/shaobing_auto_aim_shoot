@@ -16,6 +16,10 @@
  ***************************************************************************/
 
 #include "gimbal.h"
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <rcl_interfaces/msg/set_parameters_result.hpp>
 
 
 namespace roborts_base
@@ -99,7 +103,7 @@ namespace roborts_base
 
     // ros subscriber
     ros_sub_cmd_gimbal_angle_ = this->create_subscription<rm_interfaces::msg::GimbalCmd>(
-        "armor_solver/cmd_gimbal", rclcpp::SystemDefaultsQoS(),
+        "armor_solver/cmd_gimbal", rclcpp::SensorDataQoS(),
         std::bind(&Gimbal::GimbalCmdCtrlCallback, this, std::placeholders::_1));
 
     target_sub_ = this->create_subscription<rm_interfaces::msg::Target>(
@@ -116,6 +120,100 @@ namespace roborts_base
     recive_pub_ = this->create_publisher<roborts_msgs::msg::Rpy>("/recive_angle_", 10);
 
     timestamp_offset_ = this->declare_parameter("timestamp_offset", 0.0);
+    enable_control_ = this->declare_parameter("enable_control", false);
+    pitch_feedback_sign_ = this->declare_parameter("pitch_feedback_sign", 1.0);
+    if (std::abs(pitch_feedback_sign_) != 1.0) {
+      RCLCPP_WARN(get_logger(), "Invalid pitch_feedback_sign=%.3f; falling back to +1.0",
+                  pitch_feedback_sign_);
+      pitch_feedback_sign_ = 1.0;
+    }
+    pitch_zero_offset_deg_ = this->declare_parameter("pitch_zero_offset_deg", 0.0);
+    if (!std::isfinite(pitch_zero_offset_deg_)) {
+      RCLCPP_WARN(get_logger(), "Invalid pitch_zero_offset_deg; falling back to 0.0");
+      pitch_zero_offset_deg_ = 0.0;
+    }
+    pitch_cmd_sign_ = this->declare_parameter("pitch_cmd_sign", 1.0);
+    if (std::abs(pitch_cmd_sign_) != 1.0) {
+      RCLCPP_WARN(get_logger(), "Invalid pitch_cmd_sign=%.3f; falling back to +1.0",
+                  pitch_cmd_sign_);
+      pitch_cmd_sign_ = 1.0;
+    }
+    pitch_cmd_offset_deg_ = this->declare_parameter("pitch_cmd_offset_deg", 0.0);
+    if (!std::isfinite(pitch_cmd_offset_deg_)) {
+      RCLCPP_WARN(get_logger(), "Invalid pitch_cmd_offset_deg; falling back to 0.0");
+      pitch_cmd_offset_deg_ = 0.0;
+    }
+    gate_distance_by_fire_advice_ =
+        this->declare_parameter("gate_distance_by_fire_advice", false);
+    unwrap_yaw_to_feedback_ =
+        this->declare_parameter("unwrap_yaw_to_feedback", false);
+    max_cmd_age_s_ = this->declare_parameter("max_cmd_age_s", 0.25);
+    if (!std::isfinite(max_cmd_age_s_) || max_cmd_age_s_ <= 0.0) {
+      max_cmd_age_s_ = 0.25;
+    }
+    // 缓存动态参数，消除 1kHz 串口回传与 250Hz 控制回调的热路径参数查表开销。
+    param_cb_handle_ = this->add_on_set_parameters_callback(
+        [this](const std::vector<rclcpp::Parameter> &params) {
+          rcl_interfaces::msg::SetParametersResult result;
+          result.successful = true;
+          for (const auto &p : params) {
+            const auto &name = p.get_name();
+            if (name == "enable_control" &&
+                p.get_type() == rclcpp::ParameterType::PARAMETER_BOOL) {
+              enable_control_ = p.as_bool();
+            } else if (name == "timestamp_offset" &&
+                       p.get_type() == rclcpp::ParameterType::PARAMETER_DOUBLE &&
+                       std::isfinite(p.as_double())) {
+              timestamp_offset_ = p.as_double();
+            } else if (name == "pitch_feedback_sign" &&
+                       p.get_type() == rclcpp::ParameterType::PARAMETER_DOUBLE) {
+              if (std::abs(p.as_double()) != 1.0) {
+                result.successful = false;
+                result.reason = "pitch_feedback_sign must be +1.0 or -1.0";
+                return result;
+              }
+              pitch_feedback_sign_ = p.as_double();
+            } else if (name == "pitch_zero_offset_deg" &&
+                       p.get_type() == rclcpp::ParameterType::PARAMETER_DOUBLE &&
+                       std::isfinite(p.as_double())) {
+              pitch_zero_offset_deg_ = p.as_double();
+            } else if (name == "pitch_cmd_sign" &&
+                       p.get_type() == rclcpp::ParameterType::PARAMETER_DOUBLE) {
+              if (std::abs(p.as_double()) != 1.0) {
+                result.successful = false;
+                result.reason = "pitch_cmd_sign must be +1.0 or -1.0";
+                return result;
+              }
+              pitch_cmd_sign_ = p.as_double();
+            } else if (name == "pitch_cmd_offset_deg" &&
+                       p.get_type() == rclcpp::ParameterType::PARAMETER_DOUBLE &&
+                       std::isfinite(p.as_double())) {
+              pitch_cmd_offset_deg_ = p.as_double();
+            } else if (name == "gate_distance_by_fire_advice" &&
+                       p.get_type() == rclcpp::ParameterType::PARAMETER_BOOL) {
+              gate_distance_by_fire_advice_ = p.as_bool();
+            } else if (name == "unwrap_yaw_to_feedback" &&
+                       p.get_type() == rclcpp::ParameterType::PARAMETER_BOOL) {
+              unwrap_yaw_to_feedback_ = p.as_bool();
+            } else if (name == "max_cmd_age_s" &&
+                       p.get_type() == rclcpp::ParameterType::PARAMETER_DOUBLE &&
+                       std::isfinite(p.as_double()) && p.as_double() > 0.0) {
+              max_cmd_age_s_ = p.as_double();
+            }
+          }
+          return result;
+        });
+    RCLCPP_INFO(
+        get_logger(),
+        "Control transmission: %s (pitch_sign=%.0f, pitch_zero=%.2f, pitch_cmd_sign=%.0f, "
+        "pitch_cmd_offset=%.2f, gate_fire=%s, unwrap_yaw=%s)",
+        enable_control_ ? "enabled" : "disabled (feedback only)",
+        pitch_feedback_sign_,
+        pitch_zero_offset_deg_,
+        pitch_cmd_sign_,
+        pitch_cmd_offset_deg_,
+        gate_distance_by_fire_advice_ ? "true" : "false",
+        unwrap_yaw_to_feedback_ ? "true" : "false");
 
     tf_broadcaster_ = std::make_shared<tf2_ros::TransformBroadcaster>(this);
     // Services
@@ -160,31 +258,44 @@ namespace roborts_base
     gimbal_tf_.transform.translation.y = 0;
     gimbal_tf_.transform.translation.z = 0.35;
     // tf_broadcaster_->sendTransform(gimbal_tf_);
+    // 扣除下位机 pitch 反馈零点偏置，使枪口物理水平时 TF odom->aim_link 俯仰角为 0°。
+    const double pitch_deg_cal =
+        pitch_feedback_sign_ * (gimbal_info->pitch_gyro_angle / 10.0 - pitch_zero_offset_deg_);
     tf2::Quaternion q_2;
-    q_2.setRPY(0.0, gimbal_info->pitch_gyro_angle / 1800.0 * M_PI, gimbal_info->yaw_gyro_angle/ 1800.0 * M_PI);
-    t.header.stamp = current_time;
-    t.transform.rotation = tf2::toMsg(q_2);
-    tf_broadcaster_->sendTransform(t);
+    q_2.setRPY(0.0, pitch_deg_cal * M_PI / 180.0,
+               gimbal_info->yaw_gyro_angle / 1800.0 * M_PI);
+    geometry_msgs::msg::TransformStamped transform;
+    transform.header.frame_id = "odom";
+    transform.child_frame_id = "aim_link";
+    transform.header.stamp = current_time + rclcpp::Duration::from_seconds(timestamp_offset_);
+    transform.transform.rotation = tf2::toMsg(q_2);
+    tf_broadcaster_->sendTransform(transform);
 
     roborts_msgs::msg::Rpy cmd_rpy;
     cmd_rpy.pitch = gimbal_info->pitch_gyro_angle / 10.0;
     cmd_rpy.yaw = gimbal_info->yaw_gyro_angle/ 10.0;
+    last_yaw_gyro_deg_.store(cmd_rpy.yaw, std::memory_order_relaxed);
+    has_yaw_feedback_.store(true, std::memory_order_relaxed);
     recive_pub_->publish(cmd_rpy);
   }
 
   void Gimbal::GimbalTFCallback(const std::shared_ptr<roborts_sdk::cmd_rpy> gimbal_tf)
   {
     rclcpp::Time current_time = this->get_clock()->now();
-    t.header.frame_id = "odom";
-    t.child_frame_id = "gimbal_link";
+    geometry_msgs::msg::TransformStamped transform;
+    transform.header.frame_id = "odom";
+    transform.child_frame_id = "gimbal_link";
+    const double pitch_deg_cal =
+        pitch_feedback_sign_ * (gimbal_tf->pitch / 10.0 - pitch_zero_offset_deg_);
     tf2::Quaternion q;
-    q.setRPY(0.0, gimbal_tf->pitch / 1800.0 * M_PI, gimbal_tf->yaw / 1800.0 * M_PI);
-    t.header.stamp = current_time;
-    t.transform.rotation = tf2::toMsg(q);
-    tf_broadcaster_->sendTransform(t);
+    q.setRPY(0.0, pitch_deg_cal * M_PI / 180.0,
+             gimbal_tf->yaw / 1800.0 * M_PI);
+    transform.header.stamp = current_time + rclcpp::Duration::from_seconds(timestamp_offset_);
+    transform.transform.rotation = tf2::toMsg(q);
+    tf_broadcaster_->sendTransform(transform);
   }
 
-  // void Gimbal::GimbalAngleCtrlCallback(const rm_interfaces::msg::GimbalCmd::ConstPtr &msg)
+  // void Gimbal::GimbalAngleCtrlCallback(const rm_interfaces::msg::GimbalCmd::ConstSharedPtr &msg)
   // {
 
   //   roborts_sdk::cmd_gimbal_angle gimbal_angle;
@@ -198,7 +309,7 @@ namespace roborts_base
   // }
 
 
-  // void Gimbal::GimbalAngleCtrlCallback(const roborts_msgs::msg::GimbalAngle::ConstPtr &msg)
+  // void Gimbal::GimbalAngleCtrlCallback(const roborts_msgs::msg::GimbalAngle::ConstSharedPtr &msg)
   // {
 
   //   roborts_sdk::cmd_gimbal_angle gimbal_angle;
@@ -211,37 +322,69 @@ namespace roborts_base
   // }
   
 
-  void Gimbal::GimbalCmdCtrlCallback(const rm_interfaces::msg::GimbalCmd::ConstPtr &msg)
+  void Gimbal::GimbalCmdCtrlCallback(const rm_interfaces::msg::GimbalCmd::ConstSharedPtr &msg)
   {
+    if (!enable_control_) {
+      return;
+    }
 
-    roborts_sdk::cmd_gimbal_cmd gimbal_cmd;
-    roborts_sdk::cmd_shoot_info gimbal_shoot;
-    uint16_t default_freq = 1500;
+    // 拦截过旧的控制指令，避免解算节点卡顿后向云台下发陈旧角度。
+    if (msg->header.stamp.sec != 0 || msg->header.stamp.nanosec != 0) {
+      const double age_s = (this->get_clock()->now() - rclcpp::Time(msg->header.stamp)).seconds();
+      if (std::isfinite(age_s) && age_s > max_cmd_age_s_) {
+        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+                             "Ignoring stale gimbal command (age=%.3fs > %.3fs)",
+                             age_s, max_cmd_age_s_);
+        return;
+      }
+    }
 
-    gimbal_cmd.pitch = msg->pitch * 10;
-    gimbal_cmd.yaw = msg->yaw * 10;
-    gimbal_cmd.pitch_diff = msg->pitch_diff * 10;
-    gimbal_cmd.yaw_diff = msg->yaw_diff * 10;
-    gimbal_cmd.distance = msg->distance * 1000;
+    const auto wrapDeg = [](double deg) {
+      double wrapped = std::fmod(deg + 180.0, 360.0);
+      if (wrapped < 0.0) wrapped += 360.0;
+      return wrapped - 180.0;
+    };
+
+    roborts_sdk::cmd_gimbal_cmd gimbal_cmd{};
+    const auto convert = [](double value, double scale, int16_t &out) {
+      const double scaled = value * scale;
+      if (!std::isfinite(scaled)) {
+        return false;
+      }
+      const double rounded = std::round(scaled);
+      if (rounded < std::numeric_limits<int16_t>::min() ||
+          rounded > std::numeric_limits<int16_t>::max()) {
+        return false;
+      }
+      out = static_cast<int16_t>(rounded);
+      return true;
+    };
+    double yaw_out_deg = wrapDeg(msg->yaw);
+    if (unwrap_yaw_to_feedback_ && has_yaw_feedback_.load(std::memory_order_relaxed)) {
+      const double fb_yaw_deg = last_yaw_gyro_deg_.load(std::memory_order_relaxed);
+      if (std::isfinite(fb_yaw_deg)) {
+        yaw_out_deg = fb_yaw_deg + wrapDeg(yaw_out_deg - fb_yaw_deg);
+      }
+    }
+    // 仅做 [-90°, 90°] 宽安全保护，不施加窄俯仰限幅，90° 以内角度正常放行。
+    const double pitch_out_deg =
+        std::max(-90.0, std::min(90.0, pitch_cmd_sign_ * msg->pitch + pitch_cmd_offset_deg_));
+    const double pitch_diff_out_deg = pitch_cmd_sign_ * msg->pitch_diff;
+    const double distance_out =
+        (gate_distance_by_fire_advice_ && !msg->fire_advice) ? -1.0 : msg->distance;
+    if (!convert(pitch_out_deg, 10.0, gimbal_cmd.pitch) ||
+        !convert(yaw_out_deg, 10.0, gimbal_cmd.yaw) ||
+        !convert(pitch_diff_out_deg, 10.0, gimbal_cmd.pitch_diff) ||
+        !convert(msg->yaw_diff, 10.0, gimbal_cmd.yaw_diff) ||
+        !convert(distance_out, 1000.0, gimbal_cmd.distance)) {
+      RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+                          "Ignoring non-finite or out-of-range gimbal command");
+      return;
+    }
     gimbal_cmd.fire_advice = msg->fire_advice;
 
-    if(gimbal_cmd.distance<0 && Gimbal::shoot_state!=roborts_sdk::SHOOT_STOP){
-      gimbal_shoot.shoot_cmd = roborts_sdk::SHOOT_STOP;
-      gimbal_shoot.shoot_add_num = 0;
-      gimbal_shoot.shoot_freq = 0;
-      gimbal_shoot_pub_->Publish(gimbal_shoot);
-      Gimbal::shoot_state=roborts_sdk::SHOOT_STOP;
-    }
-    else{
-      gimbal_shoot.shoot_cmd = roborts_sdk::SHOOT_CONTINUOUS;
-      gimbal_shoot.shoot_add_num = 1;
-      gimbal_shoot.shoot_freq = default_freq;
-      gimbal_shoot_pub_->Publish(gimbal_shoot);
-      Gimbal::shoot_state=roborts_sdk::SHOOT_CONTINUOUS;
-    }
-
+    // 0x0306 carries fire_advice already. Do not synthesize extra 0x0305 commands.
     gimbal_cmd_pub_->Publish(gimbal_cmd);
-    
   }
 
   void Gimbal::RpyCmdCtrlCallback(const std::shared_ptr<roborts_sdk::cmd_rpy> &msg)
@@ -266,15 +409,25 @@ namespace roborts_base
     aim_position_pub_->publish(aim_position);
   }
 
-  void Gimbal::TargetCallback(const rm_interfaces::msg::Target::ConstPtr &msg)
+  void Gimbal::TargetCallback(const rm_interfaces::msg::Target::ConstSharedPtr &msg)
   {
+    if (!enable_control_) {
+      return;
+    }
     const static std::map<std::string, uint8_t> id_unit8_map{
-      {"", 0},  {"outpost", 0}, {"1", 1}, {"1", 1},     {"2", 2},
-      {"3", 3}, {"4", 4},       {"5", 5}, {"guard", 6}, {"base", 7}};
+      {"", 0},  {"outpost", 0}, {"1", 1}, {"2", 2},     {"3", 3},
+      {"4", 4}, {"5", 5},       {"guard", 6}, {"7", 7}, {"base", 7}};
 
-    roborts_sdk::cmd_target target; 
+    roborts_sdk::cmd_target target{};
     target.ctrl.bit.tracking = msg->tracking;
-    target.ctrl.bit.id = id_unit8_map.at(msg->id);
+    const auto it = id_unit8_map.find(msg->id);
+    if (it != id_unit8_map.end()) {
+      target.ctrl.bit.id = it->second;
+    } else {
+      RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+                           "Unknown target id '%s', mapping to 0", msg->id.c_str());
+      target.ctrl.bit.id = 0;
+    }
     target.ctrl.bit.armors_num = msg->armors_num;
     // 三维空间中的位置
     target.x = msg->position.x;
@@ -361,6 +514,10 @@ namespace roborts_base
   bool Gimbal::CtrlFricWheelService(const std::shared_ptr<roborts_msgs::srv::FricWhl::Request> &req,
                                     std::shared_ptr<roborts_msgs::srv::FricWhl::Response> &res)
   {
+    if (!get_parameter("enable_control").as_bool()) {
+      res->received = false;
+      return false;
+    }
     roborts_sdk::cmd_fric_wheel_speed fric_speed;
     if (req->open)
     {
@@ -374,11 +531,15 @@ namespace roborts_base
     }
     fric_wheel_pub_->Publish(fric_speed);
     res->received = true;
-    return 0;
+    return true;
   }
   void Gimbal::CtrlShootService(const std::shared_ptr<roborts_msgs::srv::ShootCmd::Request> &req,
                         std::shared_ptr<roborts_msgs::srv::ShootCmd::Response> &res)
   {
+    if (!get_parameter("enable_control").as_bool()) {
+      res->received = false;
+      return;
+    }
     roborts_sdk::cmd_shoot_info gimbal_shoot;
     uint16_t default_freq = 1500;
     switch (static_cast<roborts_sdk::shoot_cmd_e>(req->mode))

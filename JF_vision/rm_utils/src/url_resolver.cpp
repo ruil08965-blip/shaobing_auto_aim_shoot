@@ -18,6 +18,8 @@
 
 #include "rm_utils/url_resolver.hpp"
 
+#include <algorithm>
+#include <cctype>
 #include <filesystem>
 
 #include "ament_index_cpp/get_package_share_directory.hpp"

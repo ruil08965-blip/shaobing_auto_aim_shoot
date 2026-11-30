@@ -22,34 +22,38 @@
 #include <pcl/point_cloud.h>
 #include <pcl/registration/icp.h>
 
-namespace icp {
+namespace icp
+{
 using PointType = pcl::PointXYZINormal;
 using PointCloudXYZI = pcl::PointCloud<pcl::PointXYZI>;
 using PointCloudXYZIN = pcl::PointCloud<pcl::PointXYZINormal>;
 
 // Get initial map to odom pose estimation using ICP algorithm
-class IcpNode : public rclcpp::Node {
+class IcpNode : public rclcpp::Node
+{
 public:
-  IcpNode(const rclcpp::NodeOptions &options);
+  IcpNode(const rclcpp::NodeOptions & options);
   ~IcpNode();
+
 private:
   void pointcloudCallback(const sensor_msgs::msg::PointCloud2::SharedPtr msg);
   void initialPoseCallback(
-      const geometry_msgs::msg::PoseWithCovarianceStamped::SharedPtr msg);
+    const geometry_msgs::msg::PoseWithCovarianceStamped::SharedPtr msg);
 
   static PointCloudXYZIN::Ptr addNorm(PointCloudXYZI::Ptr cloud);
 
   // Eigen::Matrix4d align(PointCloudXYZI::Ptr source,
   //                       const Eigen::Matrix4d &init_guess);
 
-  Eigen::Matrix4d multiAlignSync(PointCloudXYZI::Ptr source,
-                                 const Eigen::Matrix4d &init_guess);
+  Eigen::Matrix4d multiAlignSync(
+    PointCloudXYZI::Ptr source,
+    const Eigen::Matrix4d & init_guess);
 
   // ROS2 part
   rclcpp::Subscription<geometry_msgs::msg::PoseWithCovarianceStamped>::SharedPtr
-      initial_pose_sub_;
+    initial_pose_sub_;
   rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr
-      pointcloud_sub_;
+    pointcloud_sub_;
   // rclcpp::TimerBase::SharedPtr timer_;
   std::shared_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster_;
   std::shared_ptr<tf2_ros::Buffer> tf_buffer_;

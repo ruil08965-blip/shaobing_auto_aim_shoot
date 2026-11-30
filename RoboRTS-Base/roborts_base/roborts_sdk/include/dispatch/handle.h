@@ -63,7 +63,7 @@ class Handle : public std::enable_shared_from_this<Handle> {
    * @brief Constructor of Handle, instantiate the object of the hardware layer and protocol layer
    * @param serial_port
    */
-  explicit Handle(std::string serial_port);
+  explicit Handle(std::string serial_port, int baud_rate = 921600);
   /**
    * @brief Initialize the hardware layer and protocol layer
    * @return True if both initialize successfully;

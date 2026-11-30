@@ -9,6 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Armor.msg"
@@ -18,10 +19,12 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Point2d.msg"
   "msg/GimbalCmd.msg"
   "msg/ChassisCmd.msg"
-  "msg/DebugLight.msg"
-  "msg/DebugLights.msg"
   "msg/DebugArmor.msg"
   "msg/DebugArmors.msg"
+  "msg/StabilizationTarget.msg"
+  "msg/DebugStabilization.msg"
+  "msg/TrackerDiagnostics.msg"
+  "msg/PipelineTiming.msg"
   "msg/DebugRuneAngle.msg"
   "msg/Measurement.msg"
   "msg/JudgeSystemData.msg"

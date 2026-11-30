@@ -23,6 +23,7 @@
 #include <cstddef>
 #include <iostream>
 #include <map>
+#include <mutex>
 #include <string>
 #include <vector>
 // third party
@@ -30,27 +31,40 @@
 // project
 #include "armor_detector/types.hpp"
 
-namespace fyt::auto_aim {
+namespace fyt::auto_aim
+{
 // Class used to classify the number of the armor, based on the MLP model
-class NumberClassifier {
+class NumberClassifier
+{
 public:
-  NumberClassifier(const std::string &model_path,
-                   const std::string &label_path,
-                   const double threshold,
-                   const std::vector<std::string> &ignore_classes = {});
-
-  // Extract the roi image of number from the src
-  cv::Mat extractNumber(const cv::Mat &src, const Armor &armor) const noexcept;
+  NumberClassifier(
+    const std::string & model_path, const std::string & label_path, const double threshold,
+    const std::vector<std::string> & ignore_classes = {}, size_t candidate_batch_size = 3);
 
   // Classify the number of the armor
-  void classify(const cv::Mat &src, Armor &armor) noexcept;
+  void classify(Armor & armor, cv::Point component_origin = {});
+
+  // Synchronous, frame-local batches. Even a one-candidate remainder runs now;
+  // no candidate or image is retained for a later frame.
+  void classifyBatch(std::vector<Armor> & armors, const std::vector<cv::Point> & component_origins);
+
+  // Bounded fallback for at most two current-frame candidates. Original crops
+  // and one moment-based de-shear per orientation share one inference batch.
+  void classifyRescueBatch(
+    std::vector<Armor> & armors, const std::vector<cv::Point> & component_origins);
 
   // Erase the ignore classes
-  void eraseIgnoreClasses(std::vector<Armor> &armors) noexcept;
+  void eraseIgnoreClasses(std::vector<Armor> & armors) noexcept;
 
   double threshold;
+  bool deskew_enabled = true;
+  // 配合 IMU 重力四方向框时仅推理正立方向（turns=0）：加速 4 倍并杜绝对称数字 1 的 180° 倒翻。
+  bool upright_only = false;
 
 private:
+  void classifyRange(Armor * armors, const cv::Point * origins, size_t count);
+
+  const size_t candidate_batch_size_;
   std::mutex mutex_;
   cv::dnn::Net net_;
   std::vector<std::string> class_names_;

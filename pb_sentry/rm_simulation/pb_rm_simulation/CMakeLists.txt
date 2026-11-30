@@ -19,6 +19,8 @@ endif()
 
 find_package(ament_cmake_auto REQUIRED)
 ament_auto_find_build_dependencies()
+add_subdirectory(meshes/obstacles/obstacle_plugin)
+ament_environment_hooks("${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/gazebo.dsv.in")
 
 ###########
 ## Build ##
@@ -55,7 +57,10 @@ ament_auto_package(
   INSTALL_TO_SHARE
   launch
   urdf
-  meshes
   world
   rviz
 )
+
+# Rebuild plugins for this machine; do not install copied binary artifacts.
+install(DIRECTORY meshes DESTINATION share/${PROJECT_NAME}
+  PATTERN "*.so" EXCLUDE)

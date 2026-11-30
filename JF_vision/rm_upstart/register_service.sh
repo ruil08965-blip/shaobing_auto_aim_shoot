@@ -2,7 +2,11 @@
 
 # 获取当前用户的用户名和家目录
 USER_NAME=${SUDO_USER:-$(whoami)}
-HOME_DIR=$(eval echo ~$USER_NAME)
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+WORKING_DIR="$(cd -- "${RM_WORKSPACE_DIR:-$SCRIPT_DIR/../..}" && pwd)" || exit 1
+SERVICE_WORKING_DIR="${WORKING_DIR//\\/\\\\}"
+SERVICE_WORKING_DIR="${SERVICE_WORKING_DIR//\"/\\\"}"
+SERVICE_WORKING_DIR="${SERVICE_WORKING_DIR//%/%%}"
 SERVICE_NAME="rm.service"
 SERVICE_PATH="/etc/systemd/system/$SERVICE_NAME"
 
@@ -13,10 +17,8 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 # 复制脚本到目标路径
-chmod +x ./rm_clean_up.sh
-chmod +x ./rm_watch_dog.sh
-cp ./rm_clean_up.sh /usr/sbin/
-cp ./rm_watch_dog.sh /usr/sbin/
+chmod +x "$SCRIPT_DIR/rm_clean_up.sh" "$SCRIPT_DIR/rm_watch_dog.sh"
+cp -- "$SCRIPT_DIR/rm_clean_up.sh" "$SCRIPT_DIR/rm_watch_dog.sh" /usr/sbin/
 
 # 动态创建 systemd service 文件内容
 read -r -d '' SERVICE_CONTENT << EOF
@@ -27,6 +29,8 @@ After=network.target
 [Service]
 User=$USER_NAME
 Type=simple
+Environment="RM_WORKSPACE_DIR=$SERVICE_WORKING_DIR"
+WorkingDirectory="$SERVICE_WORKING_DIR"
 ExecStart=/usr/sbin/rm_watch_dog.sh
 ExecStop=/usr/sbin/rm_clean_up.sh
 Restart=always

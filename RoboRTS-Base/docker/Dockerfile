@@ -1,7 +1,5 @@
-ARG BASE_IMAGE=ros:noetic-ros-base-focal
+# The old Noetic/Focal container cannot build the ROS 2 packages in this tree.
+# Use RoboRTS-Base/scripts/catkin_make.sh and scripts/launch.sh on Ubuntu 22.04.
+ARG BASE_IMAGE=ros:humble-ros-base-jammy
 FROM ${BASE_IMAGE}
-# install ros packages
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    ros-${ROS_DISTRO}-tf ros-${ROS_DISTRO}-nav-msgs ros-${ROS_DISTRO}-geometry-msgs libgoogle-glog-dev \
-    && rm -rf /var/lib/apt/lists/*
-RUN mkdir -p /root/catkin_ws/src
+RUN printf 'Legacy RoboRTS Docker workflow is disabled; use the native ROS 2 Humble scripts.\n' >&2; exit 2

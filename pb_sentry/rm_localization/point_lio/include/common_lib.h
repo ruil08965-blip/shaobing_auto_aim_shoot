@@ -1,6 +1,8 @@
 #ifndef COMMON_LIB_H
 #define COMMON_LIB_H
 
+#include <string>
+
 #include <so3_math.h>
 #include <Eigen/Eigen>
 #include <pcl/point_types.h>
@@ -87,7 +89,8 @@ extern esekfom::esekf<state_output, 30, input_ikfom> kf_output;
 #define CONSTRAIN(v,min,max)     ((v>min)?((v<max)?v:max):min)
 #define ARRAY_FROM_EIGEN(mat)    mat.data(), mat.data() + mat.rows() * mat.cols()
 #define STD_VEC_FROM_EIGEN(mat)  vector<decltype(mat)::Scalar> (mat.data(), mat.data() + mat.rows() * mat.cols())
-#define DEBUG_FILE_DIR(name)     (string(string(ROOT_DIR) + "Log/"+ name))
+extern std::string root_dir;
+#define DEBUG_FILE_DIR(name)     (root_dir + "Log/" + name)
 
 typedef pcl::PointXYZINormal PointType;
 typedef pcl::PointXYZRGB     PointTypeRGB;

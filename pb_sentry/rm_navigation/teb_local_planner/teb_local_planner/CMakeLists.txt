@@ -42,8 +42,9 @@ message(STATUS "System: ${CMAKE_SYSTEM}")
 SET(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${PROJECT_SOURCE_DIR}/cmake_modules)
 message(STATUS "${CMAKE_MODULE_PATH}")
 find_package(SUITESPARSE REQUIRED)
-find_package(G2O REQUIRED)
+find_package(g2o CONFIG REQUIRED)
 find_package(Boost REQUIRED)
+find_package(Eigen3 REQUIRED)
 
 # Eigen3 FindScript Backward compatibility (ubuntu saucy)
 # Since FindEigen.cmake is deprecated starting from jade.
@@ -57,8 +58,9 @@ elseif (EXISTS "FindEigen.cmake")
   e.g. by adding it to ${PROJECT_SOURCE_DIR}/cmake_modules.")
 endif (EXISTS "FindEigen3.cmake")
 
-set(EXTERNAL_INCLUDE_DIRS ${Eigen_INCLUDE_DIRS} ${SUITESPARSE_INCLUDE_DIRS} ${G2O_INCLUDE_DIR})
-set(EXTERNAL_LIBS ${Boost_LIBRARIES} ${SUITESPARSE_LIBRARIES} ${G2O_LIBRARIES})
+set(EXTERNAL_INCLUDE_DIRS ${EIGEN3_INCLUDE_DIRS} ${SUITESPARSE_INCLUDE_DIRS})
+set(EXTERNAL_LIBS ${Boost_LIBRARIES} ${SUITESPARSE_LIBRARIES}
+  g2o::core g2o::stuff g2o::solver_csparse Eigen3::Eigen)
 
 ###########
 ## Build ##
@@ -136,7 +138,16 @@ install(FILES
   DESTINATION share
   )
 
-install(PROGRAMS scripts/cmd_vel_to_ackermann_drive.py DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS
+  scripts/cmd_vel_to_ackermann_drive.py
+  scripts/export_to_mat.py
+  scripts/export_to_svg.py
+  scripts/publish_dynamic_obstacle.py
+  scripts/publish_test_obstacles.py
+  scripts/publish_viapoints.py
+  scripts/visualize_velocity_profile.py
+  DESTINATION lib/${PROJECT_NAME})
+install(FILES scripts/teb_ros2_compat.py DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY params DESTINATION share/${PROJECT_NAME})
 

@@ -1,6 +1,6 @@
 # ROS 2 / colcon build outputs
-/build/
-/install/
+/build
+/install
 /log/
 **/build/
 **/install/
@@ -45,7 +45,11 @@ venv/
 rosbag2_*/
 
 # IDE and local tooling
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/c_cpp_properties.json
+!.vscode/tasks.json
+!.vscode/extensions.json
 .idea/
 .agents/
 .codex/
@@ -66,6 +70,7 @@ Thumbs.db
 
 # Local secrets and machine-specific environment files
 .env
+.local-deps/
 .env.*
 !.env.example
 *.pem

@@ -1,17 +1,20 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 # Author: franz.albers@tu-dortmund.de
 
-import rospy, math, tf
-from costmap_converter.msg import ObstacleArrayMsg, ObstacleMsg
+import os as _ros_example_os
+import teb_ros2_compat as rospy
+from teb_ros2_compat import seconds
+import math
+from costmap_converter_msgs.msg import ObstacleArrayMsg, ObstacleMsg
 from geometry_msgs.msg import PolygonStamped, Point32, QuaternionStamped, Quaternion, TwistWithCovariance
-from tf.transformations import quaternion_from_euler
+from teb_ros2_compat import quaternion_from_euler
 
 
 def publish_obstacle_msg():
-  pub = rospy.Publisher('/test_optim_node/obstacles', ObstacleArrayMsg, queue_size=1)
-  #pub = rospy.Publisher('/p3dx/move_base/TebLocalPlannerROS/obstacles', ObstacleArrayMsg, queue_size=1)
   rospy.init_node("test_obstacle_msg")
+  pub = rospy.Publisher('/obstacles', ObstacleArrayMsg, queue_size=1)
+  #pub = rospy.Publisher('/p3dx/move_base/TebLocalPlannerROS/obstacles', ObstacleArrayMsg, queue_size=1)
 
   y_0 = -3.0
   vel_x = 0.0
@@ -27,19 +30,19 @@ def publish_obstacle_msg():
   obstacle_msg.obstacles[0].id = 99
   obstacle_msg.obstacles[0].polygon.points = [Point32()]
   obstacle_msg.obstacles[0].polygon.points[0].x = -1.5
-  obstacle_msg.obstacles[0].polygon.points[0].y = 0
-  obstacle_msg.obstacles[0].polygon.points[0].z = 0
+  obstacle_msg.obstacles[0].polygon.points[0].y = 0.0
+  obstacle_msg.obstacles[0].polygon.points[0].z = 0.0
 
   yaw = math.atan2(vel_y, vel_x)
-  q = tf.transformations.quaternion_from_euler(0,0,yaw)
-  obstacle_msg.obstacles[0].orientation = Quaternion(*q)
+  q = quaternion_from_euler(0,0,yaw)
+  obstacle_msg.obstacles[0].orientation = Quaternion(x=q[0], y=q[1], z=q[2], w=q[3])
 
   obstacle_msg.obstacles[0].velocities.twist.linear.x = vel_x
   obstacle_msg.obstacles[0].velocities.twist.linear.y = vel_y
-  obstacle_msg.obstacles[0].velocities.twist.linear.z = 0
-  obstacle_msg.obstacles[0].velocities.twist.angular.x = 0
-  obstacle_msg.obstacles[0].velocities.twist.angular.y = 0
-  obstacle_msg.obstacles[0].velocities.twist.angular.z = 0
+  obstacle_msg.obstacles[0].velocities.twist.linear.z = 0.0
+  obstacle_msg.obstacles[0].velocities.twist.angular.x = 0.0
+  obstacle_msg.obstacles[0].velocities.twist.angular.y = 0.0
+  obstacle_msg.obstacles[0].velocities.twist.angular.z = 0.0
 
   r = rospy.Rate(10) # 10hz
   t = 0.0
@@ -53,6 +56,7 @@ def publish_obstacle_msg():
 
     t = t + 0.1
     
+    obstacle_msg.header.stamp = rospy.Time.now()
     pub.publish(obstacle_msg)
     
     r.sleep()

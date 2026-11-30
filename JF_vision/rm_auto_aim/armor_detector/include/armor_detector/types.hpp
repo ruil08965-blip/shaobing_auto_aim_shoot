@@ -16,145 +16,84 @@
 
 #ifndef ARMOR_DETECTOR_TYPES_HPP_
 #define ARMOR_DETECTOR_TYPES_HPP_
-
-// std
 #include <algorithm>
-#include <numeric>
-#include <string>
-// 3rd party
-#include <Eigen/Dense>
+#include <array>
+#include <limits>
 #include <opencv2/core.hpp>
-#include <opencv2/core/types.hpp>
-#include <opencv2/imgproc.hpp>
-#include <sophus/so3.hpp>
-// project
-#include "rm_utils/assert.hpp"
+#include <string>
+#include <vector>
+
+#include "armor_detector/target_geometry.hpp"
 #include "rm_utils/common.hpp"
-
-namespace fyt::auto_aim {
-// 装甲板尺寸
-// Armor size, Unit: m
-constexpr double SMALL_ARMOR_WIDTH = 133.0 / 1000.0; // 135
-constexpr double SMALL_ARMOR_HEIGHT = 50.0 / 1000.0; // 55
-constexpr double LARGE_ARMOR_WIDTH = 225.0 / 1000.0;
-constexpr double LARGE_ARMOR_HEIGHT = 50.0 / 1000.0; // 55
-
-// 15 degree in rad
-constexpr double FIFTTEN_DEGREE_RAD = 15 * CV_PI / 180;
-
-// Armor type
-enum class ArmorType { SMALL, LARGE, INVALID };
-inline std::string armorTypeToString(const ArmorType &type) {
-  switch (type) {
-    case ArmorType::SMALL:
-      return "small";
-    case ArmorType::LARGE:
-      return "large";
-    default:
-      return "invalid";
-  }
+namespace fyt::auto_aim
+{
+enum class ArmorType { SMALL = 0, INVALID = 2 };
+inline std::string armorTypeToString(ArmorType type)
+{
+  return type == ArmorType::SMALL ? "small" : "invalid";
 }
-
-// Struct used to store the light bar
-struct Light : public cv::RotatedRect {
-  Light() = default;
-  explicit Light(const std::vector<cv::Point> &contour)
-  : cv::RotatedRect(cv::minAreaRect(contour)), color(EnemyColor::WHITE) {
-    FYT_ASSERT(contour.size() > 0);
-
-    center = std::accumulate(
-      contour.begin(),
-      contour.end(),
-      cv::Point2f(0, 0),
-      [n = static_cast<float>(contour.size())](const cv::Point2f &a, const cv::Point &b) {
-        return a + cv::Point2f(b.x, b.y) / n;
-      });
-
-    cv::Point2f p[4];
-    this->points(p);
-    std::sort(p, p + 4, [](const cv::Point2f &a, const cv::Point2f &b) { return a.y < b.y; });
-    top = (p[0] + p[1]) / 2;
-    bottom = (p[2] + p[3]) / 2;
-
-    length = cv::norm(top - bottom);
-    width = cv::norm(p[0] - p[1]);
-
-    axis = top - bottom;
-    axis = axis / cv::norm(axis);
-
-    // Calculate the tilt angle
-    // The angle is the angle between the light bar and the horizontal line
-    tilt_angle = std::atan2(std::abs(top.x - bottom.x), std::abs(top.y - bottom.y));
-    tilt_angle = tilt_angle / CV_PI * 180;
+struct Armor
+{
+  static constexpr int N_LANDMARKS = 4;
+  // Upright glyph order BL, TL, TR, BR; pixels remain in the ORIGINAL frame.
+  std::array<cv::Point2f, 4> corners{};
+  cv::Point2f center{};
+  cv::Mat component_mask, number_img;
+  std::string number, classfication_result;
+  float confidence = 0;
+  ArmorType type = ArmorType::SMALL;
+  int quarter_turns_ccw = 0;
+  // Fresh accepted measurements from the selected corner method may enter PnP.
+  // Unclassified coarse envelopes and temporal predictions keep this false.
+  bool pose_points_valid = false;
+  double registration_iou = 0;
+  double registration_contour_error_px = 0;
+  std::vector<cv::Point2f> landmarks() const { return {corners.begin(), corners.end()}; }
+  void setEnvelope(const cv::RotatedRect & rect, int turns)
+  {
+    pose_points_valid = false;
+    quarter_turns_ccw = turns;
+    center = rect.center;
+    cv::Point2f raw[4];
+    rect.points(raw);
+    std::array<cv::Point2f, 4> upright;
+    for (int i = 0; i < 4; ++i) {
+      const auto p = raw[i] - center;
+      switch (turns % 4) {
+        case 1:
+          upright[i] = {p.y, -p.x};
+          break;
+        case 2:
+          upright[i] = {-p.x, -p.y};
+          break;
+        case 3:
+          upright[i] = {-p.y, p.x};
+          break;
+        default:
+          upright[i] = p;
+      }
+    }
+    float xmin = upright[0].x, xmax = xmin, ymin = upright[0].y, ymax = ymin;
+    for (const auto & p : upright) {
+      xmin = std::min(xmin, p.x);
+      xmax = std::max(xmax, p.x);
+      ymin = std::min(ymin, p.y);
+      ymax = std::max(ymax, p.y);
+    }
+    const std::array<cv::Point2f, 4> target{
+      {{xmin, ymax}, {xmin, ymin}, {xmax, ymin}, {xmax, ymax}}};
+    std::array<int, 4> order{0, 1, 2, 3}, best = order;
+    double minimum = std::numeric_limits<double>::infinity();
+    do {
+      double cost = 0;
+      for (int i = 0; i < 4; ++i) cost += cv::norm(upright[order[i]] - target[i]);
+      if (cost < minimum) {
+        minimum = cost;
+        best = order;
+      }
+    } while (std::next_permutation(order.begin(), order.end()));
+    for (int i = 0; i < 4; ++i) corners[i] = raw[best[i]];
   }
-  EnemyColor color;
-  cv::Point2f top, bottom, center;
-  cv::Point2f axis;
-  double length;
-  double width;
-  float tilt_angle;
 };
-
-// Struct used to store the armor
-struct Armor {
-  static constexpr const int N_LANDMARKS = 6;
-  static constexpr const int N_LANDMARKS_2 = N_LANDMARKS * 2;
-  Armor() = default;
-  Armor(const Light &l1, const Light &l2) {
-    if (l1.center.x < l2.center.x) {
-      left_light = l1, right_light = l2;
-    } else {
-      left_light = l2, right_light = l1;
-    }
-
-    center = (left_light.center + right_light.center) / 2;
-  }
-
-  // Build the points in the object coordinate system, start from bottom left in
-  // clockwise order
-  template <typename PointType>
-  static inline std::vector<PointType> buildObjectPoints(const double &w,
-                                                         const double &h) noexcept {
-    if constexpr (N_LANDMARKS == 4) {
-      return {PointType(0, w / 2, -h / 2),
-              PointType(0, w / 2, h / 2),
-              PointType(0, -w / 2, h / 2),
-              PointType(0, -w / 2, -h / 2)};
-    } else {
-      return {PointType(0, w / 2, -h / 2),
-              PointType(0, w / 2, 0),
-              PointType(0, w / 2, h / 2),
-              PointType(0, -w / 2, h / 2),
-              PointType(0, -w / 2, 0),
-              PointType(0, -w / 2, -h / 2)};
-    }
-  }
-
-  // Landmarks start from bottom left in clockwise order
-  std::vector<cv::Point2f> landmarks() const {
-    if constexpr (N_LANDMARKS == 4) {
-      return {left_light.bottom, left_light.top, right_light.top, right_light.bottom};
-    } else {
-      return {left_light.bottom,
-              left_light.center,
-              left_light.top,
-              right_light.top,
-              right_light.center,
-              right_light.bottom};
-    }
-  }
-
-  // Light pairs part
-  Light left_light, right_light;
-  cv::Point2f center;
-  ArmorType type;
-
-  // Number part
-  cv::Mat number_img;
-  std::string number;
-  float confidence;
-  std::string classfication_result;
-};
-
 }  // namespace fyt::auto_aim
-#endif  // ARMOR_DETECTOR_ARMOR_HPP_
+#endif

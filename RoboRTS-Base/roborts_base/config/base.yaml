@@ -1,2 +1,29 @@
-serial_port : "/dev/serial_sdk"
-load_module : [ "chassis", "gimbal", "referee_system" ]
+roborts_base:
+  ros__parameters:
+    # Use this board's fixed USB identity; ttyACM0/ttyACM1 can change on reconnect.
+    serial_port: /dev/ttyACM0
+    baud_rate: 115200
+    # Auto-aim only. Optional modules: chassis, referee_system.
+    load_module: [gimbal]
+
+gimbal:
+  ros__parameters:
+    # 对齐相机取流转码(~4ms) + 角点低通滤波(~14ms)的等效视觉延迟，消除快抬枪时的帧间世界高度跳变。
+    timestamp_offset: 0.018
+    # 下位机 gimbal_cmd.c 仅在 distance > 0 时更新云台目标角并触发摩擦轮/拨弹，忽略 fire_advice。
+    enable_control: true
+    # 实车抬枪时看 ros2 topic echo /recive_angle_：pitch 变负保持 1.0，变正则改为 -1.0。
+    pitch_feedback_sign: 1.0
+    # 实车 /recive_angle_ 实测：下底 0.0°、水平 -22.5°、上顶 -49.3°；扣除此零点偏置使物理水平对应 TF 0.0°。
+    pitch_zero_offset_deg: -22.5
+    # 对齐下位机 gimbal_set_pitch_angle(p_gimbal, -p_cmd->pitch / 10.0f)（实车验证 -(-3.5°)=+3.5°）：
+    # 上位机 0°(水平) + 22.5° -> 下发 +225 -> 下位机编码器目标 -22.5°(物理水平)。
+    pitch_cmd_sign: 1.0
+    pitch_cmd_offset_deg: 22.5
+    # 下位机在 distance<=0 时会停止更新云台目标角，保持 false 以确保未对准期间云台正常转动追瞄。
+    gate_distance_by_fire_advice: false
+    # 下位机 yaw_gyro_angle 为 [-180°, 180°] 陀螺仪角度且走 YAW_FASTEST，保持 false 发送标准 [-180°, 180°)。
+    unwrap_yaw_to_feedback: false
+    # 忽略超过该时间（秒）的陈旧控制指令。
+    max_cmd_age_s: 0.25
+

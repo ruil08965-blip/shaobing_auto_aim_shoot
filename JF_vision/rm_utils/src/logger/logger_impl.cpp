@@ -16,6 +16,7 @@
 #include "rm_utils/logger/impl/logger_impl.hpp"
 
 #include <chrono>
+#include <cstdlib>
 #include <iomanip>
 #include <string>
 #include <utility>
@@ -33,6 +34,10 @@ Logger::Logger(std::string name, std::string filename, LogLevel level, LogOption
 : consle_mutex_(GlobalMutex::getConsoleMutex()), name_(name), level_(level) {
   std::string cur_date = getLocalTime().substr(0, 10);
 
+  if (const char *log_dir = std::getenv("FYT_LOG_DIR"); log_dir != nullptr && *log_dir != '\0') {
+    filename = log_dir;
+  }
+
   if (filename.empty()) {
     filename = "./";
   }
@@ -40,8 +45,8 @@ Logger::Logger(std::string name, std::string filename, LogLevel level, LogOption
     filename.append("/");
   }
   if (filename.front() == '~') {
-    std::string home_path = std::getenv("HOME");
-    filename.replace(0, 1, home_path);
+    const char *home_path = std::getenv("HOME");
+    filename.replace(0, 1, home_path != nullptr && *home_path != '\0' ? home_path : ".");
   }
 
   if (CHECK_OPTION(ops, DATE_DIR)) {

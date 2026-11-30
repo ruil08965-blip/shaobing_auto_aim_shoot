@@ -1,0 +1,38 @@
+{
+  "ros.distro": "humble",
+  "cmake.configureOnOpen": false,
+  "cmake.configureOnEdit": false,
+  "C_Cpp.default.configurationProvider": "",
+  "python.defaultInterpreterPath": "/usr/bin/python3",
+  "python.analysis.extraPaths": [
+    "/usr/lib/python3/dist-packages",
+    "/opt/ros/humble/local/lib/python3.10/dist-packages",
+    "/opt/ros/humble/lib/python3.10/site-packages",
+    "${workspaceFolder}/install/rm_interfaces/local/lib/python3.10/dist-packages",
+    "${workspaceFolder}/install/roborts_msgs/local/lib/python3.10/dist-packages",
+    "${workspaceFolder}/install/rm_decision_interfaces/local/lib/python3.10/dist-packages",
+    "${workspaceFolder}/.local-deps/python",
+    "${workspaceFolder}/install/fast_lio/local/lib/python3.10/dist-packages",
+    "${workspaceFolder}/install/teb_msgs/local/lib/python3.10/dist-packages",
+    "${workspaceFolder}/install/sdformat_tools/lib/python3.10/site-packages",
+    "${workspaceFolder}/install/btcpp_ros2_interfaces/local/lib/python3.10/dist-packages",
+    "${workspaceFolder}/install/costmap_converter_msgs/local/lib/python3.10/dist-packages",
+    "${workspaceFolder}/install/livox_ros_driver2/local/lib/python3.10/dist-packages"
+  ],
+  "terminal.integrated.profiles.linux": {
+    "Auto Aim (ROS 2 Humble)": {
+      "path": "/usr/bin/bash",
+      "args": [
+        "--init-file",
+        "${workspaceFolder}/scripts/vscode_auto_aim.bash"
+      ]
+    }
+  },
+  "terminal.integrated.defaultProfile.linux": "Auto Aim (ROS 2 Humble)",
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/install/**": true,
+    "**/log/**": true,
+    "**/.local-deps/**": true
+  }
+}

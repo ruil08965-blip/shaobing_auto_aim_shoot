@@ -139,7 +139,7 @@ void Chassis::UWBInfoCallback(const std::shared_ptr<roborts_sdk::cmd_uwb_info> u
 
 }
 
-void Chassis::ChassisSpeedCtrlCallback(const geometry_msgs::msg::Twist::ConstPtr &vel){
+void Chassis::ChassisSpeedCtrlCallback(const geometry_msgs::msg::Twist::ConstSharedPtr &vel){
   roborts_sdk::cmd_chassis_speed chassis_speed;
   chassis_speed.vx = vel->linear.x*1000;
   chassis_speed.vy = vel->linear.y*1000;
@@ -149,7 +149,7 @@ void Chassis::ChassisSpeedCtrlCallback(const geometry_msgs::msg::Twist::ConstPtr
   chassis_speed_pub_->Publish(chassis_speed);
 }
 
-void Chassis::ChassisSpeedWCtrlCallback(const rm_decision_interfaces::msg::RobotControl::ConstPtr &msg){
+void Chassis::ChassisSpeedWCtrlCallback(const rm_decision_interfaces::msg::RobotControl::ConstSharedPtr &msg){
   roborts_sdk::cmd_chassis_speed_w chassis_speed_w;
   roborts_sdk::cmd_gimbal_vel cmd_gimbal_vel;
   
@@ -173,13 +173,13 @@ void Chassis::ChassisSpeedWCtrlCallback(const rm_decision_interfaces::msg::Robot
   }
 }
 
-void Chassis::ChassisSpeedXYCtrlCallback(const geometry_msgs::msg::Twist::ConstPtr &vel){
+void Chassis::ChassisSpeedXYCtrlCallback(const geometry_msgs::msg::Twist::ConstSharedPtr &vel){
   roborts_sdk::cmd_chassis_speed_xy chassis_speed_xy;
   chassis_speed_xy.vx = vel->linear.x*1000;
   chassis_speed_xy.vy = vel->linear.y*1000;
   chassis_speed_xy_pub_->Publish(chassis_speed_xy);
 }
-// void Chassis::ChassisSpeedAccCtrlCallback(const roborts_msgs::msg::TwistAccel::ConstPtr &vel_acc){
+// void Chassis::ChassisSpeedAccCtrlCallback(const roborts_msgs::msg::TwistAccel::ConstSharedPtr &vel_acc){
 //   roborts_sdk::cmd_chassis_spd_acc chassis_spd_acc;
 //   chassis_spd_acc.vx = vel_acc->twist.linear.x*1000;
 //   chassis_spd_acc.vy = vel_acc->twist.linear.y*1000;

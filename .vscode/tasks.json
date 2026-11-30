@@ -1,0 +1,80 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Auto Aim: build",
+      "type": "process",
+      "command": "/usr/bin/bash",
+      "args": [
+        "${workspaceFolder}/scripts/build_auto_aim.bash"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Auto Aim: setup dependencies",
+      "type": "process",
+      "command": "/usr/bin/bash",
+      "args": [
+        "${workspaceFolder}/scripts/setup_auto_aim_deps.bash"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Auto Aim: merge compile commands",
+      "type": "process",
+      "command": "/usr/bin/python3",
+      "args": [
+        "${workspaceFolder}/scripts/workspace_paths.py",
+        "merge"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Workspace: build all",
+      "type": "process",
+      "command": "/usr/bin/bash",
+      "args": [
+        "${workspaceFolder}/scripts/build_workspace.bash"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "AUTO_AIM_BUILD_TESTING": "ON"
+        }
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Workspace: verify all",
+      "type": "process",
+      "command": "/usr/bin/bash",
+      "args": [
+        "${workspaceFolder}/scripts/check_workspace.bash"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "AUTO_AIM_BUILD_TESTING": "ON"
+        }
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -20,13 +20,16 @@
 // project
 #include "rm_interfaces/msg/serial_receive_data.hpp"
 #include "rm_interfaces/srv/set_mode.hpp"
+#include "rm_utils/heartbeat.hpp"
 #include "rm_utils/logger/log.hpp"
 #include "rm_utils/math/utils.hpp"
-#include "rm_utils/heartbeat.hpp"
 
-namespace fyt::serial_driver {
-class VirtualSerialNode : public rclcpp::Node {
-  struct SetModeClient {
+namespace fyt::serial_driver
+{
+class VirtualSerialNode : public rclcpp::Node
+{
+  struct SetModeClient
+  {
     SetModeClient(rclcpp::Client<rm_interfaces::srv::SetMode>::SharedPtr p) : ptr(p) {}
     std::atomic<bool> on_waiting = false;
     std::atomic<int> mode = 0;
@@ -34,7 +37,8 @@ class VirtualSerialNode : public rclcpp::Node {
   };
 
 public:
-  explicit VirtualSerialNode(const rclcpp::NodeOptions &options) : Node("serial_driver", options) {
+  explicit VirtualSerialNode(const rclcpp::NodeOptions & options) : Node("serial_driver", options)
+  {
     FYT_REGISTER_LOGGER("serial_driver", "~/fyt2024-log", INFO);
     FYT_INFO("serial_driver", "Starting VirtualSerialNode!");
 
@@ -50,7 +54,8 @@ public:
     serial_receive_data_msg_.header.frame_id = "odom";
     serial_receive_data_msg_.bullet_speed = 25.0;
     transform_stamped_.header.frame_id = "odom";
-    transform_stamped_.child_frame_id = "gimbal_link";
+    const auto child_frame = this->declare_parameter("child_frame", "gimbal_link");
+    transform_stamped_.child_frame_id = child_frame;
     serial_receive_data_msg_.mode = 0;
     serial_receive_data_msg_.roll = this->declare_parameter("roll", 0.0);
     serial_receive_data_msg_.pitch = this->declare_parameter("pitch", 0.0);
@@ -62,12 +67,12 @@ public:
     // Param client
     auto autoaim_set_mode_client_1 =
       this->create_client<rm_interfaces::srv::SetMode>("armor_detector/set_mode");
-    set_mode_clients_.emplace(autoaim_set_mode_client_1->get_service_name(),
-                              autoaim_set_mode_client_1);
+    set_mode_clients_.emplace(
+      autoaim_set_mode_client_1->get_service_name(), autoaim_set_mode_client_1);
     auto autoaim_set_mode_client_2 =
       this->create_client<rm_interfaces::srv::SetMode>("armor_solver/set_mode");
-    set_mode_clients_.emplace(autoaim_set_mode_client_2->get_service_name(),
-                              autoaim_set_mode_client_2);
+    set_mode_clients_.emplace(
+      autoaim_set_mode_client_2->get_service_name(), autoaim_set_mode_client_2);
     if (has_rune_) {
       auto client1 = this->create_client<rm_interfaces::srv::SetMode>("rune_detector/set_mode");
       set_mode_clients_.emplace(client1->get_service_name(), client1);
@@ -75,7 +80,7 @@ public:
       set_mode_clients_.emplace(client2->get_service_name(), client2);
     }
 
-    timer_ = this->create_wall_timer(std::chrono::milliseconds(1), [this]() {
+    timer_ = this->create_wall_timer(std::chrono::milliseconds(1), [this, child_frame]() {
       serial_receive_data_msg_.header.stamp = this->now();
       int mode = this->get_parameter("vision_mode").as_int();
       double roll = this->get_parameter("roll").as_double();
@@ -88,21 +93,21 @@ public:
       q.setRPY(roll * M_PI / 180.0, -pitch * M_PI / 180.0, yaw * M_PI / 180.0);
       transform_stamped_.transform.rotation = tf2::toMsg(q);
       transform_stamped_.header.frame_id = "odom";
-      transform_stamped_.child_frame_id = "gimbal_link";
+      transform_stamped_.child_frame_id = child_frame;
       // serial_receive_data_msg.mode = mode;
       serial_receive_data_pub_->publish(serial_receive_data_msg_);
       transform_stamped_.header.stamp = this->now();
       tf_broadcaster_->sendTransform(transform_stamped_);
 
       Eigen::Quaterniond q_eigen(q.w(), q.x(), q.y(), q.z());
-      Eigen::Vector3d rpy  = utils::getRPY(q_eigen.toRotationMatrix());
+      Eigen::Vector3d rpy = utils::getRPY(q_eigen.toRotationMatrix());
       q.setRPY(rpy[0], 0, 0);
       transform_stamped_.transform.rotation = tf2::toMsg(q);
       transform_stamped_.header.frame_id = "odom";
       transform_stamped_.child_frame_id = "odom_rectify";
       tf_broadcaster_->sendTransform(transform_stamped_);
 
-      for (auto &[service_name, client] : set_mode_clients_) {
+      for (auto & [service_name, client] : set_mode_clients_) {
         if (client.mode.load() != mode && !client.on_waiting.load()) {
           setMode(client, mode);
         }
@@ -110,7 +115,8 @@ public:
     });
   }
 
-  void setMode(SetModeClient &client, const uint8_t mode) {
+  void setMode(SetModeClient & client, const uint8_t mode)
+  {
     using namespace std::chrono_literals;
 
     std::string service_name = client.ptr->get_service_name();

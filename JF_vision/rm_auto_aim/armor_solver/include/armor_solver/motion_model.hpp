@@ -20,7 +20,8 @@
 // project
 #include "rm_utils/math/extended_kalman_filter.hpp"
 
-namespace fyt::auto_aim {
+namespace fyt::auto_aim
+{
 
 enum class MotionModel {
   CONSTANT_VELOCITY = 0,  // Constant velocity
@@ -31,12 +32,35 @@ enum class MotionModel {
 // X_N: state dimension, Z_N: measurement dimension
 constexpr int X_N = 10, Z_N = 4;
 
-struct Predict {
+inline Eigen::Matrix<double, X_N, X_N> processNoise(
+  double dt, double x, double y, double z, double yaw, double radius, double height)
+{
+  Eigen::Matrix<double, X_N, X_N> q = Eigen::Matrix<double, X_N, X_N>::Zero();
+  const double dt2 = dt * dt;
+  const auto block = [&](int index, double variance) {
+    q(index, index) = dt2 * dt2 * variance / 4;
+    q(index, index + 1) = q(index + 1, index) = dt2 * dt * variance / 2;
+    q(index + 1, index + 1) = dt2 * variance;
+  };
+  block(0, x);
+  block(2, y);
+  block(4, z);
+  block(6, yaw);
+  q(8, 8) = dt2 * dt2 * radius / 4;
+  q(9, 9) = dt2 * dt2 * height / 4;
+  return q;
+}
+
+struct Predict
+{
   explicit Predict(double dt, MotionModel model = MotionModel::CONSTANT_VEL_ROT)
-  : dt(dt), model(model) {}
+  : dt(dt), model(model)
+  {
+  }
 
   template <typename T>
-  void operator()(const T x0[X_N], T x1[X_N]) {
+  void operator()(const T x0[X_N], T x1[X_N])
+  {
     for (int i = 0; i < X_N; i++) {
       x1[i] = x0[i];
     }
@@ -68,9 +92,11 @@ struct Predict {
   MotionModel model;
 };
 
-struct Measure {
+struct Measure
+{
   template <typename T>
-  void operator()(const T x[Z_N], T z[Z_N]) {
+  void operator()(const T x[X_N], T z[Z_N])
+  {
     z[0] = x[0] - ceres::cos(x[6]) * x[8];
     z[1] = x[2] - ceres::sin(x[6]) * x[8];
     z[2] = x[4] + x[9];

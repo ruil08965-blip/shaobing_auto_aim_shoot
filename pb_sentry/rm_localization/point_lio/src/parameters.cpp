@@ -203,9 +203,9 @@ void open_file()
     fout_out.open(DEBUG_FILE_DIR("mat_out.txt"),ios::out);
     fout_imu_pbp.open(DEBUG_FILE_DIR("imu_pbp.txt"),ios::out);
     if (fout_out && fout_imu_pbp)
-        cout << "~~~~"<<ROOT_DIR<<" file opened" << endl;
+        cout << "~~~~"<<root_dir<<" file opened" << endl;
     else
-        cout << "~~~~"<<ROOT_DIR<<" doesn't exist" << endl;
+        cout << "~~~~"<<root_dir<<" doesn't exist" << endl;
 
 }
 

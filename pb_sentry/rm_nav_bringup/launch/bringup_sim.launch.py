@@ -19,6 +19,7 @@ def generate_launch_description():
     # Create the launch configuration variables
     world = LaunchConfiguration('world')
     use_sim_time = LaunchConfiguration('use_sim_time')
+    output_dir = LaunchConfiguration('output_dir')
     use_lio_rviz = LaunchConfiguration('lio_rviz')
     use_nav_rviz = LaunchConfiguration('nav_rviz')
 
@@ -65,6 +66,11 @@ def generate_launch_description():
     ############################# pointcloud_downsampling parameters start ############################
 
     # Declare launch options
+    declare_output_dir_cmd = DeclareLaunchArgument(
+        'output_dir',
+        default_value=os.path.join(os.getcwd(), 'log', 'lio'),
+        description='Writable directory for LIO Log and PCD output')
+
     declare_use_sim_time_cmd = DeclareLaunchArgument(
         'use_sim_time',
         default_value='True',
@@ -97,7 +103,7 @@ def generate_launch_description():
 
     declare_LIO_cmd = DeclareLaunchArgument(
         'lio',
-        default_value='fast_lio',
+        default_value='fastlio',
         description='Choose lio alogrithm: fastlio or pointlio')
 
     # Specify the actions
@@ -180,7 +186,7 @@ def generate_launch_description():
                 executable='fastlio_mapping',
                 parameters=[
                     fastlio_mid360_params,
-                    {use_sim_time: use_sim_time}
+                    {'use_sim_time': use_sim_time, 'output_dir': output_dir}
                 ],
                 output='screen'
             ),
@@ -203,6 +209,7 @@ def generate_launch_description():
                 parameters=[
                     pointlio_mid360_params,
                     {'use_sim_time': use_sim_time,
+                    'output_dir': output_dir,
                     'use_imu_as_input': False,  # Change to True to use IMU as input of Point-LIO
                     'prop_at_freq_of_imu': True,
                     'check_satu': False,
@@ -245,7 +252,8 @@ def generate_launch_description():
                 condition = LaunchConfigurationEquals('localization', 'amcl'),
                 launch_arguments = {
                     'use_sim_time': use_sim_time,
-                    'params_file': nav2_params_file_dir}.items()
+                    'params_file': nav2_params_file_dir,
+                    'map': nav2_map_dir}.items()
             ),
 
             TimerAction(
@@ -268,7 +276,7 @@ def generate_launch_description():
 
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(os.path.join(navigation2_launch_dir, 'map_server_launch.py')),
-                condition = LaunchConfigurationNotEquals('localization', 'slam_toolbox'),
+                condition = LaunchConfigurationEquals('localization', 'icp'),
                 launch_arguments={
                     'use_sim_time': use_sim_time,
                     'map': nav2_map_dir,
@@ -310,6 +318,7 @@ def generate_launch_description():
     ld = LaunchDescription()
 
     # Declare the launch options
+    ld.add_action(declare_output_dir_cmd)
     ld.add_action(declare_use_sim_time_cmd)
     ld.add_action(declare_use_lio_rviz_cmd)
     ld.add_action(declare_nav_rviz_cmd)

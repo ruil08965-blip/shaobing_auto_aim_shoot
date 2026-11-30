@@ -1,0 +1,1099 @@
+{
+  "labels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "outpost",
+    "sentry",
+    "base",
+    "negative",
+    "7"
+  ],
+  "seed": 20261123,
+  "sources": [
+    {
+      "id": "red_front",
+      "source": "fc79b51aca95ee9e38716459d44084c0.jpg",
+      "source_sha256": "4ca68a43fa8f3d32a9e02d67bd08fa3ef638bc11307a156514f1c56fc4424c57",
+      "color": "red",
+      "roi": [
+        450,
+        640,
+        385,
+        600
+      ],
+      "split": "train",
+      "selected_orientation": 0,
+      "annotation": "manually bounded colour-foreground glyph, normalized to runtime 20x28 plus 4px side padding"
+    },
+    {
+      "id": "red_other",
+      "source": "792af43ae5f7603c6bdd89bdd024a9f4.jpg",
+      "source_sha256": "4e716f1d38ea4501a481d226b3864899286f668d320fb790c38453b36b94404b",
+      "color": "red",
+      "roi": [
+        400,
+        35,
+        375,
+        550
+      ],
+      "split": "validation",
+      "selected_orientation": 0,
+      "annotation": "manually bounded colour-foreground glyph, normalized to runtime 20x28 plus 4px side padding"
+    },
+    {
+      "id": "blue_front",
+      "source": "792af43ae5f7603c6bdd89bdd024a9f4.jpg",
+      "source_sha256": "4e716f1d38ea4501a481d226b3864899286f668d320fb790c38453b36b94404b",
+      "color": "blue",
+      "roi": [
+        400,
+        675,
+        390,
+        580
+      ],
+      "split": "validation",
+      "selected_orientation": 0,
+      "annotation": "manually bounded colour-foreground glyph, normalized to runtime 20x28 plus 4px side padding"
+    },
+    {
+      "id": "red_tilt",
+      "source": "bd51afc7324e38b62145d1480b56e5d3.jpg",
+      "source_sha256": "3b0b3845dae8778e1ba40be493eb5c30fdc5d8572f068b3edb25981196c9e673",
+      "color": "red",
+      "roi": [
+        1002,
+        1472,
+        1578,
+        1440
+      ],
+      "split": "train",
+      "selected_orientation": 1,
+      "annotation": "manually bounded colour-foreground glyph, normalized to runtime 20x28 plus 4px side padding"
+    },
+    {
+      "id": "red_bloom",
+      "source": "d3e71c03895193f7b5b1b46539e16733.jpg",
+      "source_sha256": "f6b32385563b6497025bf9a184266d0ad7b7d1c6ee6d38d3132897487efc54fd",
+      "color": "red",
+      "roi": [
+        853,
+        1440,
+        1600,
+        1834
+      ],
+      "split": "validation",
+      "selected_orientation": 1,
+      "annotation": "manually bounded colour-foreground glyph, normalized to runtime 20x28 plus 4px side padding"
+    }
+  ],
+  "note": "Curated glyph masks from one local capture session. Nearby pose/exposure groups are kept in one split; augmentation variants do not cross splits. Severe/contaminated annotations are evaluation-only. This is not an independent competition or camera test dataset.",
+  "additional_sources": [
+    {
+      "image": 1,
+      "original_file": "codex-clipboard-2d366e13-c2a0-4d9e-997a-4b27d9a44a9f.jpg",
+      "path": "01.jpg",
+      "sha256": "72faee09253531acfde18ccf6827a0c2b52dcc1986309b4c1f3c9dbd5ab8ed6f",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        430,
+        570,
+        500,
+        680
+      ],
+      "split": "train",
+      "group": "red-dark-front",
+      "orientation": 0,
+      "mask_file": "train/additional_01_red.png",
+      "annotation": "additional-otsu",
+      "quality": "clear emitting dots and full glyph"
+    },
+    {
+      "image": 2,
+      "original_file": "codex-clipboard-99958e28-175b-40f0-a1b6-bd8199b1244d.jpg",
+      "path": "02.jpg",
+      "sha256": "f2080e2d0a4d0062d462daa26a0e3baed41f1441da5ceb5d0d901d9f5c7992cb",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        430,
+        570,
+        500,
+        680
+      ],
+      "split": "excluded",
+      "exclusion_reason": "Near-duplicate of shot 01"
+    },
+    {
+      "image": 3,
+      "original_file": "codex-clipboard-496f6c65-1f27-4aab-ba5d-97b32985c2b3.jpg",
+      "path": "03.jpg",
+      "sha256": "1762678b6263d3f9d365eef95c7ec2b36cf83ec637ebf106bba57371ea259807",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        340,
+        740,
+        610,
+        455
+      ],
+      "split": "train",
+      "group": "red-dark-pitch",
+      "orientation": 1,
+      "mask_file": "train/additional_03_red.png",
+      "annotation": "additional-otsu",
+      "quality": "clear emitting dots and full glyph"
+    },
+    {
+      "image": 4,
+      "original_file": "codex-clipboard-69e82312-fe5d-4d78-b7f8-9593b0bd0145.jpg",
+      "path": "04.jpg",
+      "sha256": "fbefc92bf7eae95f9017cd9f2d072f4dcb4096d12c29ed01668791839f022ce6",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        420,
+        850,
+        500,
+        270
+      ],
+      "split": "train",
+      "group": "red-dark-pitch",
+      "orientation": 0,
+      "mask_file": "train/additional_04_red.png",
+      "annotation": "additional-otsu",
+      "quality": "clear emitting dots and full glyph"
+    },
+    {
+      "image": 5,
+      "original_file": "codex-clipboard-21b56950-a6ea-4bcd-af0d-befc18485050.jpg",
+      "path": "05.jpg",
+      "sha256": "55efad329c2544785d42be022cfae84a14a74a697b473edb8225e4271b49c4bc",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        600,
+        610,
+        210,
+        790
+      ],
+      "split": "train",
+      "group": "red-dark-yaw",
+      "orientation": 0,
+      "mask_file": "train/additional_05_red.png",
+      "annotation": "additional-otsu",
+      "quality": "clear emitting dots and full glyph"
+    },
+    {
+      "image": 6,
+      "original_file": "codex-clipboard-6a0d3e7e-5602-490f-9de0-94836cf9d0aa.jpg",
+      "path": "06.jpg",
+      "sha256": "61e89a48f293043238f6b072fae908ff61841732bba12b70df47df470e18c356",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        510,
+        590,
+        510,
+        440
+      ],
+      "split": "excluded",
+      "group": "red-bright-front",
+      "orientation": 0,
+      "annotation": "additional-mean-0.85",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 7,
+      "original_file": "codex-clipboard-7f99b131-7733-4e17-9f53-2a4c4b9e1185.jpg",
+      "path": "07.jpg",
+      "sha256": "3052ce2f916046faa0661b8d03befbfab397fc5b37fe564b70d5e70ae516f816",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        320,
+        410,
+        570,
+        770
+      ],
+      "split": "excluded",
+      "group": "red-bright-front",
+      "orientation": 0,
+      "annotation": "additional-glyphs",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 8,
+      "original_file": "codex-clipboard-53df383b-2de5-4763-8ec2-337806e075f2.jpg",
+      "path": "08.jpg",
+      "sha256": "2e292366209b6abfde8230232de7d9a3efb81ec6e52fbdc9bcfc00023f380fff",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        390,
+        710,
+        380,
+        490
+      ],
+      "split": "excluded",
+      "group": "red-bright-front",
+      "orientation": 0,
+      "annotation": "additional-mean-0.85",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 9,
+      "original_file": "codex-clipboard-718718b3-0862-4e41-8cb0-ab72fbe9cce6.jpg",
+      "path": "09.jpg",
+      "sha256": "f76fa2e62903997174ce8d1cfb22e212b1a20cd1d58aca1d5243a52e0de2c7be",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        470,
+        670,
+        430,
+        525
+      ],
+      "split": "excluded",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 10,
+      "original_file": "codex-clipboard-3bfbd000-7896-426c-b92f-a971e31b7417.jpg",
+      "path": "10.jpg",
+      "sha256": "461bd8b36d0fba666085df56f8c68e81f977c52d356307d34a28f42f82972b23",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        425,
+        675,
+        430,
+        520
+      ],
+      "split": "excluded",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 11,
+      "original_file": "codex-clipboard-6f7b89d6-825b-4c2d-8edb-941ff33f393a.jpg",
+      "path": "11.jpg",
+      "sha256": "ee19d6a643ed4a691ceb9342d6f5ff25c8ba40dd36a973d46762f46a973219d5",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        455,
+        640,
+        430,
+        550
+      ],
+      "split": "excluded",
+      "group": "red-bright-front",
+      "orientation": 0,
+      "annotation": "additional-mean-0.75",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 12,
+      "original_file": "codex-clipboard-3427fc3a-bd2a-4e20-9c15-b6121b6376b4.jpg",
+      "path": "12.jpg",
+      "sha256": "4f7cf1f41c7f87f447d4a42008151c263346fe62add19862df0e079733656237",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "red",
+      "roi": [
+        330,
+        530,
+        380,
+        510
+      ],
+      "split": "excluded",
+      "group": "red-bright-front",
+      "orientation": 0,
+      "annotation": "additional-mean-0.85",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 13,
+      "original_file": "codex-clipboard-725d7a8d-2333-4246-8aae-7dd9a605e22c.jpg",
+      "path": "13.jpg",
+      "sha256": "257cfd985b02760d4017507b9d7f8616545c8150a64e6b7002023f037840ead9",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "blue",
+      "roi": [
+        490,
+        480,
+        410,
+        690
+      ],
+      "split": "excluded",
+      "group": "blue-front",
+      "orientation": 0,
+      "annotation": "additional-mean-0.75",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 14,
+      "original_file": "codex-clipboard-e433d6bc-ae4d-4a9a-83f2-7e522de66fd1.jpg",
+      "path": "14.jpg",
+      "sha256": "7b33cce2dc370beeefa9bb3f5b83ac81059bef985c49112ad33349f874f2abeb",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "blue",
+      "roi": [
+        505,
+        470,
+        345,
+        600
+      ],
+      "split": "excluded",
+      "group": "blue-yaw",
+      "orientation": 0,
+      "annotation": "additional-mean-0.85",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 15,
+      "original_file": "codex-clipboard-a2a78851-f4e2-4e8b-88d2-2e6f843f362a.jpg",
+      "path": "15.jpg",
+      "sha256": "de7b1ef0ef26c482a540bf7104e46fd097cb587afc94aaf262be344172fce99a",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "blue",
+      "roi": [
+        600,
+        460,
+        255,
+        785
+      ],
+      "split": "train",
+      "group": "blue-yaw",
+      "orientation": 0,
+      "mask_file": "train/additional_15_blue.png",
+      "annotation": "additional-mean-0.75",
+      "quality": "clear emitting dots and full glyph"
+    },
+    {
+      "image": 16,
+      "original_file": "codex-clipboard-aedf4007-8f66-4756-8efe-29c1b0269764.jpg",
+      "path": "16.jpg",
+      "sha256": "066bb7f89935fd7abe61813bcae6517f918d096d6f71055f39ccc65844bd3df8",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "blue",
+      "roi": [
+        405,
+        565,
+        470,
+        385
+      ],
+      "split": "validation",
+      "group": "blue-pitch",
+      "orientation": 0,
+      "mask_file": "validation/additional_16_blue.png",
+      "annotation": "additional-glyphs",
+      "quality": "clear emitting dots and full glyph"
+    },
+    {
+      "image": 17,
+      "original_file": "codex-clipboard-455978aa-fddb-40e1-98aa-58229ce416a8.jpg",
+      "path": "17.jpg",
+      "sha256": "4fc0dba3d1801f069733e1ac141d88763f0a06dfcde3ee87a9474a9d3e0f620b",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "blue",
+      "roi": [
+        475,
+        650,
+        430,
+        400
+      ],
+      "split": "validation",
+      "group": "blue-pitch",
+      "orientation": 0,
+      "mask_file": "validation/additional_17_blue.png",
+      "annotation": "additional-glyphs",
+      "quality": "clear emitting dots and full glyph"
+    },
+    {
+      "image": 18,
+      "original_file": "codex-clipboard-c36cfb65-f144-49c1-baad-7b42cfbbe906.jpg",
+      "path": "18.jpg",
+      "sha256": "65f2ef5402236a2258b1637de5f59c15e71cdcb9f2d46c8425a4aee9f9dc1d42",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "blue",
+      "roi": [
+        455,
+        435,
+        390,
+        690
+      ],
+      "split": "excluded",
+      "group": "blue-front",
+      "orientation": 0,
+      "annotation": "additional-mean-0.85",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 19,
+      "original_file": "codex-clipboard-5055cca9-5b05-4ea2-87d4-5aef8e874643.jpg",
+      "path": "19.jpg",
+      "sha256": "b3a97cdac72c63ab0beca2326c11cfdf27676ceff4dafd86cad4c744fddad575",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "blue",
+      "roi": [
+        345,
+        445,
+        465,
+        720
+      ],
+      "split": "excluded",
+      "group": "blue-yaw",
+      "orientation": 0,
+      "annotation": "additional-mean-0.85",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 20,
+      "original_file": "codex-clipboard-b55d2241-6e7e-4a1f-8c17-78503314eeb4.jpg",
+      "path": "20.jpg",
+      "sha256": "b5e55887e76fa6b37903664836bc12022276822d4fa77e7cbd1196d51f9e6088",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "blue",
+      "roi": [
+        570,
+        460,
+        510,
+        600
+      ],
+      "split": "excluded",
+      "group": "blue-front",
+      "orientation": 0,
+      "annotation": "additional-mean-0.85",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 21,
+      "original_file": "codex-clipboard-f598265e-76af-4919-9bd0-65c124e1afd4.jpg",
+      "path": "21.jpg",
+      "sha256": "77fd482b12d1d5ba64048919ee812cfb2e2e58a15bd3709fcb0ba15bbf372168",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "blue",
+      "roi": [
+        290,
+        540,
+        654,
+        500
+      ],
+      "split": "excluded",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    },
+    {
+      "image": 22,
+      "original_file": "codex-clipboard-c9b55546-5b63-4725-b09d-bcbc4a9a9bfe.jpg",
+      "path": "22.jpg",
+      "sha256": "9ac281fc165c7e5d5a8d14b3d8bb6a4875cd7743dd4c8c872b55191b2cb5842e",
+      "shape": [
+        1895,
+        1279,
+        3
+      ],
+      "color": "blue",
+      "roi": [
+        380,
+        690,
+        560,
+        315
+      ],
+      "split": "excluded",
+      "exclusion_reason": "Glare, saturated panel, or unreliable foreground at severe foreshortening; excluded following user instruction."
+    }
+  ],
+  "counts": {
+    "train": 17,
+    "validation": 11,
+    "negative": 78,
+    "validation_negative": 17
+  },
+  "quality_policy": "User requested exclusion of glare-contaminated photos. Of 22 added photos, 7 clear unique views are retained: 5 positive training masks (red front/yaw/pitch and blue yaw) and 2 blue-pitch validation masks; one near duplicate and 14 unreliable views are excluded. Red-pitch views were development checks before being moved together to training; they are not independent final validation results.",
+  "digit_1_sources": [
+    {
+      "id": "digit_1_red",
+      "number": "1",
+      "source": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/red-1.jpg",
+      "source_sha256": "38e01a748c81fcc9e291c4346e1a7e2e682f455fdc25c771aef9342fb5d3184b",
+      "color": "red",
+      "roi_original_xywh": [
+        430,
+        440,
+        340,
+        770
+      ],
+      "split": "train",
+      "mask_file": "train/digit_1_red.png",
+      "annotation": "Runtime colour foreground at 1080px image height, largest complete component; tight glyph envelope normalized to 20x28 plus 4px side padding. No glare-filled Otsu masks used.",
+      "source_group": "digit-1-red-photo"
+    },
+    {
+      "id": "digit_1_blue",
+      "number": "1",
+      "source": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/blue-1.jpg",
+      "source_sha256": "1d369ca37e439052c3622982e36c1c99ba89c2e9f842530a8280d0b32c00ebdd",
+      "color": "blue",
+      "roi_original_xywh": [
+        280,
+        355,
+        480,
+        1050
+      ],
+      "split": "validation",
+      "mask_file": "validation/digit_1_blue.png",
+      "annotation": "Runtime colour foreground at 1080px image height, largest complete component; tight glyph envelope normalized to 20x28 plus 4px side padding. No glare-filled Otsu masks used.",
+      "source_group": "digit-1-blue-photo"
+    }
+  ],
+  "digit_1_geometry_m": {
+    "board_width": 0.16,
+    "board_height": 0.16,
+    "margin_left": 0.0379,
+    "margin_right": 0.07,
+    "margin_top": 0.008,
+    "margin_bottom": 0.008,
+    "digit_width": 0.0521,
+    "digit_height": 0.144
+  },
+  "digit_1_additional_sources": [
+    {
+      "image": 1,
+      "color": "red",
+      "roi_original_xywh": [
+        400,
+        580,
+        285,
+        640
+      ],
+      "split": "train",
+      "group": "red-front",
+      "mask_id": "additional_1_01_red",
+      "components": 1,
+      "aspect": 0.37187591195106506,
+      "fill": 0.4061516986963783,
+      "exclusion_reason": null,
+      "original_file": "codex-clipboard-1076c18e-338b-479d-be2f-d61e38fba4cd.jpg",
+      "path": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/additional-01.jpg",
+      "sha256": "4514a2af6494302a6d66d96bde726d511b25d56cfb4329f7c209e52a23427965",
+      "number": "1",
+      "mask_file": "train/additional_1_01_red.png",
+      "annotation": "Runtime colour foreground, largest component, runtime-equivalent direct 20x28 affine envelope sampling, 4px side padding."
+    },
+    {
+      "image": 2,
+      "color": "red",
+      "roi_original_xywh": [
+        470,
+        750,
+        245,
+        470
+      ],
+      "split": "validation",
+      "group": "red-pitch",
+      "mask_id": "additional_1_02_red",
+      "components": 1,
+      "aspect": 0.4409235417842865,
+      "fill": 0.4364880946161357,
+      "exclusion_reason": null,
+      "original_file": "codex-clipboard-4f501d89-bc50-4a39-82d8-5e3dcbd5570e.jpg",
+      "path": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/additional-02.jpg",
+      "sha256": "84358e3951c0dd19f5a08c23ed3bea2a290b54836a9cdadd9367ef1457af8ea5",
+      "number": "1",
+      "mask_file": "validation/additional_1_02_red.png",
+      "annotation": "Runtime colour foreground, largest component, runtime-equivalent direct 20x28 affine envelope sampling, 4px side padding."
+    },
+    {
+      "image": 3,
+      "color": "red",
+      "roi_original_xywh": [
+        600,
+        550,
+        170,
+        650
+      ],
+      "split": "train",
+      "group": "red-yaw",
+      "mask_id": "additional_1_03_red",
+      "components": 1,
+      "aspect": 0.21268360316753387,
+      "fill": 0.4519513594227321,
+      "exclusion_reason": null,
+      "original_file": "codex-clipboard-40fdb22f-2539-4a81-9643-4bcaa240fa70.jpg",
+      "path": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/additional-03.jpg",
+      "sha256": "1aa7daade8eb8abec2ba41de8d31043b09fa0b1ed5d54e4fda3d5832af759f33",
+      "number": "1",
+      "mask_file": "train/additional_1_03_red.png",
+      "annotation": "Runtime colour foreground, largest component, runtime-equivalent direct 20x28 affine envelope sampling, 4px side padding."
+    },
+    {
+      "image": 4,
+      "color": "red",
+      "roi_original_xywh": [
+        580,
+        600,
+        160,
+        650
+      ],
+      "split": "train",
+      "group": "red-yaw",
+      "mask_id": "additional_1_04_red",
+      "components": 1,
+      "aspect": 0.1980302333831787,
+      "fill": 0.3927058692248692,
+      "exclusion_reason": null,
+      "original_file": "codex-clipboard-a2fe34a8-606e-49f4-a73d-c78a4a8d9eb0.jpg",
+      "path": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/additional-04.jpg",
+      "sha256": "7fbe755acd2e5eaf05d8dcdbd09ab93a130d86b0b91137d01fb3d808c2a0f566",
+      "number": "1",
+      "mask_file": "train/additional_1_04_red.png",
+      "annotation": "Runtime colour foreground, largest component, runtime-equivalent direct 20x28 affine envelope sampling, 4px side padding."
+    },
+    {
+      "image": 5,
+      "color": "red",
+      "roi_original_xywh": [
+        590,
+        610,
+        300,
+        425
+      ],
+      "split": "validation",
+      "group": "red-pitch",
+      "mask_id": "additional_1_05_red",
+      "components": 1,
+      "aspect": 0.6110888123512268,
+      "fill": 0.39782957917731954,
+      "exclusion_reason": null,
+      "original_file": "codex-clipboard-d8c3c790-6469-43a6-96f9-8c594efa6906.jpg",
+      "path": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/additional-05.jpg",
+      "sha256": "2ac4bb15fbebccee769b43f28435c435ca98fd07295774a754e3552f45d34cc8",
+      "number": "1",
+      "mask_file": "validation/additional_1_05_red.png",
+      "annotation": "Runtime colour foreground, largest component, runtime-equivalent direct 20x28 affine envelope sampling, 4px side padding."
+    },
+    {
+      "image": 6,
+      "color": "blue",
+      "roi_original_xywh": [
+        395,
+        375,
+        300,
+        750
+      ],
+      "split": "excluded",
+      "group": "blue-front-glare",
+      "mask_id": "additional_1_06_blue",
+      "components": 1,
+      "aspect": 0.38217249512672424,
+      "fill": 0.44502904584604336,
+      "exclusion_reason": "Strong blue flare/saturation or foreshortened blooming; excluded per user instruction.",
+      "original_file": "codex-clipboard-8a36ed57-0be8-4603-b5fe-e66d2ce9d93c.jpg",
+      "path": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/additional-06.jpg",
+      "sha256": "92a67cf5801a9ae630991fc36566d8bf48c6eee0867e596a893cd7c065152364",
+      "number": "1",
+      "annotation": "Runtime colour foreground, largest component, runtime-equivalent direct 20x28 affine envelope sampling, 4px side padding."
+    },
+    {
+      "image": 7,
+      "color": "blue",
+      "roi_original_xywh": [
+        410,
+        480,
+        300,
+        630
+      ],
+      "split": "evaluation_only",
+      "group": "blue-pitch",
+      "mask_id": "additional_1_07_blue",
+      "components": 2,
+      "aspect": 0.41422024369239807,
+      "fill": 0.37626911043112315,
+      "exclusion_reason": "Photograph retains a visible digit, but runtime colour segmentation fragments the head; unreliable positive mask, retained only for full-image checks.",
+      "original_file": "codex-clipboard-568bd0b2-5f98-45fb-b894-b34041ef8fa1.jpg",
+      "path": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/additional-07.jpg",
+      "sha256": "18f83a57251ea6c839024a8c1f580bec81be76e4481ae377519530699fb37ea2",
+      "number": "1",
+      "annotation": "Runtime colour foreground, largest component, runtime-equivalent direct 20x28 affine envelope sampling, 4px side padding."
+    },
+    {
+      "image": 8,
+      "color": "blue",
+      "roi_original_xywh": [
+        410,
+        410,
+        180,
+        750
+      ],
+      "split": "evaluation_only",
+      "group": "blue-yaw",
+      "mask_id": "additional_1_08_blue",
+      "components": 4,
+      "aspect": 0.22351711988449097,
+      "fill": 0.2964754737144611,
+      "exclusion_reason": "Photograph retains a visible digit, but runtime colour segmentation fragments the head; unreliable positive mask, retained only for full-image checks.",
+      "original_file": "codex-clipboard-8c7b0e3a-1691-4d0e-b855-ff6cdeb9ed8f.jpg",
+      "path": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/additional-08.jpg",
+      "sha256": "8278f65701570db96cdd2ead1c7a4e0330fcafa9bd7b6afc5a33316014a73692",
+      "number": "1",
+      "annotation": "Runtime colour foreground, largest component, runtime-equivalent direct 20x28 affine envelope sampling, 4px side padding."
+    },
+    {
+      "image": 9,
+      "color": "blue",
+      "roi_original_xywh": [
+        525,
+        450,
+        200,
+        720
+      ],
+      "split": "train",
+      "group": "blue-yaw",
+      "mask_id": "additional_1_09_blue",
+      "components": 2,
+      "aspect": 0.25076183676719666,
+      "fill": 0.31239941469002264,
+      "exclusion_reason": null,
+      "original_file": "codex-clipboard-e1b3b07c-31bf-434e-bbce-3b78fe71b5c3.jpg",
+      "path": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/additional-09.jpg",
+      "sha256": "1520e1b8c4aff42821648ef05f1aabd24bf3f62c37c45aaf1e3c9d190e54feed",
+      "number": "1",
+      "mask_file": "train/additional_1_09_blue.png",
+      "annotation": "Runtime colour foreground, largest component, runtime-equivalent direct 20x28 affine envelope sampling, 4px side padding."
+    },
+    {
+      "image": 10,
+      "color": "blue",
+      "roi_original_xywh": [
+        370,
+        600,
+        320,
+        355
+      ],
+      "split": "excluded",
+      "group": "blue-pitch-glare",
+      "mask_id": "additional_1_10_blue",
+      "components": 1,
+      "aspect": 0.831110417842865,
+      "fill": 0.36498450692244466,
+      "exclusion_reason": "Strong blue flare/saturation or foreshortened blooming; excluded per user instruction.",
+      "original_file": "codex-clipboard-d4a60aa0-97a0-4f78-965c-2261a597cc48.jpg",
+      "path": "/home/z/Documents/Codex/2026-11-11/new-chat/work/led-digits-1-3-20261124/photos/additional-10.jpg",
+      "sha256": "61cb3cb57d6a9791bfa9820d05896caef1e2ac709a24c24d012356b28ab39cbf",
+      "number": "1",
+      "annotation": "Runtime colour foreground, largest component, runtime-equivalent direct 20x28 affine envelope sampling, 4px side padding."
+    }
+  ],
+  "digit_1_quality_policy": "Additional 6/10 excluded for bloom; 7/8 kept only for full-image evaluation because of incomplete extracted head. Red-pitch 2/5 kept together as validation; frontal and yaw groups supply training. No source-photo augmentation crosses splits.",
+  "digit_7_sources": [
+    {
+      "image": 1,
+      "roi_at_width_1279_xywh": [
+        275,
+        810,
+        580,
+        320
+      ],
+      "split": "train",
+      "aspect": 1.914634108543396,
+      "components": 1,
+      "color": "red",
+      "label": "7",
+      "source": "/tmp/codex-clipboard-20677939-7874-4878-a16a-52add904d2df.jpg",
+      "sha256": "ca6e868c15408cad28226dd0be76c5757603fe41e9381cc5854664f46a295be0",
+      "group": "bright-pose-session",
+      "mask_file": "train/digit_7_01_red.png",
+      "extraction": "Manually bounded red glyph; low-exposure support floor 50/seed 0.60 for 06-08; 10 seed 0.60, others original 160/0.98; no pixel recoloring."
+    },
+    {
+      "image": 2,
+      "roi_at_width_1279_xywh": [
+        425,
+        490,
+        285,
+        790
+      ],
+      "split": "train",
+      "aspect": 0.26959720253944397,
+      "components": 1,
+      "color": "red",
+      "label": "7",
+      "source": "/tmp/codex-clipboard-b65fea37-a03a-4976-8d64-efdbaf86efae.jpg",
+      "sha256": "830f389096214d50b00d70fcb50ab34b2d8e14aae0b9fe44ccab026437321506",
+      "group": "bright-pose-session",
+      "mask_file": "train/digit_7_02_red.png",
+      "extraction": "Manually bounded red glyph; low-exposure support floor 50/seed 0.60 for 06-08; 10 seed 0.60, others original 160/0.98; no pixel recoloring."
+    },
+    {
+      "image": 3,
+      "roi_at_width_1279_xywh": [
+        575,
+        470,
+        275,
+        895
+      ],
+      "split": "train",
+      "aspect": 0.24839907884597778,
+      "components": 1,
+      "color": "red",
+      "label": "7",
+      "source": "/tmp/codex-clipboard-9e9bfe9c-3769-46f9-96d4-0b41e33a62a5.jpg",
+      "sha256": "52e2b72873ec59b04001a43955cb91d72d19f37775d763a610d2f04352210de0",
+      "group": "bright-pose-session",
+      "mask_file": "train/digit_7_03_red.png",
+      "extraction": "Manually bounded red glyph; low-exposure support floor 50/seed 0.60 for 06-08; 10 seed 0.60, others original 160/0.98; no pixel recoloring."
+    },
+    {
+      "image": 4,
+      "roi_at_width_1279_xywh": [
+        465,
+        860,
+        515,
+        315
+      ],
+      "split": "evaluation_only",
+      "aspect": 3.3372342586517334,
+      "components": 1,
+      "color": "red",
+      "label": "7",
+      "source": "/tmp/codex-clipboard-4d347c12-998c-42fa-9245-5210a205c071.jpg",
+      "sha256": "5acb10041088cde5082f1b807eac7632a11ea5942ccf861be1d14cf7c06c06d9",
+      "group": "bright-pose-session",
+      "reason": "Extreme pitch compression with glare and incomplete/incorrectly oriented extracted mask; excluded from training."
+    },
+    {
+      "image": 5,
+      "roi_at_width_1279_xywh": [
+        360,
+        730,
+        510,
+        260
+      ],
+      "split": "evaluation_only",
+      "aspect": 4.835114479064941,
+      "components": 3,
+      "color": "red",
+      "label": "7",
+      "source": "/tmp/codex-clipboard-4ec6cce9-37d1-456f-b3b3-c52ae57c8e45.jpg",
+      "sha256": "3fb7e16704da91e16200856583da1a81bbb58ef8e5c71bc37d9a85ceb6cfeaad",
+      "group": "bright-pose-session",
+      "reason": "Extreme pitch compression with glare and incomplete/incorrectly oriented extracted mask; excluded from training."
+    },
+    {
+      "image": 6,
+      "roi_at_width_1279_xywh": [
+        470,
+        600,
+        365,
+        590
+      ],
+      "split": "validation",
+      "aspect": 0.6139081120491028,
+      "components": 1,
+      "color": "red",
+      "label": "7",
+      "source": "/tmp/codex-clipboard-5ea89170-b6ac-46cd-bacf-38490f3796c2.jpg",
+      "sha256": "2048bacb0de8494e77816631119d4a7470b503c45f5999086e274ce0d06f89d6",
+      "group": "dark-front-session",
+      "mask_file": "validation/digit_7_06_red.png",
+      "extraction": "Manually bounded red glyph; low-exposure support floor 50/seed 0.60 for 06-08; 10 seed 0.60, others original 160/0.98; no pixel recoloring."
+    },
+    {
+      "image": 7,
+      "roi_at_width_1279_xywh": [
+        450,
+        710,
+        330,
+        370
+      ],
+      "split": "validation",
+      "aspect": 0.8976128697395325,
+      "components": 1,
+      "color": "red",
+      "label": "7",
+      "source": "/tmp/codex-clipboard-c20ca328-6f11-4384-a1c7-2bba8cec2599.jpg",
+      "sha256": "0b5e4cebdcd954a0a73161c8b628da079ca2c3cff3a27d427d09a96389d95606",
+      "group": "dark-front-session",
+      "mask_file": "validation/digit_7_07_red.png",
+      "extraction": "Manually bounded red glyph; low-exposure support floor 50/seed 0.60 for 06-08; 10 seed 0.60, others original 160/0.98; no pixel recoloring."
+    },
+    {
+      "image": 8,
+      "roi_at_width_1279_xywh": [
+        550,
+        630,
+        550,
+        635
+      ],
+      "split": "validation",
+      "aspect": 0.5406786203384399,
+      "components": 1,
+      "color": "red",
+      "label": "7",
+      "source": "/tmp/codex-clipboard-3ee76774-8c11-4d34-9cb4-3cf799acdced.jpg",
+      "sha256": "f097fc76de5517e6e1cfa7ada32460f97c60091594191fb20ada6592e65d4479",
+      "group": "dark-front-session",
+      "mask_file": "validation/digit_7_08_red.png",
+      "extraction": "Manually bounded red glyph; low-exposure support floor 50/seed 0.60 for 06-08; 10 seed 0.60, others original 160/0.98; no pixel recoloring."
+    },
+    {
+      "image": 9,
+      "roi_at_width_1279_xywh": [
+        450,
+        630,
+        435,
+        960
+      ],
+      "split": "train",
+      "aspect": 0.6229507923126221,
+      "components": 2,
+      "color": "red",
+      "label": "7",
+      "source": "/tmp/codex-clipboard-f6dbf473-3308-4330-9e54-a8452d2e6b5d.jpg",
+      "sha256": "18312f8ac31cc3aa69b03d637e3881176645a41239720eb9c656074e2761ebd7",
+      "group": "bright-pose-session",
+      "mask_file": "train/digit_7_09_red.png",
+      "extraction": "Manually bounded red glyph; low-exposure support floor 50/seed 0.60 for 06-08; 10 seed 0.60, others original 160/0.98; no pixel recoloring."
+    },
+    {
+      "image": 10,
+      "roi_at_width_1279_xywh": [
+        400,
+        780,
+        365,
+        500
+      ],
+      "split": "train",
+      "aspect": 0.7297122478485107,
+      "components": 1,
+      "color": "red",
+      "label": "7",
+      "source": "/tmp/codex-clipboard-684ecacc-07ca-4cc1-afc2-66f4b4830f76.jpg",
+      "sha256": "8ed1e6abdc0060b92862b187f2a549e22481723172d00cecff500617396afa6f",
+      "group": "bright-pose-session",
+      "mask_file": "train/digit_7_10_red.png",
+      "extraction": "Manually bounded red glyph; low-exposure support floor 50/seed 0.60 for 06-08; 10 seed 0.60, others original 160/0.98; no pixel recoloring."
+    }
+  ],
+  "digit_7_hard_negatives": [
+    {
+      "mask_file": "negative/seven_scene_02-red-1-122-input.png",
+      "source_photo": "02.jpg",
+      "split": "train",
+      "annotation": "Manually reviewed non-board reflection/background; mined only from training photos."
+    },
+    {
+      "mask_file": "negative/seven_scene_03-red-1-669-input.png",
+      "source_photo": "03.jpg",
+      "split": "train",
+      "annotation": "Manually reviewed non-board reflection/background; mined only from training photos."
+    }
+  ],
+  "digit_7_geometry_m": {
+    "board_width": 0.16,
+    "board_height": 0.16,
+    "digit_width": 0.092,
+    "digit_height": 0.144,
+    "margin_left": 0.03,
+    "margin_right": 0.038,
+    "margin_top": 0.008,
+    "margin_bottom": 0.008
+  },
+  "digit_7_quality_policy": "01/02/03/09/10 train; 06/07/08 same low-exposure group held out as glyph checks using manually bounded lower-threshold masks, not end-to-end validation. 04/05 extreme compressed/glared extraction excluded from training. Reflections from training photos 02/03 are hard negatives. Both colors share geometry and grayscale classifier; no photographed blue 7 supplied.",
+  "latest_training": {
+    "seed": 20261124,
+    "steps": 1200,
+    "labels": [
+      "1",
+      "3",
+      "7"
+    ]
+  }
+}

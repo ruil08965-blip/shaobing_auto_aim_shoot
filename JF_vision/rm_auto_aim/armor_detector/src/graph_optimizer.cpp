@@ -15,49 +15,48 @@
 // limitations under the License.
 
 #include "armor_detector/graph_optimizer.hpp"
-// std
-#include <algorithm>
-// third party
-#include <Eigen/Core>
-#include <g2o/types/slam3d/vertex_pointxyz.h>
-#include <sophus/so3.hpp>
-// project
-#include "armor_detector/types.hpp"
-#include "rm_utils/math/utils.hpp"
 
-namespace fyt::auto_aim {
+#include <Eigen/Geometry>
+#include <cmath>
+#include <opencv2/calib3d.hpp>
 
-void VertexYaw::oplusImpl(const double *update) {
-  Sophus::SO3d R_yaw = Sophus::SO3d::exp(Eigen::Vector3d(0, 0, update[0])) *
-                       Sophus::SO3d::exp(Eigen::Vector3d(0, 0, _estimate));
-  _estimate = R_yaw.log()(2);
+namespace fyt::auto_aim
+{
+void VertexArmorPose::setToOriginImpl() { _estimate = Eigen::Vector4d(0, 0, 0, 1); }
+
+void VertexArmorPose::oplusImpl(const double * update)
+{
+  _estimate += Eigen::Map<const Eigen::Vector4d>(update);
+  _estimate(0) = std::atan2(std::sin(_estimate(0)), std::cos(_estimate(0)));
 }
 
-EdgeProjection::EdgeProjection(const Sophus::SO3d &R_camera_imu,
-                               const Sophus::SO3d &R_pitch,
-                               const Eigen::Vector3d &t,
-                               const Eigen::Matrix3d &K)
-    : R_camera_imu_(R_camera_imu), R_pitch_(R_pitch), t_(t), K_(K) {}
-
-void EdgeProjection::computeError() {
-  // Get the rotation
-  double yaw = static_cast<VertexYaw *>(_vertices[0])->estimate();
-  Sophus::SO3d R_yaw = Sophus::SO3d::exp(Eigen::Vector3d(0, 0, yaw));
-  Sophus::SO3d R = R_camera_imu_ * R_yaw * R_pitch_;
-
-  // Get the 3D point
-  Eigen::Vector3d p_3d =
-      static_cast<g2o::VertexPointXYZ *>(_vertices[1])->estimate();
-
-  // Get the observed 2D point
-  Eigen::Vector2d obs(_measurement);
-
-  // Project the 3D point to the 2D point
-  Eigen::Vector3d p_2d = R * p_3d + t_;
-  p_2d = K_ * (p_2d / p_2d.z());
-
-  // Calculate the error
-  _error = obs - p_2d.head<2>();
+EdgeProjection::EdgeProjection(
+  const Eigen::Vector3d & point, const Eigen::Matrix3d & R_camera_world, double pitch,
+  const cv::Mat & camera_matrix, const cv::Mat & distortion)
+: point_(point),
+  R_camera_world_(R_camera_world),
+  pitch_(pitch),
+  camera_matrix_(camera_matrix),
+  distortion_(distortion)
+{
 }
 
-} // namespace fyt::auto_aim
+void EdgeProjection::computeError()
+{
+  const auto & state = static_cast<const VertexArmorPose *>(_vertices[0])->estimate();
+  const Eigen::Matrix3d R =
+    R_camera_world_ * Eigen::AngleAxisd(state(0), Eigen::Vector3d::UnitZ()).toRotationMatrix() *
+    Eigen::AngleAxisd(pitch_, Eigen::Vector3d::UnitY()).toRotationMatrix();
+  const Eigen::Vector3d p = R * point_ + state.tail<3>();
+  if (!p.allFinite() || p.z() <= 1e-6) {
+    _error.setConstant(1e6);
+    return;
+  }
+  std::vector<cv::Point3d> points{{p.x(), p.y(), p.z()}};
+  std::vector<cv::Point2d> projected;
+  // Use the same OpenCV distortion model as PnP and final candidate scoring.
+  cv::projectPoints(
+    points, cv::Vec3d::all(0), cv::Vec3d::all(0), camera_matrix_, distortion_, projected);
+  _error = _measurement - Eigen::Vector2d(projected[0].x, projected[0].y);
+}
+}  // namespace fyt::auto_aim

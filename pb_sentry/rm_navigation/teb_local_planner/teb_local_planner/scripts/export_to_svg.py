@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 ========================================================================================
@@ -13,15 +13,16 @@ Requirements:
 svgwrite: A Python library to create SVG drawings. http://pypi.python.org/pypi/svgwrite
 =======================================================================================
 """
-import roslib;
-import rospy
+import os as _ros_example_os
+import teb_ros2_compat as rospy
+from teb_ros2_compat import seconds
 import svgwrite
 import math
 import sys
 import time
 import random
 from svgwrite import cm, mm
-from teb_local_planner.msg import FeedbackMsg, TrajectoryMsg, TrajectoryPointMsg
+from teb_msgs.msg import FeedbackMsg, TrajectoryMsg, TrajectoryPointMsg
 from geometry_msgs.msg import PolygonStamped, Point32, Quaternion
 
 
@@ -51,7 +52,7 @@ def sign(number):
     @return:  sign of number
     @rtype:   integer {1, -1, 0}  
     """
-    return cmp(number,0)
+    return (number > 0) - (number < 0)
 
 def arrowMarker(color='green', orientation='auto'):
     """
@@ -102,7 +103,7 @@ def feedback_callback(data):
 if __name__ == '__main__':
     rospy.init_node('export_to_svg', anonymous=True)
     
-    topic_name = "/test_optim_node/teb_feedback" # define feedback topic here!
+    topic_name = "/teb_feedback" # define feedback topic here!
 
     rospy.Subscriber(topic_name, FeedbackMsg, feedback_callback, queue_size = 1) 
 
@@ -218,7 +219,7 @@ if __name__ == '__main__':
     svg.add(goal_arrow)
     
     # Draw obstacles
-    for obstacle in feedbackMsg.obstacles:
+    for obstacle in feedbackMsg.obstacles_msg.obstacles:
       if len(obstacle.polygon.points) == 1: # point obstacle
           point = obstacle.polygon.points[0]
           svg.add(svg.circle(center=(point.x*SCALE,-point.y*SCALE), r=OBSTACLE_DIST, stroke_width=1, stroke='grey', fill ='grey', opacity=0.3))
@@ -234,7 +235,7 @@ if __name__ == '__main__':
           for point in obstacle.polygon.points:
             vertices.append((point.x*SCALE, -point.y*SCALE))
           svg.add(svg.polygon(points=vertices, stroke='black', fill='gray', stroke_width=1, opacity=1.0))
-          svg.add(svg.text("Obstacle", (obstacle.polygon.points[0].x*SCALE-70, -obstacle.polygon.points.y*SCALE+45), font_size=35)) # Add label
+          svg.add(svg.text("Obstacle", (obstacle.polygon.points[0].x*SCALE-70, -obstacle.polygon.points[0].y*SCALE+45), font_size=35)) # Add label
           
           
     

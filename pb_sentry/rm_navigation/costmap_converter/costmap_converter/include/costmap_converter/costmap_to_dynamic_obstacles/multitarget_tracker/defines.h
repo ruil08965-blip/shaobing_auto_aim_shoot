@@ -1,5 +1,5 @@
 // Based on https://github.com/Smorodov/Multitarget-tracker/tree/master/Tracker, GPLv3
-// Refer to README.md in this directory.
+// Source and licensing notes: see repository-root README.md, section 7.
 
 #pragma once
 #include <opencv2/opencv.hpp>

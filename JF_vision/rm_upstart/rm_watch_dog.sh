@@ -4,22 +4,25 @@
 TIMEOUT=10  # 设定超时时间为10秒
 NAMESPACE="" # 命名空间 例如 "/infantry_3" 注意要有"/"
 NODE_NAMES=("armor_detector" "armor_solver")  # 列出所有需要监控的节点名称，注意是用空格分隔
-USER="$(whoami)" #用户名
-HOME_DIR=$(eval echo ~$USER)
-WORKING_DIR="$HOME_DIR/JF_ws" # 代码目录
-LAUNCH_FILE="rm_bringup bringup.launch.py" # launch 文件
-OUTPUT_FILE="$WORKING_DIR/screen.output" # 终端输出记录文件
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+HOME_DIR="${HOME:-$(getent passwd "$(id -u)" | cut -d: -f6)}"
+WORKING_DIR="$(cd -- "${RM_WORKSPACE_DIR:-$SCRIPT_DIR/../..}" && pwd)" || exit 1
+LAUNCH_PACKAGE="${RM_LAUNCH_PACKAGE:-rm_bringup}"
+LAUNCH_FILE="${RM_LAUNCH_FILE:-auto_aim.launch.py}" # 可用 bringup.launch.py 启动整车
+OUTPUT_FILE="${RM_OUTPUT_FILE:-$WORKING_DIR/screen.output}"
 
 rmw="rmw_fastrtps_cpp" #RMW
 export RMW_IMPLEMENTATION="$rmw" # RMW实现
 
 export ROS_HOSTNAME=$(hostname)
-export ROS_HOME=${ROS_HOME:=$HOME_DIR/.ros}
-export ROS_LOG_DIR="/tmp"
-export ROS_DOMAIN_ID=2
+export ROS_HOME="${ROS_HOME:-$HOME_DIR/.ros}"
+export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-2}"
 
-source /opt/ros/humble/setup.bash
-source $WORKING_DIR/install/setup.bash
+if [[ ! -f "$WORKING_DIR/scripts/env_auto_aim.bash" ]]; then
+    echo "Missing workspace environment: $WORKING_DIR/scripts/env_auto_aim.bash" >&2
+    exit 1
+fi
+source "$WORKING_DIR/scripts/env_auto_aim.bash" || exit 1
 
 rmw_config=""
 if [[ "$rmw" == "rmw_fastrtps_cpp" ]]
@@ -37,9 +40,7 @@ then
 fi
 
 function bringup() {
-    source /opt/ros/humble/setup.bash
-    source $WORKING_DIR/install/setup.bash
-    nohup ros2 launch $LAUNCH_FILE > "$OUTPUT_FILE" 2>&1 &
+    nohup ros2 launch "$LAUNCH_PACKAGE" "$LAUNCH_FILE" > "$OUTPUT_FILE" 2>&1 &
 }
 
 function restart() {

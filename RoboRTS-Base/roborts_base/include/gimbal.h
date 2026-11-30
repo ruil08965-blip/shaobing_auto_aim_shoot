@@ -17,6 +17,7 @@
 
 #ifndef ROBORTS_BASE_GIMBAL_H
 #define ROBORTS_BASE_GIMBAL_H
+#include <atomic>
 #include "roborts_sdk.h"
 #include "ros_dep.h"
 #include "module.h"
@@ -56,7 +57,7 @@ class Gimbal: public Module {
    * @brief Gimbal angle control callback in ROS
    * @param msg Gimbal angle control data
    */
-  // void GimbalAngleCtrlCallback(const roborts_msgs::msg::GimbalAngle::ConstPtr &msg);
+  // void GimbalAngleCtrlCallback(const roborts_msgs::msg::GimbalAngle::ConstSharedPtr &msg);
   /**
    * @brief Control friction wheel service callback in ROS
    * @param req Friction wheel control data as request
@@ -66,14 +67,14 @@ class Gimbal: public Module {
 
   void GimbalTFCallback(const std::shared_ptr<roborts_sdk::cmd_rpy> gimbal_tf);
 
-  void GimbalCmdCtrlCallback(const rm_interfaces::msg::GimbalCmd::ConstPtr &msg);
+  void GimbalCmdCtrlCallback(const rm_interfaces::msg::GimbalCmd::ConstSharedPtr &msg);
 
-  // void GimbalAngleCtrlCallback(const rm_interfaces::msg::GimbalCmd::ConstPtr &msg);
+  // void GimbalAngleCtrlCallback(const rm_interfaces::msg::GimbalCmd::ConstSharedPtr &msg);
 
   void RpyCmdCtrlCallback(const std::shared_ptr<roborts_sdk::cmd_rpy> &msg);
   void AimPositionCmdCtrlCallback(const std::shared_ptr<visualization_msgs::msg::Marker> &msg);
 
-  void TargetCallback(const rm_interfaces::msg::Target::ConstPtr &msg);
+  void TargetCallback(const rm_interfaces::msg::Target::ConstSharedPtr &msg);
   void AnotherTargetCallback(const std::shared_ptr<roborts_sdk::cmd_target> &msg);
 
   bool CtrlFricWheelService(const std::shared_ptr<roborts_msgs::srv::FricWhl::Request> &req,
@@ -156,7 +157,18 @@ class Gimbal: public Module {
   rclcpp::Client<std_srvs::srv::Trigger>::SharedPtr    reset_tracker_client_;
 
   uint8_t shoot_state;
-  double timestamp_offset_ = 0;
+  double timestamp_offset_ = 0.0;
+  bool enable_control_ = false;
+  double pitch_feedback_sign_ = 1.0;
+  double pitch_zero_offset_deg_ = 0.0;
+  double pitch_cmd_sign_ = 1.0;
+  double pitch_cmd_offset_deg_ = 0.0;
+  bool gate_distance_by_fire_advice_ = false;
+  bool unwrap_yaw_to_feedback_ = false;
+  double max_cmd_age_s_ = 0.25;
+  std::atomic<bool> has_yaw_feedback_{false};
+  std::atomic<double> last_yaw_gyro_deg_{0.0};
+  rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr param_cb_handle_;
 
 };
 // REGISTER_MODULE(Module, "gimbal", Gimbal, std::shared_ptr<roborts_sdk::Handle>);

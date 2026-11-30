@@ -28,12 +28,15 @@
 #include <cstdio>
 #include <arpa/inet.h>
 
-namespace livox_ros {
+namespace livox_ros
+{
 
-ParseCfgFile::ParseCfgFile(const std::string& path) : path_(path) {}
+ParseCfgFile::ParseCfgFile(const std::string & path)
+: path_(path) {}
 
-bool ParseCfgFile::ParseSummaryInfo(LidarSummaryInfo& lidar_summary_info) {
-  FILE* raw_file = std::fopen(path_.c_str(), "rb");
+bool ParseCfgFile::ParseSummaryInfo(LidarSummaryInfo & lidar_summary_info)
+{
+  FILE * raw_file = std::fopen(path_.c_str(), "rb");
   if (!raw_file) {
     std::cout << "parse summary info failed, can not open file: " << path_ << std::endl;
     return false;
@@ -49,7 +52,7 @@ bool ParseCfgFile::ParseSummaryInfo(LidarSummaryInfo& lidar_summary_info) {
     if (!doc.HasMember("lidar_summary_info") || !doc["lidar_summary_info"].IsObject()) {
       break;
     }
-    const rapidjson::Value &object = doc["lidar_summary_info"];
+    const rapidjson::Value & object = doc["lidar_summary_info"];
     if (!object.HasMember("lidar_type") || !object["lidar_type"].IsUint()) {
       break;
     }
@@ -64,4 +67,3 @@ bool ParseCfgFile::ParseSummaryInfo(LidarSummaryInfo& lidar_summary_info) {
 }
 
 } // namespace livox_ros
-

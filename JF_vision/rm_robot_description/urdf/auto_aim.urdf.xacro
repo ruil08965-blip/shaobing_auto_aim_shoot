@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<robot name="auto_aim" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:arg name="xyz" default="0.128 0.0 0.23"/>
+  <xacro:arg name="rpy" default="0.0 0.0 0.0"/>
+  <!-- odom -> aim_link is supplied by the real or virtual serial driver. -->
+  <link name="aim_link"/>
+  <link name="camera_link"/>
+  <link name="camera_optical_frame"/>
+  <joint name="camera_joint" type="fixed">
+    <parent link="aim_link"/>
+    <child link="camera_link"/>
+    <origin xyz="$(arg xyz)" rpy="$(arg rpy)"/>
+  </joint>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+</robot>

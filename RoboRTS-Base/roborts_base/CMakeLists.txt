@@ -34,10 +34,6 @@ add_executable(roborts_base_node
   src/chassis.cpp
   src/gimbal.cpp
   src/referee_system.cpp
-  ${ROBO_RTS_SDK_PATH}/src/execution.cpp
-  ${ROBO_RTS_SDK_PATH}/src/handle.cpp
-  ${ROBO_RTS_SDK_PATH}/src/protocol.cpp
-  ${ROBO_RTS_SDK_PATH}/src/serial_device.cpp
 )
 
 target_link_libraries(roborts_base_node
@@ -74,7 +70,7 @@ target_include_directories(roborts_base_node PUBLIC
   ${std_srvs_INCLUDE_DIRS}
   ${visualization_msgs_INCLUDE_DIRS}
   ${rm_interfaces_INCLUDE_DIRS}
-  ${rm_decision_interfaces}
+  ${rm_decision_interfaces_INCLUDE_DIRS}
   roborts_sdk/include
 )
 # ROS 2 exports and installations
