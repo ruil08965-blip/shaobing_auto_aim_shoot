@@ -1,0 +1,1449 @@
+[0.000000] (-) TimerEvent: {}
+[0.000128] (armor_detector) JobQueued: {'identifier': 'armor_detector', 'dependencies': OrderedDict([('rm_interfaces', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_utils'), ('armor_detector', '/home/z/桌面/shaobing/shao-bing-zimiao/install/armor_detector')])}
+[0.000521] (armor_detector) JobStarted: {'identifier': 'armor_detector'}
+[0.033165] (armor_detector) Command: {'cmd': ['/usr/bin/ctest', '-C', 'Release', '-D', 'ExperimentalTest', '--no-compress-output', '-V', '--force-new-ctest-process'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'wayland'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pointcloud_to_laserscan/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/icp_registration/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/imu_complementary_filter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS', '1'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('MANAGERPID', '1038'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/344c2055-c612-4916-82b4-7c81a2c7cb4a.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '1214'), ('IM_CONFIG_CHECK_ENV', '1'), ('ROS_LOG_DIR', '/home/z/桌面/shaobing/shao-bing-zimiao/log/ros'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3391'), ('FYT_LOG_DIR', '/home/z/桌面/shaobing/shao-bing-zimiao/log/fyt'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('COLCON_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-517b62c5-dc3d-4892-a86a-fd0abe555f6f'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'z'), ('JOURNAL_STREAM', '8:14329'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GAZEBO_MODEL_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/sdformat_tools/bin:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/bin:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/opt/ros/humble/bin:/home/z/.codex/tmp/arg0-linux/codex-arg0bw6lhz:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1177,unix/Ubuntu2:/tmp/.ICE-unix/1177'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('INVOCATION_ID', '776b188963fa4f7eb9f822864fdcafe2'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('IGN_FILE_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description/share/pb2025_robot_description/resource/models'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.I6TZY3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAVJ3Ojx7IvuL11jmse52O4ljEIBzLsGUUYH31kDdsZhY='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_nav_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_navigation:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/sdformat_tools:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rmoss_gz_resources:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/pointcloud_to_laserscan:/home/z/.cache/shaobing/f8083f5c128d7174/install/point_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller:/home/z/.cache/shaobing/f8083f5c128d7174/install/icp_registration:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation_ros:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation:/home/z/.cache/shaobing/f8083f5c128d7174/install/imu_complementary_filter:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_samples:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/behaviortree_ros2:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('IGN_GAZEBO_RESOURCE_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description/share/pb2025_robot_description/resource/models:/home/z/.cache/shaobing/f8083f5c128d7174/install/rmoss_gz_resources/share/rmoss_gz_resources/resource/models'), ('CODEX_THREAD_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAVJ3Ojx7IvuL11jmse52O4ljEIBzLsGUUYH31kDdsZhY='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('SDF_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description/share/pb2025_robot_description/resource/models:/home/z/.cache/shaobing/f8083f5c128d7174/install/rmoss_gz_resources/share/rmoss_gz_resources/resource/models'), ('GAZEBO_PLUGIN_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('MESA_GL_VERSION_OVERRIDE', '3.3'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/build/sdformat_tools:/home/z/.cache/shaobing/f8083f5c128d7174/install/sdformat_tools/lib/python3.10/site-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_nav_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_navigation:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rmoss_gz_resources:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/pointcloud_to_laserscan:/home/z/.cache/shaobing/f8083f5c128d7174/install/point_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller:/home/z/.cache/shaobing/f8083f5c128d7174/install/icp_registration:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation_ros:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation:/home/z/.cache/shaobing/f8083f5c128d7174/install/imu_complementary_filter:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_samples:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/behaviortree_ros2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install'), ('ROSDEP_SOURCE_PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/rosdep/sources.list.d:/etc/ros/rosdep/sources.list.d')]), 'shell': False}
+[0.039745] (armor_detector) StdoutLine: {'line': b'UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini\n'}
+[0.039918] (armor_detector) StdoutLine: {'line': b'Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini\n'}
+[0.039984] (armor_detector) StdoutLine: {'line': b'   Site: Ubuntu2\n'}
+[0.040043] (armor_detector) StdoutLine: {'line': b'   Build name: (empty)\n'}
+[0.040100] (armor_detector) StdoutLine: {'line': b' Add coverage exclude regular expressions.\n'}
+[0.040197] (armor_detector) StdoutLine: {'line': b'Create new tag: 20261113-1217 - Experimental\n'}
+[0.040251] (armor_detector) StdoutLine: {'line': b'UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini\n'}
+[0.040305] (armor_detector) StdoutLine: {'line': b'Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini\n'}
+[0.040409] (armor_detector) StdoutLine: {'line': b'Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector\n'}
+[0.040464] (armor_detector) StdoutLine: {'line': b'Constructing a list of tests\n'}
+[0.040517] (armor_detector) StdoutLine: {'line': b'Done constructing a list of tests\n'}
+[0.040571] (armor_detector) StdoutLine: {'line': b'Updating test list for fixtures\n'}
+[0.040621] (armor_detector) StdoutLine: {'line': b'Added 0 tests to meet fixture requirements\n'}
+[0.040683] (armor_detector) StdoutLine: {'line': b'Checking test dependency graph...\n'}
+[0.040735] (armor_detector) StdoutLine: {'line': b'Checking test dependency graph end\n'}
+[0.040786] (armor_detector) StdoutLine: {'line': b'test 1\n'}
+[0.040839] (armor_detector) StdoutLine: {'line': b'    Start 1: cppcheck\n'}
+[0.040891] (armor_detector) StdoutLine: {'line': b'\n'}
+[0.040943] (armor_detector) StdoutLine: {'line': b'1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml" "--language" "c++" "--libraries" "googletest" "--include_dirs" "/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include" "/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src"\n'}
+[0.041006] (armor_detector) StdoutLine: {'line': b'1: Test timeout computed to be: 300\n'}
+[0.087749] (armor_detector) StdoutLine: {'line': b"1: -- run_test.py: invoking following command in '/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':\n"}
+[0.087889] (armor_detector) StdoutLine: {'line': b'1:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml --language c++ --libraries googletest --include_dirs /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src\n'}
+[0.099849] (-) TimerEvent: {}
+[0.200034] (-) TimerEvent: {}
+[0.300270] (-) TimerEvent: {}
+[0.400447] (-) TimerEvent: {}
+[0.500627] (-) TimerEvent: {}
+[0.600817] (-) TimerEvent: {}
+[0.700986] (-) TimerEvent: {}
+[0.801187] (-) TimerEvent: {}
+[0.901371] (-) TimerEvent: {}
+[1.001535] (-) TimerEvent: {}
+[1.101695] (-) TimerEvent: {}
+[1.201862] (-) TimerEvent: {}
+[1.302096] (-) TimerEvent: {}
+[1.402291] (-) TimerEvent: {}
+[1.502430] (-) TimerEvent: {}
+[1.602605] (-) TimerEvent: {}
+[1.687983] (armor_detector) StdoutLine: {'line': b'1: No problems found\n'}
+[1.694240] (armor_detector) StdoutLine: {'line': b'1: -- run_test.py: return code 0\n'}
+[1.694324] (armor_detector) StdoutLine: {'line': b"1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml'\n"}
+[1.699781] (armor_detector) StdoutLine: {'line': b'1/8 Test #1: cppcheck .........................   Passed    1.66 sec\n'}
+[1.699942] (armor_detector) StdoutLine: {'line': b'test 2\n'}
+[1.700001] (armor_detector) StdoutLine: {'line': b'    Start 2: test_detector\n'}
+[1.700056] (armor_detector) StdoutLine: {'line': b'\n'}
+[1.700114] (armor_detector) StdoutLine: {'line': b'2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_detector.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml"\n'}
+[1.700178] (armor_detector) StdoutLine: {'line': b'2: Test timeout computed to be: 60\n'}
+[1.702652] (-) TimerEvent: {}
+[1.744929] (armor_detector) StdoutLine: {'line': b"2: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[1.745053] (armor_detector) StdoutLine: {'line': b'2:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml\n'}
+[1.785280] (armor_detector) StdoutLine: {'line': b'2: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[1.785486] (armor_detector) StdoutLine: {'line': b'2: [==========] Running 7 tests from 2 test suites.\n'}
+[1.785565] (armor_detector) StdoutLine: {'line': b'2: [----------] Global test environment set-up.\n'}
+[1.785646] (armor_detector) StdoutLine: {'line': b'2: [----------] 6 tests from DigitDetector\n'}
+[1.785721] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights\n'}
+[1.791499] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights (6 ms)\n'}
+[1.791618] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds\n'}
+[1.802724] (-) TimerEvent: {}
+[1.804803] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds (14 ms)\n'}
+[1.804883] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners\n'}
+[1.809733] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners (4 ms)\n'}
+[1.809800] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.TemplateCornersRetainPerspectiveAndOriginalRoiCoordinates\n'}
+[1.830956] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.TemplateCornersRetainPerspectiveAndOriginalRoiCoordinates (22 ms)\n'}
+[1.831059] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState\n'}
+[1.836558] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState (5 ms)\n'}
+[1.836626] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters\n'}
+[1.836738] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters (1 ms)\n'}
+[1.836764] (armor_detector) StdoutLine: {'line': b'2: [----------] 6 tests from DigitDetector (52 ms total)\n'}
+[1.836788] (armor_detector) StdoutLine: {'line': b'2: \n'}
+[1.836812] (armor_detector) StdoutLine: {'line': b'2: [----------] 1 test from DigitClassification\n'}
+[1.836835] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters\n'}
+[1.837513] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters (0 ms)\n'}
+[1.837547] (armor_detector) StdoutLine: {'line': b'2: [----------] 1 test from DigitClassification (0 ms total)\n'}
+[1.837574] (armor_detector) StdoutLine: {'line': b'2: \n'}
+[1.837602] (armor_detector) StdoutLine: {'line': b'2: [----------] Global test environment tear-down\n'}
+[1.837730] (armor_detector) StdoutLine: {'line': b'2: [==========] 7 tests from 2 test suites ran. (52 ms total)\n'}
+[1.837760] (armor_detector) StdoutLine: {'line': b'2: [  PASSED  ] 7 tests.\n'}
+[1.841359] (armor_detector) StdoutLine: {'line': b'2: -- run_test.py: return code 0\n'}
+[1.841480] (armor_detector) StdoutLine: {'line': b"2: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'\n"}
+[1.846180] (armor_detector) StdoutLine: {'line': b"2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'\n"}
+[1.853187] (armor_detector) StdoutLine: {'line': b'2/8 Test #2: test_detector ....................   Passed    0.15 sec\n'}
+[1.853294] (armor_detector) StdoutLine: {'line': b'test 3\n'}
+[1.853326] (armor_detector) StdoutLine: {'line': b'    Start 3: test_pose_estimator\n'}
+[1.853351] (armor_detector) StdoutLine: {'line': b'\n'}
+[1.853375] (armor_detector) StdoutLine: {'line': b'3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_pose_estimator.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml"\n'}
+[1.853403] (armor_detector) StdoutLine: {'line': b'3: Test timeout computed to be: 60\n'}
+[1.891458] (armor_detector) StdoutLine: {'line': b"3: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[1.891507] (armor_detector) StdoutLine: {'line': b'3:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml\n'}
+[1.902794] (-) TimerEvent: {}
+[1.927942] (armor_detector) StdoutLine: {'line': b'3: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[1.928083] (armor_detector) StdoutLine: {'line': b'3: [==========] Running 21 tests from 1 test suite.\n'}
+[1.928109] (armor_detector) StdoutLine: {'line': b'3: [----------] Global test environment set-up.\n'}
+[1.928132] (armor_detector) StdoutLine: {'line': b'3: [----------] 21 tests from ArmorPoseEstimatorTest\n'}
+[1.928154] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.RejectsUnverifiedEnvelopeAndCoastingPrediction\n'}
+[1.928176] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.RejectsUnverifiedEnvelopeAndCoastingPrediction (1 ms)\n'}
+[1.928204] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns\n'}
+[1.929471] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns (1 ms)\n'}
+[1.929503] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection\n'}
+[1.930758] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection (1 ms)\n'}
+[1.930794] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch\n'}
+[1.931992] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch (2 ms)\n'}
+[1.932107] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight\n'}
+[1.932993] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight (1 ms)\n'}
+[1.933108] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose\n'}
+[1.934865] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose (1 ms)\n'}
+[1.934968] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown\n'}
+[1.936196] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown (2 ms)\n'}
+[1.936260] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty\n'}
+[1.936880] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty (1 ms)\n'}
+[1.936945] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect\n'}
+[1.937536] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect (0 ms)\n'}
+[1.937596] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges\n'}
+[1.940300] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges (3 ms)\n'}
+[1.940364] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry\n'}
+[1.941391] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry (1 ms)\n'}
+[1.941460] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected\n'}
+[1.941574] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected (0 ms)\n'}
+[1.941634] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported\n'}
+[1.942275] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported (1 ms)\n'}
+[1.942331] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation\n'}
+[1.942447] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation (0 ms)\n'}
+[1.942503] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection\n'}
+[1.942556] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection (0 ms)\n'}
+[1.942611] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection\n'}
+[1.942722] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection (0 ms)\n'}
+[1.942776] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection\n'}
+[1.961841] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection (18 ms)\n'}
+[1.961961] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal\n'}
+[1.965127] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal (4 ms)\n'}
+[1.965238] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.UnconfiguredNumberRequiresExplicitGeometryProfile\n'}
+[1.965928] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.UnconfiguredNumberRequiresExplicitGeometryProfile (0 ms)\n'}
+[1.966025] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.ValidIntrinsicsStillRequireCalibrationDimensions\n'}
+[1.966112] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.ValidIntrinsicsStillRequireCalibrationDimensions (0 ms)\n'}
+[1.966199] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.ReprojectionLimitAlsoRejectsUnrefinedPose\n'}
+[1.966282] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.ReprojectionLimitAlsoRejectsUnrefinedPose (1 ms)\n'}
+[1.966365] (armor_detector) StdoutLine: {'line': b'3: [----------] 21 tests from ArmorPoseEstimatorTest (39 ms total)\n'}
+[1.966516] (armor_detector) StdoutLine: {'line': b'3: \n'}
+[1.966597] (armor_detector) StdoutLine: {'line': b'3: [----------] Global test environment tear-down\n'}
+[1.966687] (armor_detector) StdoutLine: {'line': b'3: [==========] 21 tests from 1 test suite ran. (39 ms total)\n'}
+[1.966767] (armor_detector) StdoutLine: {'line': b'3: [  PASSED  ] 21 tests.\n'}
+[1.969729] (armor_detector) StdoutLine: {'line': b'3: -- run_test.py: return code 0\n'}
+[1.969868] (armor_detector) StdoutLine: {'line': b"3: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'\n"}
+[1.974720] (armor_detector) StdoutLine: {'line': b"3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'\n"}
+[1.979785] (armor_detector) StdoutLine: {'line': b'3/8 Test #3: test_pose_estimator ..............   Passed    0.13 sec\n'}
+[1.979897] (armor_detector) StdoutLine: {'line': b'test 4\n'}
+[1.979948] (armor_detector) StdoutLine: {'line': b'    Start 4: test_digit_geometry\n'}
+[1.979997] (armor_detector) StdoutLine: {'line': b'\n'}
+[1.980046] (armor_detector) StdoutLine: {'line': b'4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_digit_geometry.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_geometry" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml"\n'}
+[1.980104] (armor_detector) StdoutLine: {'line': b'4: Test timeout computed to be: 60\n'}
+[2.002898] (-) TimerEvent: {}
+[2.022382] (armor_detector) StdoutLine: {'line': b"4: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[2.022518] (armor_detector) StdoutLine: {'line': b'4:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_geometry --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml\n'}
+[2.024555] (armor_detector) StdoutLine: {'line': b'4: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[2.024627] (armor_detector) StdoutLine: {'line': b'4: [==========] Running 3 tests from 1 test suite.\n'}
+[2.024754] (armor_detector) StdoutLine: {'line': b'4: [----------] Global test environment set-up.\n'}
+[2.024811] (armor_detector) StdoutLine: {'line': b'4: [----------] 3 tests from DigitGeometry\n'}
+[2.024870] (armor_detector) StdoutLine: {'line': b'4: [ RUN      ] DigitGeometry.KeepsHandMeasurementsWithoutBalancingMargins\n'}
+[2.024930] (armor_detector) StdoutLine: {'line': b'4: [       OK ] DigitGeometry.KeepsHandMeasurementsWithoutBalancingMargins (0 ms)\n'}
+[2.024985] (armor_detector) StdoutLine: {'line': b'4: [ RUN      ] DigitGeometry.RejectsInvalidDimensions\n'}
+[2.025038] (armor_detector) StdoutLine: {'line': b'4: [       OK ] DigitGeometry.RejectsInvalidDimensions (0 ms)\n'}
+[2.025091] (armor_detector) StdoutLine: {'line': b'4: [ RUN      ] DigitGeometry.SidewaysDigitKeepsUprightCornerIdsInOriginalPixels\n'}
+[2.025145] (armor_detector) StdoutLine: {'line': b'4: [       OK ] DigitGeometry.SidewaysDigitKeepsUprightCornerIdsInOriginalPixels (0 ms)\n'}
+[2.025198] (armor_detector) StdoutLine: {'line': b'4: [----------] 3 tests from DigitGeometry (0 ms total)\n'}
+[2.025251] (armor_detector) StdoutLine: {'line': b'4: \n'}
+[2.025305] (armor_detector) StdoutLine: {'line': b'4: [----------] Global test environment tear-down\n'}
+[2.025358] (armor_detector) StdoutLine: {'line': b'4: [==========] 3 tests from 1 test suite ran. (0 ms total)\n'}
+[2.025412] (armor_detector) StdoutLine: {'line': b'4: [  PASSED  ] 3 tests.\n'}
+[2.025466] (armor_detector) StdoutLine: {'line': b'4: -- run_test.py: return code 0\n'}
+[2.025584] (armor_detector) StdoutLine: {'line': b"4: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml'\n"}
+[2.025645] (armor_detector) StdoutLine: {'line': b"4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml'\n"}
+[2.029720] (armor_detector) StdoutLine: {'line': b'4/8 Test #4: test_digit_geometry ..............   Passed    0.05 sec\n'}
+[2.029813] (armor_detector) StdoutLine: {'line': b'test 5\n'}
+[2.029873] (armor_detector) StdoutLine: {'line': b'    Start 5: test_template_matcher\n'}
+[2.029928] (armor_detector) StdoutLine: {'line': b'\n'}
+[2.029983] (armor_detector) StdoutLine: {'line': b'5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_template_matcher.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_template_matcher" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml"\n'}
+[2.030062] (armor_detector) StdoutLine: {'line': b'5: Test timeout computed to be: 60\n'}
+[2.070529] (armor_detector) StdoutLine: {'line': b"5: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[2.070690] (armor_detector) StdoutLine: {'line': b'5:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_template_matcher --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml\n'}
+[2.103033] (-) TimerEvent: {}
+[2.106972] (armor_detector) StdoutLine: {'line': b'5: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[2.107094] (armor_detector) StdoutLine: {'line': b'5: [==========] Running 10 tests from 1 test suite.\n'}
+[2.107153] (armor_detector) StdoutLine: {'line': b'5: [----------] Global test environment set-up.\n'}
+[2.107206] (armor_detector) StdoutLine: {'line': b'5: [----------] 10 tests from DigitTemplateMatcher\n'}
+[2.107257] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.RecoversPerspectiveCornersInFixedTargetOrder\n'}
+[2.116746] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.RecoversPerspectiveCornersInFixedTargetOrder (9 ms)\n'}
+[2.116901] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.QuarterTurnsNeverReorderByScreenPosition\n'}
+[2.140762] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.QuarterTurnsNeverReorderByScreenPosition (24 ms)\n'}
+[2.140886] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.RejectsMirrorsWrongShapesAndHeavyOcclusionWithLowEccGate\n'}
+[2.160461] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.RejectsMirrorsWrongShapesAndHeavyOcclusionWithLowEccGate (20 ms)\n'}
+[2.160570] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.CalibrationRestoresOriginalPixelsAndNonzeroRoiExactlyOnce\n'}
+[2.203174] (-) TimerEvent: {}
+[2.211543] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.CalibrationRestoresOriginalPixelsAndNonzeroRoiExactlyOnce (51 ms)\n'}
+[2.211699] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.RejectsDegenerateInputsWithoutStaleResult\n'}
+[2.216552] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.RejectsDegenerateInputsWithoutStaleResult (5 ms)\n'}
+[2.216700] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.OwnsReferenceWithoutChangingCallersPixels\n'}
+[2.216767] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.OwnsReferenceWithoutChangingCallersPixels (0 ms)\n'}
+[2.216825] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.EmptyDistortionRepresentsPinholeCamera\n'}
+[2.221848] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.EmptyDistortionRepresentsPinholeCamera (6 ms)\n'}
+[2.221959] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.ReferenceRectangleCannotOmitPartOfTheGlyph\n'}
+[2.222024] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.ReferenceRectangleCannotOmitPartOfTheGlyph (0 ms)\n'}
+[2.222082] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.SlightThresholdAndBlurChangesKeepMeasuredCorners\n'}
+[2.226381] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.SlightThresholdAndBlurChangesKeepMeasuredCorners (4 ms)\n'}
+[2.226464] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.RejectsCroppedExtremitiesInsteadOfDeformingReference\n'}
+[2.282125] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.RejectsCroppedExtremitiesInsteadOfDeformingReference (56 ms)\n'}
+[2.282299] (armor_detector) StdoutLine: {'line': b'5: [----------] 10 tests from DigitTemplateMatcher (175 ms total)\n'}
+[2.282370] (armor_detector) StdoutLine: {'line': b'5: \n'}
+[2.282454] (armor_detector) StdoutLine: {'line': b'5: [----------] Global test environment tear-down\n'}
+[2.282527] (armor_detector) StdoutLine: {'line': b'5: [==========] 10 tests from 1 test suite ran. (175 ms total)\n'}
+[2.282595] (armor_detector) StdoutLine: {'line': b'5: [  PASSED  ] 10 tests.\n'}
+[2.286333] (armor_detector) StdoutLine: {'line': b'5: -- run_test.py: return code 0\n'}
+[2.286403] (armor_detector) StdoutLine: {'line': b"5: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml'\n"}
+[2.290772] (armor_detector) StdoutLine: {'line': b"5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml'\n"}
+[2.295793] (armor_detector) StdoutLine: {'line': b'5/8 Test #5: test_template_matcher ............   Passed    0.27 sec\n'}
+[2.295920] (armor_detector) StdoutLine: {'line': b'test 6\n'}
+[2.295977] (armor_detector) StdoutLine: {'line': b'    Start 6: test_digit_tracker\n'}
+[2.296027] (armor_detector) StdoutLine: {'line': b'\n'}
+[2.296077] (armor_detector) StdoutLine: {'line': b'6: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_digit_tracker.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_tracker" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml"\n'}
+[2.296138] (armor_detector) StdoutLine: {'line': b'6: Test timeout computed to be: 60\n'}
+[2.303285] (-) TimerEvent: {}
+[2.332903] (armor_detector) StdoutLine: {'line': b"6: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[2.333112] (armor_detector) StdoutLine: {'line': b'6:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_tracker --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml\n'}
+[2.369913] (armor_detector) StdoutLine: {'line': b'6: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[2.370063] (armor_detector) StdoutLine: {'line': b'6: [==========] Running 18 tests from 1 test suite.\n'}
+[2.370127] (armor_detector) StdoutLine: {'line': b'6: [----------] Global test environment set-up.\n'}
+[2.370180] (armor_detector) StdoutLine: {'line': b'6: [----------] 18 tests from DigitTracker\n'}
+[2.370243] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.RequiresObservationCountAndElapsedTimeBeforePublishing\n'}
+[2.370299] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.RequiresObservationCountAndElapsedTimeBeforePublishing (0 ms)\n'}
+[2.370354] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.TentativeConfirmationRestartsAfterAnyMissedFrame\n'}
+[2.370450] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.TentativeConfirmationRestartsAfterAnyMissedFrame (0 ms)\n'}
+[2.370502] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.SameNumberTargetsKeepIndependentIdsWhenInputOrderChanges\n'}
+[2.370561] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.SameNumberTargetsKeepIndependentIdsWhenInputOrderChanges (0 ms)\n'}
+[2.370612] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.ASeparateSameNumberArrivalCanConfirmBesideAnAlreadyAssignedTrack\n'}
+[2.370672] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.ASeparateSameNumberArrivalCanConfirmBesideAnAlreadyAssignedTrack (0 ms)\n'}
+[2.370725] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.AnExtraRelabelAtTheAssignedLocationCannotSeedADuplicateTrack\n'}
+[2.370776] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.AnExtraRelabelAtTheAssignedLocationCannotSeedADuplicateTrack (0 ms)\n'}
+[2.370827] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.AcceptedObservationsPreserveMeasuredCornersWithoutSmoothing\n'}
+[2.370878] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.AcceptedObservationsPreserveMeasuredCornersWithoutSmoothing (1 ms)\n'}
+[2.370928] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.PredictionsCannotBeMistakenForRegisteredPoseMeasurements\n'}
+[2.370978] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.PredictionsCannotBeMistakenForRegisteredPoseMeasurements (0 ms)\n'}
+[2.371027] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.BlankFramesPublishNothingWhilePredictionsMoveAndExpire\n'}
+[2.371075] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.BlankFramesPublishNothingWhilePredictionsMoveAndExpire (0 ms)\n'}
+[2.371124] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.ShortLossRecoversIdOnlyOnANewMeasurement\n'}
+[2.371172] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.ShortLossRecoversIdOnlyOnANewMeasurement (0 ms)\n'}
+[2.371220] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.SuddenCyclicCornerRelabelIsRejectedWithoutCreatingAnotherTrack\n'}
+[2.371269] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.SuddenCyclicCornerRelabelIsRejectedWithoutCreatingAnotherTrack (0 ms)\n'}
+[2.371317] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.ContinuousRealRollKeepsSemanticCornersThroughAFullTurn\n'}
+[2.371364] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.ContinuousRealRollKeepsSemanticCornersThroughAFullTurn (0 ms)\n'}
+[2.371419] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.AmbiguousSameNumberEncounterRequiresNewIdsAfterFreshConfirmation\n'}
+[2.371470] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.AmbiguousSameNumberEncounterRequiresNewIdsAfterFreshConfirmation (0 ms)\n'}
+[2.371518] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.IrregularTimesUseSecondsRatherThanFrameCountsForMotion\n'}
+[2.371566] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.IrregularTimesUseSecondsRatherThanFrameCountsForMotion (0 ms)\n'}
+[2.371614] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.TinyPositiveTimeIntervalsCannotCreateRunawaySearchPredictions\n'}
+[2.371671] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.TinyPositiveTimeIntervalsCannotCreateRunawaySearchPredictions (0 ms)\n'}
+[2.371722] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.InvalidAndNonincreasingTimestampsClearStateAndEmitNothing\n'}
+[2.371773] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.InvalidAndNonincreasingTimestampsClearStateAndEmitNothing (0 ms)\n'}
+[2.371823] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.SizeFrameAndLargeGapChangesRequireFreshConfirmation\n'}
+[2.371874] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.SizeFrameAndLargeGapChangesRequireFreshConfirmation (0 ms)\n'}
+[2.371925] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.ResetInvalidDimensionsAndInvalidQuadsCannotPublish\n'}
+[2.371979] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.ResetInvalidDimensionsAndInvalidQuadsCannotPublish (0 ms)\n'}
+[2.372027] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.InvalidOptionsAreRejectedInsteadOfDisablingGates\n'}
+[2.372075] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.InvalidOptionsAreRejectedInsteadOfDisablingGates (0 ms)\n'}
+[2.372123] (armor_detector) StdoutLine: {'line': b'6: [----------] 18 tests from DigitTracker (1 ms total)\n'}
+[2.372171] (armor_detector) StdoutLine: {'line': b'6: \n'}
+[2.372218] (armor_detector) StdoutLine: {'line': b'6: [----------] Global test environment tear-down\n'}
+[2.372269] (armor_detector) StdoutLine: {'line': b'6: [==========] 18 tests from 1 test suite ran. (1 ms total)\n'}
+[2.372317] (armor_detector) StdoutLine: {'line': b'6: [  PASSED  ] 18 tests.\n'}
+[2.373297] (armor_detector) StdoutLine: {'line': b'6: -- run_test.py: return code 0\n'}
+[2.373384] (armor_detector) StdoutLine: {'line': b"6: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml'\n"}
+[2.373471] (armor_detector) StdoutLine: {'line': b"6: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml'\n"}
+[2.378435] (armor_detector) StdoutLine: {'line': b'6/8 Test #6: test_digit_tracker ...............   Passed    0.08 sec\n'}
+[2.378502] (armor_detector) StdoutLine: {'line': b'test 7\n'}
+[2.378551] (armor_detector) StdoutLine: {'line': b'    Start 7: xmllint\n'}
+[2.378601] (armor_detector) StdoutLine: {'line': b'\n'}
+[2.378657] (armor_detector) StdoutLine: {'line': b'7: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml"\n'}
+[2.378716] (armor_detector) StdoutLine: {'line': b'7: Test timeout computed to be: 60\n'}
+[2.403407] (-) TimerEvent: {}
+[2.415733] (armor_detector) StdoutLine: {'line': b"7: -- run_test.py: invoking following command in '/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':\n"}
+[2.415872] (armor_detector) StdoutLine: {'line': b'7:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml\n'}
+[2.503580] (-) TimerEvent: {}
+[2.603757] (-) TimerEvent: {}
+[2.704004] (-) TimerEvent: {}
+[2.804239] (-) TimerEvent: {}
+[2.904524] (-) TimerEvent: {}
+[3.004732] (-) TimerEvent: {}
+[3.104892] (-) TimerEvent: {}
+[3.205132] (-) TimerEvent: {}
+[3.305370] (-) TimerEvent: {}
+[3.405638] (-) TimerEvent: {}
+[3.505815] (-) TimerEvent: {}
+[3.606016] (-) TimerEvent: {}
+[3.706184] (-) TimerEvent: {}
+[3.806421] (-) TimerEvent: {}
+[3.906659] (-) TimerEvent: {}
+[4.006862] (-) TimerEvent: {}
+[4.107184] (-) TimerEvent: {}
+[4.207496] (-) TimerEvent: {}
+[4.307763] (-) TimerEvent: {}
+[4.407942] (-) TimerEvent: {}
+[4.508151] (-) TimerEvent: {}
+[4.608387] (-) TimerEvent: {}
+[4.708616] (-) TimerEvent: {}
+[4.808790] (-) TimerEvent: {}
+[4.894295] (armor_detector) StdoutLine: {'line': b"7: File 'package.xml' is valid\n"}
+[4.894440] (armor_detector) StdoutLine: {'line': b'7: \n'}
+[4.894500] (armor_detector) StdoutLine: {'line': b'7: No problems found\n'}
+[4.904836] (armor_detector) StdoutLine: {'line': b'7: -- run_test.py: return code 0\n'}
+[4.904970] (armor_detector) StdoutLine: {'line': b"7: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml'\n"}
+[4.908870] (-) TimerEvent: {}
+[4.911153] (armor_detector) StdoutLine: {'line': b'7/8 Test #7: xmllint ..........................   Passed    2.53 sec\n'}
+[4.911278] (armor_detector) StdoutLine: {'line': b'test 8\n'}
+[4.911337] (armor_detector) StdoutLine: {'line': b'    Start 8: clang_format\n'}
+[4.911391] (armor_detector) StdoutLine: {'line': b'\n'}
+[4.911443] (armor_detector) StdoutLine: {'line': b'8: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_clang_format/clang_format.txt" "--command" "/opt/ros/humble/bin/ament_clang_format" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml"\n'}
+[4.911499] (armor_detector) StdoutLine: {'line': b'8: Test timeout computed to be: 60\n'}
+[4.956241] (armor_detector) StdoutLine: {'line': b"8: -- run_test.py: invoking following command in '/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':\n"}
+[4.956373] (armor_detector) StdoutLine: {'line': b'8:  - /opt/ros/humble/bin/ament_clang_format --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml\n'}
+[5.008959] (-) TimerEvent: {}
+[5.092418] (armor_detector) StdoutLine: {'line': b"8: Code style divergence in file 'include/armor_detector/armor_detector.hpp':\n"}
+[5.097466] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.097589] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/armor_detector.hpp:21:0]: Replace [#include <memory>\\n#include <opencv2/core.hpp>\\n\\n#include "armor_detector/number_classifier.hpp"\\n#include "armor_detector/digit_template_matcher.hpp"\\n#include "armor_detector/types.hpp"\\n#include "rm_interfaces/msg/debug_armors.hpp"] with [#include <memory>\\n#include <opencv2/core.hpp>\\n\\n#include "armor_detector/digit_template_matcher.hpp"\\n#include "armor_detector/number_classifier.hpp"\\n#include "armor_detector/types.hpp"\\n#include "rm_interfaces/msg/debug_armors.hpp"]\n'}
+[5.097680] (armor_detector) StdoutLine: {'line': b'8: - #include <memory>\n'}
+[5.097743] (armor_detector) StdoutLine: {'line': b'8: - #include <opencv2/core.hpp>\n'}
+[5.097809] (armor_detector) StdoutLine: {'line': b'8: - \n'}
+[5.097871] (armor_detector) StdoutLine: {'line': b'8: - #include "armor_detector/number_classifier.hpp"\n'}
+[5.097929] (armor_detector) StdoutLine: {'line': b'8: - #include "armor_detector/digit_template_matcher.hpp"\n'}
+[5.097986] (armor_detector) StdoutLine: {'line': b'8: - #include "armor_detector/types.hpp"\n'}
+[5.098041] (armor_detector) StdoutLine: {'line': b'8: - #include "rm_interfaces/msg/debug_armors.hpp"\n'}
+[5.098093] (armor_detector) StdoutLine: {'line': b'8: + #include <memory>\n'}
+[5.098146] (armor_detector) StdoutLine: {'line': b'8: + #include <opencv2/core.hpp>\n'}
+[5.098212] (armor_detector) StdoutLine: {'line': b'8: + \n'}
+[5.098267] (armor_detector) StdoutLine: {'line': b'8: + #include "armor_detector/digit_template_matcher.hpp"\n'}
+[5.098322] (armor_detector) StdoutLine: {'line': b'8: + #include "armor_detector/number_classifier.hpp"\n'}
+[5.098377] (armor_detector) StdoutLine: {'line': b'8: + #include "armor_detector/types.hpp"\n'}
+[5.098447] (armor_detector) StdoutLine: {'line': b'8: + #include "rm_interfaces/msg/debug_armors.hpp"\n'}
+[5.098506] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.098562] (armor_detector) StdoutLine: {'line': b"8: Code style divergence in file 'include/armor_detector/digit_template_matcher.hpp':\n"}
+[5.098626] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.098703] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:10:23]: Replace [ ] with [\\n]\n'}
+[5.098769] (armor_detector) StdoutLine: {'line': b'8: - namespace fyt::auto_aim {\n'}
+[5.098837] (armor_detector) StdoutLine: {'line': b'8: + namespace fyt::auto_aim\n'}
+[5.098896] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.098968] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:13:21]: Replace [ ] with [\\n]\n'}
+[5.099054] (armor_detector) StdoutLine: {'line': b'8: - struct GlyphReference {\n'}
+[5.099134] (armor_detector) StdoutLine: {'line': b'8: + struct GlyphReference\n'}
+[5.099206] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.099275] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:19:21]: Replace [ ] with [\\n]\n'}
+[5.099345] (armor_detector) StdoutLine: {'line': b'8: - struct MatcherOptions {\n'}
+[5.099410] (armor_detector) StdoutLine: {'line': b'8: + struct MatcherOptions\n'}
+[5.099474] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.099539] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:30:17]: Replace [ ] with [\\n]\n'}
+[5.099604] (armor_detector) StdoutLine: {'line': b'8: - struct GlyphMatch {\n'}
+[5.099692] (armor_detector) StdoutLine: {'line': b'8: + struct GlyphMatch\n'}
+[5.099774] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.099849] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:42:26]: Replace [ ] with [\\n]\n'}
+[5.099923] (armor_detector) StdoutLine: {'line': b'8: - class DigitTemplateMatcher {\n'}
+[5.099998] (armor_detector) StdoutLine: {'line': b'8: + class DigitTemplateMatcher\n'}
+[5.100072] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.100141] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:45:37]: Replace [] with [ ]\n'}
+[5.100202] (armor_detector) StdoutLine: {'line': b'8: -   void setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size original_size);\n'}
+[5.100259] (armor_detector) StdoutLine: {'line': b'8: +   void setCameraModel(const cv::Mat & K, const cv::Mat &D, cv::Size original_size);\n'}
+[5.100315] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:45:55]: Replace [] with [ ]\n'}
+[5.100382] (armor_detector) StdoutLine: {'line': b'8: -   void setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size original_size);\n'}
+[5.100446] (armor_detector) StdoutLine: {'line': b'8: +   void setCameraModel(const cv::Mat &K, const cv::Mat & D, cv::Size original_size);\n'}
+[5.100509] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:46:34]: Replace [] with [\\n    ]\n'}
+[5.100570] (armor_detector) StdoutLine: {'line': b'8: -   std::optional<GlyphMatch> match(const cv::Mat &component_mask,\n'}
+[5.100644] (armor_detector) StdoutLine: {'line': b'8: +   std::optional<GlyphMatch> match(\n'}
+[5.100724] (armor_detector) StdoutLine: {'line': b'8: +     const cv::Mat &component_mask,\n'}
+[5.100795] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:46:49]: Replace [] with [ ]\n'}
+[5.100867] (armor_detector) StdoutLine: {'line': b'8: -   std::optional<GlyphMatch> match(const cv::Mat &component_mask,\n'}
+[5.100938] (armor_detector) StdoutLine: {'line': b'8: +   std::optional<GlyphMatch> match(const cv::Mat & component_mask,\n'}
+[5.101008] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:46:64]: Replace [\\n                                  ] with [ ]\n'}
+[5.101070] (armor_detector) StdoutLine: {'line': b'8: -   std::optional<GlyphMatch> match(const cv::Mat &component_mask,\n'}
+[5.101128] (armor_detector) StdoutLine: {'line': b'8: -                                   cv::Point roi_origin,\n'}
+[5.101181] (armor_detector) StdoutLine: {'line': b'8: +   std::optional<GlyphMatch> match(const cv::Mat &component_mask, cv::Point roi_origin,\n'}
+[5.101238] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:47:55]: Replace [\\n                                  ] with [\\n    ]\n'}
+[5.101305] (armor_detector) StdoutLine: {'line': b'8: -                                   cv::Point roi_origin,\n'}
+[5.101365] (armor_detector) StdoutLine: {'line': b'8: -                                   const SemanticQuad &initial_corners_original) const;\n'}
+[5.101425] (armor_detector) StdoutLine: {'line': b'8: +                                   cv::Point roi_origin,\n'}
+[5.101487] (armor_detector) StdoutLine: {'line': b'8: +     const SemanticQuad &initial_corners_original) const;\n'}
+[5.101544] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_template_matcher.hpp:48:54]: Replace [] with [ ]\n'}
+[5.101602] (armor_detector) StdoutLine: {'line': b'8: -                                   const SemanticQuad &initial_corners_original) const;\n'}
+[5.101673] (armor_detector) StdoutLine: {'line': b'8: +                                   const SemanticQuad & initial_corners_original) const;\n'}
+[5.101740] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.101803] (armor_detector) StdoutLine: {'line': b"8: Code style divergence in file 'include/armor_detector/digit_tracker.hpp':\n"}
+[5.101867] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.101932] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_tracker.hpp:47:74]: Replace [\\n    ] with [ ]\n'}
+[5.101995] (armor_detector) StdoutLine: {'line': b'8: -     const std::vector<Armor> & current_measurements, double stamp_seconds,\n'}
+[5.102070] (armor_detector) StdoutLine: {'line': b'8: -     cv::Size image_size, const std::string & frame_id);\n'}
+[5.102129] (armor_detector) StdoutLine: {'line': b'8: +     const std::vector<Armor> & current_measurements, double stamp_seconds, cv::Size image_size, const std::string & frame_id);\n'}
+[5.102180] (armor_detector) StdoutLine: {'line': b'8: [include/armor_detector/digit_tracker.hpp:48:24]: Replace [ ] with [\\n    ]\n'}
+[5.102230] (armor_detector) StdoutLine: {'line': b'8: -     cv::Size image_size, const std::string & frame_id);\n'}
+[5.102279] (armor_detector) StdoutLine: {'line': b'8: +     cv::Size image_size,\n'}
+[5.102328] (armor_detector) StdoutLine: {'line': b'8: +     const std::string & frame_id);\n'}
+[5.102380] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.102430] (armor_detector) StdoutLine: {'line': b"8: Code style divergence in file 'src/armor_detector.cpp':\n"}
+[5.102480] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.102528] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector.cpp:70:56]: Replace [\\n  ] with [ ]\n'}
+[5.102577] (armor_detector) StdoutLine: {'line': b'8: -   const cv::Mat & input, const cv::Rect & search_region,\n'}
+[5.102626] (armor_detector) StdoutLine: {'line': b'8: -   const std::vector<Armor> & predictions)\n'}
+[5.102694] (armor_detector) StdoutLine: {'line': b'8: +   const cv::Mat & input, const cv::Rect & search_region, const std::vector<Armor> & predictions)\n'}
+[5.102748] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector.cpp:132:29]: Replace [ ] with [\\n        ]\n'}
+[5.102799] (armor_detector) StdoutLine: {'line': b'8: -       const double diagonal = std::max(\n'}
+[5.102850] (armor_detector) StdoutLine: {'line': b'8: +       const double diagonal =\n'}
+[5.102902] (armor_detector) StdoutLine: {'line': b'8: +         std::max(\n'}
+[5.102952] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector.cpp:132:39]: Replace [\\n        ] with []\n'}
+[5.103006] (armor_detector) StdoutLine: {'line': b'8: -       const double diagonal = std::max(\n'}
+[5.103055] (armor_detector) StdoutLine: {'line': b'8: -         1.0, std::hypot(static_cast<double>(envelope.size.width), envelope.size.height));\n'}
+[5.103103] (armor_detector) StdoutLine: {'line': b'8: +       const double diagonal = std::max(1.0, std::hypot(static_cast<double>(envelope.size.width), envelope.size.height));\n'}
+[5.103153] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector.cpp:136:12]: Replace [] with [\\n          ]\n'}
+[5.103201] (armor_detector) StdoutLine: {'line': b'8: -         if (prediction.number == template_number && distance < 0.75 && distance < nearest_distance) {\n'}
+[5.103254] (armor_detector) StdoutLine: {'line': b'8: +         if (\n'}
+[5.103303] (armor_detector) StdoutLine: {'line': b'8: +           prediction.number == template_number && distance < 0.75 && distance < nearest_distance) {\n'}
+[5.103352] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector.cpp:156:25]: Replace [ ] with [\\n          ]\n'}
+[5.103400] (armor_detector) StdoutLine: {'line': b'8: -         const int turns = static_cast<int>(std::lround(\n'}
+[5.103448] (armor_detector) StdoutLine: {'line': b'8: +         const int turns =\n'}
+[5.103496] (armor_detector) StdoutLine: {'line': b'8: +           static_cast<int>(std::lround(\n'}
+[5.103544] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector.cpp:156:55]: Replace [\\n          ] with []\n'}
+[5.103592] (armor_detector) StdoutLine: {'line': b'8: -         const int turns = static_cast<int>(std::lround(\n'}
+[5.103646] (armor_detector) StdoutLine: {'line': b'8: -           (std::atan2(upward.y, upward.x) + CV_PI / 2) / (CV_PI / 2)));\n'}
+[5.103702] (armor_detector) StdoutLine: {'line': b'8: +         const int turns = static_cast<int>(std::lround((std::atan2(upward.y, upward.x) + CV_PI / 2) / (CV_PI / 2)));\n'}
+[5.103753] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector.cpp:178:39]: Replace [ ] with [\\n        ]\n'}
+[5.103802] (armor_detector) StdoutLine: {'line': b'8: -         armors_.begin(), armors_.end(), [](const Armor & armor) { return !armor.pose_points_valid; }),\n'}
+[5.103853] (armor_detector) StdoutLine: {'line': b'8: +         armors_.begin(), armors_.end(),\n'}
+[5.103902] (armor_detector) StdoutLine: {'line': b'8: +         [](const Armor & armor) { return !armor.pose_points_valid; }),\n'}
+[5.103952] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.104003] (armor_detector) StdoutLine: {'line': b"8: Code style divergence in file 'src/armor_detector_node.cpp':\n"}
+[5.104052] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.104100] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:82:31]: Replace [ ] with [\\n    ]\n'}
+[5.104149] (armor_detector) StdoutLine: {'line': b'8: -   pose_descriptor.description = "Model/registration/tracking option; change YAML and restart detector";\n'}
+[5.104198] (armor_detector) StdoutLine: {'line': b'8: +   pose_descriptor.description =\n'}
+[5.104247] (armor_detector) StdoutLine: {'line': b'8: +     "Model/registration/tracking option; change YAML and restart detector";\n'}
+[5.104296] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:188:34]: Replace [ ] with [\\n          ]\n'}
+[5.104344] (armor_detector) StdoutLine: {'line': b'8: -         const cv::Mat distortion = camera_info->d.empty()\n'}
+[5.104394] (armor_detector) StdoutLine: {'line': b'8: +         const cv::Mat distortion =\n'}
+[5.104442] (armor_detector) StdoutLine: {'line': b'8: +           camera_info->d.empty()\n'}
+[5.104492] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:188:57]: Replace [\\n                                    ] with [ ]\n'}
+[5.104543] (armor_detector) StdoutLine: {'line': b'8: -         const cv::Mat distortion = camera_info->d.empty()\n'}
+[5.104591] (armor_detector) StdoutLine: {'line': b'8: -                                     ? cv::Mat()\n'}
+[5.104648] (armor_detector) StdoutLine: {'line': b'8: +         const cv::Mat distortion = camera_info->d.empty() ? cv::Mat()\n'}
+[5.104706] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:189:47]: Replace [\\n                                    ] with [\\n                                 ]\n'}
+[5.104757] (armor_detector) StdoutLine: {'line': b'8: -                                     ? cv::Mat()\n'}
+[5.104807] (armor_detector) StdoutLine: {'line': b'8: -                                     : cv::Mat(1, camera_info->d.size(), CV_64F, camera_info->d.data());\n'}
+[5.104857] (armor_detector) StdoutLine: {'line': b'8: +                                     ? cv::Mat()\n'}
+[5.104907] (armor_detector) StdoutLine: {'line': b'8: +                                  : cv::Mat(1, camera_info->d.size(), CV_64F, camera_info->d.data());\n'}
+[5.104961] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:387:6]: Replace [] with [\\n    ]\n'}
+[5.105011] (armor_detector) StdoutLine: {'line': b'8: -   if (std::find(\n'}
+[5.105062] (armor_detector) StdoutLine: {'line': b'8: +   if (\n'}
+[5.105115] (armor_detector) StdoutLine: {'line': b'8: +     std::find(\n'}
+[5.105163] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:387:16]: Replace [\\n        ] with [\\n      ]\n'}
+[5.105322] (armor_detector) StdoutLine: {'line': b'8: -   if (std::find(\n'}
+[5.105374] (armor_detector) StdoutLine: {'line': b'8: -         pose_options_.model_number_ids.begin(), pose_options_.model_number_ids.end(),\n'}
+[5.105426] (armor_detector) StdoutLine: {'line': b'8: +   if (std::find(\n'}
+[5.105475] (armor_detector) StdoutLine: {'line': b'8: +       pose_options_.model_number_ids.begin(), pose_options_.model_number_ids.end(),\n'}
+[5.105529] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:388:85]: Replace [\\n        ] with [\\n      ]\n'}
+[5.105577] (armor_detector) StdoutLine: {'line': b'8: -         pose_options_.model_number_ids.begin(), pose_options_.model_number_ids.end(),\n'}
+[5.105625] (armor_detector) StdoutLine: {'line': b'8: -         detector_->template_number) == pose_options_.model_number_ids.end())\n'}
+[5.105682] (armor_detector) StdoutLine: {'line': b'8: +         pose_options_.model_number_ids.begin(), pose_options_.model_number_ids.end(),\n'}
+[5.105731] (armor_detector) StdoutLine: {'line': b'8: +       detector_->template_number) == pose_options_.model_number_ids.end())\n'}
+[5.105779] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:396:32]: Replace [] with [\\n      ]\n'}
+[5.105828] (armor_detector) StdoutLine: {'line': b'8: -     throw std::invalid_argument("registration.reference_corners must contain BL/TL/TR/BR x,y pairs");\n'}
+[5.105878] (armor_detector) StdoutLine: {'line': b'8: +     throw std::invalid_argument(\n'}
+[5.105927] (armor_detector) StdoutLine: {'line': b'8: +       "registration.reference_corners must contain BL/TL/TR/BR x,y pairs");\n'}
+[5.105976] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:417:41]: Replace [ ] with [\\n    ]\n'}
+[5.106026] (armor_detector) StdoutLine: {'line': b'8: -   matcher.max_contour_distance_fraction = parameter(\n'}
+[5.106074] (armor_detector) StdoutLine: {'line': b'8: +   matcher.max_contour_distance_fraction =\n'}
+[5.106123] (armor_detector) StdoutLine: {'line': b'8: +     parameter(\n'}
+[5.106170] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:417:52]: Replace [\\n    ] with []\n'}
+[5.106219] (armor_detector) StdoutLine: {'line': b'8: -   matcher.max_contour_distance_fraction = parameter(\n'}
+[5.106267] (armor_detector) StdoutLine: {'line': b'8: -     "registration.max_contour_distance_fraction", matcher.max_contour_distance_fraction);\n'}
+[5.106315] (armor_detector) StdoutLine: {'line': b'8: +   matcher.max_contour_distance_fraction = parameter("registration.max_contour_distance_fraction", matcher.max_contour_distance_fraction);\n'}
+[5.106364] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:436:31]: Replace [ ] with [\\n    ]\n'}
+[5.106411] (armor_detector) StdoutLine: {'line': b'8: -   tracking.prediction_horizon = parameter("tracking.prediction_horizon", tracking.prediction_horizon);\n'}
+[5.106460] (armor_detector) StdoutLine: {'line': b'8: +   tracking.prediction_horizon =\n'}
+[5.106507] (armor_detector) StdoutLine: {'line': b'8: +     parameter("tracking.prediction_horizon", tracking.prediction_horizon);\n'}
+[5.106555] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:488:24]: Replace [ ] with [\\n        ]\n'}
+[5.106604] (armor_detector) StdoutLine: {'line': b'8: -       const int bottom = static_cast<int>(std::min<double>(img.rows, std::ceil(bounds.br().y + dy)));\n'}
+[5.106658] (armor_detector) StdoutLine: {'line': b'8: +       const int bottom =\n'}
+[5.106712] (armor_detector) StdoutLine: {'line': b'8: +         static_cast<int>(std::min<double>(img.rows, std::ceil(bounds.br().y + dy)));\n'}
+[5.106761] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:529:10]: Replace [] with [\\n        ]\n'}
+[5.106809] (armor_detector) StdoutLine: {'line': b'8: -       if (!prediction.confirmed || std::any_of(\n'}
+[5.106858] (armor_detector) StdoutLine: {'line': b'8: +       if (\n'}
+[5.106911] (armor_detector) StdoutLine: {'line': b'8: +         !prediction.confirmed || std::any_of(\n'}
+[5.106960] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:529:34]: Replace [ ] with [\\n        ]\n'}
+[5.107008] (armor_detector) StdoutLine: {'line': b'8: -       if (!prediction.confirmed || std::any_of(\n'}
+[5.107057] (armor_detector) StdoutLine: {'line': b'8: +       if (!prediction.confirmed ||\n'}
+[5.107105] (armor_detector) StdoutLine: {'line': b'8: +         std::any_of(\n'}
+[5.107153] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:529:47]: Replace [\\n            ] with [\\n          ]\n'}
+[5.107202] (armor_detector) StdoutLine: {'line': b'8: -       if (!prediction.confirmed || std::any_of(\n'}
+[5.107250] (armor_detector) StdoutLine: {'line': b'8: -             measured_digit_tracks_.begin(), measured_digit_tracks_.end(),\n'}
+[5.107299] (armor_detector) StdoutLine: {'line': b'8: +       if (!prediction.confirmed || std::any_of(\n'}
+[5.107348] (armor_detector) StdoutLine: {'line': b'8: +           measured_digit_tracks_.begin(), measured_digit_tracks_.end(),\n'}
+[5.107396] (armor_detector) StdoutLine: {'line': b'8: [src/armor_detector_node.cpp:530:73]: Replace [\\n            ] with [\\n          ]\n'}
+[5.107445] (armor_detector) StdoutLine: {'line': b'8: -             measured_digit_tracks_.begin(), measured_digit_tracks_.end(),\n'}
+[5.107495] (armor_detector) StdoutLine: {'line': b'8: -             [&](const TrackedDigit & measured) { return measured.track_id == prediction.track_id; }))\n'}
+[5.107544] (armor_detector) StdoutLine: {'line': b'8: +             measured_digit_tracks_.begin(), measured_digit_tracks_.end(),\n'}
+[5.107592] (armor_detector) StdoutLine: {'line': b'8: +           [&](const TrackedDigit & measured) { return measured.track_id == prediction.track_id; }))\n'}
+[5.107645] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.107698] (armor_detector) StdoutLine: {'line': b"8: Code style divergence in file 'src/digit_template_matcher.cpp':\n"}
+[5.107746] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.107797] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:16:23]: Replace [ ] with [\\n]\n'}
+[5.107847] (armor_detector) StdoutLine: {'line': b'8: - namespace fyt::auto_aim {\n'}
+[5.107896] (armor_detector) StdoutLine: {'line': b'8: + namespace fyt::auto_aim\n'}
+[5.107944] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.107991] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:17:9]: Replace [ ] with [\\n]\n'}
+[5.108040] (armor_detector) StdoutLine: {'line': b'8: - namespace {\n'}
+[5.108088] (armor_detector) StdoutLine: {'line': b'8: + namespace\n'}
+[5.108136] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.108184] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:19:31]: Replace [] with [ ]\n'}
+[5.108232] (armor_detector) StdoutLine: {'line': b'8: - bool finite(const cv::Point2f &p) {\n'}
+[5.108284] (armor_detector) StdoutLine: {'line': b'8: + bool finite(const cv::Point2f & p) {\n'}
+[5.108333] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:19:33]: Replace [ ] with [\\n]\n'}
+[5.108381] (armor_detector) StdoutLine: {'line': b'8: - bool finite(const cv::Point2f &p) {\n'}
+[5.108429] (armor_detector) StdoutLine: {'line': b'8: + bool finite(const cv::Point2f &p)\n'}
+[5.108477] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.108524] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:23:35]: Replace [] with [ ]\n'}
+[5.108572] (armor_detector) StdoutLine: {'line': b'8: - bool validQuad(const SemanticQuad &q, double min_edge = 3.0) {\n'}
+[5.108623] (armor_detector) StdoutLine: {'line': b'8: + bool validQuad(const SemanticQuad & q, double min_edge = 3.0) {\n'}
+[5.108679] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:23:60]: Replace [ ] with [\\n]\n'}
+[5.108729] (armor_detector) StdoutLine: {'line': b'8: - bool validQuad(const SemanticQuad &q, double min_edge = 3.0) {\n'}
+[5.108779] (armor_detector) StdoutLine: {'line': b'8: + bool validQuad(const SemanticQuad &q, double min_edge = 3.0)\n'}
+[5.108837] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.108886] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:31:34]: Replace [] with [ ]\n'}
+[5.108934] (armor_detector) StdoutLine: {'line': b'8: - cv::Matx33d matrix(const cv::Mat &source) {\n'}
+[5.108981] (-) TimerEvent: {}
+[5.108995] (armor_detector) StdoutLine: {'line': b'8: + cv::Matx33d matrix(const cv::Mat & source) {\n'}
+[5.109044] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:31:41]: Replace [ ] with [\\n]\n'}
+[5.109092] (armor_detector) StdoutLine: {'line': b'8: - cv::Matx33d matrix(const cv::Mat &source) {\n'}
+[5.109142] (armor_detector) StdoutLine: {'line': b'8: + cv::Matx33d matrix(const cv::Mat &source)\n'}
+[5.109190] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.109239] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:39:56]: Replace [] with [ ]\n'}
+[5.109287] (armor_detector) StdoutLine: {'line': b'8: - std::optional<cv::Point2f> transform(const cv::Matx33d &H, const cv::Point2f &p) {\n'}
+[5.109336] (armor_detector) StdoutLine: {'line': b'8: + std::optional<cv::Point2f> transform(const cv::Matx33d & H, const cv::Point2f &p) {\n'}
+[5.109385] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:39:78]: Replace [] with [ ]\n'}
+[5.109434] (armor_detector) StdoutLine: {'line': b'8: - std::optional<cv::Point2f> transform(const cv::Matx33d &H, const cv::Point2f &p) {\n'}
+[5.109482] (armor_detector) StdoutLine: {'line': b'8: + std::optional<cv::Point2f> transform(const cv::Matx33d &H, const cv::Point2f & p) {\n'}
+[5.109531] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:39:80]: Replace [ ] with [\\n]\n'}
+[5.109580] (armor_detector) StdoutLine: {'line': b'8: - std::optional<cv::Point2f> transform(const cv::Matx33d &H, const cv::Point2f &p) {\n'}
+[5.109629] (armor_detector) StdoutLine: {'line': b'8: + std::optional<cv::Point2f> transform(const cv::Matx33d &H, const cv::Point2f &p)\n'}
+[5.109692] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.109742] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:45:36]: Replace [] with [ ]\n'}
+[5.109791] (armor_detector) StdoutLine: {'line': b'8: - bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad &output) {\n'}
+[5.109841] (armor_detector) StdoutLine: {'line': b'8: + bool projectQuad(const cv::Matx33d & H, const SemanticQuad &source, SemanticQuad &output) {\n'}
+[5.109891] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:45:59]: Replace [] with [ ]\n'}
+[5.109940] (armor_detector) StdoutLine: {'line': b'8: - bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad &output) {\n'}
+[5.109988] (armor_detector) StdoutLine: {'line': b'8: + bool projectQuad(const cv::Matx33d &H, const SemanticQuad & source, SemanticQuad &output) {\n'}
+[5.110036] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:45:81]: Replace [] with [ ]\n'}
+[5.110085] (armor_detector) StdoutLine: {'line': b'8: - bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad &output) {\n'}
+[5.110133] (armor_detector) StdoutLine: {'line': b'8: + bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad & output) {\n'}
+[5.110182] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:45:88]: Replace [ ] with [\\n]\n'}
+[5.110232] (armor_detector) StdoutLine: {'line': b'8: - bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad &output) {\n'}
+[5.110284] (armor_detector) StdoutLine: {'line': b'8: + bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad &output)\n'}
+[5.110333] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.110382] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:58:48]: Replace [] with [ ]\n'}
+[5.110430] (armor_detector) StdoutLine: {'line': b'8: - cv::Point2f referenceCenter(const SemanticQuad &q) {\n'}
+[5.110479] (armor_detector) StdoutLine: {'line': b'8: + cv::Point2f referenceCenter(const SemanticQuad & q) {\n'}
+[5.110527] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:58:50]: Replace [ ] with [\\n]\n'}
+[5.110576] (armor_detector) StdoutLine: {'line': b'8: - cv::Point2f referenceCenter(const SemanticQuad &q) {\n'}
+[5.110625] (armor_detector) StdoutLine: {'line': b'8: + cv::Point2f referenceCenter(const SemanticQuad &q)\n'}
+[5.110682] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.110732] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:65:55]: Replace [] with [ ]\n'}
+[5.110783] (armor_detector) StdoutLine: {'line': b'8: - std::vector<cv::Point2f> contourSamples(const cv::Mat &mask, size_t max_samples = 512) {\n'}
+[5.110834] (armor_detector) StdoutLine: {'line': b'8: + std::vector<cv::Point2f> contourSamples(const cv::Mat & mask, size_t max_samples = 512) {\n'}
+[5.110884] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:65:86]: Replace [ ] with [\\n]\n'}
+[5.110932] (armor_detector) StdoutLine: {'line': b'8: - std::vector<cv::Point2f> contourSamples(const cv::Mat &mask, size_t max_samples = 512) {\n'}
+[5.110981] (armor_detector) StdoutLine: {'line': b'8: + std::vector<cv::Point2f> contourSamples(const cv::Mat &mask, size_t max_samples = 512)\n'}
+[5.111029] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.111077] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:69:48]: Replace [ ] with [\\n    ]\n'}
+[5.111129] (armor_detector) StdoutLine: {'line': b'8: -     contours.begin(), contours.end(), size_t{0}, [](size_t sum, const auto &contour) {\n'}
+[5.111178] (armor_detector) StdoutLine: {'line': b'8: +     contours.begin(), contours.end(), size_t{0},\n'}
+[5.111227] (armor_detector) StdoutLine: {'line': b'8: +     [](size_t sum, const auto &contour) {\n'}
+[5.111276] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:69:76]: Replace [] with [ ]\n'}
+[5.111325] (armor_detector) StdoutLine: {'line': b'8: -     contours.begin(), contours.end(), size_t{0}, [](size_t sum, const auto &contour) {\n'}
+[5.111373] (armor_detector) StdoutLine: {'line': b'8: +     contours.begin(), contours.end(), size_t{0}, [](size_t sum, const auto & contour) {\n'}
+[5.111423] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:69:86]: Replace [\\n      ] with [ ]\n'}
+[5.111526] (armor_detector) StdoutLine: {'line': b'8: -     contours.begin(), contours.end(), size_t{0}, [](size_t sum, const auto &contour) {\n'}
+[5.111577] (armor_detector) StdoutLine: {'line': b'8: -       return sum + contour.size();\n'}
+[5.111634] (armor_detector) StdoutLine: {'line': b'8: +     contours.begin(), contours.end(), size_t{0}, [](size_t sum, const auto &contour) { return sum + contour.size();\n'}
+[5.111732] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:70:34]: Replace [\\n    ] with [ ]\n'}
+[5.111895] (armor_detector) StdoutLine: {'line': b'8: -       return sum + contour.size();\n'}
+[5.111954] (armor_detector) StdoutLine: {'line': b'8: -     });\n'}
+[5.112008] (armor_detector) StdoutLine: {'line': b'8: +       return sum + contour.size(); });\n'}
+[5.112062] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:75:19]: Replace [] with [ ]\n'}
+[5.112112] (armor_detector) StdoutLine: {'line': b'8: -   for (const auto &contour : contours)\n'}
+[5.112173] (armor_detector) StdoutLine: {'line': b'8: +   for (const auto & contour : contours)\n'}
+[5.112225] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:76:21]: Replace [] with [ ]\n'}
+[5.112276] (armor_detector) StdoutLine: {'line': b'8: -     for (const auto &p : contour)\n'}
+[5.112324] (armor_detector) StdoutLine: {'line': b'8: +     for (const auto & p : contour)\n'}
+[5.112377] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:80:37]: Replace [] with [\\n  ]\n'}
+[5.112427] (armor_detector) StdoutLine: {'line': b'8: - std::vector<double> nearestDistances(const std::vector<cv::Point2f> &from,\n'}
+[5.112477] (armor_detector) StdoutLine: {'line': b'8: + std::vector<double> nearestDistances(\n'}
+[5.112528] (armor_detector) StdoutLine: {'line': b'8: +   const std::vector<cv::Point2f> &from,\n'}
+[5.112579] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:80:69]: Replace [] with [ ]\n'}
+[5.112633] (armor_detector) StdoutLine: {'line': b'8: - std::vector<double> nearestDistances(const std::vector<cv::Point2f> &from,\n'}
+[5.112697] (armor_detector) StdoutLine: {'line': b'8: + std::vector<double> nearestDistances(const std::vector<cv::Point2f> & from,\n'}
+[5.112761] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:80:74]: Replace [\\n                                     ] with [ ]\n'}
+[5.112815] (armor_detector) StdoutLine: {'line': b'8: - std::vector<double> nearestDistances(const std::vector<cv::Point2f> &from,\n'}
+[5.112868] (armor_detector) StdoutLine: {'line': b'8: -                                      const std::vector<cv::Point2f> &to) {\n'}
+[5.112920] (armor_detector) StdoutLine: {'line': b'8: + std::vector<double> nearestDistances(const std::vector<cv::Point2f> &from, const std::vector<cv::Point2f> &to) {\n'}
+[5.112978] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:81:69]: Replace [] with [ ]\n'}
+[5.113028] (armor_detector) StdoutLine: {'line': b'8: -                                      const std::vector<cv::Point2f> &to) {\n'}
+[5.113084] (armor_detector) StdoutLine: {'line': b'8: +                                      const std::vector<cv::Point2f> & to) {\n'}
+[5.113134] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:81:72]: Replace [ ] with [\\n]\n'}
+[5.113185] (armor_detector) StdoutLine: {'line': b'8: -                                      const std::vector<cv::Point2f> &to) {\n'}
+[5.113236] (armor_detector) StdoutLine: {'line': b'8: +                                      const std::vector<cv::Point2f> &to)\n'}
+[5.113286] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.113335] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:84:19]: Replace [] with [ ]\n'}
+[5.113383] (armor_detector) StdoutLine: {'line': b'8: -   for (const auto &p : from) {\n'}
+[5.113435] (armor_detector) StdoutLine: {'line': b'8: +   for (const auto & p : from) {\n'}
+[5.113486] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:86:21]: Replace [] with [ ]\n'}
+[5.113537] (armor_detector) StdoutLine: {'line': b'8: -     for (const auto &q : to) {\n'}
+[5.113589] (armor_detector) StdoutLine: {'line': b'8: +     for (const auto & q : to) {\n'}
+[5.113648] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:94:47]: Replace [ ] with [\\n]\n'}
+[5.113725] (armor_detector) StdoutLine: {'line': b'8: - double percentile90(std::vector<double> values) {\n'}
+[5.113789] (armor_detector) StdoutLine: {'line': b'8: + double percentile90(std::vector<double> values)\n'}
+[5.113853] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.113911] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:102:53]: Replace [ ] with [\\n]\n'}
+[5.113963] (armor_detector) StdoutLine: {'line': b'8: - : reference_(std::move(reference)), options_(options) {\n'}
+[5.114017] (armor_detector) StdoutLine: {'line': b'8: + : reference_(std::move(reference)), options_(options)\n'}
+[5.114067] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.114120] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:103:34]: Replace [] with [\\n    ]\n'}
+[5.114232] (armor_detector) StdoutLine: {'line': b'8: -   const double probabilities[] = {options.min_ecc,\n'}
+[5.114288] (armor_detector) StdoutLine: {'line': b'8: +   const double probabilities[] = {\n'}
+[5.114340] (armor_detector) StdoutLine: {'line': b'8: +     options.min_ecc,\n'}
+[5.114396] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:103:50]: Replace [\\n                                  ] with [ ]\n'}
+[5.114448] (armor_detector) StdoutLine: {'line': b'8: -   const double probabilities[] = {options.min_ecc,\n'}
+[5.114501] (armor_detector) StdoutLine: {'line': b'8: -                                   options.min_iou,\n'}
+[5.114551] (armor_detector) StdoutLine: {'line': b'8: +   const double probabilities[] = {options.min_ecc, options.min_iou,\n'}
+[5.114600] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:104:50]: Replace [\\n                                  ] with [ ]\n'}
+[5.114657] (armor_detector) StdoutLine: {'line': b'8: -                                   options.min_iou,\n'}
+[5.114713] (armor_detector) StdoutLine: {'line': b'8: -                                   options.min_foreground_precision,\n'}
+[5.114773] (armor_detector) StdoutLine: {'line': b'8: +                                   options.min_iou, options.min_foreground_precision,\n'}
+[5.114824] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:105:67]: Replace [\\n                                  ] with [\\n    ]\n'}
+[5.114873] (armor_detector) StdoutLine: {'line': b'8: -                                   options.min_foreground_precision,\n'}
+[5.114922] (armor_detector) StdoutLine: {'line': b'8: -                                   options.min_foreground_recall,\n'}
+[5.115067] (armor_detector) StdoutLine: {'line': b'8: +                                   options.min_foreground_precision,\n'}
+[5.115466] (armor_detector) StdoutLine: {'line': b'8: +     options.min_foreground_recall,\n'}
+[5.115549] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:106:64]: Replace [\\n                                  ] with [ ]\n'}
+[5.115645] (armor_detector) StdoutLine: {'line': b'8: -                                   options.min_foreground_recall,\n'}
+[5.115702] (armor_detector) StdoutLine: {'line': b'8: -                                   options.min_quadrant_support};\n'}
+[5.115759] (armor_detector) StdoutLine: {'line': b'8: +                                   options.min_foreground_recall, options.min_quadrant_support};\n'}
+[5.115815] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:111:6]: Replace [] with [\\n    ]\n'}
+[5.115867] (armor_detector) StdoutLine: {'line': b'8: -   if (options.max_working_side < 64 || options.max_working_side > 192 || options.iterations < 1 ||\n'}
+[5.115936] (armor_detector) StdoutLine: {'line': b'8: +   if (\n'}
+[5.115990] (armor_detector) StdoutLine: {'line': b'8: +     options.max_working_side < 64 || options.max_working_side > 192 || options.iterations < 1 ||\n'}
+[5.116049] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:111:98]: Replace [\\n      ] with [\\n    ]\n'}
+[5.116100] (armor_detector) StdoutLine: {'line': b'8: -   if (options.max_working_side < 64 || options.max_working_side > 192 || options.iterations < 1 ||\n'}
+[5.116329] (armor_detector) StdoutLine: {'line': b'8: -       options.iterations > 40 || !std::isfinite(options.max_contour_distance_fraction) ||\n'}
+[5.116395] (armor_detector) StdoutLine: {'line': b'8: +   if (options.max_working_side < 64 || options.max_working_side > 192 || options.iterations < 1 ||\n'}
+[5.116461] (armor_detector) StdoutLine: {'line': b'8: +     options.iterations > 40 || !std::isfinite(options.max_contour_distance_fraction) ||\n'}
+[5.116525] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:112:89]: Replace [\\n      ] with [\\n    ]\n'}
+[5.116590] (armor_detector) StdoutLine: {'line': b'8: -       options.iterations > 40 || !std::isfinite(options.max_contour_distance_fraction) ||\n'}
+[5.116665] (armor_detector) StdoutLine: {'line': b'8: -       options.max_contour_distance_fraction <= 0 || options.max_contour_distance_fraction > 0.1 ||\n'}
+[5.116742] (armor_detector) StdoutLine: {'line': b'8: +       options.iterations > 40 || !std::isfinite(options.max_contour_distance_fraction) ||\n'}
+[5.116817] (armor_detector) StdoutLine: {'line': b'8: +     options.max_contour_distance_fraction <= 0 || options.max_contour_distance_fraction > 0.1 ||\n'}
+[5.116893] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:113:98]: Replace [\\n      ] with [\\n    ]\n'}
+[5.116968] (armor_detector) StdoutLine: {'line': b'8: -       options.max_contour_distance_fraction <= 0 || options.max_contour_distance_fraction > 0.1 ||\n'}
+[5.117044] (armor_detector) StdoutLine: {'line': b'8: -       reference_.mask.empty() || reference_.mask.type() != CV_8UC1 ||\n'}
+[5.117114] (armor_detector) StdoutLine: {'line': b'8: +       options.max_contour_distance_fraction <= 0 || options.max_contour_distance_fraction > 0.1 ||\n'}
+[5.117177] (armor_detector) StdoutLine: {'line': b'8: +     reference_.mask.empty() || reference_.mask.type() != CV_8UC1 ||\n'}
+[5.117241] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:114:69]: Replace [\\n      ] with [\\n    ]\n'}
+[5.117298] (armor_detector) StdoutLine: {'line': b'8: -       reference_.mask.empty() || reference_.mask.type() != CV_8UC1 ||\n'}
+[5.117350] (armor_detector) StdoutLine: {'line': b'8: -       reference_.mask.total() > 8U * 1024 * 1024 || reference_.mask.cols > 8192 ||\n'}
+[5.117399] (armor_detector) StdoutLine: {'line': b'8: +       reference_.mask.empty() || reference_.mask.type() != CV_8UC1 ||\n'}
+[5.117448] (armor_detector) StdoutLine: {'line': b'8: +     reference_.mask.total() > 8U * 1024 * 1024 || reference_.mask.cols > 8192 ||\n'}
+[5.117500] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:115:82]: Replace [\\n      ] with [\\n    ]\n'}
+[5.117557] (armor_detector) StdoutLine: {'line': b'8: -       reference_.mask.total() > 8U * 1024 * 1024 || reference_.mask.cols > 8192 ||\n'}
+[5.117617] (armor_detector) StdoutLine: {'line': b'8: -       reference_.mask.rows > 8192 || !validQuad(reference_.reference_corners))\n'}
+[5.117719] (armor_detector) StdoutLine: {'line': b'8: +       reference_.mask.total() > 8U * 1024 * 1024 || reference_.mask.cols > 8192 ||\n'}
+[5.117789] (armor_detector) StdoutLine: {'line': b'8: +     reference_.mask.rows > 8192 || !validQuad(reference_.reference_corners))\n'}
+[5.117824] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:118:18]: Replace [] with [\\n        ]\n'}
+[5.117863] (armor_detector) StdoutLine: {'line': b'8: -   if (std::any_of(reference_.reference_corners.begin(),\n'}
+[5.117894] (armor_detector) StdoutLine: {'line': b'8: +   if (std::any_of(\n'}
+[5.117925] (armor_detector) StdoutLine: {'line': b'8: +         reference_.reference_corners.begin(),\n'}
+[5.117954] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:118:55]: Replace [\\n                  ] with [ ]\n'}
+[5.117983] (armor_detector) StdoutLine: {'line': b'8: -   if (std::any_of(reference_.reference_corners.begin(),\n'}
+[5.118010] (armor_detector) StdoutLine: {'line': b'8: -                   reference_.reference_corners.end(),\n'}
+[5.118038] (armor_detector) StdoutLine: {'line': b'8: +   if (std::any_of(reference_.reference_corners.begin(), reference_.reference_corners.end(),\n'}
+[5.118061] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:119:53]: Replace [\\n                  ] with [\\n        ]\n'}
+[5.118082] (armor_detector) StdoutLine: {'line': b'8: -                   reference_.reference_corners.end(),\n'}
+[5.118104] (armor_detector) StdoutLine: {'line': b'8: -                   [&](const auto &point) {\n'}
+[5.118124] (armor_detector) StdoutLine: {'line': b'8: +                   reference_.reference_corners.end(),\n'}
+[5.118144] (armor_detector) StdoutLine: {'line': b'8: +         [&](const auto &point) {\n'}
+[5.118165] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:120:34]: Replace [] with [ ]\n'}
+[5.118186] (armor_detector) StdoutLine: {'line': b'8: -                   [&](const auto &point) {\n'}
+[5.118206] (armor_detector) StdoutLine: {'line': b'8: +                   [&](const auto & point) {\n'}
+[5.118230] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:120:42]: Replace [\\n                    ] with [\\n          ]\n'}
+[5.118250] (armor_detector) StdoutLine: {'line': b'8: -                   [&](const auto &point) {\n'}
+[5.118270] (armor_detector) StdoutLine: {'line': b'8: -                     return point.x < 0 || point.y < 0 || point.x > reference_.mask.cols - 1 ||\n'}
+[5.118290] (armor_detector) StdoutLine: {'line': b'8: +                   [&](const auto &point) {\n'}
+[5.118309] (armor_detector) StdoutLine: {'line': b'8: +           return point.x < 0 || point.y < 0 || point.x > reference_.mask.cols - 1 ||\n'}
+[5.118330] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:121:94]: Replace [\\n                           ] with [\\n                 ]\n'}
+[5.118350] (armor_detector) StdoutLine: {'line': b'8: -                     return point.x < 0 || point.y < 0 || point.x > reference_.mask.cols - 1 ||\n'}
+[5.118370] (armor_detector) StdoutLine: {'line': b'8: -                            point.y > reference_.mask.rows - 1;\n'}
+[5.118390] (armor_detector) StdoutLine: {'line': b'8: +                     return point.x < 0 || point.y < 0 || point.x > reference_.mask.cols - 1 ||\n'}
+[5.118409] (armor_detector) StdoutLine: {'line': b'8: +                  point.y > reference_.mask.rows - 1;\n'}
+[5.118429] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:122:62]: Replace [\\n                  ] with [\\n        ]\n'}
+[5.118450] (armor_detector) StdoutLine: {'line': b'8: -                            point.y > reference_.mask.rows - 1;\n'}
+[5.118467] (armor_detector) StdoutLine: {'line': b'8: -                   }))\n'}
+[5.118485] (armor_detector) StdoutLine: {'line': b'8: +                            point.y > reference_.mask.rows - 1;\n'}
+[5.118503] (armor_detector) StdoutLine: {'line': b'8: +         }))\n'}
+[5.118520] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:132:17]: Replace [] with [\\n    ]\n'}
+[5.118541] (armor_detector) StdoutLine: {'line': b'8: -   std::transform(reference_.reference_corners.begin(),\n'}
+[5.118559] (armor_detector) StdoutLine: {'line': b'8: +   std::transform(\n'}
+[5.118577] (armor_detector) StdoutLine: {'line': b'8: +     reference_.reference_corners.begin(),\n'}
+[5.118594] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:132:54]: Replace [\\n                 ] with [ ]\n'}
+[5.118612] (armor_detector) StdoutLine: {'line': b'8: -   std::transform(reference_.reference_corners.begin(),\n'}
+[5.118632] (armor_detector) StdoutLine: {'line': b'8: -                  reference_.reference_corners.end(),\n'}
+[5.118656] (armor_detector) StdoutLine: {'line': b'8: +   std::transform(reference_.reference_corners.begin(), reference_.reference_corners.end(),\n'}
+[5.118677] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:133:52]: Replace [\\n                 ] with [\\n    ]\n'}
+[5.118696] (armor_detector) StdoutLine: {'line': b'8: -                  reference_.reference_corners.end(),\n'}
+[5.118715] (armor_detector) StdoutLine: {'line': b'8: -                  std::back_inserter(polygon),\n'}
+[5.118737] (armor_detector) StdoutLine: {'line': b'8: +                  reference_.reference_corners.end(),\n'}
+[5.118759] (armor_detector) StdoutLine: {'line': b'8: +     std::back_inserter(polygon),\n'}
+[5.118780] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:134:45]: Replace [\\n                 ] with [\\n    ]\n'}
+[5.118801] (armor_detector) StdoutLine: {'line': b'8: -                  std::back_inserter(polygon),\n'}
+[5.118822] (armor_detector) StdoutLine: {'line': b'8: -                  [](const auto &point) { return cv::Point(cvRound(point.x), cvRound(point.y)); });\n'}
+[5.118844] (armor_detector) StdoutLine: {'line': b'8: +                  std::back_inserter(polygon),\n'}
+[5.118865] (armor_detector) StdoutLine: {'line': b'8: +     [](const auto &point) { return cv::Point(cvRound(point.x), cvRound(point.y)); });\n'}
+[5.118887] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:135:32]: Replace [] with [ ]\n'}
+[5.118908] (armor_detector) StdoutLine: {'line': b'8: -                  [](const auto &point) { return cv::Point(cvRound(point.x), cvRound(point.y)); });\n'}
+[5.118930] (armor_detector) StdoutLine: {'line': b'8: +                  [](const auto & point) { return cv::Point(cvRound(point.x), cvRound(point.y)); });\n'}
+[5.118951] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:146:22]: Replace [] with [\\n    ]\n'}
+[5.118974] (armor_detector) StdoutLine: {'line': b'8: -   const cv::Size size(cvRound(reference_.mask.cols * scale) + 2 * padding,\n'}
+[5.118999] (armor_detector) StdoutLine: {'line': b'8: +   const cv::Size size(\n'}
+[5.119021] (armor_detector) StdoutLine: {'line': b'8: +     cvRound(reference_.mask.cols * scale) + 2 * padding,\n'}
+[5.119043] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:146:74]: Replace [\\n                      ] with [\\n    ]\n'}
+[5.119061] (armor_detector) StdoutLine: {'line': b'8: -   const cv::Size size(cvRound(reference_.mask.cols * scale) + 2 * padding,\n'}
+[5.119078] (armor_detector) StdoutLine: {'line': b'8: -                       cvRound(reference_.mask.rows * scale) + 2 * padding);\n'}
+[5.119096] (armor_detector) StdoutLine: {'line': b'8: +   const cv::Size size(cvRound(reference_.mask.cols * scale) + 2 * padding,\n'}
+[5.119114] (armor_detector) StdoutLine: {'line': b'8: +     cvRound(reference_.mask.rows * scale) + 2 * padding);\n'}
+[5.119131] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:162:13]: Replace [] with [ ]\n'}
+[5.119148] (armor_detector) StdoutLine: {'line': b'8: -   for (auto &point : reference_boundary_) {\n'}
+[5.119166] (armor_detector) StdoutLine: {'line': b'8: +   for (auto & point : reference_boundary_) {\n'}
+[5.119183] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:167:57]: Replace [] with [ ]\n'}
+[5.119201] (armor_detector) StdoutLine: {'line': b'8: - void DigitTemplateMatcher::setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size size) {\n'}
+[5.119219] (armor_detector) StdoutLine: {'line': b'8: + void DigitTemplateMatcher::setCameraModel(const cv::Mat & K, const cv::Mat &D, cv::Size size) {\n'}
+[5.119236] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:167:75]: Replace [] with [ ]\n'}
+[5.119253] (armor_detector) StdoutLine: {'line': b'8: - void DigitTemplateMatcher::setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size size) {\n'}
+[5.119271] (armor_detector) StdoutLine: {'line': b'8: + void DigitTemplateMatcher::setCameraModel(const cv::Mat &K, const cv::Mat & D, cv::Size size) {\n'}
+[5.119288] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:167:92]: Replace [ ] with [\\n]\n'}
+[5.119305] (armor_detector) StdoutLine: {'line': b'8: - void DigitTemplateMatcher::setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size size) {\n'}
+[5.119322] (armor_detector) StdoutLine: {'line': b'8: + void DigitTemplateMatcher::setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size size)\n'}
+[5.119339] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.119358] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:168:6]: Replace [] with [\\n    ]\n'}
+[5.119376] (armor_detector) StdoutLine: {'line': b'8: -   if (K.rows != 3 || K.cols != 3 || K.channels() != 1 ||\n'}
+[5.119393] (armor_detector) StdoutLine: {'line': b'8: +   if (\n'}
+[5.119411] (armor_detector) StdoutLine: {'line': b'8: +     K.rows != 3 || K.cols != 3 || K.channels() != 1 ||\n'}
+[5.119429] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:168:56]: Replace [\\n      ] with [\\n    ]\n'}
+[5.119447] (armor_detector) StdoutLine: {'line': b'8: -   if (K.rows != 3 || K.cols != 3 || K.channels() != 1 ||\n'}
+[5.119465] (armor_detector) StdoutLine: {'line': b'8: -       (K.depth() != CV_64F && K.depth() != CV_32F) || size.width <= 0 || size.height <= 0 ||\n'}
+[5.119482] (armor_detector) StdoutLine: {'line': b'8: +   if (K.rows != 3 || K.cols != 3 || K.channels() != 1 ||\n'}
+[5.119499] (armor_detector) StdoutLine: {'line': b'8: +     (K.depth() != CV_64F && K.depth() != CV_32F) || size.width <= 0 || size.height <= 0 ||\n'}
+[5.119516] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:169:92]: Replace [\\n      ] with [\\n    ]\n'}
+[5.119534] (armor_detector) StdoutLine: {'line': b'8: -       (K.depth() != CV_64F && K.depth() != CV_32F) || size.width <= 0 || size.height <= 0 ||\n'}
+[5.119552] (armor_detector) StdoutLine: {'line': b'8: -       size.width > 32768 || size.height > 32768 ||\n'}
+[5.119569] (armor_detector) StdoutLine: {'line': b'8: +       (K.depth() != CV_64F && K.depth() != CV_32F) || size.width <= 0 || size.height <= 0 ||\n'}
+[5.119586] (armor_detector) StdoutLine: {'line': b'8: +     size.width > 32768 || size.height > 32768 ||\n'}
+[5.119603] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:170:50]: Replace [\\n      ] with [\\n    ]\n'}
+[5.119621] (armor_detector) StdoutLine: {'line': b'8: -       size.width > 32768 || size.height > 32768 ||\n'}
+[5.119645] (armor_detector) StdoutLine: {'line': b'8: -       (!D.empty() && (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||\n'}
+[5.119663] (armor_detector) StdoutLine: {'line': b'8: +       size.width > 32768 || size.height > 32768 ||\n'}
+[5.119683] (armor_detector) StdoutLine: {'line': b'8: +     (!D.empty() && (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||\n'}
+[5.119703] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:171:20]: Replace [ ] with [\\n     ]\n'}
+[5.119725] (armor_detector) StdoutLine: {'line': b'8: -       (!D.empty() && (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||\n'}
+[5.119745] (armor_detector) StdoutLine: {'line': b'8: +       (!D.empty() &&\n'}
+[5.119765] (armor_detector) StdoutLine: {'line': b'8: +      (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||\n'}
+[5.119786] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:171:90]: Replace [\\n                      ] with [\\n      ]\n'}
+[5.119807] (armor_detector) StdoutLine: {'line': b'8: -       (!D.empty() && (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||\n'}
+[5.119828] (armor_detector) StdoutLine: {'line': b'8: -                       (D.total() != 4 && D.total() != 5 && D.total() != 8 && D.total() != 12 &&\n'}
+[5.119849] (armor_detector) StdoutLine: {'line': b'8: +       (!D.empty() && (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||\n'}
+[5.119869] (armor_detector) StdoutLine: {'line': b'8: +       (D.total() != 4 && D.total() != 5 && D.total() != 8 && D.total() != 12 &&\n'}
+[5.119889] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:172:95]: Replace [\\n                       ] with [ ]\n'}
+[5.119910] (armor_detector) StdoutLine: {'line': b'8: -                       (D.total() != 4 && D.total() != 5 && D.total() != 8 && D.total() != 12 &&\n'}
+[5.119931] (armor_detector) StdoutLine: {'line': b'8: -                        D.total() != 14))))\n'}
+[5.119952] (armor_detector) StdoutLine: {'line': b'8: +                       (D.total() != 4 && D.total() != 5 && D.total() != 8 && D.total() != 12 && D.total() != 14))))\n'}
+[5.119973] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:178:6]: Replace [] with [\\n    ]\n'}
+[5.119994] (armor_detector) StdoutLine: {'line': b'8: -   if (!cv::checkRange(camera) || (!distortion.empty() && !cv::checkRange(distortion)) ||\n'}
+[5.120014] (armor_detector) StdoutLine: {'line': b'8: +   if (\n'}
+[5.120035] (armor_detector) StdoutLine: {'line': b'8: +     !cv::checkRange(camera) || (!distortion.empty() && !cv::checkRange(distortion)) ||\n'}
+[5.120058] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:178:88]: Replace [\\n      ] with [\\n    ]\n'}
+[5.120075] (armor_detector) StdoutLine: {'line': b'8: -   if (!cv::checkRange(camera) || (!distortion.empty() && !cv::checkRange(distortion)) ||\n'}
+[5.120092] (armor_detector) StdoutLine: {'line': b'8: -       camera.at<double>(0, 0) <= 0 || camera.at<double>(1, 1) <= 0 ||\n'}
+[5.120110] (armor_detector) StdoutLine: {'line': b'8: +   if (!cv::checkRange(camera) || (!distortion.empty() && !cv::checkRange(distortion)) ||\n'}
+[5.120128] (armor_detector) StdoutLine: {'line': b'8: +     camera.at<double>(0, 0) <= 0 || camera.at<double>(1, 1) <= 0 ||\n'}
+[5.120145] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:179:69]: Replace [\\n      ] with [\\n    ]\n'}
+[5.120162] (armor_detector) StdoutLine: {'line': b'8: -       camera.at<double>(0, 0) <= 0 || camera.at<double>(1, 1) <= 0 ||\n'}
+[5.120180] (armor_detector) StdoutLine: {'line': b'8: -       std::abs(camera.at<double>(0, 1)) > 1e-9 || std::abs(camera.at<double>(1, 0)) > 1e-9 ||\n'}
+[5.120197] (armor_detector) StdoutLine: {'line': b'8: +       camera.at<double>(0, 0) <= 0 || camera.at<double>(1, 1) <= 0 ||\n'}
+[5.120214] (armor_detector) StdoutLine: {'line': b'8: +     std::abs(camera.at<double>(0, 1)) > 1e-9 || std::abs(camera.at<double>(1, 0)) > 1e-9 ||\n'}
+[5.120232] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:180:93]: Replace [\\n      ] with [\\n    ]\n'}
+[5.120249] (armor_detector) StdoutLine: {'line': b'8: -       std::abs(camera.at<double>(0, 1)) > 1e-9 || std::abs(camera.at<double>(1, 0)) > 1e-9 ||\n'}
+[5.120266] (armor_detector) StdoutLine: {'line': b'8: -       std::abs(camera.at<double>(2, 0)) > 1e-9 || std::abs(camera.at<double>(2, 1)) > 1e-9 ||\n'}
+[5.120284] (armor_detector) StdoutLine: {'line': b'8: +       std::abs(camera.at<double>(0, 1)) > 1e-9 || std::abs(camera.at<double>(1, 0)) > 1e-9 ||\n'}
+[5.120301] (armor_detector) StdoutLine: {'line': b'8: +     std::abs(camera.at<double>(2, 0)) > 1e-9 || std::abs(camera.at<double>(2, 1)) > 1e-9 ||\n'}
+[5.120318] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:181:93]: Replace [\\n      ] with [\\n    ]\n'}
+[5.120335] (armor_detector) StdoutLine: {'line': b'8: -       std::abs(camera.at<double>(2, 0)) > 1e-9 || std::abs(camera.at<double>(2, 1)) > 1e-9 ||\n'}
+[5.120353] (armor_detector) StdoutLine: {'line': b'8: -       std::abs(camera.at<double>(2, 2) - 1) > 1e-9)\n'}
+[5.120370] (armor_detector) StdoutLine: {'line': b'8: +       std::abs(camera.at<double>(2, 0)) > 1e-9 || std::abs(camera.at<double>(2, 1)) > 1e-9 ||\n'}
+[5.120387] (armor_detector) StdoutLine: {'line': b'8: +     std::abs(camera.at<double>(2, 2) - 1) > 1e-9)\n'}
+[5.120405] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:188:54]: Replace [] with [\\n  ]\n'}
+[5.120423] (armor_detector) StdoutLine: {'line': b'8: - std::optional<GlyphMatch> DigitTemplateMatcher::match(const cv::Mat &component,\n'}
+[5.120440] (armor_detector) StdoutLine: {'line': b'8: + std::optional<GlyphMatch> DigitTemplateMatcher::match(\n'}
+[5.120458] (armor_detector) StdoutLine: {'line': b'8: +   const cv::Mat &component,\n'}
+[5.120475] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:188:69]: Replace [] with [ ]\n'}
+[5.120492] (armor_detector) StdoutLine: {'line': b'8: - std::optional<GlyphMatch> DigitTemplateMatcher::match(const cv::Mat &component,\n'}
+[5.120510] (armor_detector) StdoutLine: {'line': b'8: + std::optional<GlyphMatch> DigitTemplateMatcher::match(const cv::Mat & component,\n'}
+[5.120528] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:188:79]: Replace [\\n                                                      ] with [ ]\n'}
+[5.120545] (armor_detector) StdoutLine: {'line': b'8: - std::optional<GlyphMatch> DigitTemplateMatcher::match(const cv::Mat &component,\n'}
+[5.120563] (armor_detector) StdoutLine: {'line': b'8: -                                                       cv::Point origin,\n'}
+[5.120583] (armor_detector) StdoutLine: {'line': b'8: + std::optional<GlyphMatch> DigitTemplateMatcher::match(const cv::Mat &component, cv::Point origin,\n'}
+[5.120600] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:189:71]: Replace [\\n                                                      ] with [ ]\n'}
+[5.120618] (armor_detector) StdoutLine: {'line': b'8: -                                                       cv::Point origin,\n'}
+[5.120641] (armor_detector) StdoutLine: {'line': b'8: -                                                       const SemanticQuad &seed_original) const {\n'}
+[5.120660] (armor_detector) StdoutLine: {'line': b'8: +                                                       cv::Point origin, const SemanticQuad &seed_original) const {\n'}
+[5.120679] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:190:74]: Replace [] with [ ]\n'}
+[5.120696] (armor_detector) StdoutLine: {'line': b'8: -                                                       const SemanticQuad &seed_original) const {\n'}
+[5.120718] (armor_detector) StdoutLine: {'line': b'8: +                                                       const SemanticQuad & seed_original) const {\n'}
+[5.120741] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:190:94]: Replace [ ] with [\\n]\n'}
+[5.120763] (armor_detector) StdoutLine: {'line': b'8: -                                                       const SemanticQuad &seed_original) const {\n'}
+[5.120784] (armor_detector) StdoutLine: {'line': b'8: +                                                       const SemanticQuad &seed_original) const\n'}
+[5.120805] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.120825] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:191:6]: Replace [] with [\\n    ]\n'}
+[5.120845] (armor_detector) StdoutLine: {'line': b'8: -   if (component.empty() || component.type() != CV_8UC1 || component.total() > 8U * 1024 * 1024 ||\n'}
+[5.120867] (armor_detector) StdoutLine: {'line': b'8: +   if (\n'}
+[5.120888] (armor_detector) StdoutLine: {'line': b'8: +     component.empty() || component.type() != CV_8UC1 || component.total() > 8U * 1024 * 1024 ||\n'}
+[5.120908] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:191:97]: Replace [\\n      ] with [\\n    ]\n'}
+[5.120929] (armor_detector) StdoutLine: {'line': b'8: -   if (component.empty() || component.type() != CV_8UC1 || component.total() > 8U * 1024 * 1024 ||\n'}
+[5.120950] (armor_detector) StdoutLine: {'line': b'8: -       component.cols > 8192 || component.rows > 8192 || origin.x < 0 || origin.y < 0 ||\n'}
+[5.120971] (armor_detector) StdoutLine: {'line': b'8: +   if (component.empty() || component.type() != CV_8UC1 || component.total() > 8U * 1024 * 1024 ||\n'}
+[5.120992] (armor_detector) StdoutLine: {'line': b'8: +     component.cols > 8192 || component.rows > 8192 || origin.x < 0 || origin.y < 0 ||\n'}
+[5.121011] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:192:87]: Replace [\\n      ] with [\\n    ]\n'}
+[5.121031] (armor_detector) StdoutLine: {'line': b'8: -       component.cols > 8192 || component.rows > 8192 || origin.x < 0 || origin.y < 0 ||\n'}
+[5.121048] (armor_detector) StdoutLine: {'line': b'8: -       origin.x > 100000 || origin.y > 100000 || !validQuad(seed_original))\n'}
+[5.121066] (armor_detector) StdoutLine: {'line': b'8: +       component.cols > 8192 || component.rows > 8192 || origin.x < 0 || origin.y < 0 ||\n'}
+[5.121083] (armor_detector) StdoutLine: {'line': b'8: +     origin.x > 100000 || origin.y > 100000 || !validQuad(seed_original))\n'}
+[5.121100] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:195:6]: Replace [] with [\\n    ]\n'}
+[5.121117] (armor_detector) StdoutLine: {'line': b'8: -   if (!camera_matrix_.empty() && (origin.x + component.cols > original_size_.width ||\n'}
+[5.121135] (armor_detector) StdoutLine: {'line': b'8: +   if (\n'}
+[5.121153] (armor_detector) StdoutLine: {'line': b'8: +     !camera_matrix_.empty() && (origin.x + component.cols > original_size_.width ||\n'}
+[5.121171] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:195:85]: Replace [\\n                                  ] with [\\n                                ]\n'}
+[5.121189] (armor_detector) StdoutLine: {'line': b'8: -   if (!camera_matrix_.empty() && (origin.x + component.cols > original_size_.width ||\n'}
+[5.121206] (armor_detector) StdoutLine: {'line': b'8: -                                   origin.y + component.rows > original_size_.height))\n'}
+[5.121224] (armor_detector) StdoutLine: {'line': b'8: +   if (!camera_matrix_.empty() && (origin.x + component.cols > original_size_.width ||\n'}
+[5.121240] (armor_detector) StdoutLine: {'line': b'8: +                                 origin.y + component.rows > original_size_.height))\n'}
+[5.121258] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:202:63]: Replace [] with [ ]\n'}
+[5.121275] (armor_detector) StdoutLine: {'line': b'8: -     const auto undistort = [&](const std::vector<cv::Point2f> &points) {\n'}
+[5.121293] (armor_detector) StdoutLine: {'line': b'8: +     const auto undistort = [&](const std::vector<cv::Point2f> & points) {\n'}
+[5.121310] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:209:61]: Replace [] with [ ]\n'}
+[5.121327] (armor_detector) StdoutLine: {'line': b'8: -     const auto distort = [&](const std::vector<cv::Point2f> &points) {\n'}
+[5.121345] (armor_detector) StdoutLine: {'line': b'8: +     const auto distort = [&](const std::vector<cv::Point2f> & points) {\n'}
+[5.121362] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:215:93]: Replace [] with [ ]\n'}
+[5.121380] (armor_detector) StdoutLine: {'line': b'8: -       std::transform(points.begin(), points.end(), std::back_inserter(rays), [&](const auto &p) {\n'}
+[5.121398] (armor_detector) StdoutLine: {'line': b'8: +       std::transform(points.begin(), points.end(), std::back_inserter(rays), [&](const auto & p) {\n'}
+[5.121415] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:243:21]: Replace [] with [ ]\n'}
+[5.121432] (armor_detector) StdoutLine: {'line': b'8: -     for (const auto &p : undistort(boundary)) {\n'}
+[5.121450] (armor_detector) StdoutLine: {'line': b'8: +     for (const auto & p : undistort(boundary)) {\n'}
+[5.121467] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:260:30]: Replace [] with [\\n      ]\n'}
+[5.121485] (armor_detector) StdoutLine: {'line': b'8: -     const cv::Size scene_size(std::max(8, cvRound((xmax - xmin) * scale) + 1),\n'}
+[5.121503] (armor_detector) StdoutLine: {'line': b'8: +     const cv::Size scene_size(\n'}
+[5.121520] (armor_detector) StdoutLine: {'line': b'8: +       std::max(8, cvRound((xmax - xmin) * scale) + 1),\n'}
+[5.121539] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:260:78]: Replace [\\n                              ] with [\\n      ]\n'}
+[5.121556] (armor_detector) StdoutLine: {'line': b'8: -     const cv::Size scene_size(std::max(8, cvRound((xmax - xmin) * scale) + 1),\n'}
+[5.121574] (armor_detector) StdoutLine: {'line': b'8: -                               std::max(8, cvRound((ymax - ymin) * scale) + 1));\n'}
+[5.121591] (armor_detector) StdoutLine: {'line': b'8: +     const cv::Size scene_size(std::max(8, cvRound((xmax - xmin) * scale) + 1),\n'}
+[5.121610] (armor_detector) StdoutLine: {'line': b'8: +       std::max(8, cvRound((ymax - ymin) * scale) + 1));\n'}
+[5.121627] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:275:20]: Replace [] with [ ]\n'}
+[5.121647] (armor_detector) StdoutLine: {'line': b'8: -         const auto &p = raw_points[row * scene_size.width + col];\n'}
+[5.121665] (armor_detector) StdoutLine: {'line': b'8: +         const auto & p = raw_points[row * scene_size.width + col];\n'}
+[5.121683] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:309:8]: Replace [] with [\\n      ]\n'}
+[5.121708] (armor_detector) StdoutLine: {'line': b'8: -     if (!projectQuad(fitted, template_corners_, fitted_scene) ||\n'}
+[5.121729] (armor_detector) StdoutLine: {'line': b'8: +     if (\n'}
+[5.121749] (armor_detector) StdoutLine: {'line': b'8: +       !projectQuad(fitted, template_corners_, fitted_scene) ||\n'}
+[5.121770] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:309:64]: Replace [\\n        ] with [\\n      ]\n'}
+[5.121791] (armor_detector) StdoutLine: {'line': b'8: -     if (!projectQuad(fitted, template_corners_, fitted_scene) ||\n'}
+[5.121811] (armor_detector) StdoutLine: {'line': b'8: -         !projectQuad(scene_to_undistorted * fitted, template_corners_, fitted_undistorted))\n'}
+[5.121833] (armor_detector) StdoutLine: {'line': b'8: +     if (!projectQuad(fitted, template_corners_, fitted_scene) ||\n'}
+[5.121853] (armor_detector) StdoutLine: {'line': b'8: +       !projectQuad(scene_to_undistorted * fitted, template_corners_, fitted_undistorted))\n'}
+[5.121874] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:313:78]: Replace [] with [ ]\n'}
+[5.121895] (armor_detector) StdoutLine: {'line': b'8: -     if (std::any_of(fitted_scene.begin(), fitted_scene.end(), [&](const auto &p) {\n'}
+[5.121916] (armor_detector) StdoutLine: {'line': b'8: +     if (std::any_of(fitted_scene.begin(), fitted_scene.end(), [&](const auto & p) {\n'}
+[5.121937] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:327:21]: Replace [] with [ ]\n'}
+[5.121958] (armor_detector) StdoutLine: {'line': b'8: -     for (const auto &point : reference_boundary_) {\n'}
+[5.121980] (armor_detector) StdoutLine: {'line': b'8: +     for (const auto & point : reference_boundary_) {\n'}
+[5.122000] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:335:20]: Replace [] with [\\n          ]\n'}
+[5.122020] (armor_detector) StdoutLine: {'line': b'8: -     if (std::any_of(reference_boundary_original.begin(),\n'}
+[5.122037] (armor_detector) StdoutLine: {'line': b'8: +     if (std::any_of(\n'}
+[5.122055] (armor_detector) StdoutLine: {'line': b'8: +           reference_boundary_original.begin(),\n'}
+[5.122074] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:335:56]: Replace [\\n                    ] with [ ]\n'}
+[5.122093] (armor_detector) StdoutLine: {'line': b'8: -     if (std::any_of(reference_boundary_original.begin(),\n'}
+[5.122111] (armor_detector) StdoutLine: {'line': b'8: -                     reference_boundary_original.end(),\n'}
+[5.122129] (armor_detector) StdoutLine: {'line': b'8: +     if (std::any_of(reference_boundary_original.begin(), reference_boundary_original.end(),\n'}
+[5.122146] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:336:54]: Replace [\\n                    ] with [\\n          ]\n'}
+[5.122164] (armor_detector) StdoutLine: {'line': b'8: -                     reference_boundary_original.end(),\n'}
+[5.122182] (armor_detector) StdoutLine: {'line': b'8: -                     [&](const auto &point) {\n'}
+[5.122200] (armor_detector) StdoutLine: {'line': b'8: +                     reference_boundary_original.end(),\n'}
+[5.122217] (armor_detector) StdoutLine: {'line': b'8: +           [&](const auto &point) {\n'}
+[5.122235] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:337:36]: Replace [] with [ ]\n'}
+[5.122253] (armor_detector) StdoutLine: {'line': b'8: -                     [&](const auto &point) {\n'}
+[5.122270] (armor_detector) StdoutLine: {'line': b'8: +                     [&](const auto & point) {\n'}
+[5.122288] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:337:44]: Replace [\\n                      ] with [\\n            ]\n'}
+[5.122305] (armor_detector) StdoutLine: {'line': b'8: -                     [&](const auto &point) {\n'}
+[5.122323] (armor_detector) StdoutLine: {'line': b'8: -                       return !finite(point) || point.x < origin.x - 2.0 ||\n'}
+[5.122342] (armor_detector) StdoutLine: {'line': b'8: +                     [&](const auto &point) {\n'}
+[5.122360] (armor_detector) StdoutLine: {'line': b'8: +             return !finite(point) || point.x < origin.x - 2.0 ||\n'}
+[5.122378] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:338:74]: Replace [\\n                             ] with [ ]\n'}
+[5.122396] (armor_detector) StdoutLine: {'line': b'8: -                       return !finite(point) || point.x < origin.x - 2.0 ||\n'}
+[5.122413] (armor_detector) StdoutLine: {'line': b'8: -                              point.y < origin.y - 2.0 ||\n'}
+[5.122430] (armor_detector) StdoutLine: {'line': b'8: +                       return !finite(point) || point.x < origin.x - 2.0 || point.y < origin.y - 2.0 ||\n'}
+[5.122448] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:339:56]: Replace [\\n                             ] with [\\n                   ]\n'}
+[5.122466] (armor_detector) StdoutLine: {'line': b'8: -                              point.y < origin.y - 2.0 ||\n'}
+[5.122483] (armor_detector) StdoutLine: {'line': b'8: -                              point.x > origin.x + component.cols - 1 + 2.0 ||\n'}
+[5.122500] (armor_detector) StdoutLine: {'line': b'8: +                              point.y < origin.y - 2.0 ||\n'}
+[5.122518] (armor_detector) StdoutLine: {'line': b'8: +                    point.x > origin.x + component.cols - 1 + 2.0 ||\n'}
+[5.122536] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:340:77]: Replace [\\n                             ] with [\\n                   ]\n'}
+[5.122554] (armor_detector) StdoutLine: {'line': b'8: -                              point.x > origin.x + component.cols - 1 + 2.0 ||\n'}
+[5.122572] (armor_detector) StdoutLine: {'line': b'8: -                              point.y > origin.y + component.rows - 1 + 2.0;\n'}
+[5.122592] (armor_detector) StdoutLine: {'line': b'8: +                              point.x > origin.x + component.cols - 1 + 2.0 ||\n'}
+[5.122610] (armor_detector) StdoutLine: {'line': b'8: +                    point.y > origin.y + component.rows - 1 + 2.0;\n'}
+[5.122627] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:341:75]: Replace [\\n                    ] with [\\n          ]\n'}
+[5.122649] (armor_detector) StdoutLine: {'line': b'8: -                              point.y > origin.y + component.rows - 1 + 2.0;\n'}
+[5.122668] (armor_detector) StdoutLine: {'line': b'8: -                     }))\n'}
+[5.122686] (armor_detector) StdoutLine: {'line': b'8: +                              point.y > origin.y + component.rows - 1 + 2.0;\n'}
+[5.122709] (armor_detector) StdoutLine: {'line': b'8: +           }))\n'}
+[5.122731] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:358:8]: Replace [] with [\\n      ]\n'}
+[5.122754] (armor_detector) StdoutLine: {'line': b'8: -     if (result.iou < options_.min_iou ||\n'}
+[5.122776] (armor_detector) StdoutLine: {'line': b'8: +     if (\n'}
+[5.122798] (armor_detector) StdoutLine: {'line': b'8: +       result.iou < options_.min_iou ||\n'}
+[5.122819] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:358:40]: Replace [\\n        ] with [\\n      ]\n'}
+[5.122841] (armor_detector) StdoutLine: {'line': b'8: -     if (result.iou < options_.min_iou ||\n'}
+[5.122861] (armor_detector) StdoutLine: {'line': b'8: -         result.foreground_precision < options_.min_foreground_precision ||\n'}
+[5.122881] (armor_detector) StdoutLine: {'line': b'8: +     if (result.iou < options_.min_iou ||\n'}
+[5.122901] (armor_detector) StdoutLine: {'line': b'8: +       result.foreground_precision < options_.min_foreground_precision ||\n'}
+[5.122922] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:359:74]: Replace [\\n        ] with [\\n      ]\n'}
+[5.122942] (armor_detector) StdoutLine: {'line': b'8: -         result.foreground_precision < options_.min_foreground_precision ||\n'}
+[5.122962] (armor_detector) StdoutLine: {'line': b'8: -         result.foreground_recall < options_.min_foreground_recall)\n'}
+[5.122983] (armor_detector) StdoutLine: {'line': b'8: +         result.foreground_precision < options_.min_foreground_precision ||\n'}
+[5.123004] (armor_detector) StdoutLine: {'line': b'8: +       result.foreground_recall < options_.min_foreground_recall)\n'}
+[5.123025] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:365:21]: Replace [] with [ ]\n'}
+[5.123042] (armor_detector) StdoutLine: {'line': b'8: -     for (const auto &p : predicted_edges_scene) {\n'}
+[5.123059] (armor_detector) StdoutLine: {'line': b'8: +     for (const auto & p : predicted_edges_scene) {\n'}
+[5.123076] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:370:21]: Replace [] with [ ]\n'}
+[5.123093] (armor_detector) StdoutLine: {'line': b'8: -     for (const auto &p : observed_edges_scene) {\n'}
+[5.123111] (armor_detector) StdoutLine: {'line': b'8: +     for (const auto & p : observed_edges_scene) {\n'}
+[5.123128] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:391:18]: Replace [] with [ ]\n'}
+[5.123146] (armor_detector) StdoutLine: {'line': b'8: -       const auto &point = reference_boundary_units_[i];\n'}
+[5.123165] (armor_detector) StdoutLine: {'line': b'8: +       const auto & point = reference_boundary_units_[i];\n'}
+[5.123184] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:397:76]: Replace [] with [ ]\n'}
+[5.123203] (armor_detector) StdoutLine: {'line': b'8: -     if (std::any_of(extremities.begin(), extremities.end(), [&](const auto &distances) {\n'}
+[5.123223] (armor_detector) StdoutLine: {'line': b'8: +     if (std::any_of(extremities.begin(), extremities.end(), [&](const auto & distances) {\n'}
+[5.123242] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:417:8]: Replace [] with [\\n      ]\n'}
+[5.123263] (armor_detector) StdoutLine: {'line': b'8: -     if (!camera_matrix_.empty() &&\n'}
+[5.123283] (armor_detector) StdoutLine: {'line': b'8: +     if (\n'}
+[5.123303] (armor_detector) StdoutLine: {'line': b'8: +       !camera_matrix_.empty() &&\n'}
+[5.123322] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:417:34]: Replace [\\n        ] with [\\n      ]\n'}
+[5.123339] (armor_detector) StdoutLine: {'line': b'8: -     if (!camera_matrix_.empty() &&\n'}
+[5.123357] (armor_detector) StdoutLine: {'line': b'8: -         std::any_of(\n'}
+[5.123374] (armor_detector) StdoutLine: {'line': b'8: +     if (!camera_matrix_.empty() &&\n'}
+[5.123392] (armor_detector) StdoutLine: {'line': b'8: +       std::any_of(\n'}
+[5.123410] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:418:20]: Replace [\\n          ] with [\\n        ]\n'}
+[5.123428] (armor_detector) StdoutLine: {'line': b'8: -         std::any_of(\n'}
+[5.123445] (armor_detector) StdoutLine: {'line': b'8: -           result.corners_original.begin(), result.corners_original.end(), [&](const auto &p) {\n'}
+[5.123462] (armor_detector) StdoutLine: {'line': b'8: +         std::any_of(\n'}
+[5.123479] (armor_detector) StdoutLine: {'line': b'8: +         result.corners_original.begin(), result.corners_original.end(), [&](const auto &p) {\n'}
+[5.123497] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:419:90]: Replace [] with [ ]\n'}
+[5.123514] (armor_detector) StdoutLine: {'line': b'8: -           result.corners_original.begin(), result.corners_original.end(), [&](const auto &p) {\n'}
+[5.123531] (armor_detector) StdoutLine: {'line': b'8: +           result.corners_original.begin(), result.corners_original.end(), [&](const auto & p) {\n'}
+[5.123548] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:419:94]: Replace [\\n            ] with [\\n          ]\n'}
+[5.123566] (armor_detector) StdoutLine: {'line': b'8: -           result.corners_original.begin(), result.corners_original.end(), [&](const auto &p) {\n'}
+[5.123583] (armor_detector) StdoutLine: {'line': b'8: -             return p.x < 0 || p.y < 0 || p.x >= original_size_.width ||\n'}
+[5.123602] (armor_detector) StdoutLine: {'line': b'8: +           result.corners_original.begin(), result.corners_original.end(), [&](const auto &p) {\n'}
+[5.123620] (armor_detector) StdoutLine: {'line': b'8: +           return p.x < 0 || p.y < 0 || p.x >= original_size_.width ||\n'}
+[5.123640] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:420:71]: Replace [\\n                   ] with [ ]\n'}
+[5.123659] (armor_detector) StdoutLine: {'line': b'8: -             return p.x < 0 || p.y < 0 || p.x >= original_size_.width ||\n'}
+[5.123677] (armor_detector) StdoutLine: {'line': b'8: -                    p.y >= original_size_.height;\n'}
+[5.123694] (armor_detector) StdoutLine: {'line': b'8: +             return p.x < 0 || p.y < 0 || p.x >= original_size_.width || p.y >= original_size_.height;\n'}
+[5.123715] (armor_detector) StdoutLine: {'line': b'8: [src/digit_template_matcher.cpp:421:48]: Replace [\\n          ] with [\\n        ]\n'}
+[5.123736] (armor_detector) StdoutLine: {'line': b'8: -                    p.y >= original_size_.height;\n'}
+[5.123757] (armor_detector) StdoutLine: {'line': b'8: -           }))\n'}
+[5.123776] (armor_detector) StdoutLine: {'line': b'8: +                    p.y >= original_size_.height;\n'}
+[5.123796] (armor_detector) StdoutLine: {'line': b'8: +         }))\n'}
+[5.123819] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.123839] (armor_detector) StdoutLine: {'line': b"8: Code style divergence in file 'src/digit_tracker.cpp':\n"}
+[5.123860] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.123880] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:30:50]: Replace [\\n    ] with [ ]\n'}
+[5.123901] (armor_detector) StdoutLine: {'line': b'8: -     cv::norm(armor.corners[0] - armor.corners[2]),\n'}
+[5.123921] (armor_detector) StdoutLine: {'line': b'8: -     cv::norm(armor.corners[1] - armor.corners[3]));\n'}
+[5.123942] (armor_detector) StdoutLine: {'line': b'8: +     cv::norm(armor.corners[0] - armor.corners[2]), cv::norm(armor.corners[1] - armor.corners[3]));\n'}
+[5.123963] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:38:27]: Replace [ ] with [\\n      ]\n'}
+[5.123984] (armor_detector) StdoutLine: {'line': b'8: -     const auto difference = (measured.corners[i] - measured.center) -\n'}
+[5.124005] (armor_detector) StdoutLine: {'line': b'8: +     const auto difference =\n'}
+[5.124025] (armor_detector) StdoutLine: {'line': b'8: +       (measured.corners[i] - measured.center) -\n'}
+[5.124044] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:38:69]: Replace [\\n                            ] with [ ]\n'}
+[5.124063] (armor_detector) StdoutLine: {'line': b'8: -     const auto difference = (measured.corners[i] - measured.center) -\n'}
+[5.124080] (armor_detector) StdoutLine: {'line': b'8: -                             (predicted.corners[i] - predicted.center);\n'}
+[5.124097] (armor_detector) StdoutLine: {'line': b'8: +     const auto difference = (measured.corners[i] - measured.center) - (predicted.corners[i] - predicted.center);\n'}
+[5.124114] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:57:27]: Replace [ ] with [\\n       ]\n'}
+[5.124132] (armor_detector) StdoutLine: {'line': b'8: -   for (const double value : {\n'}
+[5.124149] (armor_detector) StdoutLine: {'line': b'8: +   for (const double value :\n'}
+[5.124167] (armor_detector) StdoutLine: {'line': b'8: +        {\n'}
+[5.124184] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:57:29]: Replace [\\n      ] with []\n'}
+[5.124202] (armor_detector) StdoutLine: {'line': b'8: -   for (const double value : {\n'}
+[5.124219] (armor_detector) StdoutLine: {'line': b'8: -       confirm_time, loss_timeout, reset_gap, center_gate_px, center_gate_scale,\n'}
+[5.124236] (armor_detector) StdoutLine: {'line': b'8: +   for (const double value : {confirm_time, loss_timeout, reset_gap, center_gate_px, center_gate_scale,\n'}
+[5.124254] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:58:79]: Replace [\\n      ] with [ ]\n'}
+[5.124274] (armor_detector) StdoutLine: {'line': b'8: -       confirm_time, loss_timeout, reset_gap, center_gate_px, center_gate_scale,\n'}
+[5.124291] (armor_detector) StdoutLine: {'line': b'8: -       max_scale_ratio, corner_gate_scale, ambiguity_margin, prediction_horizon})\n'}
+[5.124308] (armor_detector) StdoutLine: {'line': b'8: +       confirm_time, loss_timeout, reset_gap, center_gate_px, center_gate_scale, max_scale_ratio, corner_gate_scale, ambiguity_margin, prediction_horizon})\n'}
+[5.124326] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:59:22]: Replace [ ] with [\\n        ]\n'}
+[5.124344] (armor_detector) StdoutLine: {'line': b'8: -       max_scale_ratio, corner_gate_scale, ambiguity_margin, prediction_horizon})\n'}
+[5.124361] (armor_detector) StdoutLine: {'line': b'8: +       max_scale_ratio,\n'}
+[5.124379] (armor_detector) StdoutLine: {'line': b'8: +         corner_gate_scale, ambiguity_margin, prediction_horizon})\n'}
+[5.124396] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:98:72]: Replace [\\n  ] with [ ]\n'}
+[5.124413] (armor_detector) StdoutLine: {'line': b'8: -   const std::vector<Armor> & current_measurements, double stamp_seconds,\n'}
+[5.124431] (armor_detector) StdoutLine: {'line': b'8: -   cv::Size image_size, const std::string & frame_id)\n'}
+[5.124449] (armor_detector) StdoutLine: {'line': b'8: +   const std::vector<Armor> & current_measurements, double stamp_seconds, cv::Size image_size, const std::string & frame_id)\n'}
+[5.124466] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:99:22]: Replace [ ] with [\\n  ]\n'}
+[5.124484] (armor_detector) StdoutLine: {'line': b'8: -   cv::Size image_size, const std::string & frame_id)\n'}
+[5.124501] (armor_detector) StdoutLine: {'line': b'8: +   cv::Size image_size,\n'}
+[5.124519] (armor_detector) StdoutLine: {'line': b'8: +   const std::string & frame_id)\n'}
+[5.124538] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:109:75]: Replace [\\n    ] with [\\n                        ]\n'}
+[5.124566] (armor_detector) StdoutLine: {'line': b'8: -     last_stamp_ > 0 && (stamp_seconds - last_stamp_ > options_.reset_gap ||\n'}
+[5.124588] (armor_detector) StdoutLine: {'line': b'8: -     image_size != image_size_ || frame_id != frame_id_))\n'}
+[5.124608] (armor_detector) StdoutLine: {'line': b'8: +     last_stamp_ > 0 && (stamp_seconds - last_stamp_ > options_.reset_gap ||\n'}
+[5.124627] (armor_detector) StdoutLine: {'line': b'8: +                         image_size != image_size_ || frame_id != frame_id_))\n'}
+[5.124648] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:116:19]: Replace [] with [\\n      ]\n'}
+[5.124667] (armor_detector) StdoutLine: {'line': b'8: -     std::remove_if(tracks_.begin(), tracks_.end(), [&](const Track & track) {\n'}
+[5.124685] (armor_detector) StdoutLine: {'line': b'8: +     std::remove_if(\n'}
+[5.124705] (armor_detector) StdoutLine: {'line': b'8: +       tracks_.begin(), tracks_.end(), [&](const Track & track) {\n'}
+[5.124728] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:116:50]: Replace [ ] with [\\n      ]\n'}
+[5.124749] (armor_detector) StdoutLine: {'line': b'8: -     std::remove_if(tracks_.begin(), tracks_.end(), [&](const Track & track) {\n'}
+[5.124771] (armor_detector) StdoutLine: {'line': b'8: +     std::remove_if(tracks_.begin(), tracks_.end(),\n'}
+[5.124791] (armor_detector) StdoutLine: {'line': b'8: +       [&](const Track & track) {\n'}
+[5.124811] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:116:77]: Replace [\\n      ] with [ ]\n'}
+[5.124831] (armor_detector) StdoutLine: {'line': b'8: -     std::remove_if(tracks_.begin(), tracks_.end(), [&](const Track & track) {\n'}
+[5.124852] (armor_detector) StdoutLine: {'line': b'8: -       return stamp_seconds - track.last_seen > options_.loss_timeout;\n'}
+[5.124872] (armor_detector) StdoutLine: {'line': b'8: +     std::remove_if(tracks_.begin(), tracks_.end(), [&](const Track & track) { return stamp_seconds - track.last_seen > options_.loss_timeout;\n'}
+[5.124894] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:117:69]: Replace [\\n    ] with [ ]\n'}
+[5.124914] (armor_detector) StdoutLine: {'line': b'8: -       return stamp_seconds - track.last_seen > options_.loss_timeout;\n'}
+[5.124934] (armor_detector) StdoutLine: {'line': b'8: -     }), tracks_.end());\n'}
+[5.124954] (armor_detector) StdoutLine: {'line': b'8: +       return stamp_seconds - track.last_seen > options_.loss_timeout; }), tracks_.end());\n'}
+[5.124975] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:118:7]: Replace [ ] with [\\n    ]\n'}
+[5.124995] (armor_detector) StdoutLine: {'line': b'8: -     }), tracks_.end());\n'}
+[5.125018] (armor_detector) StdoutLine: {'line': b'8: +     }),\n'}
+[5.125038] (armor_detector) StdoutLine: {'line': b'8: +     tracks_.end());\n'}
+[5.125059] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:135:32]: Replace [ ] with [\\n        ]\n'}
+[5.125076] (armor_detector) StdoutLine: {'line': b'8: -       const double scale_ratio = std::sqrt(\n'}
+[5.125093] (armor_detector) StdoutLine: {'line': b'8: +       const double scale_ratio =\n'}
+[5.125110] (armor_detector) StdoutLine: {'line': b'8: +         std::sqrt(\n'}
+[5.125128] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:135:43]: Replace [\\n        ] with []\n'}
+[5.125146] (armor_detector) StdoutLine: {'line': b'8: -       const double scale_ratio = std::sqrt(\n'}
+[5.125165] (armor_detector) StdoutLine: {'line': b'8: -         cv::contourArea(measured.landmarks()) / cv::contourArea(estimate.landmarks()));\n'}
+[5.125184] (armor_detector) StdoutLine: {'line': b'8: +       const double scale_ratio = std::sqrt(cv::contourArea(measured.landmarks()) / cv::contourArea(estimate.landmarks()));\n'}
+[5.125202] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:137:32]: Replace [ ] with [\\n        ]\n'}
+[5.125220] (armor_detector) StdoutLine: {'line': b'8: -       const double center_gate = options_.center_gate_px + options_.center_gate_scale *\n'}
+[5.125237] (armor_detector) StdoutLine: {'line': b'8: +       const double center_gate =\n'}
+[5.125254] (armor_detector) StdoutLine: {'line': b'8: +         options_.center_gate_px + options_.center_gate_scale *\n'}
+[5.125271] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:137:58]: Replace [ ] with [\\n        ]\n'}
+[5.125289] (armor_detector) StdoutLine: {'line': b'8: -       const double center_gate = options_.center_gate_px + options_.center_gate_scale *\n'}
+[5.125305] (armor_detector) StdoutLine: {'line': b'8: +       const double center_gate = options_.center_gate_px +\n'}
+[5.125322] (armor_detector) StdoutLine: {'line': b'8: +         options_.center_gate_scale *\n'}
+[5.125339] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:137:87]: Replace [\\n        ] with [ ]\n'}
+[5.125356] (armor_detector) StdoutLine: {'line': b'8: -       const double center_gate = options_.center_gate_px + options_.center_gate_scale *\n'}
+[5.125373] (armor_detector) StdoutLine: {'line': b'8: -         std::max(diagonal(estimate), diagonal(measured));\n'}
+[5.125389] (armor_detector) StdoutLine: {'line': b'8: +       const double center_gate = options_.center_gate_px + options_.center_gate_scale * std::max(diagonal(estimate), diagonal(measured));\n'}
+[5.125406] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:167:45]: Replace [\\n      ] with [ ]\n'}
+[5.125423] (armor_detector) StdoutLine: {'line': b'8: -     if (!std::isfinite(best) || ambiguous[t])\n'}
+[5.125440] (armor_detector) StdoutLine: {'line': b'8: -       best_measurement[t] = -1;\n'}
+[5.125456] (armor_detector) StdoutLine: {'line': b'8: +     if (!std::isfinite(best) || ambiguous[t]) best_measurement[t] = -1;\n'}
+[5.125473] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:214:23]: Replace [ ] with [\\n        ]\n'}
+[5.125489] (armor_detector) StdoutLine: {'line': b'8: -       track.confirmed = track.confirmed ||\n'}
+[5.125508] (armor_detector) StdoutLine: {'line': b'8: +       track.confirmed =\n'}
+[5.125532] (armor_detector) StdoutLine: {'line': b'8: +         track.confirmed ||\n'}
+[5.125553] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:214:42]: Replace [\\n        ] with [ ]\n'}
+[5.125572] (armor_detector) StdoutLine: {'line': b'8: -       track.confirmed = track.confirmed ||\n'}
+[5.125590] (armor_detector) StdoutLine: {'line': b'8: -         (track.observations >= options_.min_observations &&\n'}
+[5.125608] (armor_detector) StdoutLine: {'line': b'8: +       track.confirmed = track.confirmed || (track.observations >= options_.min_observations &&\n'}
+[5.125626] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:215:59]: Replace [\\n        ] with [\\n                            ]\n'}
+[5.125647] (armor_detector) StdoutLine: {'line': b'8: -         (track.observations >= options_.min_observations &&\n'}
+[5.125665] (armor_detector) StdoutLine: {'line': b'8: -         stamp_seconds - track.first_seen >= options_.confirm_time);\n'}
+[5.125683] (armor_detector) StdoutLine: {'line': b'8: +         (track.observations >= options_.min_observations &&\n'}
+[5.125702] (armor_detector) StdoutLine: {'line': b'8: +                             stamp_seconds - track.first_seen >= options_.confirm_time);\n'}
+[5.125724] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:227:35]: Replace [\\n            ] with []\n'}
+[5.125745] (armor_detector) StdoutLine: {'line': b'8: -           assigned < 0 || cv::norm(\n'}
+[5.125765] (armor_detector) StdoutLine: {'line': b'8: -             measured.center - current_measurements[assigned].center) <= options_.center_gate_px)\n'}
+[5.125785] (armor_detector) StdoutLine: {'line': b'8: +           assigned < 0 || cv::norm(measured.center - current_measurements[assigned].center) <= options_.center_gate_px)\n'}
+[5.125805] (armor_detector) StdoutLine: {'line': b'8: [src/digit_tracker.cpp:228:71]: Replace [ ] with [\\n                            ]\n'}
+[5.125825] (armor_detector) StdoutLine: {'line': b'8: -             measured.center - current_measurements[assigned].center) <= options_.center_gate_px)\n'}
+[5.125844] (armor_detector) StdoutLine: {'line': b'8: +             measured.center - current_measurements[assigned].center) <=\n'}
+[5.125865] (armor_detector) StdoutLine: {'line': b'8: +                             options_.center_gate_px)\n'}
+[5.125885] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.125905] (armor_detector) StdoutLine: {'line': b"8: Code style divergence in file 'test/test_digit_tracker.cpp':\n"}
+[5.125925] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.125945] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:26:50]: Replace [\\n      ] with [\\n                                        ]\n'}
+[5.125964] (armor_detector) StdoutLine: {'line': b'8: -     armor.corners[i] = armor.center + cv::Point2f(\n'}
+[5.125985] (armor_detector) StdoutLine: {'line': b'8: -       std::cos(angle) * p.x - std::sin(angle) * p.y,\n'}
+[5.126004] (armor_detector) StdoutLine: {'line': b'8: +     armor.corners[i] = armor.center + cv::Point2f(\n'}
+[5.126022] (armor_detector) StdoutLine: {'line': b'8: +                                         std::cos(angle) * p.x - std::sin(angle) * p.y,\n'}
+[5.126041] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:27:52]: Replace [\\n      ] with [\\n                                        ]\n'}
+[5.126057] (armor_detector) StdoutLine: {'line': b'8: -       std::cos(angle) * p.x - std::sin(angle) * p.y,\n'}
+[5.126074] (armor_detector) StdoutLine: {'line': b'8: -       std::sin(angle) * p.x + std::cos(angle) * p.y);\n'}
+[5.126091] (armor_detector) StdoutLine: {'line': b'8: +       std::cos(angle) * p.x - std::sin(angle) * p.y,\n'}
+[5.126107] (armor_detector) StdoutLine: {'line': b'8: +                                         std::sin(angle) * p.x + std::cos(angle) * p.y);\n'}
+[5.126124] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:67:52]: Replace [\\n    ] with [ ]\n'}
+[5.126140] (armor_detector) StdoutLine: {'line': b'8: -   for (const double time : {1.05, 1.10, 1.15, 1.20})\n'}
+[5.126160] (armor_detector) StdoutLine: {'line': b'8: -     EXPECT_TRUE(feed(tracker, {}, time).empty());\n'}
+[5.126177] (armor_detector) StdoutLine: {'line': b'8: +   for (const double time : {1.05, 1.10, 1.15, 1.20}) EXPECT_TRUE(feed(tracker, {}, time).empty());\n'}
+[5.126194] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:269:29]: Replace [ ] with [\\n       ]\n'}
+[5.126210] (armor_detector) StdoutLine: {'line': b'8: -   for (const double invalid : {0.0, -1.0, 1.05, 1.04,\n'}
+[5.126227] (armor_detector) StdoutLine: {'line': b'8: +   for (const double invalid :\n'}
+[5.126244] (armor_detector) StdoutLine: {'line': b'8: +        {0.0, -1.0, 1.05, 1.04,\n'}
+[5.126261] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:269:53]: Replace [\\n       ] with [ ]\n'}
+[5.126277] (armor_detector) StdoutLine: {'line': b'8: -   for (const double invalid : {0.0, -1.0, 1.05, 1.04,\n'}
+[5.126294] (armor_detector) StdoutLine: {'line': b'8: -        std::numeric_limits<double>::infinity(), std::numeric_limits<double>::quiet_NaN()}) {\n'}
+[5.126311] (armor_detector) StdoutLine: {'line': b'8: +   for (const double invalid : {0.0, -1.0, 1.05, 1.04, std::numeric_limits<double>::infinity(), std::numeric_limits<double>::quiet_NaN()}) {\n'}
+[5.126327] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:270:47]: Replace [ ] with [\\n        ]\n'}
+[5.126345] (armor_detector) StdoutLine: {'line': b'8: -        std::numeric_limits<double>::infinity(), std::numeric_limits<double>::quiet_NaN()}) {\n'}
+[5.126363] (armor_detector) StdoutLine: {'line': b'8: +        std::numeric_limits<double>::infinity(),\n'}
+[5.126381] (armor_detector) StdoutLine: {'line': b'8: +         std::numeric_limits<double>::quiet_NaN()}) {\n'}
+[5.126399] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:321:13]: Replace [ ] with [\\n        ]\n'}
+[5.126418] (armor_detector) StdoutLine: {'line': b'8: -       case 0: options.min_observations = 1; break;\n'}
+[5.126437] (armor_detector) StdoutLine: {'line': b'8: +       case 0:\n'}
+[5.126456] (armor_detector) StdoutLine: {'line': b'8: +         options.min_observations = 1; break;\n'}
+[5.126477] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:321:43]: Replace [ ] with [\\n        ]\n'}
+[5.126497] (armor_detector) StdoutLine: {'line': b'8: -       case 0: options.min_observations = 1; break;\n'}
+[5.126517] (armor_detector) StdoutLine: {'line': b'8: +       case 0: options.min_observations = 1;\n'}
+[5.126537] (armor_detector) StdoutLine: {'line': b'8: +         break;\n'}
+[5.126556] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:322:13]: Replace [ ] with [\\n        ]\n'}
+[5.126578] (armor_detector) StdoutLine: {'line': b'8: -       case 1: options.confirm_time = invalid; break;\n'}
+[5.126595] (armor_detector) StdoutLine: {'line': b'8: +       case 1:\n'}
+[5.126613] (armor_detector) StdoutLine: {'line': b'8: +         options.confirm_time = invalid; break;\n'}
+[5.126632] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:322:45]: Replace [ ] with [\\n        ]\n'}
+[5.126650] (armor_detector) StdoutLine: {'line': b'8: -       case 1: options.confirm_time = invalid; break;\n'}
+[5.126668] (armor_detector) StdoutLine: {'line': b'8: +       case 1: options.confirm_time = invalid;\n'}
+[5.126688] (armor_detector) StdoutLine: {'line': b'8: +         break;\n'}
+[5.126707] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:323:13]: Replace [ ] with [\\n        ]\n'}
+[5.126728] (armor_detector) StdoutLine: {'line': b'8: -       case 2: options.loss_timeout = -1; break;\n'}
+[5.126748] (armor_detector) StdoutLine: {'line': b'8: +       case 2:\n'}
+[5.126769] (armor_detector) StdoutLine: {'line': b'8: +         options.loss_timeout = -1; break;\n'}
+[5.126790] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:323:40]: Replace [ ] with [\\n        ]\n'}
+[5.126810] (armor_detector) StdoutLine: {'line': b'8: -       case 2: options.loss_timeout = -1; break;\n'}
+[5.126832] (armor_detector) StdoutLine: {'line': b'8: +       case 2: options.loss_timeout = -1;\n'}
+[5.126852] (armor_detector) StdoutLine: {'line': b'8: +         break;\n'}
+[5.126872] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:324:13]: Replace [ ] with [\\n        ]\n'}
+[5.126892] (armor_detector) StdoutLine: {'line': b'8: -       case 3: options.reset_gap = 0; break;\n'}
+[5.126912] (armor_detector) StdoutLine: {'line': b'8: +       case 3:\n'}
+[5.126932] (armor_detector) StdoutLine: {'line': b'8: +         options.reset_gap = 0; break;\n'}
+[5.126952] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:324:36]: Replace [ ] with [\\n        ]\n'}
+[5.126975] (armor_detector) StdoutLine: {'line': b'8: -       case 3: options.reset_gap = 0; break;\n'}
+[5.126995] (armor_detector) StdoutLine: {'line': b'8: +       case 3: options.reset_gap = 0;\n'}
+[5.127015] (armor_detector) StdoutLine: {'line': b'8: +         break;\n'}
+[5.127032] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:325:13]: Replace [ ] with [\\n        ]\n'}
+[5.127049] (armor_detector) StdoutLine: {'line': b'8: -       case 4: options.center_gate_px = invalid; break;\n'}
+[5.127065] (armor_detector) StdoutLine: {'line': b'8: +       case 4:\n'}
+[5.127082] (armor_detector) StdoutLine: {'line': b'8: +         options.center_gate_px = invalid; break;\n'}
+[5.127098] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:325:47]: Replace [ ] with [\\n        ]\n'}
+[5.127115] (armor_detector) StdoutLine: {'line': b'8: -       case 4: options.center_gate_px = invalid; break;\n'}
+[5.127131] (armor_detector) StdoutLine: {'line': b'8: +       case 4: options.center_gate_px = invalid;\n'}
+[5.127148] (armor_detector) StdoutLine: {'line': b'8: +         break;\n'}
+[5.127165] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:326:13]: Replace [ ] with [\\n        ]\n'}
+[5.127181] (armor_detector) StdoutLine: {'line': b'8: -       case 5: options.center_gate_scale = 0; break;\n'}
+[5.127198] (armor_detector) StdoutLine: {'line': b'8: +       case 5:\n'}
+[5.127215] (armor_detector) StdoutLine: {'line': b'8: +         options.center_gate_scale = 0; break;\n'}
+[5.127232] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:326:44]: Replace [ ] with [\\n        ]\n'}
+[5.127248] (armor_detector) StdoutLine: {'line': b'8: -       case 5: options.center_gate_scale = 0; break;\n'}
+[5.127265] (armor_detector) StdoutLine: {'line': b'8: +       case 5: options.center_gate_scale = 0;\n'}
+[5.127281] (armor_detector) StdoutLine: {'line': b'8: +         break;\n'}
+[5.127298] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:327:13]: Replace [ ] with [\\n        ]\n'}
+[5.127315] (armor_detector) StdoutLine: {'line': b'8: -       case 6: options.max_scale_ratio = 1; break;\n'}
+[5.127332] (armor_detector) StdoutLine: {'line': b'8: +       case 6:\n'}
+[5.127348] (armor_detector) StdoutLine: {'line': b'8: +         options.max_scale_ratio = 1; break;\n'}
+[5.127365] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:327:42]: Replace [ ] with [\\n        ]\n'}
+[5.127383] (armor_detector) StdoutLine: {'line': b'8: -       case 6: options.max_scale_ratio = 1; break;\n'}
+[5.127400] (armor_detector) StdoutLine: {'line': b'8: +       case 6: options.max_scale_ratio = 1;\n'}
+[5.127417] (armor_detector) StdoutLine: {'line': b'8: +         break;\n'}
+[5.127434] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:328:13]: Replace [ ] with [\\n        ]\n'}
+[5.127451] (armor_detector) StdoutLine: {'line': b'8: -       case 7: options.corner_gate_scale = -1; break;\n'}
+[5.127467] (armor_detector) StdoutLine: {'line': b'8: +       case 7:\n'}
+[5.127484] (armor_detector) StdoutLine: {'line': b'8: +         options.corner_gate_scale = -1; break;\n'}
+[5.127501] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:328:45]: Replace [ ] with [\\n        ]\n'}
+[5.127519] (armor_detector) StdoutLine: {'line': b'8: -       case 7: options.corner_gate_scale = -1; break;\n'}
+[5.127535] (armor_detector) StdoutLine: {'line': b'8: +       case 7: options.corner_gate_scale = -1;\n'}
+[5.127555] (armor_detector) StdoutLine: {'line': b'8: +         break;\n'}
+[5.127572] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:329:13]: Replace [ ] with [\\n        ]\n'}
+[5.127589] (armor_detector) StdoutLine: {'line': b'8: -       case 8: options.ambiguity_margin = invalid; break;\n'}
+[5.127606] (armor_detector) StdoutLine: {'line': b'8: +       case 8:\n'}
+[5.127623] (armor_detector) StdoutLine: {'line': b'8: +         options.ambiguity_margin = invalid; break;\n'}
+[5.127642] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:329:49]: Replace [ ] with [\\n        ]\n'}
+[5.127660] (armor_detector) StdoutLine: {'line': b'8: -       case 8: options.ambiguity_margin = invalid; break;\n'}
+[5.127680] (armor_detector) StdoutLine: {'line': b'8: +       case 8: options.ambiguity_margin = invalid;\n'}
+[5.127698] (armor_detector) StdoutLine: {'line': b'8: +         break;\n'}
+[5.127717] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:330:13]: Replace [ ] with [\\n        ]\n'}
+[5.127738] (armor_detector) StdoutLine: {'line': b'8: -       case 9: options.prediction_horizon = -1; break;\n'}
+[5.127758] (armor_detector) StdoutLine: {'line': b'8: +       case 9:\n'}
+[5.127778] (armor_detector) StdoutLine: {'line': b'8: +         options.prediction_horizon = -1; break;\n'}
+[5.127799] (armor_detector) StdoutLine: {'line': b'8: [test/test_digit_tracker.cpp:330:46]: Replace [ ] with [\\n        ]\n'}
+[5.127819] (armor_detector) StdoutLine: {'line': b'8: -       case 9: options.prediction_horizon = -1; break;\n'}
+[5.127838] (armor_detector) StdoutLine: {'line': b'8: +       case 9: options.prediction_horizon = -1;\n'}
+[5.127859] (armor_detector) StdoutLine: {'line': b'8: +         break;\n'}
+[5.127879] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.127899] (armor_detector) StdoutLine: {'line': b"8: Code style divergence in file 'test/test_pose_estimator.cpp':\n"}
+[5.127919] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.127939] (armor_detector) StdoutLine: {'line': b'8: [test/test_pose_estimator.cpp:112:12]: Replace [] with [\\n    ]\n'}
+[5.127959] (armor_detector) StdoutLine: {'line': b'8: -   EXPECT_EQ(estimator.extractArmorPoses({armor}, rotation, Eigen::Vector3d::Zero(), 1.1).size(), 1U);\n'}
+[5.127980] (armor_detector) StdoutLine: {'line': b'8: +   EXPECT_EQ(\n'}
+[5.128002] (armor_detector) StdoutLine: {'line': b'8: +     estimator.extractArmorPoses({armor}, rotation, Eigen::Vector3d::Zero(), 1.1).size(), 1U);\n'}
+[5.128021] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.128040] (armor_detector) StdoutLine: {'line': b"8: Code style divergence in file 'test/test_template_matcher.cpp':\n"}
+[5.128059] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.128077] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:13:23]: Replace [ ] with [\\n]\n'}
+[5.128096] (armor_detector) StdoutLine: {'line': b'8: - namespace fyt::auto_aim {\n'}
+[5.128113] (armor_detector) StdoutLine: {'line': b'8: + namespace fyt::auto_aim\n'}
+[5.128130] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.128146] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:14:9]: Replace [ ] with [\\n]\n'}
+[5.128163] (armor_detector) StdoutLine: {'line': b'8: - namespace {\n'}
+[5.128180] (armor_detector) StdoutLine: {'line': b'8: + namespace\n'}
+[5.128197] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.128214] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:15:26]: Replace [ ] with [\\n]\n'}
+[5.128230] (armor_detector) StdoutLine: {'line': b'8: - GlyphReference reference() {\n'}
+[5.128247] (armor_detector) StdoutLine: {'line': b'8: + GlyphReference reference()\n'}
+[5.128264] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.128281] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:21:13]: Replace [] with [\\n    ]\n'}
+[5.128298] (armor_detector) StdoutLine: {'line': b'8: -   cv::resize(text(cv::boundingRect(foreground)),\n'}
+[5.128315] (armor_detector) StdoutLine: {'line': b'8: +   cv::resize(\n'}
+[5.128332] (armor_detector) StdoutLine: {'line': b'8: +     text(cv::boundingRect(foreground)),\n'}
+[5.128348] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:21:48]: Replace [\\n             ] with [ ]\n'}
+[5.128365] (armor_detector) StdoutLine: {'line': b'8: -   cv::resize(text(cv::boundingRect(foreground)),\n'}
+[5.128382] (armor_detector) StdoutLine: {'line': b'8: -              mask(cv::Rect(10, 10, 100, 160)),\n'}
+[5.128399] (armor_detector) StdoutLine: {'line': b'8: +   cv::resize(text(cv::boundingRect(foreground)), mask(cv::Rect(10, 10, 100, 160)),\n'}
+[5.128415] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:22:46]: Replace [\\n             ] with [ ]\n'}
+[5.128432] (armor_detector) StdoutLine: {'line': b'8: -              mask(cv::Rect(10, 10, 100, 160)),\n'}
+[5.128448] (armor_detector) StdoutLine: {'line': b'8: -              {100, 160},\n'}
+[5.128465] (armor_detector) StdoutLine: {'line': b'8: +              mask(cv::Rect(10, 10, 100, 160)), {100, 160},\n'}
+[5.128482] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:23:24]: Replace [\\n             ] with [ ]\n'}
+[5.128499] (armor_detector) StdoutLine: {'line': b'8: -              {100, 160},\n'}
+[5.128516] (armor_detector) StdoutLine: {'line': b'8: -              0,\n'}
+[5.128532] (armor_detector) StdoutLine: {'line': b'8: +              {100, 160}, 0,\n'}
+[5.128549] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:24:15]: Replace [\\n             ] with [ ]\n'}
+[5.128566] (armor_detector) StdoutLine: {'line': b'8: -              0,\n'}
+[5.128583] (armor_detector) StdoutLine: {'line': b'8: -              0,\n'}
+[5.128599] (armor_detector) StdoutLine: {'line': b'8: +              0, 0,\n'}
+[5.128616] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:25:15]: Replace [\\n             ] with [\\n    ]\n'}
+[5.128634] (armor_detector) StdoutLine: {'line': b'8: -              0,\n'}
+[5.128653] (armor_detector) StdoutLine: {'line': b'8: -              cv::INTER_NEAREST);\n'}
+[5.128670] (armor_detector) StdoutLine: {'line': b'8: +              0,\n'}
+[5.128687] (armor_detector) StdoutLine: {'line': b'8: +     cv::INTER_NEAREST);\n'}
+[5.128704] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:30:12]: Replace [ ] with [\\n]\n'}
+[5.128725] (armor_detector) StdoutLine: {'line': b'8: - struct Scene {\n'}
+[5.128744] (armor_detector) StdoutLine: {'line': b'8: + struct Scene\n'}
+[5.128764] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.128784] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:35:35]: Replace [] with [ ]\n'}
+[5.128804] (armor_detector) StdoutLine: {'line': b'8: - Scene render(const GlyphReference &glyph, const SemanticQuad &truth, cv::Size size = {500, 440}) {\n'}
+[5.128824] (armor_detector) StdoutLine: {'line': b'8: + Scene render(const GlyphReference & glyph, const SemanticQuad &truth, cv::Size size = {500, 440}) {\n'}
+[5.128844] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:35:62]: Replace [] with [ ]\n'}
+[5.128864] (armor_detector) StdoutLine: {'line': b'8: - Scene render(const GlyphReference &glyph, const SemanticQuad &truth, cv::Size size = {500, 440}) {\n'}
+[5.128884] (armor_detector) StdoutLine: {'line': b'8: + Scene render(const GlyphReference &glyph, const SemanticQuad & truth, cv::Size size = {500, 440}) {\n'}
+[5.128904] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:35:96]: Replace [ ] with [\\n]\n'}
+[5.128925] (armor_detector) StdoutLine: {'line': b'8: - Scene render(const GlyphReference &glyph, const SemanticQuad &truth, cv::Size size = {500, 440}) {\n'}
+[5.128944] (armor_detector) StdoutLine: {'line': b'8: + Scene render(const GlyphReference &glyph, const SemanticQuad &truth, cv::Size size = {500, 440})\n'}
+[5.128965] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.128988] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:45:33]: Replace [] with [\\n  ]\n'}
+[5.129007] (armor_detector) StdoutLine: {'line': b'8: - std::vector<cv::Point2f> distort(const std::vector<cv::Point2f> &undistorted,\n'}
+[5.129027] (armor_detector) StdoutLine: {'line': b'8: + std::vector<cv::Point2f> distort(\n'}
+[5.129047] (armor_detector) StdoutLine: {'line': b'8: +   const std::vector<cv::Point2f> &undistorted,\n'}
+[5.129064] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:45:65]: Replace [] with [ ]\n'}
+[5.129084] (armor_detector) StdoutLine: {'line': b'8: - std::vector<cv::Point2f> distort(const std::vector<cv::Point2f> &undistorted,\n'}
+[5.129102] (armor_detector) StdoutLine: {'line': b'8: + std::vector<cv::Point2f> distort(const std::vector<cv::Point2f> & undistorted,\n'}
+[5.129120] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:45:77]: Replace [\\n                                 ] with [ ]\n'}
+[5.129139] (armor_detector) StdoutLine: {'line': b'8: - std::vector<cv::Point2f> distort(const std::vector<cv::Point2f> &undistorted,\n'}
+[5.129159] (armor_detector) StdoutLine: {'line': b'8: -                                  const cv::Mat &K,\n'}
+[5.129176] (armor_detector) StdoutLine: {'line': b'8: + std::vector<cv::Point2f> distort(const std::vector<cv::Point2f> &undistorted, const cv::Mat &K,\n'}
+[5.129195] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:46:48]: Replace [] with [ ]\n'}
+[5.129213] (armor_detector) StdoutLine: {'line': b'8: -                                  const cv::Mat &K,\n'}
+[5.129232] (armor_detector) StdoutLine: {'line': b'8: +                                  const cv::Mat & K,\n'}
+[5.129251] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:46:50]: Replace [\\n                                 ] with [ ]\n'}
+[5.129271] (armor_detector) StdoutLine: {'line': b'8: -                                  const cv::Mat &K,\n'}
+[5.129289] (armor_detector) StdoutLine: {'line': b'8: -                                  const cv::Mat &D) {\n'}
+[5.129308] (armor_detector) StdoutLine: {'line': b'8: +                                  const cv::Mat &K, const cv::Mat &D) {\n'}
+[5.129327] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:47:48]: Replace [] with [ ]\n'}
+[5.129345] (armor_detector) StdoutLine: {'line': b'8: -                                  const cv::Mat &D) {\n'}
+[5.129363] (armor_detector) StdoutLine: {'line': b'8: +                                  const cv::Mat & D) {\n'}
+[5.129382] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:47:50]: Replace [ ] with [\\n]\n'}
+[5.129401] (armor_detector) StdoutLine: {'line': b'8: -                                  const cv::Mat &D) {\n'}
+[5.129420] (armor_detector) StdoutLine: {'line': b'8: +                                  const cv::Mat &D)\n'}
+[5.129439] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.129457] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:50:86]: Replace [] with [ ]\n'}
+[5.129476] (armor_detector) StdoutLine: {'line': b'8: -     undistorted.begin(), undistorted.end(), std::back_inserter(rays), [&](const auto &p) {\n'}
+[5.129493] (armor_detector) StdoutLine: {'line': b'8: +     undistorted.begin(), undistorted.end(), std::back_inserter(rays), [&](const auto & p) {\n'}
+[5.129510] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:51:25]: Replace [] with [\\n        ]\n'}
+[5.129527] (armor_detector) StdoutLine: {'line': b'8: -       return cv::Point3f((p.x - K.at<double>(0, 2)) / K.at<double>(0, 0),\n'}
+[5.129544] (armor_detector) StdoutLine: {'line': b'8: +       return cv::Point3f(\n'}
+[5.129561] (armor_detector) StdoutLine: {'line': b'8: +         (p.x - K.at<double>(0, 2)) / K.at<double>(0, 0),\n'}
+[5.129577] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:51:73]: Replace [\\n                         ] with [\\n        ]\n'}
+[5.129595] (armor_detector) StdoutLine: {'line': b'8: -       return cv::Point3f((p.x - K.at<double>(0, 2)) / K.at<double>(0, 0),\n'}
+[5.129612] (armor_detector) StdoutLine: {'line': b'8: -                          (p.y - K.at<double>(1, 2)) / K.at<double>(1, 1),\n'}
+[5.129629] (armor_detector) StdoutLine: {'line': b'8: +       return cv::Point3f((p.x - K.at<double>(0, 2)) / K.at<double>(0, 0),\n'}
+[5.129648] (armor_detector) StdoutLine: {'line': b'8: +         (p.y - K.at<double>(1, 2)) / K.at<double>(1, 1),\n'}
+[5.129666] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:52:73]: Replace [\\n                         ] with [ ]\n'}
+[5.129687] (armor_detector) StdoutLine: {'line': b'8: -                          (p.y - K.at<double>(1, 2)) / K.at<double>(1, 1),\n'}
+[5.129707] (armor_detector) StdoutLine: {'line': b'8: -                          1);\n'}
+[5.129727] (armor_detector) StdoutLine: {'line': b'8: +                          (p.y - K.at<double>(1, 2)) / K.at<double>(1, 1), 1);\n'}
+[5.129747] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:60:72]: Replace [ ] with [\\n]\n'}
+[5.129766] (armor_detector) StdoutLine: {'line': b'8: - TEST(DigitTemplateMatcher, RecoversPerspectiveCornersInFixedTargetOrder) {\n'}
+[5.129786] (armor_detector) StdoutLine: {'line': b'8: + TEST(DigitTemplateMatcher, RecoversPerspectiveCornersInFixedTargetOrder)\n'}
+[5.129806] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.129826] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:78:68]: Replace [ ] with [\\n]\n'}
+[5.129846] (armor_detector) StdoutLine: {'line': b'8: - TEST(DigitTemplateMatcher, QuarterTurnsNeverReorderByScreenPosition) {\n'}
+[5.129866] (armor_detector) StdoutLine: {'line': b'8: + TEST(DigitTemplateMatcher, QuarterTurnsNeverReorderByScreenPosition)\n'}
+[5.129886] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.129906] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:80:40]: Replace [] with [\\n    ]\n'}
+[5.129926] (armor_detector) StdoutLine: {'line': b'8: -   const std::vector<SemanticQuad> cases{{{{146, 72}, {389, 110}, {357, 263}, {181, 307}}},\n'}
+[5.129946] (armor_detector) StdoutLine: {'line': b'8: +   const std::vector<SemanticQuad> cases{\n'}
+[5.129967] (armor_detector) StdoutLine: {'line': b'8: +     {{{146, 72}, {389, 110}, {357, 263}, {181, 307}}},\n'}
+[5.129986] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:80:90]: Replace [\\n                                        ] with [\\n    ]\n'}
+[5.130004] (armor_detector) StdoutLine: {'line': b'8: -   const std::vector<SemanticQuad> cases{{{{146, 72}, {389, 110}, {357, 263}, {181, 307}}},\n'}
+[5.130023] (armor_detector) StdoutLine: {'line': b'8: -                                         {{{398, 116}, {360, 359}, {207, 327}, {163, 151}}},\n'}
+[5.130041] (armor_detector) StdoutLine: {'line': b'8: +   const std::vector<SemanticQuad> cases{{{{146, 72}, {389, 110}, {357, 263}, {181, 307}}},\n'}
+[5.130059] (armor_detector) StdoutLine: {'line': b'8: +     {{{398, 116}, {360, 359}, {207, 327}, {163, 151}}},\n'}
+[5.130075] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:81:91]: Replace [\\n                                        ] with [\\n    ]\n'}
+[5.130092] (armor_detector) StdoutLine: {'line': b'8: -                                         {{{398, 116}, {360, 359}, {207, 327}, {163, 151}}},\n'}
+[5.130109] (armor_detector) StdoutLine: {'line': b'8: -                                         {{{354, 368}, {111, 330}, {143, 177}, {319, 133}}},\n'}
+[5.130126] (armor_detector) StdoutLine: {'line': b'8: +                                         {{{398, 116}, {360, 359}, {207, 327}, {163, 151}}},\n'}
+[5.130145] (armor_detector) StdoutLine: {'line': b'8: +     {{{354, 368}, {111, 330}, {143, 177}, {319, 133}}},\n'}
+[5.130162] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:82:91]: Replace [\\n                                        ] with [\\n    ]\n'}
+[5.130180] (armor_detector) StdoutLine: {'line': b'8: -                                         {{{354, 368}, {111, 330}, {143, 177}, {319, 133}}},\n'}
+[5.130197] (armor_detector) StdoutLine: {'line': b'8: -                                         {{{337, 333}, {97, 282}, {141, 113}, {316, 73}}}};\n'}
+[5.130215] (armor_detector) StdoutLine: {'line': b'8: +                                         {{{354, 368}, {111, 330}, {143, 177}, {319, 133}}},\n'}
+[5.130232] (armor_detector) StdoutLine: {'line': b'8: +     {{{337, 333}, {97, 282}, {141, 113}, {316, 73}}}};\n'}
+[5.130249] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:87:16]: Replace [] with [ ]\n'}
+[5.130266] (armor_detector) StdoutLine: {'line': b'8: -     const auto &truth = cases[index];\n'}
+[5.130284] (armor_detector) StdoutLine: {'line': b'8: +     const auto & truth = cases[index];\n'}
+[5.130303] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:99:84]: Replace [ ] with [\\n]\n'}
+[5.130321] (armor_detector) StdoutLine: {'line': b'8: - TEST(DigitTemplateMatcher, RejectsMirrorsWrongShapesAndHeavyOcclusionWithLowEccGate) {\n'}
+[5.130342] (armor_detector) StdoutLine: {'line': b'8: + TEST(DigitTemplateMatcher, RejectsMirrorsWrongShapesAndHeavyOcclusionWithLowEccGate)\n'}
+[5.130361] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.130381] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:124:85]: Replace [ ] with [\\n]\n'}
+[5.130399] (armor_detector) StdoutLine: {'line': b'8: - TEST(DigitTemplateMatcher, CalibrationRestoresOriginalPixelsAndNonzeroRoiExactlyOnce) {\n'}
+[5.130418] (armor_detector) StdoutLine: {'line': b'8: + TEST(DigitTemplateMatcher, CalibrationRestoresOriginalPixelsAndNonzeroRoiExactlyOnce)\n'}
+[5.130436] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.130455] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:166:14]: Replace [\\n    ] with [ ]\n'}
+[5.130476] (armor_detector) StdoutLine: {'line': b'8: -     projected,\n'}
+[5.130493] (armor_detector) StdoutLine: {'line': b'8: -     cv::Mat(result->template_to_undistorted));\n'}
+[5.130511] (armor_detector) StdoutLine: {'line': b'8: +     projected, cv::Mat(result->template_to_undistorted));\n'}
+[5.130529] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:175:69]: Replace [ ] with [\\n]\n'}
+[5.130546] (armor_detector) StdoutLine: {'line': b'8: - TEST(DigitTemplateMatcher, RejectsDegenerateInputsWithoutStaleResult) {\n'}
+[5.130563] (armor_detector) StdoutLine: {'line': b'8: + TEST(DigitTemplateMatcher, RejectsDegenerateInputsWithoutStaleResult)\n'}
+[5.130580] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.130597] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:192:15]: Replace [] with [\\n    ]\n'}
+[5.130614] (armor_detector) StdoutLine: {'line': b'8: -   EXPECT_THROW(matcher.setCameraModel(cv::Mat::eye(2, 2, CV_64F), {}, {500, 440}),\n'}
+[5.130633] (armor_detector) StdoutLine: {'line': b'8: +   EXPECT_THROW(\n'}
+[5.130654] (armor_detector) StdoutLine: {'line': b'8: +     matcher.setCameraModel(cv::Mat::eye(2, 2, CV_64F), {}, {500, 440}),\n'}
+[5.130675] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:192:82]: Replace [\\n               ] with [ ]\n'}
+[5.130695] (armor_detector) StdoutLine: {'line': b'8: -   EXPECT_THROW(matcher.setCameraModel(cv::Mat::eye(2, 2, CV_64F), {}, {500, 440}),\n'}
+[5.130713] (armor_detector) StdoutLine: {'line': b'8: -                std::invalid_argument);\n'}
+[5.130743] (armor_detector) StdoutLine: {'line': b'8: +   EXPECT_THROW(matcher.setCameraModel(cv::Mat::eye(2, 2, CV_64F), {}, {500, 440}), std::invalid_argument);\n'}
+[5.130764] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:199:69]: Replace [ ] with [\\n]\n'}
+[5.130784] (armor_detector) StdoutLine: {'line': b'8: - TEST(DigitTemplateMatcher, OwnsReferenceWithoutChangingCallersPixels) {\n'}
+[5.130804] (armor_detector) StdoutLine: {'line': b'8: + TEST(DigitTemplateMatcher, OwnsReferenceWithoutChangingCallersPixels)\n'}
+[5.130825] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.130845] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:207:66]: Replace [ ] with [\\n]\n'}
+[5.130865] (armor_detector) StdoutLine: {'line': b'8: - TEST(DigitTemplateMatcher, EmptyDistortionRepresentsPinholeCamera) {\n'}
+[5.130884] (armor_detector) StdoutLine: {'line': b'8: + TEST(DigitTemplateMatcher, EmptyDistortionRepresentsPinholeCamera)\n'}
+[5.130905] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.130925] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:217:70]: Replace [ ] with [\\n]\n'}
+[5.130945] (armor_detector) StdoutLine: {'line': b'8: - TEST(DigitTemplateMatcher, ReferenceRectangleCannotOmitPartOfTheGlyph) {\n'}
+[5.130966] (armor_detector) StdoutLine: {'line': b'8: + TEST(DigitTemplateMatcher, ReferenceRectangleCannotOmitPartOfTheGlyph)\n'}
+[5.130985] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.131003] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:223:76]: Replace [ ] with [\\n]\n'}
+[5.131019] (armor_detector) StdoutLine: {'line': b'8: - TEST(DigitTemplateMatcher, SlightThresholdAndBlurChangesKeepMeasuredCorners) {\n'}
+[5.131036] (armor_detector) StdoutLine: {'line': b'8: + TEST(DigitTemplateMatcher, SlightThresholdAndBlurChangesKeepMeasuredCorners)\n'}
+[5.131053] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.131070] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:238:80]: Replace [ ] with [\\n]\n'}
+[5.131086] (armor_detector) StdoutLine: {'line': b'8: - TEST(DigitTemplateMatcher, RejectsCroppedExtremitiesInsteadOfDeformingReference) {\n'}
+[5.131103] (armor_detector) StdoutLine: {'line': b'8: + TEST(DigitTemplateMatcher, RejectsCroppedExtremitiesInsteadOfDeformingReference)\n'}
+[5.131120] (armor_detector) StdoutLine: {'line': b'8: + {\n'}
+[5.131137] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:245:70]: Replace [] with [ ]\n'}
+[5.131153] (armor_detector) StdoutLine: {'line': b'8: -   EXPECT_TRUE(std::any_of(truth.begin(), truth.end(), [&](const auto &p) {\n'}
+[5.131171] (armor_detector) StdoutLine: {'line': b'8: +   EXPECT_TRUE(std::any_of(truth.begin(), truth.end(), [&](const auto & p) {\n'}
+[5.131187] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:251:42]: Replace [\\n     ] with [ ]\n'}
+[5.131204] (armor_detector) StdoutLine: {'line': b'8: -     {cvRound(scene.component.cols * 0.20),\n'}
+[5.131221] (armor_detector) StdoutLine: {'line': b'8: -      0,\n'}
+[5.131237] (armor_detector) StdoutLine: {'line': b'8: +     {cvRound(scene.component.cols * 0.20), 0,\n'}
+[5.131254] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:253:65]: Replace [\\n     ] with [ ]\n'}
+[5.131271] (armor_detector) StdoutLine: {'line': b'8: -      scene.component.cols - cvRound(scene.component.cols * 0.20),\n'}
+[5.131288] (armor_detector) StdoutLine: {'line': b'8: -      scene.component.rows},\n'}
+[5.131305] (armor_detector) StdoutLine: {'line': b'8: +      scene.component.cols - cvRound(scene.component.cols * 0.20), scene.component.rows},\n'}
+[5.131322] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:255:7]: Replace [\\n     ] with [ ]\n'}
+[5.131341] (armor_detector) StdoutLine: {'line': b'8: -     {0,\n'}
+[5.131358] (armor_detector) StdoutLine: {'line': b'8: -      cvRound(scene.component.rows * 0.05),\n'}
+[5.131375] (armor_detector) StdoutLine: {'line': b'8: +     {0, cvRound(scene.component.rows * 0.05),\n'}
+[5.131391] (armor_detector) StdoutLine: {'line': b'8: [test/test_template_matcher.cpp:256:42]: Replace [\\n     ] with [ ]\n'}
+[5.131408] (armor_detector) StdoutLine: {'line': b'8: -      cvRound(scene.component.rows * 0.05),\n'}
+[5.131425] (armor_detector) StdoutLine: {'line': b'8: -      scene.component.cols,\n'}
+[5.131441] (armor_detector) StdoutLine: {'line': b'8: +      cvRound(scene.component.rows * 0.05), scene.component.cols,\n'}
+[5.131458] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131476] (armor_detector) StdoutLine: {'line': b'8: 10 files with 258 code style divergences\n'}
+[5.131492] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'include/armor_detector/armor_detector_node.hpp'\n"}
+[5.131511] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131529] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'include/armor_detector/armor_pose_estimator.hpp'\n"}
+[5.131548] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131566] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'include/armor_detector/ba_solver.hpp'\n"}
+[5.131585] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131603] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'include/armor_detector/graph_optimizer.hpp'\n"}
+[5.131621] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131643] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'include/armor_detector/number_classifier.hpp'\n"}
+[5.131662] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131681] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'include/armor_detector/target_geometry.hpp'\n"}
+[5.131699] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131718] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'include/armor_detector/types.hpp'\n"}
+[5.131739] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131759] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'src/armor_pose_estimator.cpp'\n"}
+[5.131779] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131800] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'src/ba_solver.cpp'\n"}
+[5.131821] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131842] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'src/graph_optimizer.cpp'\n"}
+[5.131862] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131882] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'src/number_classifier.cpp'\n"}
+[5.131903] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131923] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'test/test_detector.cpp'\n"}
+[5.131944] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.131964] (armor_detector) StdoutLine: {'line': b"8: No code style divergence in file 'test/test_digit_geometry.cpp'\n"}
+[5.131984] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[5.132003] (armor_detector) StdoutLine: {'line': b'8: -- run_test.py: return code 1\n'}
+[5.132025] (armor_detector) StdoutLine: {'line': b"8: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml'\n"}
+[5.132044] (armor_detector) StdoutLine: {'line': b'8/8 Test #8: clang_format .....................***Failed    0.20 sec\n'}
+[5.132063] (armor_detector) StdoutLine: {'line': b'\n'}
+[5.132082] (armor_detector) StdoutLine: {'line': b'88% tests passed, 1 tests failed out of 8\n'}
+[5.132101] (armor_detector) StdoutLine: {'line': b'\n'}
+[5.132118] (armor_detector) StdoutLine: {'line': b'Label Time Summary:\n'}
+[5.132135] (armor_detector) StdoutLine: {'line': b'clang_format    =   0.20 sec*proc (1 test)\n'}
+[5.132152] (armor_detector) StdoutLine: {'line': b'cppcheck        =   1.66 sec*proc (1 test)\n'}
+[5.132168] (armor_detector) StdoutLine: {'line': b'gtest           =   0.68 sec*proc (5 tests)\n'}
+[5.132185] (armor_detector) StdoutLine: {'line': b'linter          =   4.39 sec*proc (3 tests)\n'}
+[5.132202] (armor_detector) StdoutLine: {'line': b'xmllint         =   2.53 sec*proc (1 test)\n'}
+[5.132219] (armor_detector) StdoutLine: {'line': b'\n'}
+[5.132236] (armor_detector) StdoutLine: {'line': b'Total Test time (real) =   5.07 sec\n'}
+[5.132252] (armor_detector) StdoutLine: {'line': b'\n'}
+[5.132269] (armor_detector) StdoutLine: {'line': b'The following tests FAILED:\n'}
+[5.132286] (armor_detector) StdoutLine: {'line': b'\t  8 - clang_format (Failed)\n'}
+[5.132306] (armor_detector) StderrLine: {'line': b'Errors while running CTest\n'}
+[5.132334] (armor_detector) StderrLine: {'line': b'Output from these tests are in: /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/Testing/Temporary/LastTest.log\n'}
+[5.132355] (armor_detector) StderrLine: {'line': b'Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.\n'}
+[5.132375] (armor_detector) CommandEnded: {'returncode': 8}
+[5.132552] (armor_detector) TestFailure: {'identifier': 'armor_detector'}
+[5.132573] (armor_detector) JobEnded: {'identifier': 'armor_detector', 'rc': 0}
+[5.132774] (-) EventReactorShutdown: {}

@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/roborts_msgs/rosidl_typesupport_fastrtps_cpp/roborts_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h

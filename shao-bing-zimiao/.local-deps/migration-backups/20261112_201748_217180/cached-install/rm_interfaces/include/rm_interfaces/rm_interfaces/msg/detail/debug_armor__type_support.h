@@ -1,0 +1,1 @@
+/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces/rosidl_generator_c/rm_interfaces/msg/detail/debug_armor__type_support.h

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="(empty)"
+	BuildStamp="20261107-1334-Experimental"
+	Name="wxa"
+	Generator="ctest-3.22.1"
+	CompilerName="/usr/bin/c++"
+	CompilerVersion="11.4.0"
+	OSName="Linux"
+	Hostname="wxa"
+	OSRelease="6.8.0-40-generic"
+	OSVersion="#40~22.04.3-Ubuntu SMP PREEMPT_DYNAMIC Tue Jul 30 17:30:19 UTC 2"
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="140"
+	ProcessorCacheSize="8192"
+	NumberOfLogicalCPU="8"
+	NumberOfPhysicalCPU="4"
+	TotalVirtualMemory="2047"
+	TotalPhysicalMemory="7565"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="3364.28"
+	>
+	<Testing>
+		<StartDateTime>Nov 07 21:34 CST</StartDateTime>
+		<StartTestTime>1794058473</StartTestTime>
+		<TestList>
+			<Test>./test_small_armor_input</Test>
+		</TestList>
+		<Test Status="passed">
+			<Name>test_small_armor_input</Name>
+			<Path>.</Path>
+			<FullName>./test_small_armor_input</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml" "--package-name" "armor_solver" "--output-file" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/ament_cmake_gtest/test_small_armor_input.txt" "--command" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_small_armor_input" "--gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>3.21842</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml" "--package-name" "armor_solver" "--output-file" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/ament_cmake_gtest/test_small_armor_input.txt" "--command" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_small_armor_input" "--gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver':
+ - /home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_small_armor_input --gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from SmallArmorInputTest
+[ RUN      ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter
+[NON-XML-CHAR-0x1B][38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:33] : Starting ArmorSolverNode!
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-07 21:34:33] : Set Mode to SMALL_RUNE_RED
+[NON-XML-CHAR-0x1B][0m[       OK ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter (1020 ms)
+[ RUN      ] SmallArmorInputTest.MixedInputTracksSmallOneAndFilteredFramesReachLost
+[NON-XML-CHAR-0x1B][38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:34] : Starting ArmorSolverNode!
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-07 21:34:34] : Set Mode to SMALL_RUNE_RED
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:34] : Init EKF!
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:34] : Tracker state: TRACKING 1
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:34] : Tracker state: TEMP_LOST 1
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:34] : Tracker state: LOST 1
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:34] : Init EKF!
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:34] : Tracker state: TRACKING 1
+[NON-XML-CHAR-0x1B][0m[       OK ] SmallArmorInputTest.MixedInputTracksSmallOneAndFilteredFramesReachLost (1013 ms)
+[ RUN      ] SmallArmorInputTest.PreservesNormalFourAndOutpostThreeModels
+[NON-XML-CHAR-0x1B][38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:35] : Starting ArmorSolverNode!
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-07 21:34:35] : Set Mode to SMALL_RUNE_RED
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:35] : Init EKF!
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TRACKING 3
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TEMP_LOST 3
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: LOST 3
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:35] : Init EKF!
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TRACKING 4
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TEMP_LOST 4
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: LOST 4
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:35] : Init EKF!
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TRACKING 5
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TEMP_LOST 5
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: LOST 5
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:35] : Init EKF!
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TRACKING outpost
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TEMP_LOST outpost
+[NON-XML-CHAR-0x1B][0m[NON-XML-CHAR-0x1B][38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: LOST outpost
+[NON-XML-CHAR-0x1B][0m[       OK ] SmallArmorInputTest.PreservesNormalFourAndOutpostThreeModels (1009 ms)
+[----------] 3 tests from SmallArmorInputTest (3042 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (3042 ms total)
+[  PASSED  ] 3 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml'
+-- run_test.py: verify result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>gtest</Label>
+			</Labels>
+		</Test>
+		<EndDateTime>Nov 07 21:34 CST</EndDateTime>
+		<EndTestTime>1794058476</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

@@ -1,0 +1,49 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = SingleFrameSelection.*
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from SingleFrameSelection
+[ RUN      ] SingleFrameSelection.MultiTargetReturnsThreeDistinctFirstMeasurements
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_multi_target_selector.cpp:167: Failure
+Expected equality of these values:
+  output.size()
+    Which is: 0
+  3U
+    Which is: 3
+[  FAILED  ] SingleFrameSelection.MultiTargetReturnsThreeDistinctFirstMeasurements (0 ms)
+[ RUN      ] SingleFrameSelection.NewNeighborIsReturnedOnItsFirstFrame
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_multi_target_selector.cpp:180: Failure
+Expected equality of these values:
+  feed(selector, {measured(200)}, 1.0).size()
+    Which is: 0
+  1U
+    Which is: 1
+[  FAILED  ] SingleFrameSelection.NewNeighborIsReturnedOnItsFirstFrame (0 ms)
+[ RUN      ] SingleFrameSelection.MultiTargetTimeoutAndContextResetAdmitFreshMeasurements
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_multi_target_selector.cpp:190: Failure
+Expected equality of these values:
+  feed(selector, initial, 1.0).size()
+    Which is: 0
+  3U
+    Which is: 3
+[  FAILED  ] SingleFrameSelection.MultiTargetTimeoutAndContextResetAdmitFreshMeasurements (0 ms)
+[ RUN      ] SingleFrameSelection.CrossingRemainsAmbiguousWithoutTemporalConfirmation
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_multi_target_selector.cpp:204: Failure
+Expected equality of these values:
+  feed(selector, {measured(200), measured(300)}, 1.0).size()
+    Which is: 0
+  2U
+    Which is: 2
+[  FAILED  ] SingleFrameSelection.CrossingRemainsAmbiguousWithoutTemporalConfirmation (0 ms)
+[----------] 4 tests from SingleFrameSelection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 4 tests, listed below:
+[  FAILED  ] SingleFrameSelection.MultiTargetReturnsThreeDistinctFirstMeasurements
+[  FAILED  ] SingleFrameSelection.NewNeighborIsReturnedOnItsFirstFrame
+[  FAILED  ] SingleFrameSelection.MultiTargetTimeoutAndContextResetAdmitFreshMeasurements
+[  FAILED  ] SingleFrameSelection.CrossingRemainsAmbiguousWithoutTemporalConfirmation
+
+ 4 FAILED TESTS

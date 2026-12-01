@@ -1,0 +1,35 @@
+[INFO] [launch]: All log files can be found below /home/z/桌面/shaobing/shao-bing-zimiao/log/ros/2026-11-17-21-26-34-305210-Ubuntu2-36733
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [36759]
+[INFO] [virtual_serial_node-2]: process started with pid [36761]
+[INFO] [component_container_mt-3]: process started with pid [36763]
+[INFO] [armor_solver_node-4]: process started with pid [36765]
+[robot_state_publisher-1] [INFO] [1794921994.515412674] [robot_state_publisher]: got segment aim_link
+[robot_state_publisher-1] [INFO] [1794921994.515492762] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1794921994.515506798] [robot_state_publisher]: got segment camera_optical_frame
+[component_container_mt-3] [INFO] [1794921994.735591739] [armor_detector_container]: Load Library: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/libarmor_detector.so
+[component_container_mt-3] [INFO] [1794921994.772948838] [armor_detector_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [INFO] [1794921994.772989226] [armor_detector_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/armor_detector' in container '/armor_detector_container'
+[component_container_mt-3] [WARN] [1794921994.848748517] [armor_detector]: Image TF unavailable: Lookup would require extrapolation into the past.  Requested time 1794921994.780684 but the earliest data is at time 1794921994.811537, when looking up transform from frame [camera_optical_frame] to frame [odom]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [armor_solver_node-4]: sending signal 'SIGINT' to process[armor_solver_node-4]
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 36759]
+[INFO] [virtual_serial_node-2]: process has finished cleanly [pid 36761]
+[INFO] [armor_solver_node-4]: process has finished cleanly [pid 36765]
+[INFO] [component_container_mt-3]: sending signal 'SIGINT' to process[component_container_mt-3]
+[robot_state_publisher-1] [INFO] [1794921994.995651139] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_mt-3] [INFO] [1794921994.995656377] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[armor_solver_node-4] [INFO] [1794921994.995647000] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[virtual_serial_node-2] [INFO] [1794921994.995647539] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[virtual_serial_node-2] [38;2;255;255;255m[INFO]  [serial_driver]  [2026-11-17 21:26:34] : Starting VirtualSerialNode!
+[armor_solver_node-4] [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-17 21:26:34] : Starting ArmorSolverNode!
+[armor_solver_node-4] [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-17 21:26:34] : Set Mode to AUTO_AIM_BLUE
+[virtual_serial_node-2] [0m
+[armor_solver_node-4] [0m
+[component_container_mt-3] [INFO] [1794921995.796938295] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_mt-3] [38;2;255;255;255m[INFO]  [armor_detector]  [2026-11-17 21:26:34] : Starting ArmorDetectorNode!
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-17 21:26:34] : Experimental digit envelope PnP; verify physical accuracy, 2D temporal tracking disabled
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-17 21:26:34] : Set mode to AUTO_AIM_BLUE
+[INFO] [component_container_mt-3]: process has finished cleanly [pid 36763]
+[component_container_mt-3] [0m

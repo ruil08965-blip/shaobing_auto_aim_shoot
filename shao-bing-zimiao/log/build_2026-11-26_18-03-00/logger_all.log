@@ -1,0 +1,461 @@
+[0.130s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--base-paths', 'JF_vision', 'RoboRTS-Base', 'behavior_tree/rm_decision_interfaces', '--build-base', '/home/z/.cache/shaobing/f8083f5c128d7174/build', '--install-base', '/home/z/.cache/shaobing/f8083f5c128d7174/install', '--symlink-install', '--parallel-workers', '1', '--cmake-args', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4', '--packages-select', 'rm_interfaces', 'armor_detector', 'armor_solver']
+[0.130s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='/home/z/.cache/shaobing/f8083f5c128d7174/build', install_base='/home/z/.cache/shaobing/f8083f5c128d7174/install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=1, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['JF_vision', 'RoboRTS-Base', 'behavior_tree/rm_decision_interfaces'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['rm_interfaces', 'armor_detector', 'armor_solver'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=['-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4'], cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x77c416454100>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x77c416423220>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x77c416423220>>)
+[0.248s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.248s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.248s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.248s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.248s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.248s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision', '/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base', '/home/z/桌面/shaobing/shao-bing-zimiao/behavior_tree/rm_decision_interfaces'
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extensions ['ignore', 'ignore_ament_install']
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extension 'ignore'
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extension 'ignore_ament_install'
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extensions ['colcon_pkg']
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extension 'colcon_pkg'
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extensions ['colcon_meta']
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extension 'colcon_meta'
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extensions ['ros']
+[0.248s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extension 'ros'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extensions ['cmake', 'python']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extension 'cmake'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extension 'python'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extensions ['python_setup_py']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision) by extension 'python_setup_py'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extensions ['ignore', 'ignore_ament_install']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extension 'ignore'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extension 'ignore_ament_install'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extensions ['colcon_pkg']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extension 'colcon_pkg'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extensions ['colcon_meta']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extension 'colcon_meta'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extensions ['ros']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extension 'ros'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extensions ['cmake', 'python']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extension 'cmake'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extension 'python'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extensions ['python_setup_py']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim) by extension 'python_setup_py'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_detector) by extensions ['ignore', 'ignore_ament_install']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_detector) by extension 'ignore'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_detector) by extension 'ignore_ament_install'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_detector) by extensions ['colcon_pkg']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_detector) by extension 'colcon_pkg'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_detector) by extensions ['colcon_meta']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_detector) by extension 'colcon_meta'
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_detector) by extensions ['ros']
+[0.257s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_detector) by extension 'ros'
+[0.260s] DEBUG:colcon.colcon_core.package_identification:Package 'JF_vision/rm_auto_aim/armor_detector' with type 'ros.ament_cmake' and name 'armor_detector'
+[0.260s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_solver) by extensions ['ignore', 'ignore_ament_install']
+[0.260s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_solver) by extension 'ignore'
+[0.260s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_solver) by extension 'ignore_ament_install'
+[0.260s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_solver) by extensions ['colcon_pkg']
+[0.260s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_solver) by extension 'colcon_pkg'
+[0.260s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_solver) by extensions ['colcon_meta']
+[0.260s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_solver) by extension 'colcon_meta'
+[0.260s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_solver) by extensions ['ros']
+[0.260s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/armor_solver) by extension 'ros'
+[0.261s] DEBUG:colcon.colcon_core.package_identification:Package 'JF_vision/rm_auto_aim/armor_solver' with type 'ros.ament_cmake' and name 'armor_solver'
+[0.261s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/rm_auto_aim) by extensions ['ignore', 'ignore_ament_install']
+[0.261s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/rm_auto_aim) by extension 'ignore'
+[0.261s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/rm_auto_aim) by extension 'ignore_ament_install'
+[0.261s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/rm_auto_aim) by extensions ['colcon_pkg']
+[0.261s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/rm_auto_aim) by extension 'colcon_pkg'
+[0.261s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/rm_auto_aim) by extensions ['colcon_meta']
+[0.261s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/rm_auto_aim) by extension 'colcon_meta'
+[0.261s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/rm_auto_aim) by extensions ['ros']
+[0.261s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_auto_aim/rm_auto_aim) by extension 'ros'
+[0.262s] DEBUG:colcon.colcon_core.package_identification:Package 'JF_vision/rm_auto_aim/rm_auto_aim' with type 'ros.ament_cmake' and name 'rm_auto_aim'
+[0.262s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_bringup) by extensions ['ignore', 'ignore_ament_install']
+[0.262s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_bringup) by extension 'ignore'
+[0.262s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_bringup) by extension 'ignore_ament_install'
+[0.262s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_bringup) by extensions ['colcon_pkg']
+[0.262s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_bringup) by extension 'colcon_pkg'
+[0.262s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_bringup) by extensions ['colcon_meta']
+[0.262s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_bringup) by extension 'colcon_meta'
+[0.262s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_bringup) by extensions ['ros']
+[0.262s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_bringup) by extension 'ros'
+[0.262s] DEBUG:colcon.colcon_core.package_identification:Package 'JF_vision/rm_bringup' with type 'ros.ament_cmake' and name 'rm_bringup'
+[0.262s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extensions ['ignore', 'ignore_ament_install']
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extension 'ignore'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extension 'ignore_ament_install'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extensions ['colcon_pkg']
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extension 'colcon_pkg'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extensions ['colcon_meta']
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extension 'colcon_meta'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extensions ['ros']
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extension 'ros'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extensions ['cmake', 'python']
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extension 'cmake'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extension 'python'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extensions ['python_setup_py']
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver) by extension 'python_setup_py'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver/rm_serial_driver) by extensions ['ignore', 'ignore_ament_install']
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver/rm_serial_driver) by extension 'ignore'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver/rm_serial_driver) by extension 'ignore_ament_install'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver/rm_serial_driver) by extensions ['colcon_pkg']
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver/rm_serial_driver) by extension 'colcon_pkg'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver/rm_serial_driver) by extensions ['colcon_meta']
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver/rm_serial_driver) by extension 'colcon_meta'
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver/rm_serial_driver) by extensions ['ros']
+[0.263s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_hardware_driver/rm_serial_driver) by extension 'ros'
+[0.264s] DEBUG:colcon.colcon_core.package_identification:Package 'JF_vision/rm_hardware_driver/rm_serial_driver' with type 'ros.ament_cmake' and name 'rm_serial_driver'
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_interfaces) by extensions ['ignore', 'ignore_ament_install']
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_interfaces) by extension 'ignore'
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_interfaces) by extension 'ignore_ament_install'
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_interfaces) by extensions ['colcon_pkg']
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_interfaces) by extension 'colcon_pkg'
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_interfaces) by extensions ['colcon_meta']
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_interfaces) by extension 'colcon_meta'
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_interfaces) by extensions ['ros']
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_interfaces) by extension 'ros'
+[0.264s] DEBUG:colcon.colcon_core.package_identification:Package 'JF_vision/rm_interfaces' with type 'ros.ament_cmake' and name 'rm_interfaces'
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_robot_description) by extensions ['ignore', 'ignore_ament_install']
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_robot_description) by extension 'ignore'
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_robot_description) by extension 'ignore_ament_install'
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_robot_description) by extensions ['colcon_pkg']
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_robot_description) by extension 'colcon_pkg'
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_robot_description) by extensions ['colcon_meta']
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_robot_description) by extension 'colcon_meta'
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_robot_description) by extensions ['ros']
+[0.264s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_robot_description) by extension 'ros'
+[0.265s] DEBUG:colcon.colcon_core.package_identification:Package 'JF_vision/rm_robot_description' with type 'ros.ament_cmake' and name 'rm_robot_description'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extensions ['ignore', 'ignore_ament_install']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extension 'ignore'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extension 'ignore_ament_install'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extensions ['colcon_pkg']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extension 'colcon_pkg'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extensions ['colcon_meta']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extension 'colcon_meta'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extensions ['ros']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extension 'ros'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extensions ['cmake', 'python']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extension 'cmake'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extension 'python'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extensions ['python_setup_py']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_upstart) by extension 'python_setup_py'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_utils) by extensions ['ignore', 'ignore_ament_install']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_utils) by extension 'ignore'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_utils) by extension 'ignore_ament_install'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_utils) by extensions ['colcon_pkg']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_utils) by extension 'colcon_pkg'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_utils) by extensions ['colcon_meta']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_utils) by extension 'colcon_meta'
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_utils) by extensions ['ros']
+[0.265s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/rm_utils) by extension 'ros'
+[0.266s] DEBUG:colcon.colcon_core.package_identification:Package 'JF_vision/rm_utils' with type 'ros.ament_cmake' and name 'rm_utils'
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/ros2_hik_camera) by extensions ['ignore', 'ignore_ament_install']
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/ros2_hik_camera) by extension 'ignore'
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/ros2_hik_camera) by extension 'ignore_ament_install'
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/ros2_hik_camera) by extensions ['colcon_pkg']
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/ros2_hik_camera) by extension 'colcon_pkg'
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/ros2_hik_camera) by extensions ['colcon_meta']
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/ros2_hik_camera) by extension 'colcon_meta'
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/ros2_hik_camera) by extensions ['ros']
+[0.266s] Level 1:colcon.colcon_core.package_identification:_identify(JF_vision/ros2_hik_camera) by extension 'ros'
+[0.267s] DEBUG:colcon.colcon_core.package_identification:Package 'JF_vision/ros2_hik_camera' with type 'ros.ament_cmake' and name 'hik_camera'
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extensions ['ignore', 'ignore_ament_install']
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extension 'ignore'
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extension 'ignore_ament_install'
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extensions ['colcon_pkg']
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extension 'colcon_pkg'
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extensions ['colcon_meta']
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extension 'colcon_meta'
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extensions ['ros']
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extension 'ros'
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extensions ['cmake', 'python']
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extension 'cmake'
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extension 'python'
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extensions ['python_setup_py']
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base) by extension 'python_setup_py'
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extensions ['ignore', 'ignore_ament_install']
+[0.267s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extension 'ignore'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extension 'ignore_ament_install'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extensions ['colcon_pkg']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extension 'colcon_pkg'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extensions ['colcon_meta']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extension 'colcon_meta'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extensions ['ros']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extension 'ros'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extensions ['cmake', 'python']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extension 'cmake'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extension 'python'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extensions ['python_setup_py']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docker) by extension 'python_setup_py'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extensions ['ignore', 'ignore_ament_install']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extension 'ignore'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extension 'ignore_ament_install'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extensions ['colcon_pkg']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extension 'colcon_pkg'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extensions ['colcon_meta']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extension 'colcon_meta'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extensions ['ros']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extension 'ros'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extensions ['cmake', 'python']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extension 'cmake'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extension 'python'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extensions ['python_setup_py']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/docs) by extension 'python_setup_py'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_base) by extensions ['ignore', 'ignore_ament_install']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_base) by extension 'ignore'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_base) by extension 'ignore_ament_install'
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_base) by extensions ['colcon_pkg']
+[0.268s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_base) by extension 'colcon_pkg'
+[0.269s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_base) by extensions ['colcon_meta']
+[0.269s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_base) by extension 'colcon_meta'
+[0.269s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_base) by extensions ['ros']
+[0.269s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_base) by extension 'ros'
+[0.270s] DEBUG:colcon.colcon_core.package_identification:Package 'RoboRTS-Base/roborts_base' with type 'ros.ament_cmake' and name 'roborts_base'
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_msgs) by extensions ['ignore', 'ignore_ament_install']
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_msgs) by extension 'ignore'
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_msgs) by extension 'ignore_ament_install'
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_msgs) by extensions ['colcon_pkg']
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_msgs) by extension 'colcon_pkg'
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_msgs) by extensions ['colcon_meta']
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_msgs) by extension 'colcon_meta'
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_msgs) by extensions ['ros']
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/roborts_msgs) by extension 'ros'
+[0.270s] DEBUG:colcon.colcon_core.package_identification:Package 'RoboRTS-Base/roborts_msgs' with type 'ros.ament_cmake' and name 'roborts_msgs'
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extensions ['ignore', 'ignore_ament_install']
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extension 'ignore'
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extension 'ignore_ament_install'
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extensions ['colcon_pkg']
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extension 'colcon_pkg'
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extensions ['colcon_meta']
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extension 'colcon_meta'
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extensions ['ros']
+[0.270s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extension 'ros'
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extensions ['cmake', 'python']
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extension 'cmake'
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extension 'python'
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extensions ['python_setup_py']
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(RoboRTS-Base/scripts) by extension 'python_setup_py'
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(behavior_tree/rm_decision_interfaces) by extensions ['ignore', 'ignore_ament_install']
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(behavior_tree/rm_decision_interfaces) by extension 'ignore'
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(behavior_tree/rm_decision_interfaces) by extension 'ignore_ament_install'
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(behavior_tree/rm_decision_interfaces) by extensions ['colcon_pkg']
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(behavior_tree/rm_decision_interfaces) by extension 'colcon_pkg'
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(behavior_tree/rm_decision_interfaces) by extensions ['colcon_meta']
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(behavior_tree/rm_decision_interfaces) by extension 'colcon_meta'
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(behavior_tree/rm_decision_interfaces) by extensions ['ros']
+[0.271s] Level 1:colcon.colcon_core.package_identification:_identify(behavior_tree/rm_decision_interfaces) by extension 'ros'
+[0.271s] DEBUG:colcon.colcon_core.package_identification:Package 'behavior_tree/rm_decision_interfaces' with type 'ros.ament_cmake' and name 'rm_decision_interfaces'
+[0.271s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.298s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'rm_decision_interfaces' in 'behavior_tree/rm_decision_interfaces'
+[0.298s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'rm_robot_description' in 'JF_vision/rm_robot_description'
+[0.298s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'rm_utils' in 'JF_vision/rm_utils'
+[0.298s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'roborts_msgs' in 'RoboRTS-Base/roborts_msgs'
+[0.298s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'hik_camera' in 'JF_vision/ros2_hik_camera'
+[0.298s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'rm_serial_driver' in 'JF_vision/rm_hardware_driver/rm_serial_driver'
+[0.298s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'roborts_base' in 'RoboRTS-Base/roborts_base'
+[0.298s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'rm_auto_aim' in 'JF_vision/rm_auto_aim/rm_auto_aim'
+[0.298s] INFO:colcon.colcon_core.package_selection:Skipping not selected package 'rm_bringup' in 'JF_vision/rm_bringup'
+[0.299s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.299s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.301s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 346 installed packages in /opt/ros/humble
+[0.302s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'rm_interfaces' build argument 'cmake_args' from command line to '['-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4']'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'rm_interfaces' build argument 'cmake_target' from command line to 'None'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'rm_interfaces' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'rm_interfaces' build argument 'cmake_clean_cache' from command line to 'False'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'rm_interfaces' build argument 'cmake_clean_first' from command line to 'False'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'rm_interfaces' build argument 'cmake_force_configure' from command line to 'False'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'rm_interfaces' build argument 'ament_cmake_args' from command line to 'None'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'rm_interfaces' build argument 'catkin_cmake_args' from command line to 'None'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'rm_interfaces' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.325s] DEBUG:colcon.colcon_core.verb:Building package 'rm_interfaces' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': ['-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4'], 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces', 'merge_install': False, 'path': '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_interfaces', 'symlink_install': True, 'test_result_base': None}
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'armor_detector' build argument 'cmake_args' from command line to '['-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4']'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'armor_detector' build argument 'cmake_target' from command line to 'None'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'armor_detector' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'armor_detector' build argument 'cmake_clean_cache' from command line to 'False'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'armor_detector' build argument 'cmake_clean_first' from command line to 'False'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'armor_detector' build argument 'cmake_force_configure' from command line to 'False'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'armor_detector' build argument 'ament_cmake_args' from command line to 'None'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'armor_detector' build argument 'catkin_cmake_args' from command line to 'None'
+[0.325s] Level 5:colcon.colcon_core.verb:set package 'armor_detector' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.325s] DEBUG:colcon.colcon_core.verb:Building package 'armor_detector' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': ['-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4'], 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector', 'merge_install': False, 'path': '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector', 'symlink_install': True, 'test_result_base': None}
+[0.326s] Level 5:colcon.colcon_core.verb:set package 'armor_solver' build argument 'cmake_args' from command line to '['-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4']'
+[0.326s] Level 5:colcon.colcon_core.verb:set package 'armor_solver' build argument 'cmake_target' from command line to 'None'
+[0.326s] Level 5:colcon.colcon_core.verb:set package 'armor_solver' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.326s] Level 5:colcon.colcon_core.verb:set package 'armor_solver' build argument 'cmake_clean_cache' from command line to 'False'
+[0.326s] Level 5:colcon.colcon_core.verb:set package 'armor_solver' build argument 'cmake_clean_first' from command line to 'False'
+[0.326s] Level 5:colcon.colcon_core.verb:set package 'armor_solver' build argument 'cmake_force_configure' from command line to 'False'
+[0.326s] Level 5:colcon.colcon_core.verb:set package 'armor_solver' build argument 'ament_cmake_args' from command line to 'None'
+[0.326s] Level 5:colcon.colcon_core.verb:set package 'armor_solver' build argument 'catkin_cmake_args' from command line to 'None'
+[0.326s] Level 5:colcon.colcon_core.verb:set package 'armor_solver' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.326s] DEBUG:colcon.colcon_core.verb:Building package 'armor_solver' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': ['-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4'], 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver', 'merge_install': False, 'path': '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver', 'symlink_install': True, 'test_result_base': None}
+[0.326s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.326s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.327s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_interfaces' with build type 'ament_cmake'
+[0.327s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_interfaces'
+[0.329s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.329s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.329s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.336s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces
+[0.673s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces
+[0.680s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces
+[0.752s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rm_interfaces)
+[0.753s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces
+[0.756s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces' for CMake module files
+[0.757s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces' for CMake config files
+[0.757s] Level 1:colcon.colcon_core.shell:create_environment_hook('rm_interfaces', 'cmake_prefix_path')
+[0.757s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/cmake_prefix_path.ps1'
+[0.758s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/cmake_prefix_path.dsv'
+[0.758s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/cmake_prefix_path.sh'
+[0.759s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib'
+[0.759s] Level 1:colcon.colcon_core.shell:create_environment_hook('rm_interfaces', 'ld_library_path_lib')
+[0.759s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/ld_library_path_lib.ps1'
+[0.759s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/ld_library_path_lib.dsv'
+[0.759s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/ld_library_path_lib.sh'
+[0.759s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/bin'
+[0.759s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/pkgconfig/rm_interfaces.pc'
+[0.760s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/python3.10/site-packages'
+[0.760s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/bin'
+[0.760s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.ps1'
+[0.761s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.dsv'
+[0.761s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.sh'
+[0.761s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.bash'
+[0.762s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.zsh'
+[0.762s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/colcon-core/packages/rm_interfaces)
+[0.763s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(rm_interfaces)
+[0.763s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces' for CMake module files
+[0.763s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces' for CMake config files
+[0.763s] Level 1:colcon.colcon_core.shell:create_environment_hook('rm_interfaces', 'cmake_prefix_path')
+[0.763s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/cmake_prefix_path.ps1'
+[0.764s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/cmake_prefix_path.dsv'
+[0.764s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/cmake_prefix_path.sh'
+[0.764s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib'
+[0.764s] Level 1:colcon.colcon_core.shell:create_environment_hook('rm_interfaces', 'ld_library_path_lib')
+[0.764s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/ld_library_path_lib.ps1'
+[0.764s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/ld_library_path_lib.dsv'
+[0.764s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/hook/ld_library_path_lib.sh'
+[0.765s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/bin'
+[0.765s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/pkgconfig/rm_interfaces.pc'
+[0.765s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/python3.10/site-packages'
+[0.765s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/bin'
+[0.765s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.ps1'
+[0.765s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.dsv'
+[0.766s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.sh'
+[0.766s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.bash'
+[0.766s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.zsh'
+[0.766s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/colcon-core/packages/rm_interfaces)
+[0.767s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector' with build type 'ament_cmake'
+[0.767s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector'
+[0.767s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.767s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.780s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+[33.570s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+[33.572s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+[33.603s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(armor_detector)
+[33.603s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+[33.603s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector' for CMake module files
+[33.604s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector' for CMake config files
+[33.605s] Level 1:colcon.colcon_core.shell:create_environment_hook('armor_detector', 'cmake_prefix_path')
+[33.605s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/cmake_prefix_path.ps1'
+[33.605s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/cmake_prefix_path.dsv'
+[33.605s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/cmake_prefix_path.sh'
+[33.606s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib'
+[33.606s] Level 1:colcon.colcon_core.shell:create_environment_hook('armor_detector', 'ld_library_path_lib')
+[33.606s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/ld_library_path_lib.ps1'
+[33.606s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/ld_library_path_lib.dsv'
+[33.607s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/ld_library_path_lib.sh'
+[33.607s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/bin'
+[33.607s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/pkgconfig/armor_detector.pc'
+[33.607s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/python3.10/site-packages'
+[33.607s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/bin'
+[33.607s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.ps1'
+[33.608s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.dsv'
+[33.608s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.sh'
+[33.608s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.bash'
+[33.608s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.zsh'
+[33.608s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/colcon-core/packages/armor_detector)
+[33.609s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(armor_detector)
+[33.609s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector' for CMake module files
+[33.609s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector' for CMake config files
+[33.609s] Level 1:colcon.colcon_core.shell:create_environment_hook('armor_detector', 'cmake_prefix_path')
+[33.609s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/cmake_prefix_path.ps1'
+[33.609s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/cmake_prefix_path.dsv'
+[33.610s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/cmake_prefix_path.sh'
+[33.610s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib'
+[33.610s] Level 1:colcon.colcon_core.shell:create_environment_hook('armor_detector', 'ld_library_path_lib')
+[33.610s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/ld_library_path_lib.ps1'
+[33.610s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/ld_library_path_lib.dsv'
+[33.610s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/hook/ld_library_path_lib.sh'
+[33.610s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/bin'
+[33.610s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/pkgconfig/armor_detector.pc'
+[33.611s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/python3.10/site-packages'
+[33.611s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/bin'
+[33.611s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.ps1'
+[33.611s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.dsv'
+[33.611s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.sh'
+[33.612s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.bash'
+[33.612s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.zsh'
+[33.612s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/colcon-core/packages/armor_detector)
+[33.612s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver' with build type 'ament_cmake'
+[33.612s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver'
+[33.612s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[33.612s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[33.621s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver
+[59.799s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver
+[59.801s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver
+[59.822s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(armor_solver)
+[59.822s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver' for CMake module files
+[59.823s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver
+[59.823s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver' for CMake config files
+[59.824s] Level 1:colcon.colcon_core.shell:create_environment_hook('armor_solver', 'cmake_prefix_path')
+[59.824s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/cmake_prefix_path.ps1'
+[59.825s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/cmake_prefix_path.dsv'
+[59.825s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/cmake_prefix_path.sh'
+[59.826s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib'
+[59.826s] Level 1:colcon.colcon_core.shell:create_environment_hook('armor_solver', 'ld_library_path_lib')
+[59.826s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/ld_library_path_lib.ps1'
+[59.826s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/ld_library_path_lib.dsv'
+[59.827s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/ld_library_path_lib.sh'
+[59.827s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/bin'
+[59.827s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib/pkgconfig/armor_solver.pc'
+[59.827s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib/python3.10/site-packages'
+[59.828s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/bin'
+[59.828s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.ps1'
+[59.829s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.dsv'
+[59.829s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.sh'
+[59.830s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.bash'
+[59.830s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.zsh'
+[59.831s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/colcon-core/packages/armor_solver)
+[59.831s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(armor_solver)
+[59.831s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver' for CMake module files
+[59.832s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver' for CMake config files
+[59.832s] Level 1:colcon.colcon_core.shell:create_environment_hook('armor_solver', 'cmake_prefix_path')
+[59.832s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/cmake_prefix_path.ps1'
+[59.833s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/cmake_prefix_path.dsv'
+[59.833s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/cmake_prefix_path.sh'
+[59.833s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib'
+[59.833s] Level 1:colcon.colcon_core.shell:create_environment_hook('armor_solver', 'ld_library_path_lib')
+[59.833s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/ld_library_path_lib.ps1'
+[59.834s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/ld_library_path_lib.dsv'
+[59.834s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/hook/ld_library_path_lib.sh'
+[59.834s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/bin'
+[59.834s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib/pkgconfig/armor_solver.pc'
+[59.834s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib/python3.10/site-packages'
+[59.834s] Level 1:colcon.colcon_core.environment:checking '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/bin'
+[59.835s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.ps1'
+[59.835s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.dsv'
+[59.835s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.sh'
+[59.835s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.bash'
+[59.836s] INFO:colcon.colcon_core.shell:Creating package script '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.zsh'
+[59.836s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/colcon-core/packages/armor_solver)
+[59.836s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[59.836s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[59.836s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[59.836s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[59.845s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[59.845s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[59.845s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[59.857s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[59.857s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/z/.cache/shaobing/f8083f5c128d7174/install/local_setup.ps1'
+[59.858s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/z/.cache/shaobing/f8083f5c128d7174/install/_local_setup_util_ps1.py'
+[59.860s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/z/.cache/shaobing/f8083f5c128d7174/install/setup.ps1'
+[59.861s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/z/.cache/shaobing/f8083f5c128d7174/install/local_setup.sh'
+[59.862s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/z/.cache/shaobing/f8083f5c128d7174/install/_local_setup_util_sh.py'
+[59.862s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/z/.cache/shaobing/f8083f5c128d7174/install/setup.sh'
+[59.863s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/z/.cache/shaobing/f8083f5c128d7174/install/local_setup.bash'
+[59.864s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/z/.cache/shaobing/f8083f5c128d7174/install/setup.bash'
+[59.864s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/z/.cache/shaobing/f8083f5c128d7174/install/local_setup.zsh'
+[59.865s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/z/.cache/shaobing/f8083f5c128d7174/install/setup.zsh'

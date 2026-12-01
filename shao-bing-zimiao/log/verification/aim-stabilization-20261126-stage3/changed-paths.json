@@ -1,0 +1,25 @@
+{
+  "added": [
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/corner_stabilizer.hpp",
+    "JF_vision/rm_auto_aim/armor_detector/src/corner_stabilizer.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/test/test_corner_stabilizer.cpp"
+  ],
+  "modified": [
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp",
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/preview_overlay.hpp",
+    "JF_vision/rm_interfaces/msg/DebugStabilization.msg",
+    "JF_vision/rm_interfaces/msg/StabilizationTarget.msg",
+    "JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml",
+    "JF_vision/rm_auto_aim/armor_detector/CMakeLists.txt",
+    "read.md",
+    "CHANGELOG.md",
+    "docs/aim_latency_baseline.md"
+  ],
+  "not_modified": [
+    "识别链（Detector/NumberClassifier/Single/MultiTargetSelector/ArmorPoseEstimator/BA/角度补救/预览几何）",
+    "相机标定与采集参数",
+    "解算器与运动模型",
+    "预览线程/队列/限速（未新增任何显示端平滑、插值或旧框保持）"
+  ]
+}

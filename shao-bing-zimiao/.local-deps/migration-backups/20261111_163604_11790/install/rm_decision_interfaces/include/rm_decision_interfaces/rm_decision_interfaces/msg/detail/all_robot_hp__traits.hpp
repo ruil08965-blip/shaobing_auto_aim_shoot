@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_decision_interfaces/rosidl_generator_cpp/rm_decision_interfaces/msg/detail/all_robot_hp__traits.hpp

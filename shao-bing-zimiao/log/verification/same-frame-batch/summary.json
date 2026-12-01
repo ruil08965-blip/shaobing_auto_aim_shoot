@@ -1,0 +1,88 @@
+{
+  "status": "implemented, built and offline verified; live camera unavailable",
+  "changed_files": [
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/src/number_classifier.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/number_classifier.hpp",
+    "JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml",
+    "README.md",
+    "read.md",
+    "CHANGELOG.md"
+  ],
+  "backup": "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/readme-backups/before-same-frame-batch-20261117_202125.tar.gz",
+  "tests": {
+    "ctest_targets": 13,
+    "passed": 13,
+    "gtests": 134,
+    "failures": 0
+  },
+  "default_candidate_batch_size": 3,
+  "input_frames_per_batch": 1,
+  "temporal_smoothing": false,
+  "camera_settings_changed": false,
+  "preview": {
+    "width": 1280,
+    "height": 720,
+    "max_fps": 75
+  },
+  "detection_cap": null,
+  "microbenchmark_3_candidates_median_ms": {
+    "serial": 0.335,
+    "batch3": 0.244
+  },
+  "offline_detector_3digits_median_ms": {
+    "cap1": 2.699,
+    "cap3": 2.561
+  },
+  "offline_detector_1digit_median_ms": {
+    "cap1": 2.32,
+    "cap3": 2.361
+  },
+  "review": "Independent review: no important/critical findings",
+  "runtime": {
+    "stopped_launch": {
+      "pid": 10653,
+      "pgid": 10653,
+      "args": [
+        "/usr/bin/python3",
+        "/opt/ros/humble/bin/ros2",
+        "launch",
+        "rm_bringup",
+        "auto_aim.launch.py"
+      ]
+    },
+    "launch_pid": 23652,
+    "pgid": 23652,
+    "command": [
+      "/opt/ros/humble/bin/ros2",
+      "launch",
+      "rm_bringup",
+      "auto_aim.launch.py"
+    ],
+    "note": "Existing launch restarted with identical launch arguments; no extra viewer started."
+  },
+  "parameters": {
+    "passed": true,
+    "parameters": {
+      "classifier_batch_size": 3,
+      "classifier_threshold": 0.85,
+      "classifier_deskew": true,
+      "selection.max_targets": 3,
+      "digit.max_candidates": 64,
+      "tracking.enabled": false,
+      "preview.width": 1280,
+      "preview.height": 720,
+      "preview.max_fps": 75.0
+    },
+    "camera_live_check": "unavailable: no Hikrobot device enumerated by SDK or lsusb",
+    "note": "Detector parameter readback only; no live FPS or end-to-end latency claim."
+  },
+  "live_camera_check": {
+    "passed": false,
+    "availability": "SDK count0; no Hikrobot entry in lsusb",
+    "effect": "no live rate/target response/end-to-end latency measurement"
+  },
+  "scope": "Same-frame inference overhead optimization; no geometric jitter-removal claim"
+}

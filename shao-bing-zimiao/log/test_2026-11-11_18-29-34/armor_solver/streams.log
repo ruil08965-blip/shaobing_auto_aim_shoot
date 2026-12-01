@@ -1,0 +1,1577 @@
+[0.027s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.032s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/CTestConfiguration.ini
+[0.032s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/CTestConfiguration.ini
+[0.032s]    Site: Ubuntu2
+[0.032s]    Build name: (empty)
+[0.032s]  Add coverage exclude regular expressions.
+[0.032s] Create new tag: 20261111-1029 - Experimental
+[0.032s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/CTestConfiguration.ini
+[0.032s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/CTestConfiguration.ini
+[0.032s] Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver
+[0.032s] Constructing a list of tests
+[0.032s] Done constructing a list of tests
+[0.032s] Updating test list for fixtures
+[0.032s] Added 0 tests to meet fixture requirements
+[0.032s] Checking test dependency graph...
+[0.032s] Checking test dependency graph end
+[0.032s] test 1
+[0.032s]     Start 1: test_small_armor_input
+[0.032s] 
+[0.032s] 1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml" "--package-name" "armor_solver" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/ament_cmake_gtest/test_small_armor_input.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_small_armor_input" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml"
+[0.032s] 1: Test timeout computed to be: 60
+[0.078s] 1: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver':
+[0.078s] 1:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_small_armor_input --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml
+[0.086s] 1: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[0.086s] 1: [==========] Running 3 tests from 1 test suite.
+[0.086s] 1: [----------] Global test environment set-up.
+[0.086s] 1: [----------] 3 tests from SmallArmorInputTest
+[0.086s] 1: [ RUN      ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter
+[1.104s] 1: [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:29:37] : Starting ArmorSolverNode!
+[1.104s] 1: [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-11 18:29:37] : Set Mode to SMALL_RUNE_RED
+[1.104s] 1: [0m[       OK ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter (1017 ms)
+[1.104s] 1: [ RUN      ] SmallArmorInputTest.MixedInputTracksSmallOneAndFilteredFramesReachLost
+[2.109s] 1: [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:29:38] : Starting ArmorSolverNode!
+[2.109s] 1: [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-11 18:29:38] : Set Mode to SMALL_RUNE_RED
+[2.109s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:29:38] : Init EKF!
+[2.109s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:38] : Tracker state: TRACKING 1
+[2.109s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:38] : Tracker state: TEMP_LOST 1
+[2.109s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:38] : Tracker state: LOST 1
+[2.109s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:29:38] : Init EKF!
+[2.110s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:38] : Tracker state: TRACKING 1
+[2.110s] 1: [0m[       OK ] SmallArmorInputTest.MixedInputTracksSmallOneAndFilteredFramesReachLost (1006 ms)
+[2.110s] 1: [ RUN      ] SmallArmorInputTest.PreservesNormalFourAndOutpostThreeModels
+[3.115s] 1: [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:29:39] : Starting ArmorSolverNode!
+[3.115s] 1: [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-11 18:29:39] : Set Mode to SMALL_RUNE_RED
+[3.115s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:29:39] : Init EKF!
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: TRACKING 3
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: TEMP_LOST 3
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: LOST 3
+[3.115s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:29:39] : Init EKF!
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: TRACKING 4
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: TEMP_LOST 4
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: LOST 4
+[3.115s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:29:39] : Init EKF!
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: TRACKING 5
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: TEMP_LOST 5
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: LOST 5
+[3.115s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:29:39] : Init EKF!
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: TRACKING outpost
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: TEMP_LOST outpost
+[3.115s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:29:39] : Tracker state: LOST outpost
+[3.116s] 1: [0m[       OK ] SmallArmorInputTest.PreservesNormalFourAndOutpostThreeModels (1005 ms)
+[3.116s] 1: [----------] 3 tests from SmallArmorInputTest (3028 ms total)
+[3.116s] 1: 
+[3.116s] 1: [----------] Global test environment tear-down
+[3.116s] 1: [==========] 3 tests from 1 test suite ran. (3028 ms total)
+[3.116s] 1: [  PASSED  ] 3 tests.
+[3.217s] 1: -- run_test.py: return code 0
+[3.217s] 1: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml'
+[3.217s] 1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml'
+[3.227s] 1/5 Test #1: test_small_armor_input ...........   Passed    3.19 sec
+[3.227s] test 2
+[3.227s]     Start 2: cppcheck
+[3.227s] 
+[3.227s] 2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/cppcheck.xunit.xml" "--package-name" "armor_solver" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/cppcheck.xunit.xml" "--include_dirs" "/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include"
+[3.227s] 2: Test timeout computed to be: 300
+[3.274s] 2: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver':
+[3.274s] 2:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/cppcheck.xunit.xml --include_dirs /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include
+[3.325s] 2: cppcheck 2.7 has known performance issues and therefore will not be used, set the AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS environment variable to override this.
+[3.334s] 2: -- run_test.py: return code 0
+[3.334s] 2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/cppcheck.xunit.xml'
+[3.343s] 2/5 Test #2: cppcheck .........................   Passed    0.12 sec
+[3.343s] test 3
+[3.343s]     Start 3: lint_cmake
+[3.343s] 
+[3.343s] 3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/lint_cmake.xunit.xml" "--package-name" "armor_solver" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/ament_lint_cmake/lint_cmake.txt" "--command" "/opt/ros/humble/bin/ament_lint_cmake" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/lint_cmake.xunit.xml"
+[3.343s] 3: Test timeout computed to be: 60
+[3.384s] 3: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver':
+[3.384s] 3:  - /opt/ros/humble/bin/ament_lint_cmake --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/lint_cmake.xunit.xml
+[3.430s] 3: 
+[3.430s] 3: No problems found
+[3.436s] 3: -- run_test.py: return code 0
+[3.436s] 3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/lint_cmake.xunit.xml'
+[3.442s] 3/5 Test #3: lint_cmake .......................   Passed    0.10 sec
+[3.442s] test 4
+[3.442s]     Start 4: xmllint
+[3.442s] 
+[3.443s] 4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/xmllint.xunit.xml" "--package-name" "armor_solver" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/xmllint.xunit.xml"
+[3.443s] 4: Test timeout computed to be: 60
+[3.485s] 4: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver':
+[3.485s] 4:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/xmllint.xunit.xml
+[4.548s] 4: File 'package.xml' is valid
+[4.548s] 4: 
+[4.548s] 4: No problems found
+[4.556s] 4: -- run_test.py: return code 0
+[4.556s] 4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/xmllint.xunit.xml'
+[4.564s] 4/5 Test #4: xmllint ..........................   Passed    1.12 sec
+[4.564s] test 5
+[4.564s]     Start 5: clang_format
+[4.564s] 
+[4.564s] 5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/clang_format.xunit.xml" "--package-name" "armor_solver" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/ament_clang_format/clang_format.txt" "--command" "/opt/ros/humble/bin/ament_clang_format" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/clang_format.xunit.xml"
+[4.564s] 5: Test timeout computed to be: 60
+[4.605s] 5: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver':
+[4.605s] 5:  - /opt/ros/humble/bin/ament_clang_format --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/clang_format.xunit.xml
+[4.720s] 5: Code style divergence in file 'include/armor_solver/armor_solver.hpp':
+[4.720s] 5: 
+[4.720s] 5: [include/armor_solver/armor_solver.hpp:23:0]: Replace [#include <tf2_ros/buffer.h>\n#include <angles/angles.h>\n\n#include <rclcpp/time.hpp>\n#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>] with [#include <angles/angles.h>\n#include <tf2_ros/buffer.h>\n\n#include <rclcpp/time.hpp>\n#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>]
+[4.720s] 5: - #include <tf2_ros/buffer.h>
+[4.720s] 5: - #include <angles/angles.h>
+[4.720s] 5: - 
+[4.720s] 5: - #include <rclcpp/time.hpp>
+[4.721s] 5: - #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+[4.721s] 5: + #include <angles/angles.h>
+[4.721s] 5: + #include <tf2_ros/buffer.h>
+[4.721s] 5: + 
+[4.721s] 5: + #include <rclcpp/time.hpp>
+[4.725s] 5: + #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+[4.728s] 5: [include/armor_solver/armor_solver.hpp:31:0]: Replace [#include "rm_interfaces/msg/gimbal_cmd.hpp"\n#include "rm_interfaces/msg/target.hpp"\n#include "rm_utils/math/trajectory_compensator.hpp"\n#include "rm_utils/math/manual_compensator.hpp"\n#include "armor_solver/low_pass_filter.hpp"] with [#include "armor_solver/low_pass_filter.hpp"\n#include "rm_interfaces/msg/gimbal_cmd.hpp"\n#include "rm_interfaces/msg/target.hpp"\n#include "rm_utils/math/manual_compensator.hpp"\n#include "rm_utils/math/trajectory_compensator.hpp"]
+[4.730s] 5: - #include "rm_interfaces/msg/gimbal_cmd.hpp"
+[4.730s] 5: - #include "rm_interfaces/msg/target.hpp"
+[4.730s] 5: - #include "rm_utils/math/trajectory_compensator.hpp"
+[4.731s] 5: - #include "rm_utils/math/manual_compensator.hpp"
+[4.731s] 5: - #include "armor_solver/low_pass_filter.hpp"
+[4.731s] 5: + #include "armor_solver/low_pass_filter.hpp"
+[4.731s] 5: + #include "rm_interfaces/msg/gimbal_cmd.hpp"
+[4.731s] 5: + #include "rm_interfaces/msg/target.hpp"
+[4.731s] 5: + #include "rm_utils/math/manual_compensator.hpp"
+[4.731s] 5: + #include "rm_utils/math/trajectory_compensator.hpp"
+[4.731s] 5: [include/armor_solver/armor_solver.hpp:36:23]: Replace [ ] with [\n]
+[4.731s] 5: - namespace fyt::auto_aim {
+[4.731s] 5: + namespace fyt::auto_aim
+[4.731s] 5: + {
+[4.731s] 5: [include/armor_solver/armor_solver.hpp:38:12]: Replace [ ] with [\n]
+[4.731s] 5: - class Solver {
+[4.731s] 5: + class Solver
+[4.731s] 5: + {
+[4.731s] 5: [include/armor_solver/armor_solver.hpp:46:38]: Replace [] with [\n    ]
+[4.731s] 5: -   rm_interfaces::msg::GimbalCmd solve(const rm_interfaces::msg::Target &target_msg,
+[4.731s] 5: +   rm_interfaces::msg::GimbalCmd solve(
+[4.732s] 5: +     const rm_interfaces::msg::Target &target_msg,
+[4.732s] 5: [include/armor_solver/armor_solver.hpp:46:72]: Replace [] with [ ]
+[4.732s] 5: -   rm_interfaces::msg::GimbalCmd solve(const rm_interfaces::msg::Target &target_msg,
+[4.732s] 5: +   rm_interfaces::msg::GimbalCmd solve(const rm_interfaces::msg::Target & target_msg,
+[4.732s] 5: [include/armor_solver/armor_solver.hpp:46:83]: Replace [\n                                      ] with [ ]
+[4.732s] 5: -   rm_interfaces::msg::GimbalCmd solve(const rm_interfaces::msg::Target &target_msg,
+[4.732s] 5: -                                       const rclcpp::Time &current_time,
+[4.732s] 5: +   rm_interfaces::msg::GimbalCmd solve(const rm_interfaces::msg::Target &target_msg, const rclcpp::Time &current_time,
+[4.732s] 5: [include/armor_solver/armor_solver.hpp:47:58]: Replace [] with [ ]
+[4.732s] 5: -                                       const rclcpp::Time &current_time,
+[4.732s] 5: +                                       const rclcpp::Time & current_time,
+[4.732s] 5: [include/armor_solver/armor_solver.hpp:47:71]: Replace [\n                                      ] with [\n    ]
+[4.732s] 5: -                                       const rclcpp::Time &current_time,
+[4.732s] 5: -                                       std::shared_ptr<tf2_ros::Buffer> tf2_buffer_);
+[4.732s] 5: +                                       const rclcpp::Time &current_time,
+[4.732s] 5: +     std::shared_ptr<tf2_ros::Buffer> tf2_buffer_);
+[4.732s] 5: [include/armor_solver/armor_solver.hpp:52:72]: Replace [ \n  ] with [\n  ]
+[4.732s] 5: -   std::vector<std::pair<double, double>> getTrajectory() const noexcept; 
+[4.732s] 5: -   void set_interrupted();
+[4.733s] 5: +   std::vector<std::pair<double, double>> getTrajectory() const noexcept;
+[4.733s] 5: +   void set_interrupted();
+[4.733s] 5: [include/armor_solver/armor_solver.hpp:53:25]: Replace [\n] with [\n\n]
+[4.733s] 5: -   void set_interrupted();
+[4.733s] 5: - private:
+[4.733s] 5: +   void set_interrupted();
+[4.733s] 5: + 
+[4.733s] 5: + private:
+[4.733s] 5: [include/armor_solver/armor_solver.hpp:56:49]: Replace [] with [\n    ]
+[4.733s] 5: -   std::vector<Eigen::Vector3d> getArmorPositions(const Eigen::Vector3d &target_center,
+[4.733s] 5: +   std::vector<Eigen::Vector3d> getArmorPositions(
+[4.733s] 5: +     const Eigen::Vector3d &target_center,
+[4.733s] 5: [include/armor_solver/armor_solver.hpp:56:72]: Replace [] with [ ]
+[4.733s] 5: -   std::vector<Eigen::Vector3d> getArmorPositions(const Eigen::Vector3d &target_center,
+[4.733s] 5: +   std::vector<Eigen::Vector3d> getArmorPositions(const Eigen::Vector3d & target_center,
+[4.733s] 5: [include/armor_solver/armor_solver.hpp:56:86]: Replace [\n                                                 ] with [ ]
+[4.733s] 5: -   std::vector<Eigen::Vector3d> getArmorPositions(const Eigen::Vector3d &target_center,
+[4.734s] 5: -                                                  const double yaw,
+[4.734s] 5: +   std::vector<Eigen::Vector3d> getArmorPositions(const Eigen::Vector3d &target_center, const double yaw,
+[4.734s] 5: [include/armor_solver/armor_solver.hpp:57:66]: Replace [\n                                                 ] with [ ]
+[4.734s] 5: -                                                  const double yaw,
+[4.734s] 5: -                                                  const double r1,
+[4.734s] 5: +                                                  const double yaw, const double r1,
+[4.734s] 5: [include/armor_solver/armor_solver.hpp:58:65]: Replace [\n                                                 ] with [ ]
+[4.734s] 5: -                                                  const double r1,
+[4.734s] 5: -                                                  const double r2,
+[4.734s] 5: +                                                  const double r1, const double r2,
+[4.734s] 5: [include/armor_solver/armor_solver.hpp:59:65]: Replace [\n                                                 ] with [\n    ]
+[4.734s] 5: -                                                  const double r2,
+[4.734s] 5: -                                                  const double d_zc,
+[4.734s] 5: +                                                  const double r2,
+[4.734s] 5: +     const double d_zc,
+[4.734s] 5: [include/armor_solver/armor_solver.hpp:60:67]: Replace [\n                                                 ] with [ ]
+[4.734s] 5: -                                                  const double d_zc,
+[4.735s] 5: -                                                  const double d_za,
+[4.735s] 5: +                                                  const double d_zc, const double d_za,
+[4.735s] 5: [include/armor_solver/armor_solver.hpp:61:67]: Replace [\n                                                 ] with [ ]
+[4.735s] 5: -                                                  const double d_za,
+[4.735s] 5: -                                                  const size_t armors_num) const noexcept;
+[4.735s] 5: +                                                  const double d_za, const size_t armors_num) const noexcept;
+[4.735s] 5: [include/armor_solver/armor_solver.hpp:66:22]: Replace [] with [\n    ]
+[4.735s] 5: -   int selectBestArmor(const std::vector<Eigen::Vector3d> &armor_positions,
+[4.735s] 5: +   int selectBestArmor(
+[4.735s] 5: +     const std::vector<Eigen::Vector3d> &armor_positions,
+[4.735s] 5: [include/armor_solver/armor_solver.hpp:66:58]: Replace [] with [ ]
+[4.735s] 5: -   int selectBestArmor(const std::vector<Eigen::Vector3d> &armor_positions,
+[4.735s] 5: +   int selectBestArmor(const std::vector<Eigen::Vector3d> & armor_positions,
+[4.735s] 5: [include/armor_solver/armor_solver.hpp:66:74]: Replace [\n                      ] with [ ]
+[4.736s] 5: -   int selectBestArmor(const std::vector<Eigen::Vector3d> &armor_positions,
+[4.736s] 5: -                       const Eigen::Vector3d &target_center,
+[4.736s] 5: +   int selectBestArmor(const std::vector<Eigen::Vector3d> &armor_positions, const Eigen::Vector3d &target_center,
+[4.736s] 5: [include/armor_solver/armor_solver.hpp:67:45]: Replace [] with [ ]
+[4.736s] 5: -                       const Eigen::Vector3d &target_center,
+[4.736s] 5: +                       const Eigen::Vector3d & target_center,
+[4.736s] 5: [include/armor_solver/armor_solver.hpp:67:59]: Replace [\n                      ] with [\n    ]
+[4.736s] 5: -                       const Eigen::Vector3d &target_center,
+[4.736s] 5: -                       const double target_yaw,
+[4.736s] 5: +                       const Eigen::Vector3d &target_center,
+[4.736s] 5: +     const double target_yaw,
+[4.736s] 5: [include/armor_solver/armor_solver.hpp:68:46]: Replace [\n                      ] with [ ]
+[4.736s] 5: -                       const double target_yaw,
+[4.736s] 5: -                       const double target_v_yaw,
+[4.737s] 5: +                       const double target_yaw, const double target_v_yaw,
+[4.737s] 5: [include/armor_solver/armor_solver.hpp:69:48]: Replace [\n                      ] with [ ]
+[4.737s] 5: -                       const double target_v_yaw,
+[4.737s] 5: -                       const size_t armors_num) const noexcept;
+[4.737s] 5: +                       const double target_v_yaw, const size_t armors_num) const noexcept;
+[4.737s] 5: [include/armor_solver/armor_solver.hpp:72:23]: Replace [] with [\n    ]
+[4.737s] 5: -   void calcYawAndPitch(const Eigen::Vector3d &p,
+[4.737s] 5: +   void calcYawAndPitch(
+[4.737s] 5: +     const Eigen::Vector3d &p,
+[4.737s] 5: [include/armor_solver/armor_solver.hpp:72:46]: Replace [] with [ ]
+[4.737s] 5: -   void calcYawAndPitch(const Eigen::Vector3d &p,
+[4.737s] 5: +   void calcYawAndPitch(const Eigen::Vector3d & p,
+[4.737s] 5: [include/armor_solver/armor_solver.hpp:72:48]: Replace [\n                       ] with [ ]
+[4.738s] 5: -   void calcYawAndPitch(const Eigen::Vector3d &p,
+[4.738s] 5: -                        const std::array<double, 3> rpy,
+[4.738s] 5: +   void calcYawAndPitch(const Eigen::Vector3d &p, const std::array<double, 3> rpy,
+[4.738s] 5: [include/armor_solver/armor_solver.hpp:73:55]: Replace [\n                       ] with [ ]
+[4.738s] 5: -                        const std::array<double, 3> rpy,
+[4.738s] 5: -                        double &yaw,
+[4.738s] 5: +                        const std::array<double, 3> rpy, double &yaw,
+[4.738s] 5: [include/armor_solver/armor_solver.hpp:74:31]: Replace [] with [ ]
+[4.738s] 5: -                        double &yaw,
+[4.738s] 5: +                        double & yaw,
+[4.738s] 5: [include/armor_solver/armor_solver.hpp:74:35]: Replace [\n                       ] with [\n    ]
+[4.738s] 5: -                        double &yaw,
+[4.738s] 5: -                        double &pitch) const noexcept;
+[4.739s] 5: +                        double &yaw,
+[4.739s] 5: +     double &pitch) const noexcept;
+[4.739s] 5: [include/armor_solver/armor_solver.hpp:75:31]: Replace [] with [ ]
+[4.739s] 5: -                        double &pitch) const noexcept;
+[4.739s] 5: +                        double & pitch) const noexcept;
+[4.739s] 5: [include/armor_solver/armor_solver.hpp:77:18]: Replace [] with [\n    ]
+[4.739s] 5: -   bool isOnTarget(const double cur_yaw,
+[4.739s] 5: +   bool isOnTarget(
+[4.739s] 5: +     const double cur_yaw,
+[4.739s] 5: [include/armor_solver/armor_solver.hpp:77:39]: Replace [\n                  ] with [ ]
+[4.739s] 5: -   bool isOnTarget(const double cur_yaw,
+[4.739s] 5: -                   const double cur_pitch,
+[4.739s] 5: +   bool isOnTarget(const double cur_yaw, const double cur_pitch,
+[4.739s] 5: [include/armor_solver/armor_solver.hpp:78:41]: Replace [\n                  ] with [ ]
+[4.739s] 5: -                   const double cur_pitch,
+[4.739s] 5: -                   const double target_yaw,
+[4.739s] 5: +                   const double cur_pitch, const double target_yaw,
+[4.740s] 5: [include/armor_solver/armor_solver.hpp:79:42]: Replace [\n                  ] with [\n    ]
+[4.740s] 5: -                   const double target_yaw,
+[4.740s] 5: -                   const double target_pitch,
+[4.740s] 5: +                   const double target_yaw,
+[4.740s] 5: +     const double target_pitch,
+[4.740s] 5: [include/armor_solver/armor_solver.hpp:80:44]: Replace [\n                  ] with [ ]
+[4.740s] 5: -                   const double target_pitch,
+[4.740s] 5: -                   const double distance) const noexcept;
+[4.740s] 5: +                   const double target_pitch, const double distance) const noexcept;
+[4.740s] 5: 
+[4.740s] 5: Code style divergence in file 'include/armor_solver/armor_solver_node.hpp':
+[4.740s] 5: 
+[4.740s] 5: [include/armor_solver/armor_solver_node.hpp:17:33]: Replace [\n\n\n] with [\n\n]
+[4.740s] 5: - // limitations under the License.
+[4.740s] 5: - 
+[4.741s] 5: - 
+[4.741s] 5: - #ifndef ARMOR_SOLVER_SOLVER_NODE_HPP_
+[4.741s] 5: + // limitations under the License.
+[4.741s] 5: + 
+[4.741s] 5: + #ifndef ARMOR_SOLVER_SOLVER_NODE_HPP_
+[4.741s] 5: [include/armor_solver/armor_solver_node.hpp:47:23]: Replace [ ] with [\n]
+[4.741s] 5: - namespace fyt::auto_aim {
+[4.741s] 5: + namespace fyt::auto_aim
+[4.741s] 5: + {
+[4.741s] 5: [include/armor_solver/armor_solver_node.hpp:49:43]: Replace [ ] with [\n]
+[4.741s] 5: - class ArmorSolverNode : public rclcpp::Node {
+[4.741s] 5: + class ArmorSolverNode : public rclcpp::Node
+[4.741s] 5: + {
+[4.742s] 5: [include/armor_solver/armor_solver_node.hpp:51:54]: Replace [] with [ ]
+[4.742s] 5: -   explicit ArmorSolverNode(const rclcpp::NodeOptions &options);
+[4.742s] 5: +   explicit ArmorSolverNode(const rclcpp::NodeOptions & options);
+[4.742s] 5: [include/armor_solver/armor_solver_node.hpp:58:22]: Replace [] with [\n    ]
+[4.742s] 5: -   void publishMarkers(const rm_interfaces::msg::Target &target_msg,
+[4.742s] 5: +   void publishMarkers(
+[4.742s] 5: +     const rm_interfaces::msg::Target &target_msg,
+[4.742s] 5: [include/armor_solver/armor_solver_node.hpp:58:56]: Replace [] with [ ]
+[4.742s] 5: -   void publishMarkers(const rm_interfaces::msg::Target &target_msg,
+[4.742s] 5: +   void publishMarkers(const rm_interfaces::msg::Target & target_msg,
+[4.742s] 5: [include/armor_solver/armor_solver_node.hpp:58:67]: Replace [\n                      ] with [\n    ]
+[4.742s] 5: -   void publishMarkers(const rm_interfaces::msg::Target &target_msg,
+[4.742s] 5: -                       const rm_interfaces::msg::GimbalCmd &gimbal_cmd) noexcept;
+[4.743s] 5: +   void publishMarkers(const rm_interfaces::msg::Target &target_msg,
+[4.743s] 5: +     const rm_interfaces::msg::GimbalCmd &gimbal_cmd) noexcept;
+[4.743s] 5: [include/armor_solver/armor_solver_node.hpp:59:59]: Replace [] with [ ]
+[4.743s] 5: -                       const rm_interfaces::msg::GimbalCmd &gimbal_cmd) noexcept;
+[4.743s] 5: +                       const rm_interfaces::msg::GimbalCmd & gimbal_cmd) noexcept;
+[4.743s] 5: [include/armor_solver/armor_solver_node.hpp:59:80]: Replace [\n\n\n  ] with [\n\n  ]
+[4.743s] 5: -                       const rm_interfaces::msg::GimbalCmd &gimbal_cmd) noexcept;
+[4.743s] 5: - 
+[4.743s] 5: - 
+[4.743s] 5: -   void setModeCallback(const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+[4.743s] 5: +                       const rm_interfaces::msg::GimbalCmd &gimbal_cmd) noexcept;
+[4.743s] 5: + 
+[4.743s] 5: +   void setModeCallback(const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+[4.743s] 5: [include/armor_solver/armor_solver_node.hpp:62:23]: Replace [] with [\n    ]
+[4.743s] 5: -   void setModeCallback(const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+[4.744s] 5: +   void setModeCallback(
+[4.744s] 5: +     const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+[4.744s] 5: [include/armor_solver/armor_solver_node.hpp:62:91]: Replace [\n                       ] with [\n    ]
+[4.744s] 5: -   void setModeCallback(const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+[4.744s] 5: -                        std::shared_ptr<rm_interfaces::srv::SetMode::Response> response);
+[4.744s] 5: +   void setModeCallback(const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+[4.744s] 5: +     std::shared_ptr<rm_interfaces::srv::SetMode::Response> response);
+[4.744s] 5: [include/armor_solver/armor_solver_node.hpp:65:56]: Replace [] with [ ]
+[4.744s] 5: -   void TargetCallback(const rm_interfaces::msg::Target &msg);
+[4.744s] 5: +   void TargetCallback(const rm_interfaces::msg::Target & msg);
+[4.744s] 5: [include/armor_solver/armor_solver_node.hpp:65:61]: Replace [\n  \n  ] with [\n\n  ]
+[4.744s] 5: -   void TargetCallback(const rm_interfaces::msg::Target &msg);
+[4.744s] 5: -   
+[4.744s] 5: -   bool debug_mode_;
+[4.745s] 5: +   void TargetCallback(const rm_interfaces::msg::Target &msg);
+[4.745s] 5: + 
+[4.745s] 5: +   bool debug_mode_;
+[4.745s] 5: [include/armor_solver/armor_solver_node.hpp:102:23]: Replace [\n  \n  ] with [\n\n  ]
+[4.745s] 5: -   void timerCallback();
+[4.745s] 5: -   
+[4.745s] 5: -   // Enable/Disable Armor Solver
+[4.745s] 5: +   void timerCallback();
+[4.745s] 5: + 
+[4.745s] 5: +   // Enable/Disable Armor Solver
+[4.745s] 5: 
+[4.745s] 5: Code style divergence in file 'include/armor_solver/armor_tracker.hpp':
+[4.745s] 5: 
+[4.745s] 5: [include/armor_solver/armor_tracker.hpp:17:33]: Replace [\n\n\n] with [\n\n]
+[4.745s] 5: - // limitations under the License.
+[4.745s] 5: - 
+[4.745s] 5: - 
+[4.745s] 5: - #ifndef ARMOR_SOLVER_TRACKER_HPP_
+[4.746s] 5: + // limitations under the License.
+[4.746s] 5: + 
+[4.746s] 5: + #ifndef ARMOR_SOLVER_TRACKER_HPP_
+[4.746s] 5: [include/armor_solver/armor_tracker.hpp:33:0]: Replace [#include "rm_interfaces/msg/armors.hpp"\n#include "rm_interfaces/msg/target.hpp"\n#include "rm_utils/math/extended_kalman_filter.hpp"\n#include "armor_solver/motion_model.hpp"] with [#include "armor_solver/motion_model.hpp"\n#include "rm_interfaces/msg/armors.hpp"\n#include "rm_interfaces/msg/target.hpp"\n#include "rm_utils/math/extended_kalman_filter.hpp"]
+[4.746s] 5: - #include "rm_interfaces/msg/armors.hpp"
+[4.746s] 5: - #include "rm_interfaces/msg/target.hpp"
+[4.746s] 5: - #include "rm_utils/math/extended_kalman_filter.hpp"
+[4.746s] 5: - #include "armor_solver/motion_model.hpp"
+[4.746s] 5: + #include "armor_solver/motion_model.hpp"
+[4.746s] 5: + #include "rm_interfaces/msg/armors.hpp"
+[4.746s] 5: + #include "rm_interfaces/msg/target.hpp"
+[4.746s] 5: + #include "rm_utils/math/extended_kalman_filter.hpp"
+[4.746s] 5: [include/armor_solver/armor_tracker.hpp:38:23]: Replace [ ] with [\n]
+[4.746s] 5: - namespace fyt::auto_aim {
+[4.746s] 5: + namespace fyt::auto_aim
+[4.747s] 5: + {
+[4.747s] 5: [include/armor_solver/armor_tracker.hpp:42:13]: Replace [ ] with [\n]
+[4.747s] 5: - class Tracker {
+[4.747s] 5: + class Tracker
+[4.747s] 5: + {
+[4.747s] 5: [include/armor_solver/armor_tracker.hpp:49:37]: Replace [] with [ ]
+[4.747s] 5: -   void init(const Armors::SharedPtr &armors_msg) noexcept;
+[4.747s] 5: +   void init(const Armors::SharedPtr & armors_msg) noexcept;
+[4.747s] 5: [include/armor_solver/armor_tracker.hpp:51:39]: Replace [] with [ ]
+[4.747s] 5: -   void update(const Armors::SharedPtr &armors_msg) noexcept;
+[4.747s] 5: +   void update(const Armors::SharedPtr & armors_msg) noexcept;
+[4.747s] 5: [include/armor_solver/armor_tracker.hpp:78:28]: Replace [] with [ ]
+[4.747s] 5: -   void initEKF(const Armor &a) noexcept;
+[4.747s] 5: +   void initEKF(const Armor & a) noexcept;
+[4.747s] 5: [include/armor_solver/armor_tracker.hpp:80:36]: Replace [] with [ ]
+[4.747s] 5: -   void handleArmorJump(const Armor &a) noexcept;
+[4.747s] 5: +   void handleArmorJump(const Armor & a) noexcept;
+[4.747s] 5: [include/armor_solver/armor_tracker.hpp:82:64]: Replace [] with [ ]
+[4.748s] 5: -   double orientationToYaw(const geometry_msgs::msg::Quaternion &q) noexcept;
+[4.748s] 5: +   double orientationToYaw(const geometry_msgs::msg::Quaternion & q) noexcept;
+[4.748s] 5: [include/armor_solver/armor_tracker.hpp:84:74]: Replace [] with [ ]
+[4.748s] 5: -   static Eigen::Vector3d getArmorPositionFromState(const Eigen::VectorXd &x) noexcept;
+[4.748s] 5: +   static Eigen::Vector3d getArmorPositionFromState(const Eigen::VectorXd & x) noexcept;
+[4.748s] 5: 
+[4.748s] 5: Code style divergence in file 'include/armor_solver/low_pass_filter.hpp':
+[4.748s] 5: 
+[4.748s] 5: [include/armor_solver/low_pass_filter.hpp:3:19]: Replace [ ] with [\n]
+[4.748s] 5: - class LowPassFilter {
+[4.748s] 5: + class LowPassFilter
+[4.748s] 5: + {
+[4.748s] 5: [include/armor_solver/low_pass_filter.hpp:4:8]: Replace [\n    ] with [\n  ]
+[4.748s] 5: - private:
+[4.748s] 5: -     float alpha;             // 滤波系数
+[4.748s] 5: + private:
+[4.748s] 5: +   float alpha;             // 滤波系数
+[4.748s] 5: [include/armor_solver/low_pass_filter.hpp:5:16]: Replace [             ] with [  ]
+[4.748s] 5: -     float alpha;             // 滤波系数
+[4.749s] 5: +     float alpha;  // 滤波系数
+[4.749s] 5: [include/armor_solver/low_pass_filter.hpp:6:7]: Replace [at ya] with [\n  ]
+[4.749s] 5: -     float yaw_filtered;
+[4.749s] 5: +     flo
+[4.749s] 5: +   w_filtered;
+[4.749s] 5: [include/armor_solver/low_pass_filter.hpp:7:7]: Replace [at pi] with [\n  ]
+[4.749s] 5: -     float pitch_filtered;
+[4.749s] 5: +     flo
+[4.749s] 5: +   tch_filtered;
+[4.749s] 5: [include/armor_solver/low_pass_filter.hpp:8:7]: Replace [l int] with [\n  ]
+[4.749s] 5: -     bool interrupted = false; // 中断状态标志
+[4.749s] 5: +     boo
+[4.749s] 5: +   errupted = false; // 中断状态标志
+[4.749s] 5: [include/armor_solver/low_pass_filter.hpp:8:37]: Replace [标] with [  ]
+[4.749s] 5: -     bool interrupted = false; // 中断状态标志
+[4.749s] 5: +     bool interrupted = false; // 中断状态  志
+[4.749s] 5: [include/armor_solver/low_pass_filter.hpp:12:7]: Replace [PassF] with [\n  ]
+[4.749s] 5: -     LowPassFilter(float alpha, float initial_yaw = 0.0f, float initial_pitch = 0.0f)
+[4.750s] 5: +     Low
+[4.750s] 5: +   ilter(float alpha, float initial_yaw = 0.0f, float initial_pitch = 0.0f)
+[4.750s] 5: [include/armor_solver/low_pass_filter.hpp:12:27]: Replace [ha, f] with [\n  ]
+[4.750s] 5: -     LowPassFilter(float alpha, float initial_yaw = 0.0f, float initial_pitch = 0.0f)
+[4.750s] 5: +     LowPassFilter(float alp
+[4.750s] 5: +   loat initial_yaw = 0.0f, float initial_pitch = 0.0f)
+[4.750s] 5: [include/armor_solver/low_pass_filter.hpp:13:27]: Replace [_filtered] with [\n  ]
+[4.750s] 5: -         : alpha(alpha), yaw_filtered(initial_yaw), pitch_filtered(initial_pitch) {}
+[4.750s] 5: +         : alpha(alpha), yaw
+[4.750s] 5: +   (initial_yaw), pitch_filtered(initial_pitch) {}
+[4.750s] 5: [include/armor_solver/low_pass_filter.hpp:16:10]: Replace [p] with [\n  ]
+[4.750s] 5: -     void update(float new_yaw, float new_pitch) {
+[4.750s] 5: +     void u
+[4.750s] 5: +   date(float new_yaw, float new_pitch) {
+[4.750s] 5: [include/armor_solver/low_pass_filter.hpp:16:12]: Replace [] with [\n  ]
+[4.750s] 5: -     void update(float new_yaw, float new_pitch) {
+[4.750s] 5: +     void upd
+[4.750s] 5: +   ate(float new_yaw, float new_pitch) {
+[4.751s] 5: [include/armor_solver/low_pass_filter.hpp:16:13]: Replace [te(flo] with [\n\n  ]
+[4.751s] 5: -     void update(float new_yaw, float new_pitch) {
+[4.751s] 5: +     void upda
+[4.751s] 5: + 
+[4.751s] 5: +   at new_yaw, float new_pitch) {
+[4.751s] 5: [include/armor_solver/low_pass_filter.hpp:16:37]: Replace [new_p] with [\n  ]
+[4.751s] 5: -     void update(float new_yaw, float new_pitch) {
+[4.751s] 5: +     void update(float new_yaw, float 
+[4.751s] 5: +   itch) {
+[4.751s] 5: [include/armor_solver/low_pass_filter.hpp:18:8]: Replace [ ] with [\n  ]
+[4.751s] 5: -             // 如果中断，直接同步当前值
+[4.751s] 5: +         
+[4.751s] 5: +      // 如果中断，直接同步当前值
+[4.751s] 5: [include/armor_solver/low_pass_filter.hpp:18:10]: Replace [  // 如果中断] with [\n    ]
+[4.751s] 5: -             // 如果中断，直接同步当前值
+[4.751s] 5: +           
+[4.751s] 5: +     ，直接同步当前值
+[4.751s] 5: [include/armor_solver/low_pass_filter.hpp:19:9]: Replace [   yaw_filter] with [\n      ]
+[4.752s] 5: -             yaw_filtered = new_yaw;
+[4.752s] 5: +          
+[4.752s] 5: +       ed = new_yaw;
+[4.752s] 5: [include/armor_solver/low_pass_filter.hpp:20:25]: Replace [d = new_pitch] with [\n      ]
+[4.752s] 5: -             pitch_filtered = new_pitch;
+[4.752s] 5: +             pitch_filtere
+[4.752s] 5: +       ;
+[4.752s] 5: [include/armor_solver/low_pass_filter.hpp:21:21]: Replace [ed = false; /] with [\n      ]
+[4.752s] 5: -             interrupted = false; // 自动退出中断状态
+[4.752s] 5: +             interrupt
+[4.752s] 5: +       / 自动退出中断状态
+[4.752s] 5: [include/armor_solver/low_pass_filter.hpp:22:16]: Replace [\n            ] with [\n      ]
+[4.752s] 5: -         } else {
+[4.752s] 5: -             // 正常滤波
+[4.752s] 5: +         } else {
+[4.752s] 5: +       // 正常滤波
+[4.752s] 5: [include/armor_solver/low_pass_filter.hpp:24:12]: Replace [y] with [  ]
+[4.753s] 5: -             yaw_filtered = alpha * new_yaw + (1.0f - alpha) * yaw_filtered;
+[4.753s] 5: +               aw_filtered = alpha * new_yaw + (1.0f - alpha) * yaw_filtered;
+[4.753s] 5: [include/armor_solver/low_pass_filter.hpp:24:40]: Replace [aw + (1.0] with [\n    ]
+[4.753s] 5: -             yaw_filtered = alpha * new_yaw + (1.0f - alpha) * yaw_filtered;
+[4.753s] 5: +             yaw_filtered = alpha * new_y
+[4.753s] 5: +     f - alpha) * yaw_filtered;
+[4.753s] 5: [include/armor_solver/low_pass_filter.hpp:24:57]: Replace [a) * yaw_filt] with [\n      ]
+[4.753s] 5: -             yaw_filtered = alpha * new_yaw + (1.0f - alpha) * yaw_filtered;
+[4.753s] 5: +             yaw_filtered = alpha * new_yaw + (1.0f - alph
+[4.753s] 5: +       ered;
+[4.753s] 5: [include/armor_solver/low_pass_filter.hpp:25:9]: Replace [   pitch_filt] with [\n      ]
+[4.753s] 5: -             pitch_filtered = alpha * new_pitch + (1.0f - alpha) * pitch_filtered;
+[4.753s] 5: +          
+[4.754s] 5: +       ered = alpha * new_pitch + (1.0f - alpha) * pitch_filtered;
+[4.754s] 5: [include/armor_solver/low_pass_filter.hpp:26:3]: Replace [     }\n    }\n] with [\n      ]
+[4.754s] 5: -         }
+[4.754s] 5: -     }
+[4.754s] 5: - 
+[4.754s] 5: +    
+[4.754s] 5: +       
+[4.754s] 5: [include/armor_solver/low_pass_filter.hpp:30:48]: Replace [itch) {\n ] with [\n    ]
+[4.754s] 5: -     void initialize(float init_yaw, float init_pitch) {
+[4.754s] 5: -         yaw_filtered = init_yaw;
+[4.754s] 5: +     void initialize(float init_yaw, float init_p
+[4.754s] 5: +            yaw_filtered = init_yaw;
+[4.754s] 5: [include/armor_solver/low_pass_filter.hpp:31:2]: Replace [     ] with [\n  ]
+[4.755s] 5: -         yaw_filtered = init_yaw;
+[4.755s] 5: +   
+[4.755s] 5: +    yaw_filtered = init_yaw;
+[4.755s] 5: [include/armor_solver/low_pass_filter.hpp:31:8]: Replace [yaw_fi] with [\n\n  ]
+[4.755s] 5: -         yaw_filtered = init_yaw;
+[4.755s] 5: +         
+[4.755s] 5: + 
+[4.755s] 5: +   ltered = init_yaw;
+[4.755s] 5: [include/armor_solver/low_pass_filter.hpp:32:20]: Replace [ed = ] with [\n  ]
+[4.755s] 5: -         pitch_filtered = init_pitch;
+[4.755s] 5: +         pitch_filter
+[4.755s] 5: +   init_pitch;
+[4.756s] 5: [include/armor_solver/low_pass_filter.hpp:36:16]: Replace [r] with [\n  ]
+[4.756s] 5: -     void setInterrupted(bool state) {
+[4.756s] 5: +     void setInte
+[4.756s] 5: +   rupted(bool state) {
+[4.756s] 5: [include/armor_solver/low_pass_filter.hpp:36:18]: Replace [upted(boo] with [\n    ]
+[4.756s] 5: -     void setInterrupted(bool state) {
+[4.756s] 5: +     void setInterr
+[4.756s] 5: +     l state) {
+[4.756s] 5: [include/armor_solver/low_pass_filter.hpp:37:13]: Replace [rupted = ] with [\n    ]
+[4.756s] 5: -         interrupted = state;
+[4.756s] 5: +         inter
+[4.756s] 5: +     state;
+[4.756s] 5: [include/armor_solver/low_pass_filter.hpp:40:14]: Replace [的值\n  ] with [\n  ]
+[4.756s] 5: -     // 获取当前滤波后的值
+[4.757s] 5: -     float getFilteredYaw() const {
+[4.757s] 5: +     // 获取当前滤波后
+[4.757s] 5: +     float getFilteredYaw() const {
+[4.757s] 5: [include/armor_solver/low_pass_filter.hpp:41:3]: Replace [ float] with [\n\n  ]
+[4.757s] 5: -     float getFilteredYaw() const {
+[4.757s] 5: +    
+[4.757s] 5: + 
+[4.757s] 5: +    getFilteredYaw() const {
+[4.757s] 5: [include/armor_solver/low_pass_filter.hpp:41:30]: Replace [st {\n] with [\n  ]
+[4.757s] 5: -     float getFilteredYaw() const {
+[4.757s] 5: -         return yaw_filtered;
+[4.757s] 5: +     float getFilteredYaw() con
+[4.757s] 5: +           return yaw_filtered;
+[4.757s] 5: [include/armor_solver/low_pass_filter.hpp:43:4]: Replace [}\n\n    fl] with [ ]
+[4.757s] 5: -     }
+[4.757s] 5: - 
+[4.757s] 5: -     float getFilteredPitch() const {
+[4.757s] 5: +      oat getFilteredPitch() const {
+[4.758s] 5: [include/armor_solver/low_pass_filter.hpp:45:26]: Replace [() co] with [ ]
+[4.758s] 5: -     float getFilteredPitch() const {
+[4.758s] 5: +     float getFilteredPitch nst {
+[4.758s] 5: [include/armor_solver/low_pass_filter.hpp:45:32]: Replace [st {\n ] with [\n\n  ]
+[4.758s] 5: -     float getFilteredPitch() const {
+[4.758s] 5: -         return pitch_filtered;
+[4.758s] 5: +     float getFilteredPitch() con
+[4.758s] 5: + 
+[4.758s] 5: +          return pitch_filtered;
+[4.758s] 5: [include/armor_solver/low_pass_filter.hpp:47:0]: Replace [    }] with [\n  ]
+[4.759s] 5: -     }
+[4.759s] 5: + 
+[4.759s] 5: +   
+[4.759s] 5: [include/armor_solver/low_pass_filter.hpp:50:25]: Replace [R_HPP] with [ ]
+[4.759s] 5: - #endif  // LOW_PASS_FILTER_HPP
+[4.759s] 5: + #endif  // LOW_PASS_FILTE 
+[4.759s] 5: [include/armor_solver/low_pass_filter.hpp:50:54]: Replace [] with [ ]
+[4.759s] 5: - #endif  // LOW_PASS_FILTER_HPP
+[4.759s] 5: + #endif  // LOW_PASS_FILTER_HPP 
+[4.759s] 5: [include/armor_solver/low_pass_filter.hpp:50:60]: Replace [] with [\n\n  ]
+[4.759s] 5: - #endif  // LOW_PASS_FILTER_HPP
+[4.759s] 5: + #endif  // LOW_PASS_FILTER_HPP
+[4.759s] 5: + 
+[4.759s] 5: +   
+[4.759s] 5: [include/armor_solver/low_pass_filter.hpp:50:98]: Replace [] with [ ]
+[4.759s] 5: - #endif  // LOW_PASS_FILTER_HPP
+[4.759s] 5: + #endif  // LOW_PASS_FILTER_HPP 
+[4.759s] 5: [include/armor_solver/low_pass_filter.hpp:50:129]: Replace [] with [ ]
+[4.760s] 5: - #endif  // LOW_PASS_FILTER_HPP
+[4.760s] 5: + #endif  // LOW_PASS_FILTER_HPP 
+[4.760s] 5: 
+[4.760s] 5: Code style divergence in file 'include/armor_solver/motion_model.hpp':
+[4.760s] 5: 
+[4.760s] 5: [include/armor_solver/motion_model.hpp:23:23]: Replace [ ] with [\n]
+[4.760s] 5: - namespace fyt::auto_aim {
+[4.760s] 5: + namespace fyt::auto_aim
+[4.760s] 5: + {
+[4.760s] 5: [include/armor_solver/motion_model.hpp:34:14]: Replace [ ] with [\n]
+[4.760s] 5: - struct Predict {
+[4.760s] 5: + struct Predict
+[4.760s] 5: + {
+[4.760s] 5: [include/armor_solver/motion_model.hpp:36:24]: Replace [ ] with [\n  ]
+[4.760s] 5: -   : dt(dt), model(model) {}
+[4.760s] 5: +   : dt(dt), model(model)
+[4.760s] 5: +   {}
+[4.760s] 5: [include/armor_solver/motion_model.hpp:36:26]: Replace [] with [\n  ]
+[4.760s] 5: -   : dt(dt), model(model) {}
+[4.760s] 5: +   : dt(dt), model(model) {
+[4.761s] 5: +   }
+[4.761s] 5: [include/armor_solver/motion_model.hpp:39:45]: Replace [ ] with [\n  ]
+[4.761s] 5: -   void operator()(const T x0[X_N], T x1[X_N]) {
+[4.761s] 5: +   void operator()(const T x0[X_N], T x1[X_N])
+[4.761s] 5: +   {
+[4.761s] 5: [include/armor_solver/motion_model.hpp:71:14]: Replace [ ] with [\n]
+[4.761s] 5: - struct Measure {
+[4.761s] 5: + struct Measure
+[4.761s] 5: + {
+[4.761s] 5: [include/armor_solver/motion_model.hpp:73:43]: Replace [ ] with [\n  ]
+[4.761s] 5: -   void operator()(const T x[Z_N], T z[Z_N]) {
+[4.761s] 5: +   void operator()(const T x[Z_N], T z[Z_N])
+[4.761s] 5: +   {
+[4.761s] 5: 
+[4.761s] 5: Code style divergence in file 'src/armor_solver.cpp':
+[4.761s] 5: 
+[4.761s] 5: [src/armor_solver.cpp:25:34]: Replace [\n\n\n] with [\n\n]
+[4.761s] 5: - #include "rm_utils/math/utils.hpp"
+[4.761s] 5: - 
+[4.761s] 5: - 
+[4.762s] 5: - namespace fyt::auto_aim {
+[4.762s] 5: + #include "rm_utils/math/utils.hpp"
+[4.762s] 5: + 
+[4.762s] 5: + namespace fyt::auto_aim {
+[4.762s] 5: [src/armor_solver.cpp:28:23]: Replace [ ] with [\n]
+[4.762s] 5: - namespace fyt::auto_aim {
+[4.762s] 5: + namespace fyt::auto_aim
+[4.762s] 5: + {
+[4.762s] 5: [src/armor_solver.cpp:29:56]: Replace [ ] with [\n]
+[4.762s] 5: - Solver::Solver(std::weak_ptr<rclcpp::Node> n) : node_(n) {
+[4.762s] 5: + Solver::Solver(std::weak_ptr<rclcpp::Node> n) : node_(n)
+[4.762s] 5: + {
+[4.762s] 5: [src/armor_solver.cpp:50:4]: Replace [] with [ ]
+[4.762s] 5: -   if(!manual_compensator_->updateMapFlow(angle_offset)) {
+[4.762s] 5: +   if (!manual_compensator_->updateMapFlow(angle_offset)) {
+[4.762s] 5: [src/armor_solver.cpp:61:44]: Replace [] with [\n  ]
+[4.762s] 5: - rm_interfaces::msg::GimbalCmd Solver::solve(const rm_interfaces::msg::Target &target,
+[4.763s] 5: + rm_interfaces::msg::GimbalCmd Solver::solve(
+[4.763s] 5: +   const rm_interfaces::msg::Target &target,
+[4.763s] 5: [src/armor_solver.cpp:61:78]: Replace [] with [ ]
+[4.763s] 5: - rm_interfaces::msg::GimbalCmd Solver::solve(const rm_interfaces::msg::Target &target,
+[4.763s] 5: + rm_interfaces::msg::GimbalCmd Solver::solve(const rm_interfaces::msg::Target & target,
+[4.763s] 5: [src/armor_solver.cpp:61:85]: Replace [\n                                            ] with [ ]
+[4.763s] 5: - rm_interfaces::msg::GimbalCmd Solver::solve(const rm_interfaces::msg::Target &target,
+[4.763s] 5: -                                             const rclcpp::Time &current_time,
+[4.763s] 5: + rm_interfaces::msg::GimbalCmd Solver::solve(const rm_interfaces::msg::Target &target, const rclcpp::Time &current_time,
+[4.763s] 5: [src/armor_solver.cpp:62:64]: Replace [] with [ ]
+[4.764s] 5: -                                             const rclcpp::Time &current_time,
+[4.764s] 5: +                                             const rclcpp::Time & current_time,
+[4.764s] 5: [src/armor_solver.cpp:62:77]: Replace [\n                                            ] with [\n  ]
+[4.764s] 5: -                                             const rclcpp::Time &current_time,
+[4.764s] 5: -                                             std::shared_ptr<tf2_ros::Buffer> tf2_buffer_) {
+[4.764s] 5: +                                             const rclcpp::Time &current_time,
+[4.764s] 5: +   std::shared_ptr<tf2_ros::Buffer> tf2_buffer_) {
+[4.764s] 5: [src/armor_solver.cpp:63:89]: Replace [ ] with [\n]
+[4.764s] 5: -                                             std::shared_ptr<tf2_ros::Buffer> tf2_buffer_) {
+[4.764s] 5: +                                             std::shared_ptr<tf2_ros::Buffer> tf2_buffer_)
+[4.764s] 5: + {
+[4.765s] 5: [src/armor_solver.cpp:73:37]: Replace [] with [ ]
+[4.765s] 5: -   } catch (const std::runtime_error &e) {
+[4.765s] 5: +   } catch (const std::runtime_error & e) {
+[4.765s] 5: [src/armor_solver.cpp:87:36]: Replace [] with [ ]
+[4.765s] 5: -   } catch (tf2::TransformException &ex) {
+[4.765s] 5: +   } catch (tf2::TransformException & ex) {
+[4.765s] 5: [src/armor_solver.cpp:105:92]: Replace [ ] with [\n    ]
+[4.765s] 5: -     target_position, target_yaw, target.radius_1, target.radius_2, target.d_zc, target.d_za, target.armors_num);
+[4.765s] 5: +     target_position, target_yaw, target.radius_1, target.radius_2, target.d_zc, target.d_za,
+[4.765s] 5: +     target.armors_num);
+[4.765s] 5: [src/armor_solver.cpp:142:44]: Replace [] with [\n          ]
+[4.765s] 5: -         armor_positions = getArmorPositions(target_position,
+[4.765s] 5: +         armor_positions = getArmorPositions(
+[4.765s] 5: +           target_position,
+[4.765s] 5: [src/armor_solver.cpp:142:60]: Replace [\n                                            ] with [ ]
+[4.765s] 5: -         armor_positions = getArmorPositions(target_position,
+[4.766s] 5: -                                             target_yaw,
+[4.766s] 5: +         armor_positions = getArmorPositions(target_position, target_yaw,
+[4.766s] 5: [src/armor_solver.cpp:143:55]: Replace [\n                                            ] with [ ]
+[4.766s] 5: -                                             target_yaw,
+[4.766s] 5: -                                             target.radius_1,
+[4.766s] 5: +                                             target_yaw, target.radius_1,
+[4.766s] 5: [src/armor_solver.cpp:144:60]: Replace [\n                                            ] with [ ]
+[4.766s] 5: -                                             target.radius_1,
+[4.766s] 5: -                                             target.radius_2,
+[4.766s] 5: +                                             target.radius_1, target.radius_2,
+[4.767s] 5: [src/armor_solver.cpp:145:60]: Replace [\n                                            ] with [ ]
+[4.767s] 5: -                                             target.radius_2,
+[4.767s] 5: -                                             target.d_zc,
+[4.767s] 5: +                                             target.radius_2, target.d_zc,
+[4.767s] 5: [src/armor_solver.cpp:146:56]: Replace [\n                                            ] with [ ]
+[4.767s] 5: -                                             target.d_zc,
+[4.767s] 5: -                                             target.d_za,
+[4.767s] 5: +                                             target.d_zc, target.d_za,
+[4.767s] 5: [src/armor_solver.cpp:147:56]: Replace [\n                                            ] with [\n          ]
+[4.767s] 5: -                                             target.d_za,
+[4.767s] 5: -                                             target.armors_num);
+[4.767s] 5: +                                             target.d_za,
+[4.767s] 5: +           target.armors_num);
+[4.767s] 5: [src/armor_solver.cpp:176:21]: Replace [ ] with [\n    ]
+[4.767s] 5: -   auto angle_offset = manual_compensator_->angleHardCorrect(target_position.head(2).norm(), target_position.z());
+[4.768s] 5: +   auto angle_offset =
+[4.768s] 5: +     manual_compensator_->angleHardCorrect(target_position.head(2).norm(), target_position.z());
+[4.768s] 5: [src/armor_solver.cpp:180:61]: Replace [\n\n\n  ] with [\n\n  ]
+[4.768s] 5: -   double cmd_yaw = angles::normalize_angle(yaw + yaw_offset);
+[4.768s] 5: - 
+[4.768s] 5: - 
+[4.768s] 5: -   gimbal_cmd.yaw = cmd_yaw * 180 / M_PI;
+[4.768s] 5: +   double cmd_yaw = angles::normalize_angle(yaw + yaw_offset);
+[4.768s] 5: + 
+[4.768s] 5: +   gimbal_cmd.yaw = cmd_yaw * 180 / M_PI;
+[4.768s] 5: [src/armor_solver.cpp:184:44]: Replace [  \n  ] with [\n  ]
+[4.768s] 5: -   gimbal_cmd.pitch = cmd_pitch * 180 / M_PI;  
+[4.768s] 5: -   gimbal_cmd.yaw_diff = (cmd_yaw - rpy_[2]) * 180 / M_PI;
+[4.768s] 5: +   gimbal_cmd.pitch = cmd_pitch * 180 / M_PI;
+[4.768s] 5: +   gimbal_cmd.yaw_diff = (cmd_yaw - rpy_[2]) * 180 / M_PI;
+[4.768s] 5: [src/armor_solver.cpp:187:41]: Replace [] with [ ]
+[4.768s] 5: -   low_pass_filter->update(gimbal_cmd.yaw,gimbal_cmd.pitch);
+[4.769s] 5: +   low_pass_filter->update(gimbal_cmd.yaw, gimbal_cmd.pitch);
+[4.769s] 5: [src/armor_solver.cpp:196:24]: Replace [] with [\n  ]
+[4.769s] 5: - bool Solver::isOnTarget(const double cur_yaw,
+[4.769s] 5: + bool Solver::isOnTarget(
+[4.769s] 5: +   const double cur_yaw,
+[4.769s] 5: [src/armor_solver.cpp:196:45]: Replace [\n                        ] with [ ]
+[4.769s] 5: - bool Solver::isOnTarget(const double cur_yaw,
+[4.769s] 5: -                         const double cur_pitch,
+[4.769s] 5: + bool Solver::isOnTarget(const double cur_yaw, const double cur_pitch,
+[4.769s] 5: [src/armor_solver.cpp:197:47]: Replace [\n                        ] with [ ]
+[4.769s] 5: -                         const double cur_pitch,
+[4.770s] 5: -                         const double target_yaw,
+[4.770s] 5: +                         const double cur_pitch, const double target_yaw,
+[4.770s] 5: [src/armor_solver.cpp:198:48]: Replace [\n                        ] with [ ]
+[4.770s] 5: -                         const double target_yaw,
+[4.770s] 5: -                         const double target_pitch,
+[4.770s] 5: +                         const double target_yaw, const double target_pitch,
+[4.770s] 5: [src/armor_solver.cpp:199:50]: Replace [\n                        ] with [\n  ]
+[4.770s] 5: -                         const double target_pitch,
+[4.770s] 5: -                         const double distance) const noexcept {
+[4.770s] 5: +                         const double target_pitch,
+[4.771s] 5: +   const double distance) const noexcept {
+[4.771s] 5: [src/armor_solver.cpp:200:61]: Replace [ ] with [\n]
+[4.771s] 5: -                         const double distance) const noexcept {
+[4.771s] 5: +                         const double distance) const noexcept
+[4.771s] 5: + {
+[4.771s] 5: [src/armor_solver.cpp:208:6]: Replace [] with [\n    ]
+[4.771s] 5: -   if (std::abs(cur_yaw - target_yaw) < shooting_range_yaw &&
+[4.771s] 5: +   if (
+[4.771s] 5: +     std::abs(cur_yaw - target_yaw) < shooting_range_yaw &&
+[4.772s] 5: [src/armor_solver.cpp:208:60]: Replace [\n      ] with [\n    ]
+[4.772s] 5: -   if (std::abs(cur_yaw - target_yaw) < shooting_range_yaw &&
+[4.772s] 5: -       std::abs(cur_pitch - target_pitch) < shooting_range_pitch) {
+[4.772s] 5: +   if (std::abs(cur_yaw - target_yaw) < shooting_range_yaw &&
+[4.772s] 5: +     std::abs(cur_pitch - target_pitch) < shooting_range_pitch) {
+[4.772s] 5: [src/armor_solver.cpp:216:55]: Replace [] with [\n  ]
+[4.772s] 5: - std::vector<Eigen::Vector3d> Solver::getArmorPositions(const Eigen::Vector3d &target_center,
+[4.772s] 5: + std::vector<Eigen::Vector3d> Solver::getArmorPositions(
+[4.772s] 5: +   const Eigen::Vector3d &target_center,
+[4.772s] 5: [src/armor_solver.cpp:216:78]: Replace [] with [ ]
+[4.772s] 5: - std::vector<Eigen::Vector3d> Solver::getArmorPositions(const Eigen::Vector3d &target_center,
+[4.772s] 5: + std::vector<Eigen::Vector3d> Solver::getArmorPositions(const Eigen::Vector3d & target_center,
+[4.773s] 5: [src/armor_solver.cpp:216:92]: Replace [\n                                                       ] with [ ]
+[4.773s] 5: - std::vector<Eigen::Vector3d> Solver::getArmorPositions(const Eigen::Vector3d &target_center,
+[4.773s] 5: -                                                        const double target_yaw,
+[4.773s] 5: + std::vector<Eigen::Vector3d> Solver::getArmorPositions(const Eigen::Vector3d &target_center, const double target_yaw,
+[4.773s] 5: [src/armor_solver.cpp:217:79]: Replace [\n                                                       ] with [ ]
+[4.773s] 5: -                                                        const double target_yaw,
+[4.773s] 5: -                                                        const double r1,
+[4.773s] 5: +                                                        const double target_yaw, const double r1,
+[4.773s] 5: [src/armor_solver.cpp:218:71]: Replace [\n                                                       ] with [ ]
+[4.773s] 5: -                                                        const double r1,
+[4.773s] 5: -                                                        const double r2,
+[4.773s] 5: +                                                        const double r1, const double r2,
+[4.774s] 5: [src/armor_solver.cpp:219:71]: Replace [\n                                                       ] with [\n  ]
+[4.774s] 5: -                                                        const double r2,
+[4.774s] 5: -                                                        const double d_zc,
+[4.774s] 5: +                                                        const double r2,
+[4.774s] 5: +   const double d_zc,
+[4.774s] 5: [src/armor_solver.cpp:220:73]: Replace [\n                                                       ] with [ ]
+[4.774s] 5: -                                                        const double d_zc,
+[4.774s] 5: -                                                        const double d_za,
+[4.774s] 5: +                                                        const double d_zc, const double d_za,
+[4.774s] 5: [src/armor_solver.cpp:221:73]: Replace [\n                                                       ] with [ ]
+[4.774s] 5: -                                                        const double d_za,
+[4.774s] 5: -                                                        const size_t armors_num) const noexcept {
+[4.775s] 5: +                                                        const double d_za, const size_t armors_num) const noexcept {
+[4.775s] 5: [src/armor_solver.cpp:222:94]: Replace [ ] with [\n]
+[4.775s] 5: -                                                        const size_t armors_num) const noexcept {
+[4.775s] 5: +                                                        const size_t armors_num) const noexcept
+[4.775s] 5: + {
+[4.775s] 5: [src/armor_solver.cpp:243:28]: Replace [] with [\n  ]
+[4.775s] 5: - int Solver::selectBestArmor(const std::vector<Eigen::Vector3d> &armor_positions,
+[4.775s] 5: + int Solver::selectBestArmor(
+[4.775s] 5: +   const std::vector<Eigen::Vector3d> &armor_positions,
+[4.775s] 5: [src/armor_solver.cpp:243:64]: Replace [] with [ ]
+[4.775s] 5: - int Solver::selectBestArmor(const std::vector<Eigen::Vector3d> &armor_positions,
+[4.775s] 5: + int Solver::selectBestArmor(const std::vector<Eigen::Vector3d> & armor_positions,
+[4.775s] 5: [src/armor_solver.cpp:243:80]: Replace [\n                            ] with [ ]
+[4.775s] 5: - int Solver::selectBestArmor(const std::vector<Eigen::Vector3d> &armor_positions,
+[4.775s] 5: -                             const Eigen::Vector3d &target_center,
+[4.776s] 5: + int Solver::selectBestArmor(const std::vector<Eigen::Vector3d> &armor_positions, const Eigen::Vector3d &target_center,
+[4.776s] 5: [src/armor_solver.cpp:244:51]: Replace [] with [ ]
+[4.776s] 5: -                             const Eigen::Vector3d &target_center,
+[4.776s] 5: +                             const Eigen::Vector3d & target_center,
+[4.776s] 5: [src/armor_solver.cpp:244:65]: Replace [\n                            ] with [\n  ]
+[4.776s] 5: -                             const Eigen::Vector3d &target_center,
+[4.776s] 5: -                             const double target_yaw,
+[4.776s] 5: +                             const Eigen::Vector3d &target_center,
+[4.776s] 5: +   const double target_yaw,
+[4.776s] 5: [src/armor_solver.cpp:245:52]: Replace [\n                            ] with [ ]
+[4.776s] 5: -                             const double target_yaw,
+[4.776s] 5: -                             const double target_v_yaw,
+[4.776s] 5: +                             const double target_yaw, const double target_v_yaw,
+[4.776s] 5: [src/armor_solver.cpp:246:54]: Replace [\n                            ] with [ ]
+[4.776s] 5: -                             const double target_v_yaw,
+[4.776s] 5: -                             const size_t armors_num) const noexcept {
+[4.776s] 5: +                             const double target_v_yaw, const size_t armors_num) const noexcept {
+[4.777s] 5: [src/armor_solver.cpp:247:67]: Replace [ ] with [\n]
+[4.777s] 5: -                             const size_t armors_num) const noexcept {
+[4.777s] 5: +                             const size_t armors_num) const noexcept
+[4.777s] 5: + {
+[4.777s] 5: [src/armor_solver.cpp:284:29]: Replace [] with [\n  ]
+[4.777s] 5: - void Solver::calcYawAndPitch(const Eigen::Vector3d &p,
+[4.777s] 5: + void Solver::calcYawAndPitch(
+[4.777s] 5: +   const Eigen::Vector3d &p,
+[4.777s] 5: [src/armor_solver.cpp:284:52]: Replace [] with [ ]
+[4.777s] 5: - void Solver::calcYawAndPitch(const Eigen::Vector3d &p,
+[4.777s] 5: + void Solver::calcYawAndPitch(const Eigen::Vector3d & p,
+[4.777s] 5: [src/armor_solver.cpp:284:54]: Replace [\n                             ] with [ ]
+[4.777s] 5: - void Solver::calcYawAndPitch(const Eigen::Vector3d &p,
+[4.777s] 5: -                              const std::array<double, 3> rpy,
+[4.777s] 5: + void Solver::calcYawAndPitch(const Eigen::Vector3d &p, const std::array<double, 3> rpy,
+[4.777s] 5: [src/armor_solver.cpp:285:61]: Replace [\n                             ] with [ ]
+[4.777s] 5: -                              const std::array<double, 3> rpy,
+[4.777s] 5: -                              double &yaw,
+[4.778s] 5: +                              const std::array<double, 3> rpy, double &yaw,
+[4.778s] 5: [src/armor_solver.cpp:286:37]: Replace [] with [ ]
+[4.778s] 5: -                              double &yaw,
+[4.778s] 5: +                              double & yaw,
+[4.778s] 5: [src/armor_solver.cpp:286:41]: Replace [\n                             ] with [\n  ]
+[4.778s] 5: -                              double &yaw,
+[4.778s] 5: -                              double &pitch) const noexcept {
+[4.778s] 5: +                              double &yaw,
+[4.778s] 5: +   double &pitch) const noexcept {
+[4.778s] 5: [src/armor_solver.cpp:287:37]: Replace [] with [ ]
+[4.778s] 5: -                              double &pitch) const noexcept {
+[4.778s] 5: +                              double & pitch) const noexcept {
+[4.778s] 5: [src/armor_solver.cpp:287:58]: Replace [ ] with [\n]
+[4.778s] 5: -                              double &pitch) const noexcept {
+[4.778s] 5: +                              double &pitch) const noexcept
+[4.778s] 5: + {
+[4.778s] 5: [src/armor_solver.cpp:297:77]: Replace [ ] with [\n]
+[4.779s] 5: - std::vector<std::pair<double, double>> Solver::getTrajectory() const noexcept {
+[4.779s] 5: + std::vector<std::pair<double, double>> Solver::getTrajectory() const noexcept
+[4.779s] 5: + {
+[4.779s] 5: [src/armor_solver.cpp:300:13]: Replace [] with [ ]
+[4.779s] 5: -   for (auto &p : trajectory) {
+[4.779s] 5: +   for (auto & p : trajectory) {
+[4.779s] 5: [src/armor_solver.cpp:308:30]: Replace [] with [ ]
+[4.779s] 5: - void Solver::set_interrupted(){
+[4.779s] 5: + void Solver::set_interrupted() {
+[4.779s] 5: [src/armor_solver.cpp:308:31]: Replace [\n  ] with [ ]
+[4.779s] 5: - void Solver::set_interrupted(){
+[4.779s] 5: -   low_pass_filter->setInterrupted(1);
+[4.779s] 5: + void Solver::set_interrupted(){ low_pass_filter->setInterrupted(1);
+[4.779s] 5: [src/armor_solver.cpp:309:37]: Replace [\n] with [ ]
+[4.779s] 5: -   low_pass_filter->setInterrupted(1);
+[4.779s] 5: - }
+[4.779s] 5: +   low_pass_filter->setInterrupted(1); }
+[4.779s] 5: 
+[4.780s] 5: Code style divergence in file 'src/armor_solver_node.cpp':
+[4.780s] 5: 
+[4.780s] 5: [src/armor_solver_node.cpp:29:23]: Replace [ ] with [\n]
+[4.780s] 5: - namespace fyt::auto_aim {
+[4.780s] 5: + namespace fyt::auto_aim
+[4.780s] 5: + {
+[4.780s] 5: [src/armor_solver_node.cpp:30:60]: Replace [] with [ ]
+[4.780s] 5: - ArmorSolverNode::ArmorSolverNode(const rclcpp::NodeOptions &options)
+[4.780s] 5: + ArmorSolverNode::ArmorSolverNode(const rclcpp::NodeOptions & options)
+[4.780s] 5: [src/armor_solver_node.cpp:31:49]: Replace [ ] with [\n]
+[4.780s] 5: - : Node("armor_solver", options), solver_(nullptr) {
+[4.780s] 5: + : Node("armor_solver", options), solver_(nullptr)
+[4.780s] 5: + {
+[4.780s] 5: [src/armor_solver_node.cpp:63:83]: Replace [] with [ ]
+[4.780s] 5: -     double t = dt_, x = s2qx_, y = s2qy_, z = s2qz_, yaw = s2qyaw_, r = s2qr_, d_zc=s2qd_zc_;
+[4.780s] 5: +     double t = dt_, x = s2qx_, y = s2qy_, z = s2qz_, yaw = s2qyaw_, r = s2qr_, d_zc =s2qd_zc_;
+[4.780s] 5: [src/armor_solver_node.cpp:63:84]: Replace [] with [ ]
+[4.781s] 5: -     double t = dt_, x = s2qx_, y = s2qy_, z = s2qz_, yaw = s2qyaw_, r = s2qr_, d_zc=s2qd_zc_;
+[4.781s] 5: +     double t = dt_, x = s2qx_, y = s2qy_, z = s2qz_, yaw = s2qyaw_, r = s2qr_, d_zc= s2qd_zc_;
+[4.781s] 5: [src/armor_solver_node.cpp:92:57]: Replace [] with [ ]
+[4.781s] 5: -   auto u_r = [this](const Eigen::Matrix<double, Z_N, 1> &z) {
+[4.781s] 5: +   auto u_r = [this](const Eigen::Matrix<double, Z_N, 1> & z) {
+[4.781s] 5: [src/armor_solver_node.cpp:123:45]: Replace [] with [\n    ]
+[4.781s] 5: -   tf2_filter_ = std::make_shared<tf2_filter>(armors_sub_,
+[4.781s] 5: +   tf2_filter_ = std::make_shared<tf2_filter>(
+[4.781s] 5: +     armors_sub_,
+[4.781s] 5: [src/armor_solver_node.cpp:123:57]: Replace [\n                                             ] with [ ]
+[4.781s] 5: -   tf2_filter_ = std::make_shared<tf2_filter>(armors_sub_,
+[4.781s] 5: -                                              *tf2_buffer_,
+[4.781s] 5: +   tf2_filter_ = std::make_shared<tf2_filter>(armors_sub_, *tf2_buffer_,
+[4.781s] 5: [src/armor_solver_node.cpp:124:58]: Replace [\n                                             ] with [ ]
+[4.781s] 5: -                                              *tf2_buffer_,
+[4.781s] 5: -                                              target_frame_,
+[4.781s] 5: +                                              *tf2_buffer_, target_frame_,
+[4.782s] 5: [src/armor_solver_node.cpp:125:59]: Replace [\n                                             ] with [ ]
+[4.782s] 5: -                                              target_frame_,
+[4.782s] 5: -                                              10,
+[4.782s] 5: +                                              target_frame_, 10,
+[4.782s] 5: [src/armor_solver_node.cpp:126:48]: Replace [\n                                             ] with [ ]
+[4.782s] 5: -                                              10,
+[4.782s] 5: -                                              this->get_node_logging_interface(),
+[4.782s] 5: +                                              10, this->get_node_logging_interface(),
+[4.782s] 5: [src/armor_solver_node.cpp:127:80]: Replace [\n                                             ] with [\n    ]
+[4.782s] 5: -                                              this->get_node_logging_interface(),
+[4.782s] 5: -                                              this->get_node_clock_interface(),
+[4.782s] 5: +                                              this->get_node_logging_interface(),
+[4.782s] 5: +     this->get_node_clock_interface(),
+[4.782s] 5: [src/armor_solver_node.cpp:128:78]: Replace [\n                                             ] with [ ]
+[4.782s] 5: -                                              this->get_node_clock_interface(),
+[4.782s] 5: -                                              std::chrono::duration<int>(1));
+[4.782s] 5: +                                              this->get_node_clock_interface(), std::chrono::duration<int>(1));
+[4.783s] 5: [src/armor_solver_node.cpp:135:73]: Replace [] with [\n    ]
+[4.783s] 5: -   measure_pub_ = this->create_publisher<rm_interfaces::msg::Measurement>("armor_solver/measurement",
+[4.783s] 5: +   measure_pub_ = this->create_publisher<rm_interfaces::msg::Measurement>(
+[4.783s] 5: +     "armor_solver/measurement",
+[4.783s] 5: [src/armor_solver_node.cpp:135:100]: Replace [\n                                                                         ] with [ ]
+[4.783s] 5: -   measure_pub_ = this->create_publisher<rm_interfaces::msg::Measurement>("armor_solver/measurement",
+[4.783s] 5: -                                                                          rclcpp::SensorDataQoS());
+[4.783s] 5: +   measure_pub_ = this->create_publisher<rm_interfaces::msg::Measurement>("armor_solver/measurement", rclcpp::SensorDataQoS());
+[4.783s] 5: [src/armor_solver_node.cpp:139:67]: Replace [] with [\n    ]
+[4.783s] 5: -   target_pub_ = this->create_publisher<rm_interfaces::msg::Target>("armor_solver/target",
+[4.783s] 5: +   target_pub_ = this->create_publisher<rm_interfaces::msg::Target>(
+[4.783s] 5: +     "armor_solver/target",
+[4.783s] 5: [src/armor_solver_node.cpp:139:89]: Replace [\n                                                                   ] with [ ]
+[4.783s] 5: -   target_pub_ = this->create_publisher<rm_interfaces::msg::Target>("armor_solver/target",
+[4.783s] 5: -                                                                    rclcpp::SensorDataQoS());
+[4.783s] 5: +   target_pub_ = this->create_publisher<rm_interfaces::msg::Target>("armor_solver/target", rclcpp::SensorDataQoS());
+[4.783s] 5: [src/armor_solver_node.cpp:141:70]: Replace [] with [\n    ]
+[4.783s] 5: -   gimbal_pub_ = this->create_publisher<rm_interfaces::msg::GimbalCmd>("armor_solver/cmd_gimbal",
+[4.784s] 5: +   gimbal_pub_ = this->create_publisher<rm_interfaces::msg::GimbalCmd>(
+[4.784s] 5: +     "armor_solver/cmd_gimbal",
+[4.784s] 5: [src/armor_solver_node.cpp:141:96]: Replace [\n                                                                      ] with [ ]
+[4.784s] 5: -   gimbal_pub_ = this->create_publisher<rm_interfaces::msg::GimbalCmd>("armor_solver/cmd_gimbal",
+[4.784s] 5: -                                                                       rclcpp::SensorDataQoS());
+[4.784s] 5: +   gimbal_pub_ = this->create_publisher<rm_interfaces::msg::GimbalCmd>("armor_solver/cmd_gimbal", rclcpp::SensorDataQoS());
+[4.784s] 5: [src/armor_solver_node.cpp:144:39]: Replace [] with [\n    ]
+[4.784s] 5: -   pub_timer_ = this->create_wall_timer(std::chrono::milliseconds(4),
+[4.784s] 5: +   pub_timer_ = this->create_wall_timer(
+[4.784s] 5: +     std::chrono::milliseconds(4),
+[4.784s] 5: [src/armor_solver_node.cpp:144:68]: Replace [\n                                       ] with [ ]
+[4.784s] 5: -   pub_timer_ = this->create_wall_timer(std::chrono::milliseconds(4),
+[4.784s] 5: -                                        std::bind(&ArmorSolverNode::timerCallback, this));
+[4.784s] 5: +   pub_timer_ = this->create_wall_timer(std::chrono::milliseconds(4), std::bind(&ArmorSolverNode::timerCallback, this));
+[4.784s] 5: [src/armor_solver_node.cpp:147:26]: Replace [] with [ ]
+[4.785s] 5: -   another_target_.tracking=0;
+[4.785s] 5: +   another_target_.tracking =0;
+[4.785s] 5: [src/armor_solver_node.cpp:147:27]: Replace [] with [ ]
+[4.785s] 5: -   another_target_.tracking=0;
+[4.785s] 5: +   another_target_.tracking= 0;
+[4.785s] 5: [src/armor_solver_node.cpp:164:37]: Replace [ ] with [\n]
+[4.785s] 5: - void ArmorSolverNode::timerCallback() {
+[4.785s] 5: + void ArmorSolverNode::timerCallback()
+[4.785s] 5: + {
+[4.785s] 5: [src/armor_solver_node.cpp:187:3]: Replace [\n] with [\n  ]
+[4.785s] 5: -   }
+[4.785s] 5: - /*
+[4.786s] 5: +   }
+[4.786s] 5: +   /*
+[4.786s] 5: [src/armor_solver_node.cpp:220:7]: Replace [\n      ] with [\n    ]
+[4.786s] 5: -   try {
+[4.786s] 5: -       // 判断目标状态并解决
+[4.786s] 5: +   try {
+[4.786s] 5: +     // 判断目标状态并解决
+[4.786s] 5: [src/armor_solver_node.cpp:223:10]: Replace [armor_target_.] with [\n\n    ]
+[4.786s] 5: -       if (armor_target_.tracking) {
+[4.786s] 5: +       if (
+[4.786s] 5: + 
+[4.787s] 5: +     tracking) {
+[4.787s] 5: [src/armor_solver_node.cpp:224:17]: Replace [:cout<<"arm] with [\n      ]
+[4.787s] 5: -           // std::cout<<"armor_target is tracking"<<std::endl;
+[4.787s] 5: +           // std:
+[4.787s] 5: +       or_target is tracking"<<std::endl;
+[4.787s] 5: [src/armor_solver_node.cpp:225:17]: Replace [_msg = solv] with [\n      ]
+[4.787s] 5: -           control_msg = solver_->solve(armor_target_, this->now(), tf2_buffer_);
+[4.787s] 5: +           control
+[4.788s] 5: +       er_->solve(armor_target_, this->now(), tf2_buffer_);
+[4.788s] 5: [src/armor_solver_node.cpp:226:17]: Replace [another] with [\n    ]
+[4.788s] 5: -       } else if (another_target_.tracking) {
+[4.789s] 5: +       } else if (
+[4.789s] 5: +     _target_.tracking) {
+[4.790s] 5: [src/armor_solver_node.cpp:227:17]: Replace [_msg = solv] with [\n      ]
+[4.790s] 5: -           control_msg = solver_->solve(another_target_, this->now(), tf2_buffer_);
+[4.790s] 5: +           control
+[4.790s] 5: +       er_->solve(another_target_, this->now(), tf2_buffer_);
+[4.790s] 5: [src/armor_solver_node.cpp:228:17]: Replace [ut<<"anothe] with [\n      ]
+[4.790s] 5: -           std::cout<<"another_target is tracking"<<std::endl;
+[4.790s] 5: +           std::co
+[4.790s] 5: +       r_target is tracking"<<std::endl;
+[4.790s] 5: [src/armor_solver_node.cpp:228:37]: Replace [] with [ ]
+[4.790s] 5: -           std::cout<<"another_target is tracking"<<std::endl;
+[4.790s] 5: +           std::cout<<"another_target  is tracking"<<std::endl;
+[4.790s] 5: [src/armor_solver_node.cpp:228:39]: Replace [] with [ ]
+[4.790s] 5: -           std::cout<<"another_target is tracking"<<std::endl;
+[4.791s] 5: +           std::cout<<"another_target is  tracking"<<std::endl;
+[4.791s] 5: [src/armor_solver_node.cpp:229:5]: Replace [] with [ ]
+[4.791s] 5: -       } else {
+[4.791s] 5: +        } else {
+[4.791s] 5: [src/armor_solver_node.cpp:229:7]: Replace [] with [ ]
+[4.791s] 5: -       } else {
+[4.791s] 5: +       }  else {
+[4.791s] 5: [src/armor_solver_node.cpp:230:2]: Replace [       ] with [\n    ]
+[4.792s] 5: -           // 无目标时的默认值
+[4.792s] 5: +   
+[4.792s] 5: +      // 无目标时的默认值
+[4.792s] 5: [src/armor_solver_node.cpp:230:17]: Replace [的默认值\n      ] with [\n      ]
+[4.793s] 5: -           // 无目标时的默认值
+[4.793s] 5: -           control_msg.yaw_diff = 0;
+[4.793s] 5: +           // 无目标时
+[4.793s] 5: +           control_msg.yaw_diff = 0;
+[4.793s] 5: [src/armor_solver_node.cpp:231:33]: Replace [0;\n        ] with [\n      ]
+[4.793s] 5: -           control_msg.yaw_diff = 0;
+[4.793s] 5: -           control_msg.pitch_diff = 0;
+[4.793s] 5: +           control_msg.yaw_diff = 
+[4.793s] 5: +         control_msg.pitch_diff = 0;
+[4.793s] 5: [src/armor_solver_node.cpp:232:33]: Replace [= 0;\n      ] with [\n      ]
+[4.793s] 5: -           control_msg.pitch_diff = 0;
+[4.793s] 5: -           control_msg.distance = -1;
+[4.793s] 5: +           control_msg.pitch_diff 
+[4.793s] 5: +           control_msg.distance = -1;
+[4.793s] 5: [src/armor_solver_node.cpp:233:33]: Replace [-1;\n       ] with [\n      ]
+[4.794s] 5: -           control_msg.distance = -1;
+[4.794s] 5: -           control_msg.fire_advice = false;
+[4.794s] 5: +           control_msg.distance = 
+[4.794s] 5: +          control_msg.fire_advice = false;
+[4.794s] 5: [src/armor_solver_node.cpp:234:33]: Replace [ = false;\n ] with [\n      ]
+[4.794s] 5: -           control_msg.fire_advice = false;
+[4.794s] 5: -       }
+[4.794s] 5: +           control_msg.fire_advice
+[4.794s] 5: +            }
+[4.794s] 5: [src/armor_solver_node.cpp:236:25]: Replace [eption&] with [\n    ]
+[4.794s] 5: -   } catch (const std::exception& e) {
+[4.794s] 5: +   } catch (const std::exc
+[4.794s] 5: +      e) {
+[4.795s] 5: [src/armor_solver_node.cpp:238:6]: Replace [] with [ ]
+[4.795s] 5: -       FYT_ERROR("armor_solver", "Solver encountered an error: {}", e.what());
+[4.795s] 5: +        FYT_ERROR("armor_solver", "Solver encountered an error: {}", e.what());
+[4.795s] 5: [src/armor_solver_node.cpp:238:12]: Replace [ROR("ar] with [\n    ]
+[4.795s] 5: -       FYT_ERROR("armor_solver", "Solver encountered an error: {}", e.what());
+[4.795s] 5: +       FYT_ER
+[4.795s] 5: +     mor_solver", "Solver encountered an error: {}", e.what());
+[4.796s] 5: [src/armor_solver_node.cpp:238:55]: Replace [error: ] with [\n    ]
+[4.796s] 5: -       FYT_ERROR("armor_solver", "Solver encountered an error: {}", e.what());
+[4.796s] 5: +       FYT_ERROR("armor_solver", "Solver encountered an 
+[4.796s] 5: +     {}", e.what());
+[4.796s] 5: [src/armor_solver_node.cpp:240:23]: Replace [_diff =] with [\n    ]
+[4.796s] 5: -       control_msg.pitch_diff = 0;
+[4.796s] 5: +       control_msg.pitch
+[4.796s] 5: +      0;
+[4.796s] 5: [src/armor_solver_node.cpp:241:21]: Replace [tance =] with [\n    ]
+[4.796s] 5: -       control_msg.distance = -1;
+[4.796s] 5: +       control_msg.dis
+[4.796s] 5: +      -1;
+[4.796s] 5: [src/armor_solver_node.cpp:242:22]: Replace [_advice] with [\n    ]
+[4.796s] 5: -       control_msg.fire_advice = false;
+[4.796s] 5: +       control_msg.fire
+[4.796s] 5: +      = false;
+[4.797s] 5: [src/armor_solver_node.cpp:243:16]: Replace [{\n     ] with [\n    ]
+[4.797s] 5: -   } catch (...) {
+[4.797s] 5: -       // 捕获其他未知异常
+[4.797s] 5: +   } catch (...) 
+[4.797s] 5: +      // 捕获其他未知异常
+[4.797s] 5: [src/armor_solver_node.cpp:245:37]: Replace [nknown ] with [\n    ]
+[4.797s] 5: -       FYT_ERROR("armor_solver", "An unknown error occurred in solver!");
+[4.797s] 5: +       FYT_ERROR("armor_solver", "An u
+[4.797s] 5: +     error occurred in solver!");
+[4.797s] 5: [src/armor_solver_node.cpp:245:71]: Replace [;\n     ] with [\n    ]
+[4.797s] 5: -       FYT_ERROR("armor_solver", "An unknown error occurred in solver!");
+[4.797s] 5: -       control_msg.yaw_diff = 0;
+[4.797s] 5: +       FYT_ERROR("armor_solver", "An unknown error occurred in solver!")
+[4.797s] 5: +      control_msg.yaw_diff = 0;
+[4.797s] 5: [src/armor_solver_node.cpp:248:5]: Replace [ contro] with [\n    ]
+[4.798s] 5: -       control_msg.distance = -1;
+[4.798s] 5: +      
+[4.798s] 5: +     l_msg.distance = -1;
+[4.798s] 5: [src/armor_solver_node.cpp:249:4]: Replace [  contr] with [\n    ]
+[4.798s] 5: -       control_msg.fire_advice = false;
+[4.798s] 5: +     
+[4.798s] 5: +     ol_msg.fire_advice = false;
+[4.798s] 5: [src/armor_solver_node.cpp:249:38]: Replace [\n  }\n  ] with [\n    ]
+[4.798s] 5: -       control_msg.fire_advice = false;
+[4.799s] 5: -   }
+[4.799s] 5: -   
+[4.799s] 5: +       control_msg.fire_advice = false;
+[4.799s] 5: +     
+[4.799s] 5: [src/armor_solver_node.cpp:253:13]: Replace [->publi] with [\n    ]
+[4.799s] 5: -   gimbal_pub_->publish(control_msg);
+[4.799s] 5: +   gimbal_pub_
+[4.799s] 5: +     sh(control_msg);
+[4.799s] 5: [src/armor_solver_node.cpp:256:17]: Replace [) {\n  ] with [\n\n  ]
+[4.799s] 5: -   if (debug_mode_) {
+[4.799s] 5: -     publishMarkers(armor_target_, control_msg);
+[4.799s] 5: +   if (debug_mode_
+[4.799s] 5: + 
+[4.799s] 5: +     publishMarkers(armor_target_, control_msg);
+[4.800s] 5: [src/armor_solver_node.cpp:261:5]: Replace [Armor] with [\n\n  ]
+[4.800s] 5: - void ArmorSolverNode::initMarkers() noexcept {
+[4.800s] 5: + void 
+[4.800s] 5: + 
+[4.800s] 5: +   SolverNode::initMarkers() noexcept {
+[4.800s] 5: [src/armor_solver_node.cpp:263:45]: Replace [s] with [\n]
+[4.800s] 5: -   // See http://wiki.ros.org/rviz/DisplayTypes/Marker
+[4.800s] 5: +   // See http://wiki.ros.org/rviz/DisplayType
+[4.800s] 5: + /Marker
+[4.800s] 5: [src/armor_solver_node.cpp:312:13]: Replace [] with [ ]
+[4.800s] 5: -       {"", 0},  {"outpost", 0}, {"1", 1}, {"1", 1},     {"2", 2},
+[4.800s] 5: +       {"", 0} ,  {"outpost", 0}, {"1", 1}, {"1", 1},     {"2", 2},
+[4.800s] 5: [src/armor_solver_node.cpp:312:17]: Replace ["ou] with [\n]
+[4.800s] 5: -       {"", 0},  {"outpost", 0}, {"1", 1}, {"1", 1},     {"2", 2},
+[4.800s] 5: +       {"", 0},  {
+[4.800s] 5: + tpost", 0}, {"1", 1}, {"1", 1},     {"2", 2},
+[4.800s] 5: [src/armor_solver_node.cpp:312:21]: Replace [post"] with [\n  ]
+[4.800s] 5: -       {"", 0},  {"outpost", 0}, {"1", 1}, {"1", 1},     {"2", 2},
+[4.801s] 5: +       {"", 0},  {"out
+[4.801s] 5: +   , 0}, {"1", 1}, {"1", 1},     {"2", 2},
+[4.801s] 5: [src/armor_solver_node.cpp:313:17]: Replace ["4", 4}] with [\n    ]
+[4.801s] 5: -       {"3", 3}, {"4", 4},       {"5", 5}, {"guard", 6}, {"base", 7}};
+[4.801s] 5: +       {"3", 3}, {
+[4.801s] 5: +     ,       {"5", 5}, {"guard", 6}, {"base", 7}};
+[4.801s] 5: [src/armor_solver_node.cpp:315:12]: Replace [faces::] with [\n    ]
+[4.801s] 5: -     rm_interfaces::msg::Target target;
+[4.801s] 5: +     rm_inter
+[4.801s] 5: +     msg::Target target;
+[4.801s] 5: [src/armor_solver_node.cpp:317:7]: Replace [get.id] with [\n\n  ]
+[4.801s] 5: -     target.id = id_unit8_map.at(msg.id);
+[4.801s] 5: +     tar
+[4.801s] 5: + 
+[4.801s] 5: +    = id_unit8_map.at(msg.id);
+[4.802s] 5: [src/armor_solver_node.cpp:318:6]: Replace [rget.] with [\n  ]
+[4.802s] 5: -     target.armors_num = msg.armors_num;
+[4.802s] 5: +     ta
+[4.802s] 5: +   armors_num = msg.armors_num;
+[4.802s] 5: [src/armor_solver_node.cpp:319:2]: Replace [  // ] with [\n  ]
+[4.802s] 5: -     // 三维空间中的位置
+[4.802s] 5: +   
+[4.802s] 5: +   三维空间中的位置
+[4.802s] 5: [src/armor_solver_node.cpp:320:27]: Replace [.posi] with [\n  ]
+[4.802s] 5: -     target.position.x = msg.position.x;
+[4.802s] 5: +     target.position.x = msg
+[4.802s] 5: +   tion.x;
+[4.802s] 5: [src/armor_solver_node.cpp:321:27]: Replace [.posi] with [\n  ]
+[4.802s] 5: -     target.position.y = msg.position.y;
+[4.802s] 5: +     target.position.y = msg
+[4.803s] 5: +   tion.y;
+[4.803s] 5: [src/armor_solver_node.cpp:322:19]: Replace [.z = ] with [\n  ]
+[4.803s] 5: -     target.position.z = msg.position.z;
+[4.803s] 5: +     target.position
+[4.803s] 5: +   msg.position.z;
+[4.803s] 5: [src/armor_solver_node.cpp:323:19]: Replace [g.yaw] with [\n  ]
+[4.803s] 5: -     target.yaw = msg.yaw;
+[4.803s] 5: +     target.yaw = ms
+[4.803s] 5: +   ;
+[4.803s] 5: [src/armor_solver_node.cpp:325:17]: Replace [ty.x ] with [\n  ]
+[4.803s] 5: -     target.velocity.x = msg.velocity.x;
+[4.803s] 5: +     target.veloci
+[4.803s] 5: +   = msg.velocity.x;
+[4.803s] 5: [src/armor_solver_node.cpp:326:17]: Replace [ty.y ] with [\n  ]
+[4.803s] 5: -     target.velocity.y = msg.velocity.y;
+[4.803s] 5: +     target.veloci
+[4.803s] 5: +   = msg.velocity.y;
+[4.803s] 5: [src/armor_solver_node.cpp:327:3]: Replace [ targ] with [\n  ]
+[4.804s] 5: -     target.velocity.z = msg.velocity.z;
+[4.804s] 5: +    
+[4.804s] 5: +   et.velocity.z = msg.velocity.z;
+[4.804s] 5: [src/armor_solver_node.cpp:327:35]: Replace [y.z;\n] with [\n  ]
+[4.804s] 5: -     target.velocity.z = msg.velocity.z;
+[4.804s] 5: -     target.v_yaw = msg.v_yaw;
+[4.804s] 5: +     target.velocity.z = msg.velocit
+[4.804s] 5: +       target.v_yaw = msg.v_yaw;
+[4.804s] 5: [src/armor_solver_node.cpp:329:5]: Replace [arget] with [\n  ]
+[4.804s] 5: -     target.radius_1 = msg.radius_1;
+[4.804s] 5: +     t
+[4.804s] 5: +   .radius_1 = msg.radius_1;
+[4.804s] 5: [src/armor_solver_node.cpp:330:9]: Replace [t.rad] with [\n  ]
+[4.804s] 5: -     target.radius_2 = msg.radius_2;
+[4.805s] 5: +     targe
+[4.805s] 5: +   ius_2 = msg.radius_2;
+[4.805s] 5: [src/armor_solver_node.cpp:331:13]: Replace [za = ] with [\n  ]
+[4.805s] 5: -     target.d_za = msg.d_za; 
+[4.805s] 5: +     target.d_
+[4.805s] 5: +   msg.d_za; 
+[4.805s] 5: [src/armor_solver_node.cpp:332:14]: Replace [c = m] with [\n  ]
+[4.805s] 5: -     target.d_zc = msg.d_zc; 
+[4.805s] 5: +     target.d_z
+[4.805s] 5: +   sg.d_zc; 
+[4.805s] 5: [src/armor_solver_node.cpp:333:21]: Replace [msg.y] with [\n  ]
+[4.805s] 5: -     target.yaw_diff =msg.yaw_diff;
+[4.805s] 5: +     target.yaw_diff =
+[4.805s] 5: +   aw_diff;
+[4.806s] 5: [src/armor_solver_node.cpp:334:22]: Replace [ff =m] with [\n  ]
+[4.806s] 5: -     target.position_diff =msg.position_diff;
+[4.806s] 5: +     target.position_di
+[4.806s] 5: +   sg.position_diff;
+[4.806s] 5: [src/armor_solver_node.cpp:336:4]: Replace [RCLCPP] with [\n  ]
+[4.806s] 5: -     RCLCPP_INFO(this->get_logger(), "target_cmd_pub_  send");
+[4.806s] 5: +     
+[4.806s] 5: +   _INFO(this->get_logger(), "target_cmd_pub_  send");
+[4.806s] 5: [src/armor_solver_node.cpp:336:33]: Replace [), "ta] with [\n  ]
+[4.806s] 5: -     RCLCPP_INFO(this->get_logger(), "target_cmd_pub_  send");
+[4.806s] 5: +     RCLCPP_INFO(this->get_logger(
+[4.806s] 5: +   rget_cmd_pub_  send");
+[4.806s] 5: [src/armor_solver_node.cpp:336:56]: Replace [] with [ ]
+[4.806s] 5: -     RCLCPP_INFO(this->get_logger(), "target_cmd_pub_  send");
+[4.806s] 5: +     RCLCPP_INFO(this->get_logger(), "target_cmd_pub_  se nd");
+[4.806s] 5: [src/armor_solver_node.cpp:337:7]: Replace [ther_] with [\n  ]
+[4.806s] 5: -     another_target_ = target;
+[4.807s] 5: +     ano
+[4.807s] 5: +   target_ = target;
+[4.807s] 5: [src/armor_solver_node.cpp:338:4]: Replace [] with [ ]
+[4.807s] 5: -     target_pub_->publish(target);
+[4.807s] 5: +      target_pub_->publish(target);
+[4.807s] 5: [src/armor_solver_node.cpp:338:22]: Replace [sh(tar] with [\n\n  ]
+[4.807s] 5: -     target_pub_->publish(target);
+[4.807s] 5: +     target_pub_->publi
+[4.807s] 5: + 
+[4.807s] 5: +   get);
+[4.807s] 5: [src/armor_solver_node.cpp:341:46]: Replace [inter] with [\n  ]
+[4.807s] 5: - void ArmorSolverNode::armorsCallback(const rm_interfaces::msg::Armors::SharedPtr armors_msg) {
+[4.807s] 5: + void ArmorSolverNode::armorsCallback(const rm_
+[4.807s] 5: +   faces::msg::Armors::SharedPtr armors_msg) {
+[4.807s] 5: [src/armor_solver_node.cpp:341:76]: Replace [dPtr ] with [\n  ]
+[4.807s] 5: - void ArmorSolverNode::armorsCallback(const rm_interfaces::msg::Armors::SharedPtr armors_msg) {
+[4.808s] 5: + void ArmorSolverNode::armorsCallback(const rm_interfaces::msg::Armors::Share
+[4.808s] 5: +   armors_msg) {
+[4.808s] 5: [src/armor_solver_node.cpp:342:15]: Replace [ali] with [\n]
+[4.808s] 5: -   // Lazy initialize solver owing to weak_from_this() can't be called in constructor
+[4.808s] 5: +   // Lazy initi
+[4.808s] 5: + ze solver owing to weak_from_this() can't be called in constructor
+[4.808s] 5: [src/armor_solver_node.cpp:344:0]: Replace [ ] with [\n]
+[4.808s] 5: -     solver_ = std::make_unique<Solver>(weak_from_this());
+[4.808s] 5: + 
+[4.808s] 5: +    solver_ = std::make_unique<Solver>(weak_from_this());
+[4.808s] 5: [src/armor_solver_node.cpp:351:62]: Replace [] with [\n      ]
+[4.808s] 5: -                    [](const rm_interfaces::msg::Armor &armor) { return armor.type != "small"; }),
+[4.808s] 5: +                    [](const rm_interfaces::msg::Armor &armor) 
+[4.808s] 5: +       { return armor.type != "small"; }),
+[4.808s] 5: [src/armor_solver_node.cpp:352:17]: Replace [rmors.end());\n\n  // ] with [\n      ]
+[4.808s] 5: -     armors_msg->armors.end());
+[4.808s] 5: - 
+[4.808s] 5: -   // Tranform armor position from image frame to world coordinate
+[4.808s] 5: +     armors_msg->a
+[4.809s] 5: +       Tranform armor position from image frame to world coordinate
+[4.809s] 5: [src/armor_solver_node.cpp:354:41]: Replace [] with [ ]
+[4.809s] 5: -   // Tranform armor position from image frame to world coordinate
+[4.809s] 5: +   // Tranform armor position from image f rame to world coordinate
+[4.809s] 5: [src/armor_solver_node.cpp:358:10]: Replace [] with [ ]
+[4.809s] 5: -     ps.pose = armor.pose;
+[4.809s] 5: +     ps.pos e = armor.pose;
+[4.809s] 5: [src/armor_solver_node.cpp:367:18]: Replace [] with [ ]
+[4.809s] 5: -   // Filter abnormal armors
+[4.809s] 5: +   // Filter abnorm al armors
+[4.809s] 5: [src/armor_solver_node.cpp:370:5]: Replace [] with [\n    ]
+[4.809s] 5: -                                           [](const rm_interfaces::msg::Armor &armor) {
+[4.809s] 5: +      
+[4.809s] 5: +                                          [](const rm_interfaces::msg::Armor &armor) {
+[4.809s] 5: [src/armor_solver_node.cpp:370:20]: Replace [] with [\n      ]
+[4.809s] 5: -                                           [](const rm_interfaces::msg::Armor &armor) {
+[4.809s] 5: +                     
+[4.809s] 5: +                             [](const rm_interfaces::msg::Armor &armor) {
+[4.809s] 5: [src/armor_solver_node.cpp:370:47]: Replace [nst rm_interfaces::msg::Armor &armor) {\n   ] with [ ]
+[4.809s] 5: -                                           [](const rm_interfaces::msg::Armor &armor) {
+[4.810s] 5: -                                             return abs(armor.pose.position.z) > 2;
+[4.810s] 5: +                                           [](co                                          return abs(armor.pose.position.z) > 2;
+[4.810s] 5: [src/armor_solver_node.cpp:371:28]: Replace [                return abs(armor.pose.posit] with [\n      ]
+[4.810s] 5: -                                             return abs(armor.pose.position.z) > 2;
+[4.810s] 5: +                             
+[4.810s] 5: +       ion.z) > 2;
+[4.810s] 5: [src/armor_solver_node.cpp:372:24]: Replace [] with [ ]
+[4.810s] 5: -                                           }),
+[4.810s] 5: +                                            }),
+[4.810s] 5: [src/armor_solver_node.cpp:372:32]: Replace [          }),\n                           armo] with [ ]
+[4.810s] 5: -                                           }),
+[4.810s] 5: -                            armors_msg->armors.end());
+[4.810s] 5: +                                  rs_msg->armors.end());
+[4.810s] 5: [src/armor_solver_node.cpp:375:14]: Replace [age\n  rm_interfaces::msg::Measurement measu] with [ ]
+[4.810s] 5: -   // Init message
+[4.810s] 5: -   rm_interfaces::msg::Measurement measure_msg;
+[4.810s] 5: +   // Init mess re_msg;
+[4.810s] 5: [src/armor_solver_node.cpp:376:42]: Replace [msg;\n  rm_interfaces::msg::T] with [\n    ]
+[4.810s] 5: -   rm_interfaces::msg::Measurement measure_msg;
+[4.811s] 5: -   rm_interfaces::msg::Target target_msg;
+[4.811s] 5: +   rm_interfaces::msg::Measurement measure_
+[4.811s] 5: +     arget target_msg;
+[4.811s] 5: [src/armor_solver_node.cpp:386:11]: Replace [msg.t] with [\n\n  ]
+[4.811s] 5: -     target_msg.tracking = false;
+[4.811s] 5: +     target_
+[4.811s] 5: + 
+[4.811s] 5: +   racking = false;
+[4.811s] 5: [src/armor_solver_node.cpp:407:4]: Replace [] with [\n      ]
+[4.811s] 5: -       target_msg.tracking = true;
+[4.811s] 5: +     
+[4.811s] 5: +         target_msg.tracking = true;
+[4.811s] 5: [src/armor_solver_node.cpp:408:17]: Replace [get message\n    ] with [\n      ]
+[4.811s] 5: -       // Fill target message
+[4.811s] 5: -       const auto &state = tracker_->target_state;
+[4.811s] 5: +       // Fill tar
+[4.811s] 5: +         const auto &state = tracker_->target_state;
+[4.811s] 5: [src/armor_solver_node.cpp:411:40]: Replace [] with [ ]
+[4.811s] 5: -       target_msg.armors_num = static_cast<int>(tracker_->tracked_armors_num);
+[4.812s] 5: +       target_msg.armors_num = static_cas t<int>(tracker_->tracked_armors_num);
+[4.812s] 5: [src/armor_solver_node.cpp:434:53]: Replace [ces:] with [\n  ]
+[4.812s] 5: - void ArmorSolverNode::publishMarkers(const rm_interfaces::msg::Target &target_msg,
+[4.812s] 5: + void ArmorSolverNode::publishMarkers(const rm_interfa
+[4.812s] 5: +   :msg::Target &target_msg,
+[4.812s] 5: [src/armor_solver_node.cpp:435:70]: Replace [] with [\n  ]
+[4.812s] 5: -                                      const rm_interfaces::msg::GimbalCmd &gimbal_cmd) noexcept {
+[4.812s] 5: +                                      const rm_interfaces::msg::GimbalC
+[4.812s] 5: +   md &gimbal_cmd) noexcept {
+[4.812s] 5: [src/armor_solver_node.cpp:436:7]: Replace [] with [ ]
+[4.812s] 5: -   position_marker_.header = target_msg.header;
+[4.812s] 5: +   posit ion_marker_.header = target_msg.header;
+[4.812s] 5: [src/armor_solver_node.cpp:436:18]: Replace [.header = target_msg.header;\n  linear_] with [\n  ]
+[4.812s] 5: -   position_marker_.header = target_msg.header;
+[4.812s] 5: -   linear_v_marker_.header = target_msg.header;
+[4.812s] 5: +   position_marker_
+[4.812s] 5: +   v_marker_.header = target_msg.header;
+[4.812s] 5: [src/armor_solver_node.cpp:437:46]: Replace [] with [ ]
+[4.812s] 5: -   linear_v_marker_.header = target_msg.header;
+[4.813s] 5: +   linear_v_marker_.header = target_msg.header; 
+[4.813s] 5: [src/armor_solver_node.cpp:438:19]: Replace [.] with [\n]
+[4.813s] 5: -   angular_v_marker_.header = target_msg.header;
+[4.813s] 5: +   angular_v_marker_
+[4.813s] 5: + header = target_msg.header;
+[4.813s] 5: [src/armor_solver_node.cpp:487:9]: Replace [_a] with [ ]
+[4.813s] 5: -         p_a.z = zc;
+[4.813s] 5: +         p .z = zc;
+[4.813s] 5: [src/armor_solver_node.cpp:512:20]: Replace [] with [ ]
+[4.813s] 5: -       p.z = point.second;
+[4.813s] 5: +       p.z = point.se cond;
+[4.813s] 5: [src/armor_solver_node.cpp:549:24]: Replace [=] with [\n]
+[4.813s] 5: -   std::string mode_name = visionModeToString(mode);
+[4.813s] 5: +   std::string mode_name 
+[4.813s] 5: +  visionModeToString(mode);
+[4.813s] 5: 
+[4.813s] 5: Code style divergence in file 'src/armor_tracker.cpp':
+[4.813s] 5: 
+[4.813s] 5: [src/armor_tracker.cpp:35:23]: Replace [ ] with [\n]
+[4.813s] 5: - namespace fyt::auto_aim {
+[4.814s] 5: + namespace fyt::auto_aim
+[4.814s] 5: + {
+[4.814s] 5: [src/armor_tracker.cpp:37:21]: Replace [\n] with []
+[4.814s] 5: - : tracker_state(LOST)
+[4.814s] 5: - , tracked_id(std::string(""))
+[4.814s] 5: + : tracker_state(LOST), tracked_id(std::string(""))
+[4.814s] 5: [src/armor_tracker.cpp:38:1]: Replace [ ] with [\n  ]
+[4.814s] 5: - , tracked_id(std::string(""))
+[4.814s] 5: + ,
+[4.814s] 5: +   tracked_id(std::string(""))
+[4.814s] 5: [src/armor_tracker.cpp:38:29]: Replace [\n] with []
+[4.814s] 5: - , tracked_id(std::string(""))
+[4.814s] 5: - , measurement(Eigen::VectorXd::Zero(4))
+[4.814s] 5: + , tracked_id(std::string("")), measurement(Eigen::VectorXd::Zero(4))
+[4.814s] 5: [src/armor_tracker.cpp:39:1]: Replace [ ] with [\n  ]
+[4.814s] 5: - , measurement(Eigen::VectorXd::Zero(4))
+[4.814s] 5: + ,
+[4.814s] 5: +   measurement(Eigen::VectorXd::Zero(4))
+[4.814s] 5: [src/armor_tracker.cpp:39:39]: Replace [\n] with []
+[4.814s] 5: - , measurement(Eigen::VectorXd::Zero(4))
+[4.815s] 5: - , target_state(Eigen::VectorXd::Zero(9))
+[4.815s] 5: + , measurement(Eigen::VectorXd::Zero(4)), target_state(Eigen::VectorXd::Zero(9))
+[4.815s] 5: [src/armor_tracker.cpp:40:1]: Replace [ ] with [\n  ]
+[4.815s] 5: - , target_state(Eigen::VectorXd::Zero(9))
+[4.815s] 5: + ,
+[4.815s] 5: +   target_state(Eigen::VectorXd::Zero(9))
+[4.815s] 5: [src/armor_tracker.cpp:40:40]: Replace [\n] with []
+[4.815s] 5: - , target_state(Eigen::VectorXd::Zero(9))
+[4.815s] 5: - , max_match_distance_(max_match_distance)
+[4.815s] 5: + , target_state(Eigen::VectorXd::Zero(9)), max_match_distance_(max_match_distance)
+[4.815s] 5: [src/armor_tracker.cpp:41:1]: Replace [ ] with [\n  ]
+[4.815s] 5: - , max_match_distance_(max_match_distance)
+[4.815s] 5: + ,
+[4.815s] 5: +   max_match_distance_(max_match_distance)
+[4.815s] 5: [src/armor_tracker.cpp:41:41]: Replace [\n] with []
+[4.815s] 5: - , max_match_distance_(max_match_distance)
+[4.815s] 5: - , max_match_yaw_diff_(max_match_yaw_diff)
+[4.815s] 5: + , max_match_distance_(max_match_distance), max_match_yaw_diff_(max_match_yaw_diff)
+[4.816s] 5: [src/armor_tracker.cpp:42:1]: Replace [ ] with [\n  ]
+[4.816s] 5: - , max_match_yaw_diff_(max_match_yaw_diff)
+[4.816s] 5: + ,
+[4.816s] 5: +   max_match_yaw_diff_(max_match_yaw_diff)
+[4.816s] 5: [src/armor_tracker.cpp:42:41]: Replace [\n] with []
+[4.816s] 5: - , max_match_yaw_diff_(max_match_yaw_diff)
+[4.816s] 5: - , detect_count_(0)
+[4.816s] 5: + , max_match_yaw_diff_(max_match_yaw_diff), detect_count_(0)
+[4.816s] 5: [src/armor_tracker.cpp:43:1]: Replace [ ] with [\n  ]
+[4.816s] 5: - , detect_count_(0)
+[4.816s] 5: + ,
+[4.816s] 5: +   detect_count_(0)
+[4.816s] 5: [src/armor_tracker.cpp:43:18]: Replace [\n] with []
+[4.816s] 5: - , detect_count_(0)
+[4.817s] 5: - , lost_count_(0)
+[4.817s] 5: + , detect_count_(0), lost_count_(0)
+[4.817s] 5: [src/armor_tracker.cpp:44:1]: Replace [ ] with [\n  ]
+[4.817s] 5: - , lost_count_(0)
+[4.817s] 5: + ,
+[4.817s] 5: +   lost_count_(0)
+[4.817s] 5: [src/armor_tracker.cpp:44:16]: Replace [\n] with []
+[4.817s] 5: - , lost_count_(0)
+[4.817s] 5: - , last_yaw_(0) {}
+[4.817s] 5: + , lost_count_(0), last_yaw_(0) {}
+[4.817s] 5: [src/armor_tracker.cpp:45:1]: Replace [ ] with [\n  ]
+[4.817s] 5: - , last_yaw_(0) {}
+[4.817s] 5: + ,
+[4.817s] 5: +   last_yaw_(0) {}
+[4.818s] 5: [src/armor_tracker.cpp:45:14]: Replace [ ] with [\n]
+[4.818s] 5: - , last_yaw_(0) {}
+[4.818s] 5: + , last_yaw_(0)
+[4.818s] 5: + {}
+[4.818s] 5: [src/armor_tracker.cpp:45:16]: Replace [] with [\n]
+[4.818s] 5: - , last_yaw_(0) {}
+[4.818s] 5: + , last_yaw_(0) {
+[4.818s] 5: + }
+[4.818s] 5: [src/armor_tracker.cpp:47:44]: Replace [] with [ ]
+[4.818s] 5: - void Tracker::init(const Armors::SharedPtr &armors_msg) noexcept {
+[4.818s] 5: + void Tracker::init(const Armors::SharedPtr & armors_msg) noexcept {
+[4.818s] 5: [src/armor_tracker.cpp:47:64]: Replace [ ] with [\n]
+[4.818s] 5: - void Tracker::init(const Armors::SharedPtr &armors_msg) noexcept {
+[4.818s] 5: + void Tracker::init(const Armors::SharedPtr &armors_msg) noexcept
+[4.818s] 5: + {
+[4.819s] 5: [src/armor_tracker.cpp:55:19]: Replace [] with [ ]
+[4.819s] 5: -   for (const auto &armor : armors_msg->armors) {
+[4.819s] 5: +   for (const auto & armor : armors_msg->armors) {
+[4.819s] 5: [src/armor_tracker.cpp:75:46]: Replace [] with [ ]
+[4.819s] 5: - void Tracker::update(const Armors::SharedPtr &armors_msg) noexcept {
+[4.819s] 5: + void Tracker::update(const Armors::SharedPtr & armors_msg) noexcept {
+[4.820s] 5: [src/armor_tracker.cpp:75:66]: Replace [ ] with [\n]
+[4.820s] 5: - void Tracker::update(const Armors::SharedPtr &armors_msg) noexcept {
+[4.820s] 5: + void Tracker::update(const Armors::SharedPtr &armors_msg) noexcept
+[4.821s] 5: + {
+[4.821s] 5: [src/armor_tracker.cpp:90:21]: Replace [] with [ ]
+[4.821s] 5: -     for (const auto &armor : armors_msg->armors) {
+[4.821s] 5: +     for (const auto & armor : armors_msg->armors) {
+[4.821s] 5: [src/armor_tracker.cpp:181:35]: Replace [] with [ ]
+[4.821s] 5: - void Tracker::initEKF(const Armor &a) noexcept {
+[4.821s] 5: + void Tracker::initEKF(const Armor & a) noexcept {
+[4.821s] 5: [src/armor_tracker.cpp:181:46]: Replace [ ] with [\n]
+[4.821s] 5: - void Tracker::initEKF(const Armor &a) noexcept {
+[4.821s] 5: + void Tracker::initEKF(const Armor &a) noexcept
+[4.821s] 5: + {
+[4.821s] 5: [src/armor_tracker.cpp:200:43]: Replace [] with [ ]
+[4.821s] 5: - void Tracker::handleArmorJump(const Armor &current_armor) noexcept {
+[4.821s] 5: + void Tracker::handleArmorJump(const Armor & current_armor) noexcept {
+[4.821s] 5: [src/armor_tracker.cpp:200:66]: Replace [ ] with [\n]
+[4.821s] 5: - void Tracker::handleArmorJump(const Armor &current_armor) noexcept {
+[4.821s] 5: + void Tracker::handleArmorJump(const Armor &current_armor) noexcept
+[4.821s] 5: + {
+[4.821s] 5: [src/armor_tracker.cpp:240:71]: Replace [] with [ ]
+[4.821s] 5: - double Tracker::orientationToYaw(const geometry_msgs::msg::Quaternion &q) noexcept {
+[4.821s] 5: + double Tracker::orientationToYaw(const geometry_msgs::msg::Quaternion & q) noexcept {
+[4.821s] 5: [src/armor_tracker.cpp:240:82]: Replace [ ] with [\n]
+[4.821s] 5: - double Tracker::orientationToYaw(const geometry_msgs::msg::Quaternion &q) noexcept {
+[4.821s] 5: + double Tracker::orientationToYaw(const geometry_msgs::msg::Quaternion &q) noexcept
+[4.821s] 5: + {
+[4.821s] 5: [src/armor_tracker.cpp:252:74]: Replace [] with [ ]
+[4.821s] 5: - Eigen::Vector3d Tracker::getArmorPositionFromState(const Eigen::VectorXd &x) noexcept {
+[4.821s] 5: + Eigen::Vector3d Tracker::getArmorPositionFromState(const Eigen::VectorXd & x) noexcept {
+[4.821s] 5: [src/armor_tracker.cpp:252:85]: Replace [ ] with [\n]
+[4.822s] 5: - Eigen::Vector3d Tracker::getArmorPositionFromState(const Eigen::VectorXd &x) noexcept {
+[4.822s] 5: + Eigen::Vector3d Tracker::getArmorPositionFromState(const Eigen::VectorXd &x) noexcept
+[4.822s] 5: + {
+[4.822s] 5: 
+[4.822s] 5: Code style divergence in file 'test/test_small_armor_input.cpp':
+[4.822s] 5: 
+[4.822s] 5: [test/test_small_armor_input.cpp:12:23]: Replace [ ] with [\n]
+[4.822s] 5: - namespace fyt::auto_aim {
+[4.822s] 5: + namespace fyt::auto_aim
+[4.822s] 5: + {
+[4.822s] 5: [test/test_small_armor_input.cpp:13:9]: Replace [ ] with [\n]
+[4.822s] 5: - namespace {
+[4.822s] 5: + namespace
+[4.822s] 5: + {
+[4.822s] 5: [test/test_small_armor_input.cpp:16:50]: Replace [ ] with [\n]
+[4.822s] 5: - class SmallArmorInputTest : public ::testing::Test {
+[4.822s] 5: + class SmallArmorInputTest : public ::testing::Test
+[4.822s] 5: + {
+[4.822s] 5: [test/test_small_armor_input.cpp:18:30]: Replace [ ] with [\n  ]
+[4.822s] 5: -   static void SetUpTestSuite() {
+[4.822s] 5: +   static void SetUpTestSuite()
+[4.822s] 5: +   {
+[4.822s] 5: [test/test_small_armor_input.cpp:25:23]: Replace [ ] with [\n  ]
+[4.822s] 5: -   void SetUp() override {
+[4.822s] 5: +   void SetUp() override
+[4.822s] 5: +   {
+[4.822s] 5: [test/test_small_armor_input.cpp:31:32]: Replace [] with [\n      ]
+[4.822s] 5: -     options.parameter_overrides({rclcpp::Parameter("debug", false),
+[4.822s] 5: +     options.parameter_overrides(
+[4.822s] 5: +       {rclcpp::Parameter("debug", false),
+[4.822s] 5: [test/test_small_armor_input.cpp:31:67]: Replace [\n                                 ] with [ ]
+[4.822s] 5: -     options.parameter_overrides({rclcpp::Parameter("debug", false),
+[4.822s] 5: -                                  rclcpp::Parameter("tracker.tracking_thres", 0),
+[4.822s] 5: +     options.parameter_overrides({rclcpp::Parameter("debug", false), rclcpp::Parameter("tracker.tracking_thres", 0),
+[4.823s] 5: [test/test_small_armor_input.cpp:32:80]: Replace [\n                                 ] with [\n       ]
+[4.823s] 5: -                                  rclcpp::Parameter("tracker.tracking_thres", 0),
+[4.823s] 5: -                                  rclcpp::Parameter("tracker.lost_time_thres", 0.03)});
+[4.823s] 5: +                                  rclcpp::Parameter("tracker.tracking_thres", 0),
+[4.823s] 5: +        rclcpp::Parameter("tracker.lost_time_thres", 0.03)});
+[4.823s] 5: [test/test_small_armor_input.cpp:44:56]: Replace [\n             ] with [ ]
+[4.823s] 5: -       return publisher_->get_subscription_count() > 0 &&
+[4.823s] 5: -              subscription_->get_publisher_count() > 0;
+[4.823s] 5: +       return publisher_->get_subscription_count() > 0 && subscription_->get_publisher_count() > 0;
+[4.823s] 5: [test/test_small_armor_input.cpp:57:26]: Replace [ ] with [\n  ]
+[4.823s] 5: -   void TearDown() override {
+[4.823s] 5: +   void TearDown() override
+[4.823s] 5: +   {
+[4.823s] 5: [test/test_small_armor_input.cpp:69:44]: Replace [] with [ ]
+[4.823s] 5: -   bool waitFor(const std::function<bool()> &condition) {
+[4.823s] 5: +   bool waitFor(const std::function<bool()> & condition) {
+[4.823s] 5: [test/test_small_armor_input.cpp:69:54]: Replace [ ] with [\n  ]
+[4.823s] 5: -   bool waitFor(const std::function<bool()> &condition) {
+[4.823s] 5: +   bool waitFor(const std::function<bool()> &condition)
+[4.823s] 5: +   {
+[4.823s] 5: [test/test_small_armor_input.cpp:79:53]: Replace [] with [ ]
+[4.823s] 5: -   rm_interfaces::msg::Armor armor(const std::string &type, const std::string &number) {
+[4.823s] 5: +   rm_interfaces::msg::Armor armor(const std::string & type, const std::string &number) {
+[4.823s] 5: [test/test_small_armor_input.cpp:79:78]: Replace [] with [ ]
+[4.823s] 5: -   rm_interfaces::msg::Armor armor(const std::string &type, const std::string &number) {
+[4.823s] 5: +   rm_interfaces::msg::Armor armor(const std::string &type, const std::string & number) {
+[4.823s] 5: [test/test_small_armor_input.cpp:79:85]: Replace [ ] with [\n  ]
+[4.823s] 5: -   rm_interfaces::msg::Armor armor(const std::string &type, const std::string &number) {
+[4.823s] 5: +   rm_interfaces::msg::Armor armor(const std::string &type, const std::string &number)
+[4.823s] 5: +   {
+[4.823s] 5: [test/test_small_armor_input.cpp:91:58]: Replace [] with [ ]
+[4.823s] 5: -   bool send(const std::vector<rm_interfaces::msg::Armor> &armors) {
+[4.823s] 5: +   bool send(const std::vector<rm_interfaces::msg::Armor> & armors) {
+[4.823s] 5: [test/test_small_armor_input.cpp:91:65]: Replace [ ] with [\n  ]
+[4.823s] 5: -   bool send(const std::vector<rm_interfaces::msg::Armor> &armors) {
+[4.823s] 5: +   bool send(const std::vector<rm_interfaces::msg::Armor> &armors)
+[4.823s] 5: +   {
+[4.823s] 5: [test/test_small_armor_input.cpp:111:76]: Replace [ ] with [\n]
+[4.823s] 5: - TEST_F(SmallArmorInputTest, RejectsUnsupportedTypesAndPreservesHeightFilter) {
+[4.823s] 5: + TEST_F(SmallArmorInputTest, RejectsUnsupportedTypesAndPreservesHeightFilter)
+[4.824s] 5: + {
+[4.824s] 5: [test/test_small_armor_input.cpp:112:19]: Replace [] with [ ]
+[4.824s] 5: -   for (const auto &type : {"large", "invalid", "", "unknown"}) {
+[4.824s] 5: +   for (const auto & type : {"large", "invalid", "", "unknown"}) {
+[4.824s] 5: [test/test_small_armor_input.cpp:126:79]: Replace [ ] with [\n]
+[4.824s] 5: - TEST_F(SmallArmorInputTest, MixedInputTracksSmallOneAndFilteredFramesReachLost) {
+[4.824s] 5: + TEST_F(SmallArmorInputTest, MixedInputTracksSmallOneAndFilteredFramesReachLost)
+[4.824s] 5: + {
+[4.824s] 5: [test/test_small_armor_input.cpp:149:69]: Replace [ ] with [\n]
+[4.824s] 5: - TEST_F(SmallArmorInputTest, PreservesNormalFourAndOutpostThreeModels) {
+[4.824s] 5: + TEST_F(SmallArmorInputTest, PreservesNormalFourAndOutpostThreeModels)
+[4.824s] 5: + {
+[4.824s] 5: [test/test_small_armor_input.cpp:150:19]: Replace [] with [ ]
+[4.824s] 5: -   for (const auto &number : {"3", "4", "5", "outpost"}) {
+[4.824s] 5: +   for (const auto & number : {"3", "4", "5", "outpost"}) {
+[4.824s] 5: 
+[4.824s] 5: 9 files with 347 code style divergences
+[4.824s] 5: -- run_test.py: return code 1
+[4.824s] 5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/clang_format.xunit.xml'
+[4.824s] 5/5 Test #5: clang_format .....................***Failed    0.19 sec
+[4.824s] 
+[4.824s] 80% tests passed, 1 tests failed out of 5
+[4.824s] 
+[4.824s] Label Time Summary:
+[4.824s] clang_format    =   0.19 sec*proc (1 test)
+[4.824s] cppcheck        =   0.12 sec*proc (1 test)
+[4.824s] gtest           =   3.19 sec*proc (1 test)
+[4.824s] lint_cmake      =   0.10 sec*proc (1 test)
+[4.824s] linter          =   1.53 sec*proc (4 tests)
+[4.824s] xmllint         =   1.12 sec*proc (1 test)
+[4.824s] 
+[4.824s] Total Test time (real) =   4.73 sec
+[4.824s] 
+[4.824s] The following tests FAILED:
+[4.824s] 	  5 - clang_format (Failed)
+[4.825s] Errors while running CTest
+[4.825s] Output from these tests are in: /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/Testing/Temporary/LastTest.log
+[4.825s] Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+[4.825s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver' returned '8': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

@@ -1,0 +1,57 @@
+{
+  "fixture": "1440x1080 RGB camera frame replay at 60 Hz, local DDS + Xvfb",
+  "before": {
+    "mode": "original",
+    "elapsed": 6.0192892940012825,
+    "cpu_percent": 109.24698557940084,
+    "received_frames": 194,
+    "draws": 320,
+    "decode_ms_p50_p95_max": [
+      0.581,
+      0.8,
+      3.683
+    ],
+    "show_ms_p50_p95_max": [
+      1.458,
+      1.793,
+      2.637
+    ],
+    "events_ms_p50_p95_max": [
+      1.484,
+      2.015,
+      6.838
+    ],
+    "received_fps": 32.804117194931386
+  },
+  "after": {
+    "mode": "production",
+    "elapsed": 6.002958908999062,
+    "cpu_percent": 64.67519421430386,
+    "received_frames": 316,
+    "draws": 316,
+    "decode_ms_p50_p95_max": [
+      0.861,
+      1.742,
+      3.069
+    ],
+    "show_ms_p50_p95_max": [
+      6.952,
+      10.2,
+      14.706
+    ],
+    "events_ms_p50_p95_max": [
+      1.394,
+      2.656,
+      13.58
+    ],
+    "received_fps": 53.54048314766743
+  },
+  "no_duplicate_rendering": true,
+  "lifecycle_checks": [
+    "no-image timeout",
+    "invalid-image timeout",
+    "invalid to valid recovery",
+    "clean receiver shutdown"
+  ],
+  "real_camera_retest": "blocked: device enumeration returned 0 after recording; no successful real-camera post-fix measurement"
+}

@@ -1,0 +1,91 @@
+Consolidate compiler generated dependencies of target armor_detector
+[  5%] Built target armor_detector_node
+[  8%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o
+[ 13%] Built target gtest_main
+[ 18%] Built target gtest
+[ 21%] Linking CXX shared library libarmor_detector.so
+[ 45%] Built target armor_detector
+[ 48%] Linking CXX executable test_detector
+[ 51%] Linking CXX executable test_pose_estimator
+[ 54%] Built target test_pose_estimator
+[ 56%] Built target test_detector
+[ 59%] Linking CXX executable test_digit_geometry
+[ 62%] Linking CXX executable test_template_matcher
+[ 64%] Built target test_digit_geometry
+[ 67%] Linking CXX executable test_digit_tracker
+[ 70%] Built target test_template_matcher
+Consolidate compiler generated dependencies of target test_preview_image
+[ 72%] Building CXX object CMakeFiles/test_preview_image.dir/test/test_preview_image.cpp.o
+[ 75%] Built target test_digit_tracker
+[ 78%] Linking CXX executable test_single_target_selector
+[ 81%] Built target test_single_target_selector
+[ 83%] Linking CXX executable test_multi_target_selector
+[ 86%] Built target test_multi_target_selector
+[ 89%] Linking CXX executable test_latest_frame_worker
+[ 91%] Built target test_latest_frame_worker
+[ 94%] Linking CXX executable test_stage_timings
+[ 97%] Built target test_stage_timings
+[100%] Linking CXX executable test_preview_image
+[100%] Built target test_preview_image
+Internal ctest changing into directory: /home/z/桌面/shaobing/shao-bing-zimiao/build/armor_detector
+Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+      Start 13: clang_format
+      Start 12: xmllint
+ 1/13 Test #13: clang_format .....................   Passed    0.26 sec
+      Start 10: test_latest_frame_worker
+ 2/13 Test #10: test_latest_frame_worker .........   Passed    0.36 sec
+      Start  5: test_template_matcher
+ 3/13 Test  #5: test_template_matcher ............   Passed    0.27 sec
+      Start  2: test_detector
+ 4/13 Test  #2: test_detector ....................   Passed    0.24 sec
+      Start  9: test_multi_target_selector
+ 5/13 Test  #9: test_multi_target_selector .......   Passed    0.09 sec
+      Start  8: test_single_target_selector
+ 6/13 Test  #8: test_single_target_selector ......   Passed    0.12 sec
+      Start 11: test_stage_timings
+ 7/13 Test #12: xmllint ..........................   Passed    1.37 sec
+      Start  3: test_pose_estimator
+ 8/13 Test #11: test_stage_timings ...............   Passed    0.07 sec
+      Start  6: test_digit_tracker
+ 9/13 Test  #6: test_digit_tracker ...............   Passed    0.12 sec
+      Start  7: test_preview_image
+10/13 Test  #3: test_pose_estimator ..............   Passed    0.16 sec
+      Start  1: cppcheck
+11/13 Test  #7: test_preview_image ...............   Passed    0.07 sec
+      Start  4: test_digit_geometry
+12/13 Test  #4: test_digit_geometry ..............   Passed    0.06 sec
+13/13 Test  #1: cppcheck .........................   Passed    0.14 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Label Time Summary:
+clang_format    =   0.26 sec*proc (1 test)
+cppcheck        =   0.14 sec*proc (1 test)
+gtest           =   1.56 sec*proc (10 tests)
+linter          =   1.76 sec*proc (3 tests)
+xmllint         =   1.37 sec*proc (1 test)
+
+Total Test time (real) =   1.67 sec
+test_disjoint_graph_publisher_set_accepts_restart_immediately (__main__.PreviewFrameOrdering) ... ok
+test_first_frame_is_available_immediately (__main__.PreviewFrameOrdering) ... ok
+test_identical_stamp_after_recovery_boundary_is_deliberately_a_new_epoch (__main__.PreviewFrameOrdering) ... ok
+test_integer_ros_nanoseconds_do_not_lose_precision_at_wall_clock_epoch (__main__.PreviewFrameOrdering) ... ok
+test_large_backward_clock_jump_recovers_immediately_at_one_second_boundary (__main__.PreviewFrameOrdering) ... ok
+test_late_and_duplicate_frames_do_not_overwrite_pending_or_consumed_watermark (__main__.PreviewFrameOrdering) ... ok
+test_nanosecond_ordering_across_a_second_boundary (__main__.PreviewFrameOrdering) ... ok
+test_normal_monotonic_frames_keep_only_latest_pending_image (__main__.PreviewFrameOrdering) ... ok
+test_overlapping_or_stable_graph_sets_do_not_reset_multi_publisher_ordering (__main__.PreviewFrameOrdering) ... ok
+test_short_bag_loop_recovers_after_bounded_positive_stamp_stall (__main__.PreviewFrameOrdering) ... ok
+test_temporary_empty_graph_retains_epoch_until_a_different_publisher_appears (__main__.PreviewFrameOrdering) ... ok
+test_transport_change_clears_pending_and_accepts_first_new_frame_immediately (__main__.PreviewFrameOrdering) ... ok
+test_zero_stamps_do_not_refresh_positive_epoch_recovery_deadline (__main__.PreviewFrameOrdering) ... ok
+test_zero_stamps_pass_in_arrival_order_without_erasing_positive_watermark (__main__.PreviewFrameOrdering) ... ok
+test_gui_polls_do_not_count_as_frames_and_stall_reaches_zero (__main__.PreviewFrameRate) ... ok
+test_overlay_stays_in_top_right_and_accepts_read_only_image (__main__.PreviewFrameRate) ... ok
+test_startup_uses_elapsed_intervals (__main__.PreviewFrameRate) ... ok
+test_thirty_new_frames_per_second (__main__.PreviewFrameRate) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.057s
+
+OK

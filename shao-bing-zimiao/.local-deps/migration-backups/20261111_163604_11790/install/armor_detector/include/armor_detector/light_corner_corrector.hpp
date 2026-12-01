@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp

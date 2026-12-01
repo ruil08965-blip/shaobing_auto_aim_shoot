@@ -1,0 +1,54 @@
+# Preview rendering benchmark
+
+Only scratch artifacts in this directory were written. Existing runtime processes were left alone.
+
+## Result
+
+| OpenCV threads | Armors | Old total median / P95 (ms) | Current total median / P95 (ms) | Median reduction |
+|---|---:|---:|---:|---:|
+| 16 (default) | 1 | 1.789 / 2.359 | 1.533 / 2.039 | 14.3% |
+| 16 (default) | 3 | 1.859 / 2.417 | 1.566 / 2.093 | 15.8% |
+| 1 (one) | 1 | 6.406 / 12.835 | 6.126 / 12.246 | 4.4% |
+| 1 (one) | 3 | 6.458 / 7.147 | 6.164 / 6.825 | 4.6% |
+
+## Stage timings
+
+Each cell is median / P95 in milliseconds. Letterbox includes resize, resized-buffer allocation, zeroed 1280×720 canvas allocation, and copy into the letterbox. Current letterbox also includes constructing PreviewTransform. Old clone includes the 1440×1080 BGR allocation and copy. No allocation counter was installed.
+
+| Threads | Armors | Path | Original clone | Letterbox | Overlay | Total |
+|---:|---:|---|---:|---:|---:|---:|
+| 16 | 1 | old | 0.247 / 0.449 | 1.499 / 1.974 | 0.034 / 0.060 | 1.789 / 2.359 |
+| 16 | 1 | current | 0.000 / 0.000 | 1.506 / 1.998 | 0.025 / 0.045 | 1.533 / 2.039 |
+| 16 | 3 | old | 0.239 / 0.439 | 1.516 / 1.978 | 0.094 / 0.161 | 1.859 / 2.417 |
+| 16 | 3 | current | 0.000 / 0.000 | 1.501 / 1.999 | 0.063 / 0.116 | 1.566 / 2.093 |
+| 1 | 1 | old | 0.237 / 0.381 | 6.139 / 12.403 | 0.034 / 0.063 | 6.406 / 12.835 |
+| 1 | 1 | current | 0.000 / 0.000 | 6.100 / 12.199 | 0.024 / 0.045 | 6.126 / 12.246 |
+| 1 | 3 | old | 0.230 / 0.378 | 6.137 / 6.786 | 0.094 / 0.117 | 6.458 / 7.147 |
+| 1 | 3 | current | 0.000 / 0.000 | 6.099 / 6.761 | 0.063 / 0.078 | 6.164 / 6.825 |
+
+## Method
+
+- Actual installed `Detector::drawResults` is linked from `install/armor_detector/lib/libarmor_detector.so`; no copy or reimplementation of the old overlay is used.
+- Old path: `original.clone()` → `Detector::drawResults(full, armors)` → current `letterboxPreview(full, {1280,720})`.
+- Current path: `PreviewTransform(original.size(), {1280,720})` → current `letterboxPreview(original, {1280,720})` → current `drawPreviewResults`.
+- Deterministic 1440×1080 CV_8UC3 background; one or three Armor values with original float corners and center. Benchmark coordinates have a 0.125 native-pixel offset. There is no recognition, model inference, detection, PnP or ROS node initialization.
+- 40 warmups per path per condition; 500 paired measured rounds per condition. Old/current execution order is randomized independently each round (MT19937 seed 170017). All output allocations and rendering are timed; Mat destruction after producing the result is excluded. Timer is `std::chrono::steady_clock`.
+- System OpenCV headers/runtime 4.5.4, optimized CPU code enabled, OpenCL disabled. Initial default was 16 OpenCV threads; a separate one-thread sweep uses this benchmark process only. Compiler and exact command are captured in `build_provenance.json` and `compile_command.json`.
+- Input/content mapping: 1440×1080 → 960×720 with horizontal offset 160. Original clone avoided by the current path is 4,665,600 bytes per preview (analytical buffer size; not a measured peak-memory result).
+
+## Subpixel evidence
+
+The same three synthetic Armor values are translated by +0.25 original pixel in both x and y, equivalent to 1/6 preview pixel. Background is unchanged. All old integer-rounded corner and center points remain unchanged, and the actual old output is byte-identical (absolute channel-difference sum 0). Current output responds to the fractional movement (absolute channel-difference sum 254,752; 5,459 pixels with nonzero grayscale difference).
+
+`before_after.png` contains all four full native-size 1280×720 previews: old/current columns, 0/+0.25 px rows. `before_after_zoom.png` shows a crop enlarged 3× using nearest-neighbor so existing pixel differences can be inspected. Four unlabelled source preview PNGs are also retained. Fonts, thicknesses, labels, line rasterization and circle rasterization come directly from the actual old and current renderers. The montage captions are outside the preview panels.
+
+This fixture establishes responsiveness to one fractional motion, not a general jitter-removal guarantee. Text anchor positions still use the renderer's ordinary `putText` interface. Current and old visual styles differ, so this is a comparison of the full current and old preview paths rather than an isolated benchmark of the subpixel argument alone.
+
+## Limits and reproducibility
+
+- Run UTC: 2026-11-17T13:27:33.983149+00:00 to 2026-11-17T13:27:52.146944+00:00. CPU: 13th Gen Intel(R) Core(TM) i7-1360P; 16 logical CPUs. CPU affinity was unrestricted across the available 16 CPUs. Load averages start/end: `1.20 0.93 0.96 1/2200 37209` / `2.24 1.19 1.05 2/2200 37241`.
+- Existing runtime load was retained; the parent was permitted to compile concurrently. There was no CPU isolation, frequency lock or control of other processes. The installed detector library SHA-256 stayed unchanged during the recorded run. These are observations on this machine, not hard real-time bounds.
+- One fixed synthetic background and warmed memory/allocator are used. Results do not characterize cold starts, real scene distributions, all target counts or long-run scheduling tails. Stage quantiles do not sum to total quantiles.
+- The measured saving is preview work only. No conclusion is made about detector speed, end-to-end latency, camera delay, frame freshness, KF behavior or overall jitter removal. Recognition/PnP data paths are not exercised by this benchmark.
+- Reproduce from repository root after sourcing `scripts/env_auto_aim.bash`: run `python3 log/verification/preview-subpixel/benchmark/build.py`, then `python3 log/verification/preview-subpixel/benchmark/run.py`, then `python3 log/verification/preview-subpixel/benchmark/summarize.py`.
+- Raw samples: `samples.csv`; machine-readable timing: `run.jsonl` and `summary.json`; exact linkage/environment: `environment.json`; header/source snapshots used at compilation: `snapshot_*`.

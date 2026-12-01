@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/z/.cache/shaobing/f8083f5c128d7174/build/ros2_livox_simulation/read_scan_csv" "TARGETS" "read_scan_csv" "DESTINATION" "lib/ros2_livox_simulation")

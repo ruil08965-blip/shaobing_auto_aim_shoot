@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_decision_interfaces/rosidl_generator_cpp/rm_decision_interfaces/msg/detail/friend_location__type_support.hpp

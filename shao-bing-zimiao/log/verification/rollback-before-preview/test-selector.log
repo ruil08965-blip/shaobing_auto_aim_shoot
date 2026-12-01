@@ -1,0 +1,41 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 16 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 16 tests from SingleTargetSelector
+[ RUN      ] SingleTargetSelector.ChoosesConfidenceInsteadOfLargestAreaFromMultipleCandidates
+[       OK ] SingleTargetSelector.ChoosesConfidenceInsteadOfLargestAreaFromMultipleCandidates (0 ms)
+[ RUN      ] SingleTargetSelector.RequiresCountAndElapsedTimeOfConsecutiveMeasurements
+[       OK ] SingleTargetSelector.RequiresCountAndElapsedTimeOfConsecutiveMeasurements (0 ms)
+[ RUN      ] SingleTargetSelector.PrefersExistingLocationOverFarHigherConfidenceBackground
+[       OK ] SingleTargetSelector.PrefersExistingLocationOverFarHigherConfidenceBackground (0 ms)
+[ RUN      ] SingleTargetSelector.InvalidCandidatesNeverProduceOutput
+[       OK ] SingleTargetSelector.InvalidCandidatesNeverProduceOutput (0 ms)
+[ RUN      ] SingleTargetSelector.BriefLossRetainsLockWithoutPublishingOrRenewingIt
+[       OK ] SingleTargetSelector.BriefLossRetainsLockWithoutPublishingOrRenewingIt (0 ms)
+[ RUN      ] SingleTargetSelector.AnyTentativeMissRestartsConsecutiveConfirmation
+[       OK ] SingleTargetSelector.AnyTentativeMissRestartsConsecutiveConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.TentativeLocationChangeOrAmbiguityRestartsConfirmation
+[       OK ] SingleTargetSelector.TentativeLocationChangeOrAmbiguityRestartsConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.EqualNearbyAssociationsAreRejectedAndDoNotRenewLock
+[       OK ] SingleTargetSelector.EqualNearbyAssociationsAreRejectedAndDoNotRenewLock (0 ms)
+[ RUN      ] SingleTargetSelector.SemanticNumberAndScaleChangesCannotStealLock
+[       OK ] SingleTargetSelector.SemanticNumberAndScaleChangesCannotStealLock (0 ms)
+[ RUN      ] SingleTargetSelector.RejectsSemanticCornerCyclicJumpAndAllowsModestRotation
+[       OK ] SingleTargetSelector.RejectsSemanticCornerCyclicJumpAndAllowsModestRotation (0 ms)
+[ RUN      ] SingleTargetSelector.FreshCoordinatesAndPoseValidityAreCopiedExactly
+[       OK ] SingleTargetSelector.FreshCoordinatesAndPoseValidityAreCopiedExactly (0 ms)
+[ RUN      ] SingleTargetSelector.CandidateWithoutMeasuredPosePointsCannotConfirmOrRefreshLock
+[       OK ] SingleTargetSelector.CandidateWithoutMeasuredPosePointsCannotConfirmOrRefreshLock (0 ms)
+[ RUN      ] SingleTargetSelector.TimestampErrorsResetAndRequireFreshConfirmation
+[       OK ] SingleTargetSelector.TimestampErrorsResetAndRequireFreshConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.NonpositiveInitialStampCannotStartConfirmation
+[       OK ] SingleTargetSelector.NonpositiveInitialStampCannotStartConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.ImageOrFrameChangeResetsAndStartsFreshConfirmation
+[       OK ] SingleTargetSelector.ImageOrFrameChangeResetsAndStartsFreshConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.InvalidOptionsAreRejected
+[       OK ] SingleTargetSelector.InvalidOptionsAreRejected (0 ms)
+[----------] 16 tests from SingleTargetSelector (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 16 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 16 tests.

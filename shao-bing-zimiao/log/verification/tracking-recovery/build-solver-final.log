@@ -1,0 +1,16 @@
+构建目录：/home/z/.cache/shaobing/f8083f5c128d7174/build
+安装目录：/home/z/.cache/shaobing/f8083f5c128d7174/install
+[0.213s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'armor_solver' is in: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding armor_solver
+
+This may be promoted to an error in a future release of colcon-override-check.
+Starting >>> armor_solver
+Finished <<< armor_solver [6.92s]
+
+Summary: 1 package finished [7.08s]
+编译数据库已更新：/home/z/桌面/shaobing/shao-bing-zimiao/build/compile_commands.json（601 条）

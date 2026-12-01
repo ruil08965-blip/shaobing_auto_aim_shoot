@@ -1,0 +1,43 @@
+Internal ctest changing into directory: /home/z/桌面/shaobing/shao-bing-zimiao/build/armor_detector
+Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+      Start  1: cppcheck
+ 1/15 Test  #1: cppcheck .........................   Passed    0.17 sec
+      Start  2: test_detector
+ 2/15 Test  #2: test_detector ....................   Passed    0.34 sec
+      Start  3: test_angle_rescue
+ 3/15 Test  #3: test_angle_rescue ................   Passed    0.24 sec
+      Start  4: test_pose_estimator
+ 4/15 Test  #4: test_pose_estimator ..............   Passed    0.15 sec
+      Start  5: test_digit_geometry
+ 5/15 Test  #5: test_digit_geometry ..............   Passed    0.06 sec
+      Start  6: test_template_matcher
+ 6/15 Test  #6: test_template_matcher ............   Passed    0.33 sec
+      Start  7: test_online_quad_tracker
+ 7/15 Test  #7: test_online_quad_tracker .........   Passed    0.36 sec
+      Start  8: test_digit_tracker
+ 8/15 Test  #8: test_digit_tracker ...............   Passed    0.11 sec
+      Start  9: test_preview_image
+ 9/15 Test  #9: test_preview_image ...............   Passed    0.08 sec
+      Start 10: test_single_target_selector
+10/15 Test #10: test_single_target_selector ......   Passed    0.10 sec
+      Start 11: test_multi_target_selector
+11/15 Test #11: test_multi_target_selector .......   Passed    0.11 sec
+      Start 12: test_latest_frame_worker
+12/15 Test #12: test_latest_frame_worker .........   Passed    0.35 sec
+      Start 13: test_stage_timings
+13/15 Test #13: test_stage_timings ...............   Passed    0.07 sec
+      Start 14: xmllint
+14/15 Test #14: xmllint ..........................   Passed    5.65 sec
+      Start 15: clang_format
+15/15 Test #15: clang_format .....................   Passed    0.29 sec
+
+100% tests passed, 0 tests failed out of 15
+
+Label Time Summary:
+clang_format    =   0.29 sec*proc (1 test)
+cppcheck        =   0.17 sec*proc (1 test)
+gtest           =   2.29 sec*proc (12 tests)
+linter          =   6.11 sec*proc (3 tests)
+xmllint         =   5.65 sec*proc (1 test)
+
+Total Test time (real) =   8.41 sec

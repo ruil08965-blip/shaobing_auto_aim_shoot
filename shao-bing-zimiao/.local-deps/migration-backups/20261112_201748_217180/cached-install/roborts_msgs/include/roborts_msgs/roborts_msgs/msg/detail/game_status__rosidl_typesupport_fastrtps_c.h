@@ -1,0 +1,1 @@
+/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_msgs/rosidl_typesupport_fastrtps_c/roborts_msgs/msg/detail/game_status__rosidl_typesupport_fastrtps_c.h

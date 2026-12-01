@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pb_omni_pid_pursuit_controller/libpb_omni_pid_pursuit_controller.so" "TARGETS" "pb_omni_pid_pursuit_controller" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib" "RUNTIME_DESTINATION" "bin")

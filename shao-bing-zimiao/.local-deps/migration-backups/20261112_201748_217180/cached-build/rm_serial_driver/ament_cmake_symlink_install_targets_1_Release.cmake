@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_serial_driver/librm_serial_driver.so" "TARGETS" "rm_serial_driver" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib" "RUNTIME_DESTINATION" "bin")

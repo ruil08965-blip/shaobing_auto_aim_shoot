@@ -1,0 +1,122 @@
+[0.041s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process -R ^test_
+[0.049s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+[0.049s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+[0.049s]    Site: Ubuntu2
+[0.049s]    Build name: (empty)
+[0.049s]  Add coverage exclude regular expressions.
+[0.049s] Create new tag: 20261111-0841 - Experimental
+[0.049s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+[0.049s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+[0.049s] Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+[0.049s] Constructing a list of tests
+[0.049s] Done constructing a list of tests
+[0.049s] Updating test list for fixtures
+[0.049s] Added 0 tests to meet fixture requirements
+[0.049s] Checking test dependency graph...
+[0.049s] Checking test dependency graph end
+[0.049s] test 1
+[0.049s]     Start 1: test_detector
+[0.049s] 
+[0.050s] 1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_detector.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml"
+[0.050s] 1: Test timeout computed to be: 60
+[0.094s] 1: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+[0.094s] 1:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml
+[0.145s] 1: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[0.145s] 1: [==========] Running 6 tests from 3 test suites.
+[0.145s] 1: [----------] Global test environment set-up.
+[0.145s] 1: [----------] 1 test from ArmorDetectorNodeTest
+[0.145s] 1: [ RUN      ] ArmorDetectorNodeTest.NodeStartupTest
+[0.169s] 1: [       OK ] ArmorDetectorNodeTest.NodeStartupTest (24 ms)
+[0.169s] 1: [----------] 1 test from ArmorDetectorNodeTest (24 ms total)
+[0.169s] 1: 
+[0.169s] 1: [----------] 3 tests from SmallArmorGeometry
+[0.169s] 1: [ RUN      ] SmallArmorGeometry.RejectsUpperBoundaryAndFormerLargeRange
+[0.169s] 1: [       OK ] SmallArmorGeometry.RejectsUpperBoundaryAndFormerLargeRange (0 ms)
+[0.169s] 1: [ RUN      ] SmallArmorGeometry.PreservesUnequalLightPairsInEitherOrder
+[0.169s] 1: [       OK ] SmallArmorGeometry.PreservesUnequalLightPairsInEitherOrder (0 ms)
+[0.169s] 1: [ RUN      ] SmallArmorGeometry.KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry
+[0.169s] 1: [       OK ] SmallArmorGeometry.KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry (0 ms)
+[0.170s] 1: [----------] 3 tests from SmallArmorGeometry (0 ms total)
+[0.170s] 1: 
+[0.170s] 1: [----------] 2 tests from SmallArmorClassification
+[0.170s] 1: [ RUN      ] SmallArmorClassification.AllowsOneAndPreservesOtherSmallClasses
+[0.170s] 1: [       OK ] SmallArmorClassification.AllowsOneAndPreservesOtherSmallClasses (1 ms)
+[0.170s] 1: [ RUN      ] SmallArmorClassification.PreservesThresholdIgnoreAndBaseFilters
+[0.170s] 1: [       OK ] SmallArmorClassification.PreservesThresholdIgnoreAndBaseFilters (0 ms)
+[0.170s] 1: [----------] 2 tests from SmallArmorClassification (1 ms total)
+[0.170s] 1: 
+[0.170s] 1: [----------] Global test environment tear-down
+[0.170s] 1: [==========] 6 tests from 3 test suites ran. (25 ms total)
+[0.170s] 1: [  PASSED  ] 6 tests.
+[0.174s] 1: -- run_test.py: return code 0
+[0.174s] 1: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'
+[0.174s] 1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'
+[0.180s] 1/2 Test #1: test_detector ....................   Passed    0.13 sec
+[0.180s] test 2
+[0.180s]     Start 2: test_pose_estimator
+[0.180s] 
+[0.181s] 2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_pose_estimator.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml"
+[0.181s] 2: Test timeout computed to be: 60
+[0.233s] 2: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+[0.233s] 2:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml
+[0.271s] 2: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[0.271s] 2: [==========] Running 18 tests from 1 test suite.
+[0.271s] 2: [----------] Global test environment set-up.
+[0.271s] 2: [----------] 18 tests from ArmorPoseEstimatorTest
+[0.271s] 2: [ RUN      ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns
+[0.275s] 2: [       OK ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns (4 ms)
+[0.275s] 2: [ RUN      ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection
+[0.277s] 2: [       OK ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection (2 ms)
+[0.277s] 2: [ RUN      ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch
+[0.279s] 2: [       OK ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch (2 ms)
+[0.279s] 2: [ RUN      ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight
+[0.280s] 2: [       OK ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight (2 ms)
+[0.280s] 2: [ RUN      ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose
+[0.283s] 2: [       OK ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose (2 ms)
+[0.283s] 2: [ RUN      ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown
+[0.285s] 2: [       OK ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown (2 ms)
+[0.285s] 2: [ RUN      ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty
+[0.286s] 2: [       OK ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty (1 ms)
+[0.286s] 2: [ RUN      ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect
+[0.287s] 2: [       OK ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect (2 ms)
+[0.287s] 2: [ RUN      ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges
+[0.292s] 2: [       OK ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges (4 ms)
+[0.292s] 2: [ RUN      ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry
+[0.295s] 2: [       OK ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry (3 ms)
+[0.295s] 2: [ RUN      ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected
+[0.295s] 2: [       OK ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected (0 ms)
+[0.295s] 2: [ RUN      ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported
+[0.297s] 2: [       OK ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported (2 ms)
+[0.297s] 2: [ RUN      ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation
+[0.297s] 2: [       OK ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation (0 ms)
+[0.297s] 2: [ RUN      ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection
+[0.297s] 2: [       OK ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection (0 ms)
+[0.297s] 2: [ RUN      ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection
+[0.297s] 2: [       OK ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection (1 ms)
+[0.297s] 2: [ RUN      ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection
+[0.326s] 2: [       OK ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection (28 ms)
+[0.326s] 2: [ RUN      ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal
+[0.334s] 2: [       OK ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal (8 ms)
+[0.334s] 2: [ RUN      ] ArmorPoseEstimatorTest.SmallOneRetainsNumberAndPoseWithAndWithoutBA
+[0.335s] 2: [       OK ] ArmorPoseEstimatorTest.SmallOneRetainsNumberAndPoseWithAndWithoutBA (1 ms)
+[0.335s] 2: [----------] 18 tests from ArmorPoseEstimatorTest (64 ms total)
+[0.335s] 2: 
+[0.335s] 2: [----------] Global test environment tear-down
+[0.335s] 2: [==========] 18 tests from 1 test suite ran. (64 ms total)
+[0.335s] 2: [  PASSED  ] 18 tests.
+[0.339s] 2: -- run_test.py: return code 0
+[0.339s] 2: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'
+[0.339s] 2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'
+[0.346s] 2/2 Test #2: test_pose_estimator ..............   Passed    0.17 sec
+[0.346s] 
+[0.346s] The following tests passed:
+[0.346s] 	test_detector
+[0.346s] 	test_pose_estimator
+[0.346s] 
+[0.346s] 100% tests passed, 0 tests failed out of 2
+[0.346s] 
+[0.346s] Label Time Summary:
+[0.346s] gtest    =   0.30 sec*proc (2 tests)
+[0.346s] 
+[0.346s] Total Test time (real) =   0.30 sec
+[0.350s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process -R ^test_

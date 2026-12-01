@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_decision_interfaces/rosidl_generator_c/rm_decision_interfaces/msg/rosidl_generator_c__visibility_control.h

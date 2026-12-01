@@ -1,0 +1,1 @@
+/home/z/桌面/shaobing/shao-bing-zimiao/behavior_tree/rm_decision_interfaces/msg/FriendLocation.msg

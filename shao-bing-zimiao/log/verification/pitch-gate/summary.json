@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-14",
+  "changes": {
+    "max_number_aspect_ratio": {
+      "before": 1.1,
+      "after": 1.88
+    },
+    "min_number_aspect_ratio": 0.2,
+    "classifier_threshold": 0.85,
+    "inference_batches_per_candidate": 1,
+    "foreground_count": "reuse connectedComponentsWithStats area"
+  },
+  "checks": {
+    "build": [
+      "rm_interfaces",
+      "armor_detector"
+    ],
+    "detector_classification_tests": 15,
+    "geometry_tests": 3,
+    "format": "passed",
+    "python_compile": "passed",
+    "isolated_ros_diagnostic": "passed; 2-second synthetic messages; no images/TF subscribed"
+  },
+  "hardware_checked": false,
+  "latency_rebenchmarked": false,
+  "view_angle_guarantee": false,
+  "full_workspace_checks": false,
+  "backup_path": "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/readme-backups/before-pitch-gate-20261114_101957.tar.gz",
+  "source_sha256": {
+    "JF_vision/rm_interfaces/msg/DebugArmor.msg": "ac61fb8c89ad50f2eb4937de4bb8d0307d986808136261b94a078cd7d296cb93",
+    "JF_vision/rm_interfaces/msg/DebugArmors.msg": "bcb475e51af84b6487e514335e254f275bdd29094f42a8b4acfe7355bea8eab4",
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp": "f9fca03fde48ee7e4bc9cf33666776eb734df94c5689a5df3524c028b0b30995",
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp": "4895719df215b52ee050851def8c08fe7d5696fb41bb68e25a62a383fe62c48a",
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp": "0b04a661683a991c1ec7cf34f1070dafb2940a3db2b216ff7641dd434c95aaef",
+    "JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp": "5a978aee4d18d5bbe8afa3f82adc48afafccaf6678faeaa9ea5ee02646f1917a",
+    "JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml": "7f9c89b359970fc27bf2a4a58e452458a27f37483ca56232f4e01023ff482185",
+    "scripts/diagnose_detection.py": "f23d703be9dd5396a2c1df6ac8fcfad4fd1c7edd5b43fd9c8b02fb0d8ae3334c",
+    "README.md": "45933f54cc393723d34295c1b1987272686b093f17328ff34d2f30f5e278abdb",
+    "read.md": "0b42d84e63357004d141630440fdaf8875358372f4aa1b574413cacd560b689b",
+    "CHANGELOG.md": "b5cae86c363a02d0ccbf6e65ad7aac170d8db0d50cdd2c06aa79de9244310373"
+  }
+}

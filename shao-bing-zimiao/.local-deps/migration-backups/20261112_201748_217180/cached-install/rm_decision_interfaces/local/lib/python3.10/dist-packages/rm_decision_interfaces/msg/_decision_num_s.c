@@ -1,0 +1,1 @@
+/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_decision_interfaces/rosidl_generator_py/rm_decision_interfaces/msg/_decision_num_s.c

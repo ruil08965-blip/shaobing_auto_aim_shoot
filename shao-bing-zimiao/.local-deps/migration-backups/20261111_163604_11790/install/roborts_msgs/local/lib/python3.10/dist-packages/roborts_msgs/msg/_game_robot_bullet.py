@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/roborts_msgs/rosidl_generator_py/roborts_msgs/msg/_game_robot_bullet.py

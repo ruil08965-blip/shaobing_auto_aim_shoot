@@ -1,0 +1,22 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from roborts_msgs/srv/gimbal/ShootCmd.srv
+// generated code does not contain a copyright notice
+
+
+module roborts_msgs {
+  module srv {
+    module ShootCmd_Request_Constants {
+      const uint8 STOP = 0;
+      const uint8 ONCE = 1;
+      const uint8 CONTINUOUS = 2;
+    };
+    struct ShootCmd_Request {
+      uint8 mode;
+
+      uint8 number;
+    };
+    struct ShootCmd_Response {
+      boolean received;
+    };
+  };
+};

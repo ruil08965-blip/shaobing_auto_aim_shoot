@@ -1,0 +1,47 @@
+[INFO] [launch]: All log files can be found below /home/wxa/shaobing/shao-bing-zimiao/log/hardware_check_20261031_193232/ros/2026-10-31-19-32-36-881706-wxa-23214
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [23241]
+[INFO] [roborts_base_node-2]: process started with pid [23243]
+[INFO] [component_container_mt-3]: process started with pid [23245]
+[INFO] [armor_solver_node-4]: process started with pid [23247]
+[INFO] [component_container_mt-5]: process started with pid [23249]
+[robot_state_publisher-1] [INFO] [1793446357.165512459] [robot_state_publisher]: got segment aim_link
+[robot_state_publisher-1] [INFO] [1793446357.165766175] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1793446357.165773200] [robot_state_publisher]: got segment camera_optical_frame
+[roborts_base_node-2] [INFO] [1793446357.173415514] [roborts_base]: Opening /dev/serial/by-id/usb-STMicroelectronics_STM32_Virtual_ComPort_208D37625948-if00 at 115200 baud
+[roborts_base_node-2] I1031 19:32:37.174229 23243 handle.cpp:36] Connection to /dev/serial/by-id/usb-STMicroelectronics_STM32_Virtual_ComPort_208D37625948-if00
+[roborts_base_node-2] I1031 19:32:37.174497 23243 handle.cpp:42] Initialization of protocol layer and dispatch layer succeeded. 
+[roborts_base_node-2] [INFO] [1793446357.185431325] [gimbal]: Control transmission: disabled (feedback only)
+[roborts_base_node-2] [INFO] [1793446357.186702385] [roborts_base]: Loaded module: gimbal
+[component_container_mt-3] [INFO] [1793446357.376592008] [armor_detector_container]: Load Library: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib/libarmor_detector.so
+[component_container_mt-5] [INFO] [1793446357.380094297] [camera_container]: Load Library: /home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/lib/libhik_camera.so
+[component_container_mt-5] [INFO] [1793446357.385178597] [camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<hik_camera::HikCameraNode>
+[component_container_mt-5] [INFO] [1793446357.385217665] [camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<hik_camera::HikCameraNode>
+[component_container_mt-5] [INFO] [1793446357.388767192] [camera_driver]: Starting HikCameraNode!
+[component_container_mt-5] [INFO] [1793446357.391834485] [camera_driver]: Found camera count = 1
+[component_container_mt-3] [INFO] [1793446357.438180299] [armor_detector_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [INFO] [1793446357.438221255] [armor_detector_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/armor_detector' in container '/armor_detector_container'
+[component_container_mt-5] [INFO] [1793446357.761126938] [camera_driver]: Exposure time: 5000.000000
+[component_container_mt-5] [INFO] [1793446357.762197801] [camera_driver]: Gain: 28.000000
+[component_container_mt-5] [INFO] [1793446357.778773536] [camera_driver]: camera calibration URL: package://rm_bringup/config/camera_info.yaml
+[component_container_mt-5] [INFO] [1793446357.779628857] [camera_driver]: Publishing image!
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera_driver' in container '/camera_container'
+[armor_solver_node-4] [38;2;255;255;255m[INFO]  [armor_solver]  [2026-10-31 19:32:37] : Starting ArmorSolverNode!
+[component_container_mt-3] [38;2;255;255;255m[INFO]  [armor_detector]  [2026-10-31 19:32:37] : Starting ArmorDetectorNode!
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [component_container_mt-5]: sending signal 'SIGINT' to process[component_container_mt-5]
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 23241]
+[INFO] [roborts_base_node-2]: process has finished cleanly [pid 23243]
+[INFO] [armor_solver_node-4]: process has finished cleanly [pid 23247]
+[INFO] [component_container_mt-3]: process has finished cleanly [pid 23245]
+[roborts_base_node-2] [INFO] [1793446368.996310453] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[armor_solver_node-4] [INFO] [1793446368.996199578] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1793446368.996626759] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_mt-5] [INFO] [1793446368.997592476] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_mt-3] [INFO] [1793446368.999829895] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[armor_solver_node-4] [0m
+[component_container_mt-3] [0m
+[component_container_mt-5] [INFO] [1793446369.803220633] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_mt-5] [INFO] [1793446370.719685054] [camera_driver]: HikCameraNode destroyed!
+[INFO] [component_container_mt-5]: process has finished cleanly [pid 23249]

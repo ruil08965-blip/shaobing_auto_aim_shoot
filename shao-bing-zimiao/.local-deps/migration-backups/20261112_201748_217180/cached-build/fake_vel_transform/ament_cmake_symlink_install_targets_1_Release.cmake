@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/libfake_vel_transform.so" "TARGETS" "fake_vel_transform" "ARCHIVE_DESTINATION" "lib" "LIBRARY_DESTINATION" "lib" "RUNTIME_DESTINATION" "bin")

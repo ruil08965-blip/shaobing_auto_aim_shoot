@@ -1,0 +1,21 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 6 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 6 tests from LatestFrameWorker
+[ RUN      ] LatestFrameWorker.BusyHandlerDoesNotBlockSubmitAndOnlyNewestPendingJobRuns
+[       OK ] LatestFrameWorker.BusyHandlerDoesNotBlockSubmitAndOnlyNewestPendingJobRuns (8 ms)
+[ RUN      ] LatestFrameWorker.RateLimitedWaitUsesLatestReplacementWithoutCatchUp
+[       OK ] LatestFrameWorker.RateLimitedWaitUsesLatestReplacementWithoutCatchUp (250 ms)
+[ RUN      ] LatestFrameWorker.StopWaitsForInFlightWorkAndDiscardsPendingWork
+[       OK ] LatestFrameWorker.StopWaitsForInFlightWorkAndDiscardsPendingWork (30 ms)
+[ RUN      ] LatestFrameWorker.HandlerFailureIsCountedAndFollowingWorkStillRuns
+[       OK ] LatestFrameWorker.HandlerFailureIsCountedAndFollowingWorkStillRuns (8 ms)
+[ RUN      ] LatestFrameWorker.InvalidHandlerAndFrameRatesAreRejectedBeforeStartingThread
+[       OK ] LatestFrameWorker.InvalidHandlerAndFrameRatesAreRejectedBeforeStartingThread (0 ms)
+[ RUN      ] LatestFrameWorker.IdleStopIsIdempotentAndSupportsMoveOnlyJobs
+[       OK ] LatestFrameWorker.IdleStopIsIdempotentAndSupportsMoveOnlyJobs (0 ms)
+[----------] 6 tests from LatestFrameWorker (297 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 1 test suite ran. (297 ms total)
+[  PASSED  ] 6 tests.

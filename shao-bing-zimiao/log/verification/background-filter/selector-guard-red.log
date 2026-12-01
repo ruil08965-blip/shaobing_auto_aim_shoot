@@ -1,0 +1,39 @@
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SingleTargetSelector.CandidateWithoutMeasuredPosePointsCannotConfirmOrRefreshLock:SingleTargetSelector.NonpositiveInitialStampCannotStartConfirmation
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from SingleTargetSelector
+[ RUN      ] SingleTargetSelector.CandidateWithoutMeasuredPosePointsCannotConfirmOrRefreshLock
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:193: Failure
+Value of: feed(selector, {prediction}, 1.05).empty()
+  Actual: false
+Expected: true
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:194: Failure
+Value of: feed(selector, {measured()}, 1.10).empty()
+  Actual: false
+Expected: true
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:196: Failure
+Value of: feed(selector, {prediction}, 1.20).empty()
+  Actual: false
+Expected: true
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:197: Failure
+Value of: feed(selector, {measured()}, 1.41).empty()
+  Actual: false
+Expected: true
+[  FAILED  ] SingleTargetSelector.CandidateWithoutMeasuredPosePointsCannotConfirmOrRefreshLock (0 ms)
+[ RUN      ] SingleTargetSelector.NonpositiveInitialStampCannotStartConfirmation
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:219: Failure
+Value of: feed(selector, {measured()}, 0.01).empty()
+  Actual: false
+Expected: true
+[  FAILED  ] SingleTargetSelector.NonpositiveInitialStampCannotStartConfirmation (0 ms)
+[----------] 2 tests from SingleTargetSelector (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 2 tests, listed below:
+[  FAILED  ] SingleTargetSelector.CandidateWithoutMeasuredPosePointsCannotConfirmOrRefreshLock
+[  FAILED  ] SingleTargetSelector.NonpositiveInitialStampCannotStartConfirmation
+
+ 2 FAILED TESTS

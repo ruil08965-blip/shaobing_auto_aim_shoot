@@ -1,0 +1,170 @@
+[0.000000] (-) TimerEvent: {}
+[0.000153] (hik_camera) JobQueued: {'identifier': 'hik_camera', 'dependencies': OrderedDict()}
+[0.000444] (rm_decision_interfaces) JobQueued: {'identifier': 'rm_decision_interfaces', 'dependencies': OrderedDict()}
+[0.000460] (rm_interfaces) JobQueued: {'identifier': 'rm_interfaces', 'dependencies': OrderedDict()}
+[0.000468] (rm_robot_description) JobQueued: {'identifier': 'rm_robot_description', 'dependencies': OrderedDict()}
+[0.000475] (rm_utils) JobQueued: {'identifier': 'rm_utils', 'dependencies': OrderedDict()}
+[0.000532] (roborts_msgs) JobQueued: {'identifier': 'roborts_msgs', 'dependencies': OrderedDict()}
+[0.000540] (armor_detector) JobQueued: {'identifier': 'armor_detector', 'dependencies': OrderedDict([('rm_interfaces', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_utils')])}
+[0.000551] (armor_solver) JobQueued: {'identifier': 'armor_solver', 'dependencies': OrderedDict([('rm_interfaces', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_utils')])}
+[0.000562] (rm_serial_driver) JobQueued: {'identifier': 'rm_serial_driver', 'dependencies': OrderedDict([('rm_interfaces', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_utils')])}
+[0.000570] (roborts_base) JobQueued: {'identifier': 'roborts_base', 'dependencies': OrderedDict([('rm_decision_interfaces', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_decision_interfaces'), ('rm_interfaces', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('roborts_msgs', '/home/z/桌面/shaobing/shao-bing-zimiao/install/roborts_msgs')])}
+[0.000582] (rm_auto_aim) JobQueued: {'identifier': 'rm_auto_aim', 'dependencies': OrderedDict([('rm_interfaces', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_utils'), ('armor_detector', '/home/z/桌面/shaobing/shao-bing-zimiao/install/armor_detector'), ('armor_solver', '/home/z/桌面/shaobing/shao-bing-zimiao/install/armor_solver')])}
+[0.000592] (rm_bringup) JobQueued: {'identifier': 'rm_bringup', 'dependencies': OrderedDict([('hik_camera', '/home/z/桌面/shaobing/shao-bing-zimiao/install/hik_camera'), ('rm_decision_interfaces', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_decision_interfaces'), ('rm_interfaces', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_robot_description', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_robot_description'), ('rm_utils', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_utils'), ('roborts_msgs', '/home/z/桌面/shaobing/shao-bing-zimiao/install/roborts_msgs'), ('armor_detector', '/home/z/桌面/shaobing/shao-bing-zimiao/install/armor_detector'), ('armor_solver', '/home/z/桌面/shaobing/shao-bing-zimiao/install/armor_solver'), ('rm_serial_driver', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_serial_driver'), ('roborts_base', '/home/z/桌面/shaobing/shao-bing-zimiao/install/roborts_base'), ('rm_auto_aim', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_auto_aim')])}
+[0.000610] (rm_interfaces) JobStarted: {'identifier': 'rm_interfaces'}
+[0.005912] (rm_interfaces) JobProgress: {'identifier': 'rm_interfaces', 'progress': 'cmake'}
+[0.006216] (rm_interfaces) Command: {'cmd': ['/usr/bin/cmake', '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_interfaces', '-DBUILD_TESTING=OFF', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-Dg2o_DIR=/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/cmake/g2o', '-DSophus_DIR=/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/share/sophus/cmake', '-DAMENT_CMAKE_SYMLINK_INSTALL=1', '-DCMAKE_INSTALL_PREFIX=/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_interfaces'], 'cwd': '/home/z/桌面/shaobing/shao-bing-zimiao/build/rm_interfaces', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CMAKE_BUILD_PARALLEL_LEVEL', '2'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'wayland'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('MANAGERPID', '1029'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/a76835e9-07e3-4e8d-a799-df232cb70362.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '1199'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j2'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '2882'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-3097ba2e-3ddc-4b9a-b604-5f312cf7a067'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'z'), ('JOURNAL_STREAM', '8:3005'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.codex/tmp/arg0-linux/codex-arg0avdySs:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1165,unix/Ubuntu2:/tmp/.ICE-unix/1165'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('INVOCATION_ID', '5ad34296895a4726b658245f53b5001c'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.5RXLY3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAxxG52y5D+7y6g6W4O6CG+PAmcxUE85aazZdundocFpU='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAxxG52y5D+7y6g6W4O6CG+PAmcxUE85aazZdundocFpU='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/z/桌面/shaobing/shao-bing-zimiao/build/rm_interfaces'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[0.051935] (rm_interfaces) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.089890] (rm_interfaces) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.094840] (rm_interfaces) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.099840] (-) TimerEvent: {}
+[0.143690] (rm_interfaces) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.148088] (rm_interfaces) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.148214] (rm_interfaces) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.148396] (rm_interfaces) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.150136] (rm_interfaces) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.199977] (-) TimerEvent: {}
+[0.204975] (rm_interfaces) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.211502] (rm_interfaces) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.211685] (rm_interfaces) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.211879] (rm_interfaces) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.213348] (rm_interfaces) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.300188] (-) TimerEvent: {}
+[0.315303] (rm_interfaces) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[0.357512] (rm_interfaces) StdoutLine: {'line': b'-- Override CMake install command with custom implementation using symlinks instead of copying resources\n'}
+[0.373594] (rm_interfaces) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)\n'}
+[0.375502] (rm_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.380078] (rm_interfaces) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.400332] (-) TimerEvent: {}
+[0.405169] (rm_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.429984] (rm_interfaces) StdoutLine: {'line': b'-- Found geometry_msgs: 4.9.2 (/opt/ros/humble/share/geometry_msgs/cmake)\n'}
+[0.500467] (-) TimerEvent: {}
+[0.600657] (-) TimerEvent: {}
+[0.617895] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.618137] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.618208] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.618269] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.618329] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.618386] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.618446] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.618502] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.618556] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.618611] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.618665] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.618720] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.618773] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.618828] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.618882] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.618935] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.618996] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.619049] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.619113] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.619170] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.619224] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.619277] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.619329] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.619382] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.619436] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.619490] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.619543] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.619596] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.619650] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.619703] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.619756] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.619810] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.619862] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.619915] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.619969] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.620021] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.620081] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.620138] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.620191] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.620244] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.620297] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.620350] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.620403] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.620464] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.620518] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.620571] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.620624] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.620676] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.620729] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.620782] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.620834] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.620887] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.620940] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.620993] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.621046] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.621108] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.621164] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.621222] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.621275] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.621329] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.621382] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.621441] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.621495] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.621549] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.621602] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.621655] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.621708] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.621762] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.621815] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.621867] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.621920] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.621974] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.622027] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.622090] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.622153] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.622211] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.622266] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.622322] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.622378] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.622432] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.622494] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.622550] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.622604] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.622661] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.622715] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.622772] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.622830] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.622884] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.622939] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.622996] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.623059] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.623127] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.623188] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.623248] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.623311] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.623367] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.623429] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:240 (list):\n'}
+[0.623489] (rm_interfaces) StderrLine: {'line': b'  list index: 1 out of range (-1, 0)\n'}
+[0.623550] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.623608] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.623671] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.623734] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.632023] (rm_interfaces) StderrLine: {'line': b'CMake Error at /opt/ros/humble/share/rosidl_generator_c/cmake/rosidl_generator_c_generate_interfaces.cmake:69 (message):\n'}
+[0.632244] (rm_interfaces) StderrLine: {'line': b'  Target dependency\n'}
+[0.632284] (rm_interfaces) StderrLine: {'line': b"  '/shaobing/shao-bing-zimiao/build/rm_interfaces/rosidl_adapter/rm_interfaces/msg/Armor.idl'\n"}
+[0.632319] (rm_interfaces) StderrLine: {'line': b'  does not exist\n'}
+[0.632345] (rm_interfaces) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.632373] (rm_interfaces) StderrLine: {'line': b'  /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)\n'}
+[0.632397] (rm_interfaces) StderrLine: {'line': b'  /opt/ros/humble/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:286 (ament_execute_extensions)\n'}
+[0.632419] (rm_interfaces) StderrLine: {'line': b'  CMakeLists.txt:13 (rosidl_generate_interfaces)\n'}
+[0.632441] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.632462] (rm_interfaces) StderrLine: {'line': b'\n'}
+[0.632483] (rm_interfaces) StdoutLine: {'line': b'-- Configuring incomplete, errors occurred!\n'}
+[0.632506] (rm_interfaces) StdoutLine: {'line': b'See also "/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/build/rm_interfaces/CMakeFiles/CMakeOutput.log".\n'}
+[0.636477] (rm_interfaces) CommandEnded: {'returncode': 1}
+[0.653350] (rm_interfaces) JobEnded: {'identifier': 'rm_interfaces', 'rc': 1}
+[0.663779] (hik_camera) JobSkipped: {'identifier': 'hik_camera'}
+[0.663826] (rm_decision_interfaces) JobSkipped: {'identifier': 'rm_decision_interfaces'}
+[0.663845] (rm_robot_description) JobSkipped: {'identifier': 'rm_robot_description'}
+[0.663853] (rm_utils) JobSkipped: {'identifier': 'rm_utils'}
+[0.663860] (roborts_msgs) JobSkipped: {'identifier': 'roborts_msgs'}
+[0.663867] (armor_detector) JobSkipped: {'identifier': 'armor_detector'}
+[0.663875] (armor_solver) JobSkipped: {'identifier': 'armor_solver'}
+[0.663881] (rm_serial_driver) JobSkipped: {'identifier': 'rm_serial_driver'}
+[0.663888] (roborts_base) JobSkipped: {'identifier': 'roborts_base'}
+[0.663896] (rm_auto_aim) JobSkipped: {'identifier': 'rm_auto_aim'}
+[0.663903] (rm_bringup) JobSkipped: {'identifier': 'rm_bringup'}
+[0.663910] (-) EventReactorShutdown: {}

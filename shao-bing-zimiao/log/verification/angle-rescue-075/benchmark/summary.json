@@ -1,0 +1,94 @@
+{
+  "opencv": "4.5.4",
+  "opencv_threads": 16,
+  "rounds": 200,
+  "warmup": 30,
+  "threshold": 0.75,
+  "scenes": [
+    {
+      "name": "empty",
+      "before_count": 0,
+      "after_count": 0,
+      "after_confidence": 0,
+      "disabled": {
+        "median_ms": 1.96577,
+        "p95_ms": 2.61297
+      },
+      "enabled": {
+        "median_ms": 2.02102,
+        "p95_ms": 2.61722
+      }
+    },
+    {
+      "name": "normal1",
+      "before_count": 1,
+      "after_count": 1,
+      "after_confidence": 1,
+      "disabled": {
+        "median_ms": 2.28818,
+        "p95_ms": 3.03537
+      },
+      "enabled": {
+        "median_ms": 2.24748,
+        "p95_ms": 2.96443
+      }
+    },
+    {
+      "name": "normal3",
+      "before_count": 3,
+      "after_count": 3,
+      "after_confidence": 1,
+      "disabled": {
+        "median_ms": 2.58613,
+        "p95_ms": 3.39181
+      },
+      "enabled": {
+        "median_ms": 2.64468,
+        "p95_ms": 3.4021
+      }
+    },
+    {
+      "name": "shear1",
+      "before_count": 0,
+      "after_count": 1,
+      "after_confidence": 0.788893,
+      "disabled": {
+        "median_ms": 2.469,
+        "p95_ms": 3.29389
+      },
+      "enabled": {
+        "median_ms": 2.76128,
+        "p95_ms": 3.64145
+      }
+    },
+    {
+      "name": "broken1",
+      "before_count": 0,
+      "after_count": 1,
+      "after_confidence": 0.999999,
+      "disabled": {
+        "median_ms": 2.52656,
+        "p95_ms": 3.42466
+      },
+      "enabled": {
+        "median_ms": 3.29525,
+        "p95_ms": 4.40839
+      }
+    },
+    {
+      "name": "negative_bars",
+      "before_count": 0,
+      "after_count": 0,
+      "after_confidence": 0,
+      "disabled": {
+        "median_ms": 2.13899,
+        "p95_ms": 2.80584
+      },
+      "enabled": {
+        "median_ms": 2.14229,
+        "p95_ms": 2.846
+      }
+    }
+  ],
+  "scope": "Paired isolated Detector::detect benchmark, full1440x1080 images, identical classifier threshold.75 and current model. Excludes camera, ROS transport, TF, PnP and preview. Controlled fixtures are not live recall/false-positive-rate evidence."
+}

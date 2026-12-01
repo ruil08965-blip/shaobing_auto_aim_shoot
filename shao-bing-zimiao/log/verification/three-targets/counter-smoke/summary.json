@@ -1,0 +1,237 @@
+{
+  "duration_seconds": 2.0026056980004796,
+  "counters_only": true,
+  "message_counts": {
+    "/armor_detector/armors": 14,
+    "/armor_detector/debug_armors": 14,
+    "/armor_solver/debug_tracking": 14
+  },
+  "digit_candidates_per_frame": {
+    "0": 14
+  },
+  "classified_digits_per_frame": {
+    "0": 14
+  },
+  "filtered_digits_per_frame": {
+    "0": 14
+  },
+  "stage_totals": {
+    "frames": 14,
+    "candidate_records": 0,
+    "foreground_components": 0,
+    "classified_candidates": 0,
+    "filtered_candidates": 0,
+    "selected_candidates": 0,
+    "pose_outputs": 0
+  },
+  "rejection_reasons": {},
+  "pose_status": {
+    "unavailable_frames": 14
+  },
+  "stage_drop_frames": {
+    "no_foreground": 14
+  },
+  "stage_drop_frames_zh": {
+    "无数字前景": 14
+  },
+  "selection_reasons": {
+    "no_candidates": 14
+  },
+  "selection_reasons_zh": {
+    "无候选": 14
+  },
+  "selection_totals": {
+    "diagnostic_frames": 14,
+    "prediction_used_frames": 0,
+    "resumed_frames": 0,
+    "lock_retained_frames": 0,
+    "valid_candidates": 0,
+    "association_rejections": 0
+  },
+  "tracker_reasons": {
+    "no_input": 14
+  },
+  "tracker_reasons_zh": {
+    "无PnP输入": 14
+  },
+  "tracker_states": {
+    "lost": 14
+  },
+  "tracker_totals": {
+    "frames": 14,
+    "input_armors": 0,
+    "valid_armors": 0,
+    "rejected_type": 0,
+    "rejected_height": 0,
+    "rejected_invalid": 0,
+    "measurement_matched_frames": 0,
+    "resumed_frames": 0,
+    "prediction_only_frames": 0
+  },
+  "tracker_metric_ranges": {
+    "dt": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "since_last_match": {
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "same_stamp_pipeline": {
+    "counts": {
+      "paired_frames": 14
+    },
+    "counts_zh": {
+      "相同图像时间戳配对帧数": 14
+    },
+    "backend_rejection_reasons": {},
+    "unpaired_buffered": {
+      "detector": 0,
+      "tracker": 0
+    },
+    "unpaired_evicted": {},
+    "buffer_capacity_per_source": 128,
+    "note": "仅相同图像时间戳配对；三维已转换为odom，frame_id可与相机不同。未配对或未收到后端消息不代表后端成功。"
+  },
+  "classified_candidate_metric_ranges": {},
+  "structured_diagnostic_frames": 14,
+  "failure_samples": [],
+  "failure_sample_errors": [],
+  "failure_sampling_target_seen": false,
+  "diagnostic_note": "阶段计数来自同帧DebugArmors；拒绝数统计候选，不能直接当作目标漏检率。",
+  "final_armors_per_frame": {
+    "0": 14
+  },
+  "detected_numbers": {},
+  "parameters": {
+    "/armor_detector": {
+      "debug": true,
+      "detect_color": 1,
+      "classifier_threshold": 0.85,
+      "classifier_deskew": true,
+      "target_frame": "odom",
+      "digit.foreground_mode": "white",
+      "digit.value_min": 75,
+      "digit.saturation_max": 90,
+      "digit.allowed_numbers": [
+        "3"
+      ],
+      "digit.min_number_aspect_ratio": 0.2,
+      "digit.max_number_aspect_ratio": 1.88,
+      "digit.min_fill_ratio": 0.15,
+      "digit.max_fill_ratio": 0.9,
+      "digit.min_area": 200,
+      "digit.min_side": 8,
+      "selection.enabled": true,
+      "selection.motion_enabled": true,
+      "selection.prediction_horizon": 0.1,
+      "selection.recovery_timeout": 0.2,
+      "selection.lost_timeout": 0.25,
+      "selection.max_prediction_scale": 2.0,
+      "selection.measurement_noise_px": 2.0,
+      "selection.acceleration_noise": 3000.0,
+      "selection.min_observations": 2,
+      "selection.confirm_time": 0.04,
+      "selection.center_gate_px": 12.0,
+      "selection.center_gate_scale": 0.6
+    },
+    "/armor_solver": {
+      "tracker.lost_time_thres": 1.0,
+      "tracker.tracking_thres": 2,
+      "tracker.max_match_distance": 0.5,
+      "tracker.max_match_yaw_diff": 1.0,
+      "tracker.max_prediction_gap": 0.25
+    }
+  },
+  "images": {},
+  "tf": {},
+  "publishers": {
+    "/armor_detector/armors": [
+      {
+        "node": "armor_detector",
+        "namespace": "/",
+        "type": "rm_interfaces/msg/Armors"
+      }
+    ],
+    "/armor_detector/debug_armors": [
+      {
+        "node": "armor_detector",
+        "namespace": "/",
+        "type": "rm_interfaces/msg/DebugArmors"
+      }
+    ],
+    "/armor_solver/debug_tracking": [
+      {
+        "node": "armor_solver",
+        "namespace": "/",
+        "type": "rm_interfaces/msg/TrackerDiagnostics"
+      }
+    ]
+  },
+  "image_errors": [],
+  "/armor_detector/debug_armors": {
+    "header": {
+      "stamp": {
+        "sec": 1794745328,
+        "nanosec": 21906738
+      },
+      "frame_id": "camera_optical_frame"
+    },
+    "foreground_components": 0,
+    "rejected_small_area": 0,
+    "rejected_large_area": 0,
+    "rejected_short_side": 0,
+    "rejected_boundary": 0,
+    "rejected_axis_aspect": 0,
+    "rejected_candidate_limit": 0,
+    "rejected_invalid_contour": 0,
+    "classified_candidates": 0,
+    "filtered_candidates": 0,
+    "selected_candidates": 0,
+    "pose_outputs": 0,
+    "pose_available": false,
+    "selection_status": 3,
+    "selection_prediction_used": false,
+    "selection_resumed": false,
+    "selection_lock_retained": false,
+    "selection_age": 0.0,
+    "selection_valid_candidates": 0,
+    "selection_association_rejections": 0,
+    "data": []
+  },
+  "/armor_detector/armors": {
+    "header": {
+      "stamp": {
+        "sec": 1794745328,
+        "nanosec": 21906738
+      },
+      "frame_id": "camera_optical_frame"
+    },
+    "armors": []
+  },
+  "/armor_solver/debug_tracking": {
+    "header": {
+      "stamp": {
+        "sec": 1794745328,
+        "nanosec": 21906738
+      },
+      "frame_id": "camera_optical_frame"
+    },
+    "reason": 0,
+    "state": 0,
+    "input_armors": 0,
+    "valid_armors": 0,
+    "rejected_type": 0,
+    "rejected_height": 0,
+    "rejected_invalid": 0,
+    "measurement_matched": false,
+    "resumed": false,
+    "prediction_only": false,
+    "dt": 0.0,
+    "since_last_match": 0.0,
+    "position_residual": -1.0,
+    "yaw_residual": -1.0
+  },
+  "diagnostic_warnings": []
+}

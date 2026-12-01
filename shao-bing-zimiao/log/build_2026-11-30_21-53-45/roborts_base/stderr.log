@@ -1,0 +1,49 @@
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/handle.h:23,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/roborts_sdk.h:5,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/include/gimbal.h:21,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/gimbal.cpp:18:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Publisher<Cmd>::Publish(Cmd&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:171:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  171 |     bool ret = GetHandle()->GetProtocol()->SendMessage(GetCommandInfo().get(), &message);
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘roborts_sdk::Client<Cmd, Ack>::SharedFuture roborts_sdk::Client<Cmd, Ack>::AsyncSendRequest(roborts_sdk::Client<Cmd, Ack>::SharedRequest, CallbackType&&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:266:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  266 |     bool ret = GetHandle()->GetProtocol()->SendRequest(GetCommandInfo().get(), request_header.get(), request.get());
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Service<Cmd, Ack>::SendResponse(std::shared_ptr<roborts_sdk::MessageHeader>, std::shared_ptr<_Tp>)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:353:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  353 |     bool ret = GetHandle()->GetProtocol()->SendResponse(GetCommandInfo().get(), request_header.get(), response.get());
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/handle.h:23,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/roborts_sdk.h:5,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/roborts_base_node.cpp:18:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Publisher<Cmd>::Publish(Cmd&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:171:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  171 |     bool ret = GetHandle()->GetProtocol()->SendMessage(GetCommandInfo().get(), &message);
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘roborts_sdk::Client<Cmd, Ack>::SharedFuture roborts_sdk::Client<Cmd, Ack>::AsyncSendRequest(roborts_sdk::Client<Cmd, Ack>::SharedRequest, CallbackType&&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:266:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  266 |     bool ret = GetHandle()->GetProtocol()->SendRequest(GetCommandInfo().get(), request_header.get(), request.get());
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Service<Cmd, Ack>::SendResponse(std::shared_ptr<roborts_sdk::MessageHeader>, std::shared_ptr<_Tp>)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:353:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  353 |     bool ret = GetHandle()->GetProtocol()->SendResponse(GetCommandInfo().get(), request_header.get(), response.get());
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~

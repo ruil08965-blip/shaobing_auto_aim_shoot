@@ -1,0 +1,672 @@
+[0.000000] (-) TimerEvent: {}
+[0.000203] (armor_solver) JobQueued: {'identifier': 'armor_solver', 'dependencies': OrderedDict([('rm_interfaces', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils'), ('armor_solver', '/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver')])}
+[0.000405] (armor_solver) JobStarted: {'identifier': 'armor_solver'}
+[0.035333] (armor_solver) Command: {'cmd': ['/usr/bin/ctest', '-C', 'Release', '-D', 'ExperimentalTest', '--no-compress-output', '-V', '--force-new-ctest-process', '-R', '^test_small_armor_input$', '--output-on-failure'], 'cwd': '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7897'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'wxa'), ('LC_TIME', 'en_US.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'http://127.0.0.1:7897'), ('XDG_SESSION_TYPE', 'wayland'), ('ALLUSERSPROFILE', '/opt/MVS/MVFG'), ('LOG_FORMAT', 'json'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/g2o-new/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib'), ('HOME', '/home/wxa'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('NVM_BIN', '/home/wxa/.nvm/versions/node/v22.23.4/bin'), ('NVM_INC', '/home/wxa/.nvm/versions/node/v22.23.4/include/node'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/wxa/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'en_US.UTF-8'), ('MANAGERPID', '2658'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/4d89bf5c-a8fb-4828-b022-1919ba7ec2e0.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2838'), ('IM_CONFIG_CHECK_ENV', '1'), ('ROS_LOG_DIR', '/tmp/small_armor_ros_logs'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '5371'), ('NVM_DIR', '/home/wxa/.nvm'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897'), ('COLCON_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-9b0e8590-d221-4546-92a0-3ede78e2dd3d'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'wxa'), ('ALL_PROXY', 'http://127.0.0.1:7897'), ('http_proxy', 'http://127.0.0.1:7897'), ('JOURNAL_STREAM', '8:10747'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('PKG_CONFIG_PATH', '/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'wxa'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '1'), ('MVCAM_SDK_PATH', '/opt/MVS'), ('PATH', '/usr/bin:/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/home/wxa/.codex/tmp/arg0-linux/codex-arg0aC3OYX:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/wxa/.nvm/versions/node/v22.23.4/bin:/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/wxa:@/tmp/.ICE-unix/2802,unix/wxa:/tmp/.ICE-unix/2802'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a1b4f9-9191-77e0-85b4-019803b24b54'), ('INVOCATION_ID', 'd07daaa4b19149328189fdb6fffe7026'), ('MVCAM_GENICAM_CLPROTOCOL', '/opt/MVS/lib/CLProtocol'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.3L23X3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAC6Vls1rlKK2p+8Y6OR3BDMQM27yszOhSOhNNexqlGLs='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('ROS_DOMAIN_ID', '174'), ('AMENT_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a1b4f9-9191-77e0-85b4-019803b24b54'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAC6Vls1rlKK2p+8Y6OR3BDMQM27yszOhSOhNNexqlGLs='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897'), ('LC_NUMERIC', 'en_US.UTF-8'), ('MVCAM_SDK_VERSION', ''), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera'), ('MVCAM_COMMON_RUNENV', '/opt/MVS/lib')]), 'shell': False}
+[0.044261] (armor_solver) StdoutLine: {'line': b'UpdateCTestConfiguration  from :/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/CTestConfiguration.ini\n'}
+[0.044693] (armor_solver) StdoutLine: {'line': b'Parse Config file:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/CTestConfiguration.ini\n'}
+[0.044771] (armor_solver) StdoutLine: {'line': b'   Site: wxa\n'}
+[0.044841] (armor_solver) StdoutLine: {'line': b'   Build name: (empty)\n'}
+[0.044909] (armor_solver) StdoutLine: {'line': b' Add coverage exclude regular expressions.\n'}
+[0.044983] (armor_solver) StdoutLine: {'line': b'Create new tag: 20261107-1332 - Experimental\n'}
+[0.045054] (armor_solver) StdoutLine: {'line': b'UpdateCTestConfiguration  from :/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/CTestConfiguration.ini\n'}
+[0.045125] (armor_solver) StdoutLine: {'line': b'Parse Config file:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/CTestConfiguration.ini\n'}
+[0.045198] (armor_solver) StdoutLine: {'line': b'Test project /home/wxa/shaobing/shao-bing-zimiao/build/armor_solver\n'}
+[0.045413] (armor_solver) StdoutLine: {'line': b'Constructing a list of tests\n'}
+[0.045515] (armor_solver) StdoutLine: {'line': b'Done constructing a list of tests\n'}
+[0.045565] (armor_solver) StdoutLine: {'line': b'Updating test list for fixtures\n'}
+[0.045614] (armor_solver) StdoutLine: {'line': b'Added 0 tests to meet fixture requirements\n'}
+[0.045678] (armor_solver) StdoutLine: {'line': b'Checking test dependency graph...\n'}
+[0.045748] (armor_solver) StdoutLine: {'line': b'Checking test dependency graph end\n'}
+[0.045815] (armor_solver) StdoutLine: {'line': b'test 1\n'}
+[0.045884] (armor_solver) StdoutLine: {'line': b'    Start 1: test_small_armor_input\n'}
+[0.045949] (armor_solver) StdoutLine: {'line': b'\n'}
+[0.046011] (armor_solver) StdoutLine: {'line': b'1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml" "--package-name" "armor_solver" "--output-file" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/ament_cmake_gtest/test_small_armor_input.txt" "--command" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_small_armor_input" "--gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml"\n'}
+[0.046079] (armor_solver) StdoutLine: {'line': b'1: Test timeout computed to be: 60\n'}
+[0.099817] (-) TimerEvent: {}
+[0.110130] (armor_solver) StdoutLine: {'line': b"1: -- run_test.py: invoking following command in '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver':\n"}
+[0.110276] (armor_solver) StdoutLine: {'line': b'1:  - /home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_small_armor_input --gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml\n'}
+[0.120510] (armor_solver) StdoutLine: {'line': b'1: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[0.120659] (armor_solver) StdoutLine: {'line': b'1: [==========] Running 3 tests from 1 test suite.\n'}
+[0.120719] (armor_solver) StdoutLine: {'line': b'1: [----------] Global test environment set-up.\n'}
+[0.120791] (armor_solver) StdoutLine: {'line': b'1: [----------] 3 tests from SmallArmorInputTest\n'}
+[0.137850] (armor_solver) StdoutLine: {'line': b'1: [ RUN      ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter\n'}
+[0.140701] (armor_solver) StdoutLine: {'line': b'1: getifaddrs: Operation not permitted\n'}
+[0.140856] (armor_solver) StdoutLine: {'line': b'1: getifaddrs: Operation not permitted\n'}
+[0.141784] (armor_solver) StdoutLine: {'line': b'1: getifaddrs: Operation not permitted\n'}
+[0.141916] (armor_solver) StdoutLine: {'line': b'1: getifaddrs: Operation not permitted\n'}
+[0.141987] (armor_solver) StdoutLine: {'line': b'1: \x1b[37;1m2026-11-07 21:32:20.462 \x1b[31;1m[\x1b[37;1mTRANSPORT\x1b[31;1m Error] \x1b[37mAll whitelist interfaces were filtered out\x1b[34;1m -> Function \x1b[36mUDPv4Transport\x1b[m\n'}
+[0.142059] (armor_solver) StdoutLine: {'line': b'1: \x1b[37;1m2026-11-07 21:32:20.462 \x1b[31;1m[\x1b[37;1mTRANSPORT_UDP\x1b[31;1m Error] \x1b[37mError creating socket: Operation not permitted\x1b[34;1m -> Function \x1b[36minit\x1b[m\n'}
+[0.142128] (armor_solver) StdoutLine: {'line': b'1: \x1b[37;1m2026-11-07 21:32:20.462 \x1b[31;1m[\x1b[37;1mRTPS_PARTICIPANT\x1b[31;1m Error] \x1b[37mUser transport failed to register.\x1b[34;1m -> Function \x1b[36mRTPSParticipantImpl\x1b[m\n'}
+[0.199956] (-) TimerEvent: {}
+[0.300380] (-) TimerEvent: {}
+[0.400960] (-) TimerEvent: {}
+[0.501553] (-) TimerEvent: {}
+[0.601793] (-) TimerEvent: {}
+[0.702082] (-) TimerEvent: {}
+[0.802342] (-) TimerEvent: {}
+[0.902568] (-) TimerEvent: {}
+[1.002809] (-) TimerEvent: {}
+[1.103137] (-) TimerEvent: {}
+[1.203363] (-) TimerEvent: {}
+[1.303636] (-) TimerEvent: {}
+[1.403926] (-) TimerEvent: {}
+[1.504206] (-) TimerEvent: {}
+[1.604494] (-) TimerEvent: {}
+[1.704772] (-) TimerEvent: {}
+[1.805084] (-) TimerEvent: {}
+[1.905340] (-) TimerEvent: {}
+[2.005573] (-) TimerEvent: {}
+[2.105785] (-) TimerEvent: {}
+[2.206054] (-) TimerEvent: {}
+[2.306383] (-) TimerEvent: {}
+[2.406740] (-) TimerEvent: {}
+[2.507019] (-) TimerEvent: {}
+[2.607342] (-) TimerEvent: {}
+[2.707619] (-) TimerEvent: {}
+[2.807899] (-) TimerEvent: {}
+[2.908186] (-) TimerEvent: {}
+[3.008472] (-) TimerEvent: {}
+[3.108816] (-) TimerEvent: {}
+[3.209046] (-) TimerEvent: {}
+[3.309507] (-) TimerEvent: {}
+[3.411763] (-) TimerEvent: {}
+[3.512070] (-) TimerEvent: {}
+[3.612432] (-) TimerEvent: {}
+[3.712839] (-) TimerEvent: {}
+[3.813278] (-) TimerEvent: {}
+[3.913693] (-) TimerEvent: {}
+[4.013993] (-) TimerEvent: {}
+[4.114378] (-) TimerEvent: {}
+[4.214652] (-) TimerEvent: {}
+[4.314934] (-) TimerEvent: {}
+[4.415222] (-) TimerEvent: {}
+[4.515562] (-) TimerEvent: {}
+[4.615899] (-) TimerEvent: {}
+[4.716231] (-) TimerEvent: {}
+[4.816670] (-) TimerEvent: {}
+[4.916938] (-) TimerEvent: {}
+[5.017351] (-) TimerEvent: {}
+[5.117731] (-) TimerEvent: {}
+[5.137349] (armor_solver) StdoutLine: {'line': b'1: \x1b[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:32:20] : Starting ArmorSolverNode!\n'}
+[5.137665] (armor_solver) StdoutLine: {'line': b'1: \x1b[0m\x1b[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-07 21:32:20] : Set Mode to SMALL_RUNE_RED\n'}
+[5.217934] (-) TimerEvent: {}
+[5.318276] (-) TimerEvent: {}
+[5.418558] (-) TimerEvent: {}
+[5.518855] (-) TimerEvent: {}
+[5.619128] (-) TimerEvent: {}
+[5.719359] (-) TimerEvent: {}
+[5.819614] (-) TimerEvent: {}
+[5.919848] (-) TimerEvent: {}
+[6.020111] (-) TimerEvent: {}
+[6.120409] (-) TimerEvent: {}
+[6.220674] (-) TimerEvent: {}
+[6.321043] (-) TimerEvent: {}
+[6.421360] (-) TimerEvent: {}
+[6.521610] (-) TimerEvent: {}
+[6.621848] (-) TimerEvent: {}
+[6.722234] (-) TimerEvent: {}
+[6.822453] (-) TimerEvent: {}
+[6.922682] (-) TimerEvent: {}
+[7.023013] (-) TimerEvent: {}
+[7.123371] (-) TimerEvent: {}
+[7.223684] (-) TimerEvent: {}
+[7.323992] (-) TimerEvent: {}
+[7.424344] (-) TimerEvent: {}
+[7.524676] (-) TimerEvent: {}
+[7.625002] (-) TimerEvent: {}
+[7.725367] (-) TimerEvent: {}
+[7.825639] (-) TimerEvent: {}
+[7.925977] (-) TimerEvent: {}
+[8.026399] (-) TimerEvent: {}
+[8.126718] (-) TimerEvent: {}
+[8.227004] (-) TimerEvent: {}
+[8.327321] (-) TimerEvent: {}
+[8.427711] (-) TimerEvent: {}
+[8.528115] (-) TimerEvent: {}
+[8.628492] (-) TimerEvent: {}
+[8.728801] (-) TimerEvent: {}
+[8.829175] (-) TimerEvent: {}
+[8.929532] (-) TimerEvent: {}
+[9.029843] (-) TimerEvent: {}
+[9.130137] (-) TimerEvent: {}
+[9.230505] (-) TimerEvent: {}
+[9.330955] (-) TimerEvent: {}
+[9.431458] (-) TimerEvent: {}
+[9.531896] (-) TimerEvent: {}
+[9.632127] (-) TimerEvent: {}
+[9.732396] (-) TimerEvent: {}
+[9.832717] (-) TimerEvent: {}
+[9.933176] (-) TimerEvent: {}
+[10.033504] (-) TimerEvent: {}
+[10.133788] (-) TimerEvent: {}
+[10.234078] (-) TimerEvent: {}
+[10.334409] (-) TimerEvent: {}
+[10.434719] (-) TimerEvent: {}
+[10.534958] (-) TimerEvent: {}
+[10.635236] (-) TimerEvent: {}
+[10.735517] (-) TimerEvent: {}
+[10.835976] (-) TimerEvent: {}
+[10.936319] (-) TimerEvent: {}
+[11.036524] (-) TimerEvent: {}
+[11.136739] (-) TimerEvent: {}
+[11.236994] (-) TimerEvent: {}
+[11.337243] (-) TimerEvent: {}
+[11.437508] (-) TimerEvent: {}
+[11.537823] (-) TimerEvent: {}
+[11.638056] (-) TimerEvent: {}
+[11.738349] (-) TimerEvent: {}
+[11.838566] (-) TimerEvent: {}
+[11.938788] (-) TimerEvent: {}
+[12.039050] (-) TimerEvent: {}
+[12.139264] (-) TimerEvent: {}
+[12.239483] (-) TimerEvent: {}
+[12.339756] (-) TimerEvent: {}
+[12.440131] (-) TimerEvent: {}
+[12.540438] (-) TimerEvent: {}
+[12.640718] (-) TimerEvent: {}
+[12.741026] (-) TimerEvent: {}
+[12.841455] (-) TimerEvent: {}
+[12.941874] (-) TimerEvent: {}
+[13.042189] (-) TimerEvent: {}
+[13.142509] (-) TimerEvent: {}
+[13.242905] (-) TimerEvent: {}
+[13.343176] (-) TimerEvent: {}
+[13.443559] (-) TimerEvent: {}
+[13.543855] (-) TimerEvent: {}
+[13.644128] (-) TimerEvent: {}
+[13.744355] (-) TimerEvent: {}
+[13.844604] (-) TimerEvent: {}
+[13.944876] (-) TimerEvent: {}
+[14.045161] (-) TimerEvent: {}
+[14.145496] (-) TimerEvent: {}
+[14.245771] (-) TimerEvent: {}
+[14.346067] (-) TimerEvent: {}
+[14.446379] (-) TimerEvent: {}
+[14.546663] (-) TimerEvent: {}
+[14.646958] (-) TimerEvent: {}
+[14.747293] (-) TimerEvent: {}
+[14.847634] (-) TimerEvent: {}
+[14.947959] (-) TimerEvent: {}
+[15.048358] (-) TimerEvent: {}
+[15.148652] (-) TimerEvent: {}
+[15.248987] (-) TimerEvent: {}
+[15.349495] (-) TimerEvent: {}
+[15.449859] (-) TimerEvent: {}
+[15.550241] (-) TimerEvent: {}
+[15.650581] (-) TimerEvent: {}
+[15.750830] (-) TimerEvent: {}
+[15.851235] (-) TimerEvent: {}
+[15.951530] (-) TimerEvent: {}
+[16.051817] (-) TimerEvent: {}
+[16.152166] (-) TimerEvent: {}
+[16.252528] (-) TimerEvent: {}
+[16.352873] (-) TimerEvent: {}
+[16.453190] (-) TimerEvent: {}
+[16.553563] (-) TimerEvent: {}
+[16.653945] (-) TimerEvent: {}
+[16.754246] (-) TimerEvent: {}
+[16.854663] (-) TimerEvent: {}
+[16.955037] (-) TimerEvent: {}
+[17.055388] (-) TimerEvent: {}
+[17.155707] (-) TimerEvent: {}
+[17.255996] (-) TimerEvent: {}
+[17.356442] (-) TimerEvent: {}
+[17.456708] (-) TimerEvent: {}
+[17.556953] (-) TimerEvent: {}
+[17.657241] (-) TimerEvent: {}
+[17.757478] (-) TimerEvent: {}
+[17.857690] (-) TimerEvent: {}
+[17.957964] (-) TimerEvent: {}
+[18.058267] (-) TimerEvent: {}
+[18.158604] (-) TimerEvent: {}
+[18.258890] (-) TimerEvent: {}
+[18.359184] (-) TimerEvent: {}
+[18.459490] (-) TimerEvent: {}
+[18.559774] (-) TimerEvent: {}
+[18.660074] (-) TimerEvent: {}
+[18.760340] (-) TimerEvent: {}
+[18.860656] (-) TimerEvent: {}
+[18.960984] (-) TimerEvent: {}
+[19.061278] (-) TimerEvent: {}
+[19.161545] (-) TimerEvent: {}
+[19.261841] (-) TimerEvent: {}
+[19.362261] (-) TimerEvent: {}
+[19.462541] (-) TimerEvent: {}
+[19.562833] (-) TimerEvent: {}
+[19.663112] (-) TimerEvent: {}
+[19.763340] (-) TimerEvent: {}
+[19.863558] (-) TimerEvent: {}
+[19.963909] (-) TimerEvent: {}
+[20.064288] (-) TimerEvent: {}
+[20.164540] (-) TimerEvent: {}
+[20.264791] (-) TimerEvent: {}
+[20.365138] (-) TimerEvent: {}
+[20.465570] (-) TimerEvent: {}
+[20.565980] (-) TimerEvent: {}
+[20.666298] (-) TimerEvent: {}
+[20.766569] (-) TimerEvent: {}
+[20.866813] (-) TimerEvent: {}
+[20.967045] (-) TimerEvent: {}
+[21.067295] (-) TimerEvent: {}
+[21.167512] (-) TimerEvent: {}
+[21.267718] (-) TimerEvent: {}
+[21.368040] (-) TimerEvent: {}
+[21.468373] (-) TimerEvent: {}
+[21.568648] (-) TimerEvent: {}
+[21.668911] (-) TimerEvent: {}
+[21.769209] (-) TimerEvent: {}
+[21.869481] (-) TimerEvent: {}
+[21.970372] (-) TimerEvent: {}
+[22.070702] (-) TimerEvent: {}
+[22.170982] (-) TimerEvent: {}
+[22.271233] (-) TimerEvent: {}
+[22.371535] (-) TimerEvent: {}
+[22.471872] (-) TimerEvent: {}
+[22.572190] (-) TimerEvent: {}
+[22.672511] (-) TimerEvent: {}
+[22.772808] (-) TimerEvent: {}
+[22.873084] (-) TimerEvent: {}
+[22.973379] (-) TimerEvent: {}
+[23.073676] (-) TimerEvent: {}
+[23.174048] (-) TimerEvent: {}
+[23.274495] (-) TimerEvent: {}
+[23.374787] (-) TimerEvent: {}
+[23.475146] (-) TimerEvent: {}
+[23.575482] (-) TimerEvent: {}
+[23.675813] (-) TimerEvent: {}
+[23.776075] (-) TimerEvent: {}
+[23.876438] (-) TimerEvent: {}
+[23.976734] (-) TimerEvent: {}
+[24.076993] (-) TimerEvent: {}
+[24.177341] (-) TimerEvent: {}
+[24.277679] (-) TimerEvent: {}
+[24.377997] (-) TimerEvent: {}
+[24.478399] (-) TimerEvent: {}
+[24.578669] (-) TimerEvent: {}
+[24.678948] (-) TimerEvent: {}
+[24.779221] (-) TimerEvent: {}
+[24.879493] (-) TimerEvent: {}
+[24.979876] (-) TimerEvent: {}
+[25.080180] (-) TimerEvent: {}
+[25.180489] (-) TimerEvent: {}
+[25.280800] (-) TimerEvent: {}
+[25.381121] (-) TimerEvent: {}
+[25.481557] (-) TimerEvent: {}
+[25.581959] (-) TimerEvent: {}
+[25.682285] (-) TimerEvent: {}
+[25.782701] (-) TimerEvent: {}
+[25.882998] (-) TimerEvent: {}
+[25.983290] (-) TimerEvent: {}
+[26.083544] (-) TimerEvent: {}
+[26.183817] (-) TimerEvent: {}
+[26.284043] (-) TimerEvent: {}
+[26.384407] (-) TimerEvent: {}
+[26.484687] (-) TimerEvent: {}
+[26.584960] (-) TimerEvent: {}
+[26.685358] (-) TimerEvent: {}
+[26.785635] (-) TimerEvent: {}
+[26.886044] (-) TimerEvent: {}
+[26.986428] (-) TimerEvent: {}
+[27.086703] (-) TimerEvent: {}
+[27.187067] (-) TimerEvent: {}
+[27.287452] (-) TimerEvent: {}
+[27.387736] (-) TimerEvent: {}
+[27.488106] (-) TimerEvent: {}
+[27.588576] (-) TimerEvent: {}
+[27.689017] (-) TimerEvent: {}
+[27.789394] (-) TimerEvent: {}
+[27.889699] (-) TimerEvent: {}
+[27.990129] (-) TimerEvent: {}
+[28.090602] (-) TimerEvent: {}
+[28.190956] (-) TimerEvent: {}
+[28.291287] (-) TimerEvent: {}
+[28.391631] (-) TimerEvent: {}
+[28.491920] (-) TimerEvent: {}
+[28.592324] (-) TimerEvent: {}
+[28.692729] (-) TimerEvent: {}
+[28.793121] (-) TimerEvent: {}
+[28.893407] (-) TimerEvent: {}
+[28.993689] (-) TimerEvent: {}
+[29.093966] (-) TimerEvent: {}
+[29.194268] (-) TimerEvent: {}
+[29.294589] (-) TimerEvent: {}
+[29.394905] (-) TimerEvent: {}
+[29.495180] (-) TimerEvent: {}
+[29.595481] (-) TimerEvent: {}
+[29.695835] (-) TimerEvent: {}
+[29.796063] (-) TimerEvent: {}
+[29.896241] (-) TimerEvent: {}
+[29.996494] (-) TimerEvent: {}
+[30.096758] (-) TimerEvent: {}
+[30.197144] (-) TimerEvent: {}
+[30.297581] (-) TimerEvent: {}
+[30.398044] (-) TimerEvent: {}
+[30.498465] (-) TimerEvent: {}
+[30.598886] (-) TimerEvent: {}
+[30.699217] (-) TimerEvent: {}
+[30.799648] (-) TimerEvent: {}
+[30.899994] (-) TimerEvent: {}
+[31.000375] (-) TimerEvent: {}
+[31.100649] (-) TimerEvent: {}
+[31.200956] (-) TimerEvent: {}
+[31.301278] (-) TimerEvent: {}
+[31.401608] (-) TimerEvent: {}
+[31.501899] (-) TimerEvent: {}
+[31.602104] (-) TimerEvent: {}
+[31.702371] (-) TimerEvent: {}
+[31.802628] (-) TimerEvent: {}
+[31.902876] (-) TimerEvent: {}
+[32.003069] (-) TimerEvent: {}
+[32.103301] (-) TimerEvent: {}
+[32.203466] (-) TimerEvent: {}
+[32.303650] (-) TimerEvent: {}
+[32.403838] (-) TimerEvent: {}
+[32.504024] (-) TimerEvent: {}
+[32.604278] (-) TimerEvent: {}
+[32.704527] (-) TimerEvent: {}
+[32.805310] (-) TimerEvent: {}
+[32.905579] (-) TimerEvent: {}
+[33.005897] (-) TimerEvent: {}
+[33.106281] (-) TimerEvent: {}
+[33.206558] (-) TimerEvent: {}
+[33.306836] (-) TimerEvent: {}
+[33.407139] (-) TimerEvent: {}
+[33.507455] (-) TimerEvent: {}
+[33.607749] (-) TimerEvent: {}
+[33.708018] (-) TimerEvent: {}
+[33.808289] (-) TimerEvent: {}
+[33.908546] (-) TimerEvent: {}
+[34.008758] (-) TimerEvent: {}
+[34.108977] (-) TimerEvent: {}
+[34.209191] (-) TimerEvent: {}
+[34.309548] (-) TimerEvent: {}
+[34.409955] (-) TimerEvent: {}
+[34.510357] (-) TimerEvent: {}
+[34.610664] (-) TimerEvent: {}
+[34.711044] (-) TimerEvent: {}
+[34.811437] (-) TimerEvent: {}
+[34.911757] (-) TimerEvent: {}
+[35.012118] (-) TimerEvent: {}
+[35.112535] (-) TimerEvent: {}
+[35.212949] (-) TimerEvent: {}
+[35.313371] (-) TimerEvent: {}
+[35.413803] (-) TimerEvent: {}
+[35.514102] (-) TimerEvent: {}
+[35.614462] (-) TimerEvent: {}
+[35.714829] (-) TimerEvent: {}
+[35.815169] (-) TimerEvent: {}
+[35.915506] (-) TimerEvent: {}
+[36.015853] (-) TimerEvent: {}
+[36.116140] (-) TimerEvent: {}
+[36.216466] (-) TimerEvent: {}
+[36.316761] (-) TimerEvent: {}
+[36.417091] (-) TimerEvent: {}
+[36.517449] (-) TimerEvent: {}
+[36.617774] (-) TimerEvent: {}
+[36.718027] (-) TimerEvent: {}
+[36.818331] (-) TimerEvent: {}
+[36.918644] (-) TimerEvent: {}
+[37.019026] (-) TimerEvent: {}
+[37.119379] (-) TimerEvent: {}
+[37.219774] (-) TimerEvent: {}
+[37.320164] (-) TimerEvent: {}
+[37.420572] (-) TimerEvent: {}
+[37.520913] (-) TimerEvent: {}
+[37.621286] (-) TimerEvent: {}
+[37.721643] (-) TimerEvent: {}
+[37.822104] (-) TimerEvent: {}
+[37.922572] (-) TimerEvent: {}
+[38.022921] (-) TimerEvent: {}
+[38.123341] (-) TimerEvent: {}
+[38.223605] (-) TimerEvent: {}
+[38.323988] (-) TimerEvent: {}
+[38.424313] (-) TimerEvent: {}
+[38.524589] (-) TimerEvent: {}
+[38.624831] (-) TimerEvent: {}
+[38.725074] (-) TimerEvent: {}
+[38.825481] (-) TimerEvent: {}
+[38.925977] (-) TimerEvent: {}
+[39.026353] (-) TimerEvent: {}
+[39.126646] (-) TimerEvent: {}
+[39.226943] (-) TimerEvent: {}
+[39.327239] (-) TimerEvent: {}
+[39.427522] (-) TimerEvent: {}
+[39.527796] (-) TimerEvent: {}
+[39.628057] (-) TimerEvent: {}
+[39.728313] (-) TimerEvent: {}
+[39.828572] (-) TimerEvent: {}
+[39.928853] (-) TimerEvent: {}
+[40.029124] (-) TimerEvent: {}
+[40.129376] (-) TimerEvent: {}
+[40.229674] (-) TimerEvent: {}
+[40.329963] (-) TimerEvent: {}
+[40.430241] (-) TimerEvent: {}
+[40.530516] (-) TimerEvent: {}
+[40.630790] (-) TimerEvent: {}
+[40.731035] (-) TimerEvent: {}
+[40.831351] (-) TimerEvent: {}
+[40.931640] (-) TimerEvent: {}
+[41.031919] (-) TimerEvent: {}
+[41.132221] (-) TimerEvent: {}
+[41.232529] (-) TimerEvent: {}
+[41.332834] (-) TimerEvent: {}
+[41.433134] (-) TimerEvent: {}
+[41.533441] (-) TimerEvent: {}
+[41.633715] (-) TimerEvent: {}
+[41.733950] (-) TimerEvent: {}
+[41.834265] (-) TimerEvent: {}
+[41.934560] (-) TimerEvent: {}
+[42.034961] (-) TimerEvent: {}
+[42.135376] (-) TimerEvent: {}
+[42.235674] (-) TimerEvent: {}
+[42.336040] (-) TimerEvent: {}
+[42.436419] (-) TimerEvent: {}
+[42.536733] (-) TimerEvent: {}
+[42.636984] (-) TimerEvent: {}
+[42.737204] (-) TimerEvent: {}
+[42.837467] (-) TimerEvent: {}
+[42.937711] (-) TimerEvent: {}
+[43.037985] (-) TimerEvent: {}
+[43.138263] (-) TimerEvent: {}
+[43.238520] (-) TimerEvent: {}
+[43.338855] (-) TimerEvent: {}
+[43.439129] (-) TimerEvent: {}
+[43.539461] (-) TimerEvent: {}
+[43.639745] (-) TimerEvent: {}
+[43.739988] (-) TimerEvent: {}
+[43.840299] (-) TimerEvent: {}
+[43.940577] (-) TimerEvent: {}
+[44.040876] (-) TimerEvent: {}
+[44.141172] (-) TimerEvent: {}
+[44.241474] (-) TimerEvent: {}
+[44.341873] (-) TimerEvent: {}
+[44.442162] (-) TimerEvent: {}
+[44.542477] (-) TimerEvent: {}
+[44.642757] (-) TimerEvent: {}
+[44.743047] (-) TimerEvent: {}
+[44.843354] (-) TimerEvent: {}
+[44.943653] (-) TimerEvent: {}
+[45.043967] (-) TimerEvent: {}
+[45.144275] (-) TimerEvent: {}
+[45.244515] (-) TimerEvent: {}
+[45.344785] (-) TimerEvent: {}
+[45.445154] (-) TimerEvent: {}
+[45.545456] (-) TimerEvent: {}
+[45.645735] (-) TimerEvent: {}
+[45.746005] (-) TimerEvent: {}
+[45.846363] (-) TimerEvent: {}
+[45.946615] (-) TimerEvent: {}
+[46.046901] (-) TimerEvent: {}
+[46.147173] (-) TimerEvent: {}
+[46.247452] (-) TimerEvent: {}
+[46.347707] (-) TimerEvent: {}
+[46.447941] (-) TimerEvent: {}
+[46.548212] (-) TimerEvent: {}
+[46.648494] (-) TimerEvent: {}
+[46.748781] (-) TimerEvent: {}
+[46.849148] (-) TimerEvent: {}
+[46.949439] (-) TimerEvent: {}
+[47.049734] (-) TimerEvent: {}
+[47.150042] (-) TimerEvent: {}
+[47.250413] (-) TimerEvent: {}
+[47.350713] (-) TimerEvent: {}
+[47.451002] (-) TimerEvent: {}
+[47.551377] (-) TimerEvent: {}
+[47.651663] (-) TimerEvent: {}
+[47.751958] (-) TimerEvent: {}
+[47.852276] (-) TimerEvent: {}
+[47.952631] (-) TimerEvent: {}
+[48.053022] (-) TimerEvent: {}
+[48.153421] (-) TimerEvent: {}
+[48.253819] (-) TimerEvent: {}
+[48.354119] (-) TimerEvent: {}
+[48.454479] (-) TimerEvent: {}
+[48.554787] (-) TimerEvent: {}
+[48.655132] (-) TimerEvent: {}
+[48.755474] (-) TimerEvent: {}
+[48.855755] (-) TimerEvent: {}
+[48.956062] (-) TimerEvent: {}
+[49.056368] (-) TimerEvent: {}
+[49.156738] (-) TimerEvent: {}
+[49.257137] (-) TimerEvent: {}
+[49.357555] (-) TimerEvent: {}
+[49.457965] (-) TimerEvent: {}
+[49.558373] (-) TimerEvent: {}
+[49.658709] (-) TimerEvent: {}
+[49.759092] (-) TimerEvent: {}
+[49.859410] (-) TimerEvent: {}
+[49.959806] (-) TimerEvent: {}
+[50.060069] (-) TimerEvent: {}
+[50.160382] (-) TimerEvent: {}
+[50.260757] (-) TimerEvent: {}
+[50.361062] (-) TimerEvent: {}
+[50.461373] (-) TimerEvent: {}
+[50.561666] (-) TimerEvent: {}
+[50.661974] (-) TimerEvent: {}
+[50.762288] (-) TimerEvent: {}
+[50.862572] (-) TimerEvent: {}
+[50.962850] (-) TimerEvent: {}
+[51.063115] (-) TimerEvent: {}
+[51.163346] (-) TimerEvent: {}
+[51.263614] (-) TimerEvent: {}
+[51.363884] (-) TimerEvent: {}
+[51.464150] (-) TimerEvent: {}
+[51.564512] (-) TimerEvent: {}
+[51.664830] (-) TimerEvent: {}
+[51.765097] (-) TimerEvent: {}
+[51.865380] (-) TimerEvent: {}
+[51.965665] (-) TimerEvent: {}
+[52.065979] (-) TimerEvent: {}
+[52.166534] (-) TimerEvent: {}
+[52.266986] (-) TimerEvent: {}
+[52.367277] (-) TimerEvent: {}
+[52.467567] (-) TimerEvent: {}
+[52.567837] (-) TimerEvent: {}
+[52.668052] (-) TimerEvent: {}
+[52.768234] (-) TimerEvent: {}
+[52.868453] (-) TimerEvent: {}
+[52.968706] (-) TimerEvent: {}
+[53.068977] (-) TimerEvent: {}
+[53.169295] (-) TimerEvent: {}
+[53.269577] (-) TimerEvent: {}
+[53.370010] (-) TimerEvent: {}
+[53.470318] (-) TimerEvent: {}
+[53.570601] (-) TimerEvent: {}
+[53.670863] (-) TimerEvent: {}
+[53.771083] (-) TimerEvent: {}
+[53.871262] (-) TimerEvent: {}
+[53.971485] (-) TimerEvent: {}
+[54.071775] (-) TimerEvent: {}
+[54.172060] (-) TimerEvent: {}
+[54.272480] (-) TimerEvent: {}
+[54.372759] (-) TimerEvent: {}
+[54.473031] (-) TimerEvent: {}
+[54.575554] (-) TimerEvent: {}
+[54.675908] (-) TimerEvent: {}
+[54.776326] (-) TimerEvent: {}
+[54.876613] (-) TimerEvent: {}
+[54.976997] (-) TimerEvent: {}
+[55.077378] (-) TimerEvent: {}
+[55.177767] (-) TimerEvent: {}
+[55.278160] (-) TimerEvent: {}
+[55.378469] (-) TimerEvent: {}
+[55.478870] (-) TimerEvent: {}
+[55.579199] (-) TimerEvent: {}
+[55.679531] (-) TimerEvent: {}
+[55.779827] (-) TimerEvent: {}
+[55.880173] (-) TimerEvent: {}
+[55.980473] (-) TimerEvent: {}
+[56.080797] (-) TimerEvent: {}
+[56.181115] (-) TimerEvent: {}
+[56.281344] (-) TimerEvent: {}
+[56.381629] (-) TimerEvent: {}
+[56.482083] (-) TimerEvent: {}
+[56.582516] (-) TimerEvent: {}
+[56.682787] (-) TimerEvent: {}
+[56.783077] (-) TimerEvent: {}
+[56.883572] (-) TimerEvent: {}
+[56.983831] (-) TimerEvent: {}
+[57.084087] (-) TimerEvent: {}
+[57.184384] (-) TimerEvent: {}
+[57.284674] (-) TimerEvent: {}
+[57.385017] (-) TimerEvent: {}
+[57.485400] (-) TimerEvent: {}
+[57.585717] (-) TimerEvent: {}
+[57.686035] (-) TimerEvent: {}
+[57.786362] (-) TimerEvent: {}
+[57.886668] (-) TimerEvent: {}
+[57.986955] (-) TimerEvent: {}
+[58.087232] (-) TimerEvent: {}
+[58.187525] (-) TimerEvent: {}
+[58.287824] (-) TimerEvent: {}
+[58.388133] (-) TimerEvent: {}
+[58.488494] (-) TimerEvent: {}
+[58.588781] (-) TimerEvent: {}
+[58.689068] (-) TimerEvent: {}
+[58.789522] (-) TimerEvent: {}
+[58.889921] (-) TimerEvent: {}
+[58.990435] (-) TimerEvent: {}
+[59.090813] (-) TimerEvent: {}
+[59.191174] (-) TimerEvent: {}
+[59.291733] (-) TimerEvent: {}
+[59.392193] (-) TimerEvent: {}
+[59.492525] (-) TimerEvent: {}
+[59.592821] (-) TimerEvent: {}
+[59.693298] (-) TimerEvent: {}
+[59.793843] (-) TimerEvent: {}
+[59.894120] (-) TimerEvent: {}
+[59.994408] (-) TimerEvent: {}
+[60.094667] (-) TimerEvent: {}
+[60.102890] (armor_solver) StdoutLine: {'line': b'1/1 Test #1: test_small_armor_input ...........***Timeout  60.06 sec\n'}
+[60.103285] (armor_solver) StdoutLine: {'line': b"-- run_test.py: invoking following command in '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver':\n"}
+[60.103538] (armor_solver) StdoutLine: {'line': b' - /home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_small_armor_input --gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml\n'}
+[60.103773] (armor_solver) StdoutLine: {'line': b'Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[60.103997] (armor_solver) StdoutLine: {'line': b'[==========] Running 3 tests from 1 test suite.\n'}
+[60.104188] (armor_solver) StdoutLine: {'line': b'[----------] Global test environment set-up.\n'}
+[60.104469] (armor_solver) StdoutLine: {'line': b'[----------] 3 tests from SmallArmorInputTest\n'}
+[60.104689] (armor_solver) StdoutLine: {'line': b'[ RUN      ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter\n'}
+[60.104933] (armor_solver) StdoutLine: {'line': b'getifaddrs: Operation not permitted\n'}
+[60.105149] (armor_solver) StdoutLine: {'line': b'getifaddrs: Operation not permitted\n'}
+[60.105434] (armor_solver) StdoutLine: {'line': b'getifaddrs: Operation not permitted\n'}
+[60.105686] (armor_solver) StdoutLine: {'line': b'getifaddrs: Operation not permitted\n'}
+[60.105891] (armor_solver) StdoutLine: {'line': b'\x1b[37;1m2026-11-07 21:32:20.462 \x1b[31;1m[\x1b[37;1mTRANSPORT\x1b[31;1m Error] \x1b[37mAll whitelist interfaces were filtered out\x1b[34;1m -> Function \x1b[36mUDPv4Transport\x1b[m\n'}
+[60.106391] (armor_solver) StdoutLine: {'line': b'\x1b[37;1m2026-11-07 21:32:20.462 \x1b[31;1m[\x1b[37;1mTRANSPORT_UDP\x1b[31;1m Error] \x1b[37mError creating socket: Operation not permitted\x1b[34;1m -> Function \x1b[36minit\x1b[m\n'}
+[60.106696] (armor_solver) StdoutLine: {'line': b'\x1b[37;1m2026-11-07 21:32:20.462 \x1b[31;1m[\x1b[37;1mRTPS_PARTICIPANT\x1b[31;1m Error] \x1b[37mUser transport failed to register.\x1b[34;1m -> Function \x1b[36mRTPSParticipantImpl\x1b[m\n'}
+[60.106935] (armor_solver) StdoutLine: {'line': b'\x1b[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:32:20] : Starting ArmorSolverNode!\n'}
+[60.107162] (armor_solver) StdoutLine: {'line': b'\x1b[0m\x1b[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-07 21:32:20] : Set Mode to SMALL_RUNE_RED\n'}
+[60.107618] (armor_solver) StdoutLine: {'line': b'\n'}
+[60.107885] (armor_solver) StdoutLine: {'line': b'\n'}
+[60.108121] (armor_solver) StdoutLine: {'line': b'0% tests passed, 1 tests failed out of 1\n'}
+[60.108359] (armor_solver) StdoutLine: {'line': b'\n'}
+[60.108596] (armor_solver) StdoutLine: {'line': b'Label Time Summary:\n'}
+[60.108793] (armor_solver) StdoutLine: {'line': b'gtest    =  60.06 sec*proc (1 test)\n'}
+[60.109009] (armor_solver) StdoutLine: {'line': b'\n'}
+[60.109204] (armor_solver) StdoutLine: {'line': b'Total Test time (real) =  60.06 sec\n'}
+[60.109459] (armor_solver) StdoutLine: {'line': b'\n'}
+[60.110129] (armor_solver) StdoutLine: {'line': b'The following tests FAILED:\n'}
+[60.112229] (armor_solver) StdoutLine: {'line': b'\t  1 - test_small_armor_input (Timeout)\n'}
+[60.112583] (armor_solver) StderrLine: {'line': b'Errors while running CTest\n'}
+[60.113168] (armor_solver) CommandEnded: {'returncode': 8}
+[60.113969] (armor_solver) TestFailure: {'identifier': 'armor_solver'}
+[60.114020] (armor_solver) JobEnded: {'identifier': 'armor_solver', 'rc': 0}
+[60.114504] (-) EventReactorShutdown: {}

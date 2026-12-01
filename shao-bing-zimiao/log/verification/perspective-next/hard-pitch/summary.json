@@ -1,0 +1,403 @@
+{
+  "duration_seconds": 5.004826239999602,
+  "counters_only": false,
+  "message_counts": {
+    "/armor_detector/armors": 201,
+    "/armor_detector/debug_armors": 201,
+    "/image_raw": 184,
+    "/armor_detector/binary_img": 152,
+    "/armor_detector/result_img": 93
+  },
+  "digit_candidates_per_frame": {
+    "11": 63,
+    "12": 34,
+    "13": 8,
+    "10": 44,
+    "9": 20,
+    "8": 9,
+    "14": 3,
+    "15": 2,
+    "16": 2,
+    "7": 2,
+    "3": 3,
+    "1": 1,
+    "0": 3,
+    "2": 1,
+    "5": 3,
+    "4": 2,
+    "6": 1
+  },
+  "classified_digits_per_frame": {
+    "0": 35,
+    "3": 9,
+    "1": 117,
+    "2": 40
+  },
+  "filtered_digits_per_frame": {
+    "0": 58,
+    "1": 143
+  },
+  "stage_totals": {
+    "frames": 201,
+    "candidate_records": 2056,
+    "foreground_components": 4579,
+    "classified_candidates": 224,
+    "filtered_candidates": 143,
+    "selected_candidates": 140,
+    "pose_outputs": 103
+  },
+  "rejection_reasons": {
+    "coarse_small_area": 2243,
+    "coarse_boundary": 259,
+    "coarse_axis_aspect": 21,
+    "low_confidence": 132,
+    "classifier_rejected": 1700,
+    "unlisted_number": 81
+  },
+  "pose_status": {
+    "available_frames": 201
+  },
+  "stage_drop_frames": {
+    "classification": 32,
+    "pose_output": 103,
+    "pose_filtering": 37,
+    "geometry_or_registration": 23,
+    "coarse_filters": 3,
+    "temporal_confirmation_or_association": 3
+  },
+  "classified_candidate_metric_ranges": {
+    "aspect_ratio": {
+      "min": 0.5981594920158386,
+      "max": 0.8309478759765625,
+      "samples": 143
+    },
+    "fill_ratio": {
+      "min": 0.26516032218933105,
+      "max": 0.5082355737686157,
+      "samples": 143
+    }
+  },
+  "structured_diagnostic_frames": 201,
+  "diagnostic_note": "阶段计数来自同帧DebugArmors；拒绝数统计候选，不能直接当作目标漏检率。",
+  "final_armors_per_frame": {
+    "0": 98,
+    "1": 103
+  },
+  "detected_numbers": {
+    "3": 103
+  },
+  "parameters": {
+    "/armor_detector": {
+      "debug": true,
+      "detect_color": 1,
+      "classifier_threshold": 0.85,
+      "classifier_deskew": true,
+      "target_frame": "odom",
+      "digit.foreground_mode": "white",
+      "digit.value_min": 75,
+      "digit.saturation_max": 90,
+      "digit.allowed_numbers": [
+        "3"
+      ],
+      "digit.min_number_aspect_ratio": 0.2,
+      "digit.max_number_aspect_ratio": 1.88,
+      "digit.min_fill_ratio": 0.15,
+      "digit.max_fill_ratio": 0.9,
+      "digit.min_area": 200,
+      "digit.min_side": 8
+    },
+    "/camera_driver": {
+      "exposure_time": 500.0,
+      "gain": 8.0
+    }
+  },
+  "images": {
+    "/image_raw": {
+      "frame_id": "camera_optical_frame",
+      "stamp": {
+        "sec": 1794623567,
+        "nanosec": 624238743
+      },
+      "encoding": "rgb8",
+      "width": 1440,
+      "height": 1080,
+      "file": "raw_latest.png"
+    },
+    "/armor_detector/result_img": {
+      "frame_id": "camera_optical_frame",
+      "stamp": {
+        "sec": 1794623567,
+        "nanosec": 590789506
+      },
+      "encoding": "rgb8",
+      "width": 1280,
+      "height": 720,
+      "file": "result_latest.png"
+    },
+    "/armor_detector/binary_img": {
+      "frame_id": "camera_optical_frame",
+      "stamp": {
+        "sec": 1794623567,
+        "nanosec": 607773066
+      },
+      "encoding": "mono8",
+      "width": 1440,
+      "height": 1080,
+      "file": "binary_latest.png"
+    }
+  },
+  "tf": {
+    "latest": {
+      "header": {
+        "stamp": {
+          "sec": 1794623567,
+          "nanosec": 625743359
+        },
+        "frame_id": "odom"
+      },
+      "child_frame_id": "camera_optical_frame",
+      "transform": {
+        "translation": {
+          "x": -0.128,
+          "y": 1.567547902908612e-17,
+          "z": 0.23
+        },
+        "rotation": {
+          "x": -0.5,
+          "y": -0.5,
+          "z": 0.5000000000000001,
+          "w": 0.5
+        }
+      }
+    },
+    "image_stamp": {
+      "header": {
+        "stamp": {
+          "sec": 1794623567,
+          "nanosec": 624238743
+        },
+        "frame_id": "odom"
+      },
+      "child_frame_id": "camera_optical_frame",
+      "transform": {
+        "translation": {
+          "x": -0.128,
+          "y": 1.567547902908612e-17,
+          "z": 0.23
+        },
+        "rotation": {
+          "x": -0.5,
+          "y": -0.5,
+          "z": 0.5000000000000001,
+          "w": 0.5
+        }
+      }
+    }
+  },
+  "publishers": {
+    "/image_raw": [
+      {
+        "node": "camera_driver",
+        "namespace": "/",
+        "type": "sensor_msgs/msg/Image"
+      }
+    ],
+    "/armor_detector/result_img": [
+      {
+        "node": "armor_detector",
+        "namespace": "/",
+        "type": "sensor_msgs/msg/Image"
+      }
+    ],
+    "/recive_angle_": []
+  },
+  "image_errors": [],
+  "raw_first.png": {
+    "gray_max": 254,
+    "gray_mean": 8.869993569958847,
+    "pixels_above_binary_threshold": 31736
+  },
+  "raw_brightest.png": {
+    "gray_max": 254,
+    "gray_mean": 10.430515689300412,
+    "pixels_above_binary_threshold": 51470
+  },
+  "raw_latest.png": {
+    "gray_max": 254,
+    "gray_mean": 10.430515689300412,
+    "pixels_above_binary_threshold": 51470
+  },
+  "/armor_detector/debug_armors": {
+    "header": {
+      "stamp": {
+        "sec": 1794623567,
+        "nanosec": 607773066
+      },
+      "frame_id": "camera_optical_frame"
+    },
+    "foreground_components": 15,
+    "rejected_small_area": 3,
+    "rejected_large_area": 0,
+    "rejected_short_side": 0,
+    "rejected_boundary": 2,
+    "rejected_axis_aspect": 0,
+    "rejected_candidate_limit": 0,
+    "rejected_invalid_contour": 0,
+    "classified_candidates": 1,
+    "filtered_candidates": 1,
+    "selected_candidates": 1,
+    "pose_outputs": 1,
+    "pose_available": true,
+    "data": [
+      {
+        "center_x": 656,
+        "type": "small",
+        "number": "3",
+        "confidence": 0.9999991655349731,
+        "area": 34250,
+        "quarter_turns_ccw": 0,
+        "accepted": true,
+        "rejection_reason": 0,
+        "aspect_ratio": 0.6049330234527588,
+        "fill_ratio": 0.5034982562065125
+      },
+      {
+        "center_x": 168,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 5274,
+        "quarter_turns_ccw": 0,
+        "accepted": false,
+        "rejection_reason": 2,
+        "aspect_ratio": 0.0,
+        "fill_ratio": 0.0
+      },
+      {
+        "center_x": 844,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 3108,
+        "quarter_turns_ccw": 0,
+        "accepted": false,
+        "rejection_reason": 2,
+        "aspect_ratio": 0.0,
+        "fill_ratio": 0.0
+      },
+      {
+        "center_x": 824,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 938,
+        "quarter_turns_ccw": 0,
+        "accepted": false,
+        "rejection_reason": 2,
+        "aspect_ratio": 0.0,
+        "fill_ratio": 0.0
+      },
+      {
+        "center_x": 509,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 882,
+        "quarter_turns_ccw": 0,
+        "accepted": false,
+        "rejection_reason": 2,
+        "aspect_ratio": 0.0,
+        "fill_ratio": 0.0
+      },
+      {
+        "center_x": 776,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 820,
+        "quarter_turns_ccw": 0,
+        "accepted": false,
+        "rejection_reason": 2,
+        "aspect_ratio": 0.0,
+        "fill_ratio": 0.0
+      },
+      {
+        "center_x": 484,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 794,
+        "quarter_turns_ccw": 0,
+        "accepted": false,
+        "rejection_reason": 2,
+        "aspect_ratio": 0.0,
+        "fill_ratio": 0.0
+      },
+      {
+        "center_x": 1105,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 546,
+        "quarter_turns_ccw": 0,
+        "accepted": false,
+        "rejection_reason": 2,
+        "aspect_ratio": 0.0,
+        "fill_ratio": 0.0
+      },
+      {
+        "center_x": 59,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 404,
+        "quarter_turns_ccw": 0,
+        "accepted": false,
+        "rejection_reason": 2,
+        "aspect_ratio": 0.0,
+        "fill_ratio": 0.0
+      },
+      {
+        "center_x": 116,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 330,
+        "quarter_turns_ccw": 0,
+        "accepted": false,
+        "rejection_reason": 2,
+        "aspect_ratio": 0.0,
+        "fill_ratio": 0.0
+      }
+    ]
+  },
+  "/armor_detector/armors": {
+    "header": {
+      "stamp": {
+        "sec": 1794623567,
+        "nanosec": 607773066
+      },
+      "frame_id": "camera_optical_frame"
+    },
+    "armors": [
+      {
+        "number": "3",
+        "type": "small",
+        "distance_to_image_center": 34.70640563964844,
+        "pose": {
+          "position": {
+            "x": -0.010438407159084437,
+            "y": 0.0014165246796094576,
+            "z": 0.7839939335016901
+          },
+          "orientation": {
+            "x": 0.5198245372628526,
+            "y": -0.4765845041640405,
+            "z": 0.44366549780864883,
+            "w": 0.5530014348122261
+          }
+        }
+      }
+    ]
+  }
+}

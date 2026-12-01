@@ -1,0 +1,173 @@
+UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/CTestConfiguration.ini
+Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/CTestConfiguration.ini
+   Site: Ubuntu2
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261111-1029 - Experimental
+UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/CTestConfiguration.ini
+Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/CTestConfiguration.ini
+Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: cppcheck
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cppcheck.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cppcheck.xunit.xml" "--include_dirs" "/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include"
+1: Test timeout computed to be: 300
+1: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+1:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cppcheck.xunit.xml --include_dirs /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include
+1: cppcheck 2.7 has known performance issues and therefore will not be used, set the AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS environment variable to override this.
+1: -- run_test.py: return code 0
+1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cppcheck.xunit.xml'
+1/7 Test #1: cppcheck .........................   Passed    0.20 sec
+test 2
+    Start 2: cpplint
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cpplint.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_cpplint/cpplint.txt" "--command" "/opt/ros/humble/bin/ament_cpplint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cpplint.xunit.xml"
+2: Test timeout computed to be: 120
+2: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+2:  - /opt/ros/humble/bin/ament_cpplint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cpplint.xunit.xml
+2: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+2: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp:35:  Add #include <string> for string  [build/include_what_you_use] [4]
+2: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp:46:  Add #include <memory> for unique_ptr<>  [build/include_what_you_use] [4]
+2: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/src/fake_vel_transform.cpp:0:  No copyright message found.  You should have a line: "Copyright [year] <Copyright Owner>"  [legal/copyright] [5]
+2: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/src/fake_vel_transform.cpp:11:  For a static/global string constant, use a C style string instead: "const char CMD_VEL_TOPIC[]".  [runtime/string] [4]
+2: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/src/fake_vel_transform.cpp:12:  For a static/global string constant, use a C style string instead: "const char AFTER_TF_CMD_VEL[]".  [runtime/string] [4]
+2: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/src/fake_vel_transform.cpp:13:  For a static/global string constant, use a C style string instead: "const char TRAJECTORY_TOPIC[]".  [runtime/string] [4]
+2: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/src/fake_vel_transform.cpp:103:  Could not find a newline character at the end of the file.  [whitespace/ending_newline] [5]
+2: Category 'build/include_what_you_use' errors found: 2
+2: Category 'legal/copyright' errors found: 2
+2: Category 'runtime/string' errors found: 3
+2: Category 'whitespace/ending_newline' errors found: 1
+2: Total errors found: 8
+2: Using '--root=/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include' argument
+2: 
+2: Done processing /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp
+2: 
+2: Using '--root=/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/src' argument
+2: 
+2: Done processing /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/src/fake_vel_transform.cpp
+2: 
+2: -- run_test.py: return code 1
+2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cpplint.xunit.xml'
+2/7 Test #2: cpplint ..........................***Failed    0.17 sec
+test 3
+    Start 3: flake8
+
+3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/flake8.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_flake8/flake8.txt" "--command" "/opt/ros/humble/bin/ament_flake8" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/flake8.xunit.xml"
+3: Test timeout computed to be: 60
+3: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+3:  - /opt/ros/humble/bin/ament_flake8 --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/flake8.xunit.xml
+3: import os
+3: ^
+3: from ament_index_python.packages import get_package_share_directory
+3: ^
+3: def generate_launch_description():
+3: ^
+3:             {'use_sim_time': use_sim_time }
+3:                                          ^
+3: 1     E202 whitespace before '}'
+3: 1     E302 expected 2 blank lines, found 1
+3: 2     F401 'os' imported but unused
+3: 
+3: ./launch/fake_vel_transform.launch.py:1:1: F401 'os' imported but unused
+3: 
+3: ./launch/fake_vel_transform.launch.py:3:1: F401 'ament_index_python.packages.get_package_share_directory' imported but unused
+3: 
+3: ./launch/fake_vel_transform.launch.py:8:1: E302 expected 2 blank lines, found 1
+3: 
+3: ./launch/fake_vel_transform.launch.py:16:42: E202 whitespace before '}'
+3: 
+3: 
+3: 1 files checked
+3: 4 errors
+3: 
+3: 'E'-type errors: 2
+3: 'F'-type errors: 2
+3: 
+3: Checked files:
+3: 
+3: * ./launch/fake_vel_transform.launch.py
+3: -- run_test.py: return code 1
+3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/flake8.xunit.xml'
+3/7 Test #3: flake8 ...........................***Failed    0.19 sec
+test 4
+    Start 4: lint_cmake
+
+4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/lint_cmake.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_lint_cmake/lint_cmake.txt" "--command" "/opt/ros/humble/bin/ament_lint_cmake" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/lint_cmake.xunit.xml"
+4: Test timeout computed to be: 60
+4: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+4:  - /opt/ros/humble/bin/ament_lint_cmake --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/lint_cmake.xunit.xml
+4: 
+4: No problems found
+4: -- run_test.py: return code 0
+4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/lint_cmake.xunit.xml'
+4/7 Test #4: lint_cmake .......................   Passed    0.14 sec
+test 5
+    Start 5: pep257
+
+5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/pep257.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_pep257/pep257.txt" "--command" "/opt/ros/humble/bin/ament_pep257" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/pep257.xunit.xml"
+5: Test timeout computed to be: 60
+5: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+5:  - /opt/ros/humble/bin/ament_pep257 --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/pep257.xunit.xml
+5: checking ./launch/fake_vel_transform.launch.py
+5: No problems found
+5: -- run_test.py: return code 0
+5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/pep257.xunit.xml'
+5/7 Test #5: pep257 ...........................   Passed    0.24 sec
+test 6
+    Start 6: xmllint
+
+6: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/xmllint.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/xmllint.xunit.xml"
+6: Test timeout computed to be: 60
+6: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+6:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/xmllint.xunit.xml
+6: File 'package.xml' is invalid:
+6: /home/z/%E6%A1%8C%E9%9D%A2/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/package.xml:9: element license: Schemas validity error : Element 'license': This element is not expected. Expected is ( maintainer ).
+6: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/package.xml fails to validate
+6: 
+6: 1 files are invalid
+6: -- run_test.py: return code 1
+6: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/xmllint.xunit.xml'
+6/7 Test #6: xmllint ..........................***Failed    2.09 sec
+test 7
+    Start 7: clang_format
+
+7: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/clang_format.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_clang_format/clang_format.txt" "--command" "/opt/ros/humble/bin/ament_clang_format" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/clang_format.xunit.xml"
+7: Test timeout computed to be: 60
+7: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+7:  - /opt/ros/humble/bin/ament_clang_format --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/clang_format.xunit.xml
+7: No code style divergence in file 'include/fake_vel_transform/fake_vel_transform.hpp'
+7: 
+7: No code style divergence in file 'src/fake_vel_transform.cpp'
+7: 
+7: No problems found
+7: -- run_test.py: return code 0
+7: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/clang_format.xunit.xml'
+7/7 Test #7: clang_format .....................   Passed    0.20 sec
+
+57% tests passed, 3 tests failed out of 7
+
+Label Time Summary:
+clang_format    =   0.20 sec*proc (1 test)
+cppcheck        =   0.20 sec*proc (1 test)
+cpplint         =   0.17 sec*proc (1 test)
+flake8          =   0.19 sec*proc (1 test)
+lint_cmake      =   0.14 sec*proc (1 test)
+linter          =   3.24 sec*proc (7 tests)
+pep257          =   0.24 sec*proc (1 test)
+xmllint         =   2.09 sec*proc (1 test)
+
+Total Test time (real) =   3.25 sec
+
+The following tests FAILED:
+	  2 - cpplint (Failed)
+	  3 - flake8 (Failed)
+	  6 - xmllint (Failed)
+Errors while running CTest
+Output from these tests are in: /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/Testing/Temporary/LastTest.log
+Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.

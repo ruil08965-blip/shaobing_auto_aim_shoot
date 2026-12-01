@@ -1,0 +1,17 @@
+from roborts_msgs.msg._aiming_point import AimingPoint  # noqa: F401
+from roborts_msgs.msg._game_result import GameResult  # noqa: F401
+from roborts_msgs.msg._game_robot_bullet import GameRobotBullet  # noqa: F401
+from roborts_msgs.msg._game_robot_hp import GameRobotHP  # noqa: F401
+from roborts_msgs.msg._game_status import GameStatus  # noqa: F401
+from roborts_msgs.msg._game_zone import GameZone  # noqa: F401
+from roborts_msgs.msg._game_zone_array import GameZoneArray  # noqa: F401
+from roborts_msgs.msg._gimbal_angle import GimbalAngle  # noqa: F401
+from roborts_msgs.msg._gimbal_cmd import GimbalCmd  # noqa: F401
+from roborts_msgs.msg._lurk_status import LurkStatus  # noqa: F401
+from roborts_msgs.msg._robot_damage import RobotDamage  # noqa: F401
+from roborts_msgs.msg._robot_heat import RobotHeat  # noqa: F401
+from roborts_msgs.msg._robot_sentry_status import RobotSentryStatus  # noqa: F401
+from roborts_msgs.msg._robot_shoot import RobotShoot  # noqa: F401
+from roborts_msgs.msg._robot_status import RobotStatus  # noqa: F401
+from roborts_msgs.msg._rpy import Rpy  # noqa: F401
+from roborts_msgs.msg._target import Target  # noqa: F401

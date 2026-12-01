@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/hik_camera/ament_cmake_core/hik_cameraConfig-version.cmake

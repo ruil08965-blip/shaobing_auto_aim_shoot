@@ -1,0 +1,139 @@
+[0.052s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform/lib:${LD_LIBRARY_PATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.128s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/CTestConfiguration.ini
+[0.128s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/CTestConfiguration.ini
+[0.128s]    Site: Ubuntu2
+[0.128s]    Build name: (empty)
+[0.128s]  Add coverage exclude regular expressions.
+[0.128s] Create new tag: 20261111-1044 - Experimental
+[0.129s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/CTestConfiguration.ini
+[0.129s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/CTestConfiguration.ini
+[0.129s] Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform
+[0.129s] Constructing a list of tests
+[0.129s] Done constructing a list of tests
+[0.129s] Updating test list for fixtures
+[0.129s] Added 0 tests to meet fixture requirements
+[0.129s] Checking test dependency graph...
+[0.129s] Checking test dependency graph end
+[0.129s] test 1
+[0.129s]     Start 1: cppcheck
+[0.129s] 
+[0.129s] 1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cppcheck.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cppcheck.xunit.xml" "--include_dirs" "/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include"
+[0.129s] 1: Test timeout computed to be: 300
+[0.138s] 1: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+[0.138s] 1:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cppcheck.xunit.xml --include_dirs /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include
+[0.467s] 1: No problems found
+[0.467s] 1: -- run_test.py: return code 0
+[0.467s] 1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cppcheck.xunit.xml'
+[0.467s] 1/7 Test #1: cppcheck .........................   Passed    0.21 sec
+[0.467s] test 2
+[0.467s]     Start 2: cpplint
+[0.467s] 
+[0.468s] 2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cpplint.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_cpplint/cpplint.txt" "--command" "/opt/ros/humble/bin/ament_cpplint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cpplint.xunit.xml"
+[0.468s] 2: Test timeout computed to be: 120
+[0.468s] 2: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+[0.468s] 2:  - /opt/ros/humble/bin/ament_cpplint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cpplint.xunit.xml
+[0.468s] 2: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp:14:  Found C++ system header after other header. Should be: fake_vel_transform.h, c system, c++ system, other.  [build/include_order] [4]
+[0.468s] 2: /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp:19:  Found C++ system header after other header. Should be: fake_vel_transform.h, c system, c++ system, other.  [build/include_order] [4]
+[0.468s] 2: Category 'build/include_order' errors found: 2
+[0.468s] 2: Total errors found: 2
+[0.468s] 2: Using '--root=/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include' argument
+[0.468s] 2: 
+[0.469s] 2: Done processing /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/include/fake_vel_transform/fake_vel_transform.hpp
+[0.469s] 2: 
+[0.469s] 2: Using '--root=/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/src' argument
+[0.469s] 2: 
+[0.469s] 2: Done processing /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform/src/fake_vel_transform.cpp
+[0.470s] 2: 
+[0.470s] 2: -- run_test.py: return code 1
+[0.470s] 2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/cpplint.xunit.xml'
+[0.470s] 2/7 Test #2: cpplint ..........................***Failed    0.17 sec
+[0.470s] test 3
+[0.470s]     Start 3: flake8
+[0.470s] 
+[0.470s] 3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/flake8.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_flake8/flake8.txt" "--command" "/opt/ros/humble/bin/ament_flake8" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/flake8.xunit.xml"
+[0.470s] 3: Test timeout computed to be: 60
+[0.480s] 3: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+[0.480s] 3:  - /opt/ros/humble/bin/ament_flake8 --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/flake8.xunit.xml
+[0.594s] 3: 
+[0.594s] 3: 1 files checked
+[0.595s] 3: No problems found
+[0.595s] 3: 
+[0.595s] 3: Checked files:
+[0.595s] 3: 
+[0.595s] 3: * ./launch/fake_vel_transform.launch.py
+[0.608s] 3: -- run_test.py: return code 0
+[0.608s] 3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/flake8.xunit.xml'
+[0.614s] 3/7 Test #3: flake8 ...........................   Passed    0.18 sec
+[0.614s] test 4
+[0.614s]     Start 4: lint_cmake
+[0.614s] 
+[0.614s] 4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/lint_cmake.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_lint_cmake/lint_cmake.txt" "--command" "/opt/ros/humble/bin/ament_lint_cmake" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/lint_cmake.xunit.xml"
+[0.614s] 4: Test timeout computed to be: 60
+[0.662s] 4: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+[0.662s] 4:  - /opt/ros/humble/bin/ament_lint_cmake --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/lint_cmake.xunit.xml
+[0.715s] 4: 
+[0.715s] 4: No problems found
+[0.724s] 4: -- run_test.py: return code 0
+[0.724s] 4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/lint_cmake.xunit.xml'
+[0.736s] 4/7 Test #4: lint_cmake .......................   Passed    0.12 sec
+[0.736s] test 5
+[0.736s]     Start 5: pep257
+[0.736s] 
+[0.736s] 5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/pep257.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_pep257/pep257.txt" "--command" "/opt/ros/humble/bin/ament_pep257" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/pep257.xunit.xml"
+[0.736s] 5: Test timeout computed to be: 60
+[0.783s] 5: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+[0.783s] 5:  - /opt/ros/humble/bin/ament_pep257 --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/pep257.xunit.xml
+[0.868s] 5: checking ./launch/fake_vel_transform.launch.py
+[0.868s] 5: No problems found
+[0.880s] 5: -- run_test.py: return code 0
+[0.880s] 5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/pep257.xunit.xml'
+[0.887s] 5/7 Test #5: pep257 ...........................   Passed    0.15 sec
+[0.887s] test 6
+[0.887s]     Start 6: xmllint
+[0.887s] 
+[0.887s] 6: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/xmllint.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/xmllint.xunit.xml"
+[0.887s] 6: Test timeout computed to be: 60
+[0.933s] 6: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+[0.934s] 6:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/xmllint.xunit.xml
+[1.969s] 6: File 'package.xml' is valid
+[1.969s] 6: 
+[1.969s] 6: No problems found
+[2.014s] 6: -- run_test.py: return code 0
+[2.014s] 6: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/xmllint.xunit.xml'
+[2.038s] 6/7 Test #6: xmllint ..........................   Passed    1.15 sec
+[2.038s] test 7
+[2.038s]     Start 7: clang_format
+[2.038s] 
+[2.038s] 7: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/clang_format.xunit.xml" "--package-name" "fake_vel_transform" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/ament_clang_format/clang_format.txt" "--command" "/opt/ros/humble/bin/ament_clang_format" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/clang_format.xunit.xml"
+[2.038s] 7: Test timeout computed to be: 60
+[2.144s] 7: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/fake_vel_transform':
+[2.144s] 7:  - /opt/ros/humble/bin/ament_clang_format --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/clang_format.xunit.xml
+[2.284s] 7: No code style divergence in file 'include/fake_vel_transform/fake_vel_transform.hpp'
+[2.284s] 7: 
+[2.284s] 7: No code style divergence in file 'src/fake_vel_transform.cpp'
+[2.284s] 7: 
+[2.284s] 7: No problems found
+[2.295s] 7: -- run_test.py: return code 0
+[2.295s] 7: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/test_results/fake_vel_transform/clang_format.xunit.xml'
+[2.308s] 7/7 Test #7: clang_format .....................   Passed    0.27 sec
+[2.308s] 
+[2.308s] 86% tests passed, 1 tests failed out of 7
+[2.309s] 
+[2.309s] Label Time Summary:
+[2.309s] clang_format    =   0.27 sec*proc (1 test)
+[2.309s] cppcheck        =   0.21 sec*proc (1 test)
+[2.309s] cpplint         =   0.17 sec*proc (1 test)
+[2.309s] flake8          =   0.18 sec*proc (1 test)
+[2.309s] lint_cmake      =   0.12 sec*proc (1 test)
+[2.309s] linter          =   2.25 sec*proc (7 tests)
+[2.309s] pep257          =   0.15 sec*proc (1 test)
+[2.309s] xmllint         =   1.15 sec*proc (1 test)
+[2.309s] 
+[2.309s] Total Test time (real) =   2.26 sec
+[2.309s] 
+[2.309s] The following tests FAILED:
+[2.309s] 	  2 - cpplint (Failed)
+[2.311s] Errors while running CTest
+[2.312s] Output from these tests are in: /home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform/Testing/Temporary/LastTest.log
+[2.312s] Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+[2.313s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/fake_vel_transform' returned '8': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform/lib:${LD_LIBRARY_PATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

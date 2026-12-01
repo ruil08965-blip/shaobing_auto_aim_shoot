@@ -1,0 +1,44 @@
+[35m[1mConsolidate compiler generated dependencies of target armor_detector[0m
+[  7%] Built target gtest
+[  7%] Built target gtest_main
+[ 11%] Built target armor_detector_node
+[ 13%] [32mBuilding CXX object CMakeFiles/armor_detector.dir/src/armor_detector.cpp.o[0m
+[ 15%] [32mBuilding CXX object CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o[0m
+[ 16%] [32mBuilding CXX object CMakeFiles/armor_detector.dir/src/angle_rescue.cpp.o[0m
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/angle_rescue.cpp:8:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/subpixel_corners.hpp: In function ‘bool fyt::auto_aim::refineArmorCornersSubpixel(const cv::Mat&, fyt::auto_aim::Armor&, cv::Point, fyt::EnemyColor, const string&, float)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/subpixel_corners.hpp:97:38: error: the type ‘const std::array<cv::Point_<int>, 4>’ of ‘constexpr’ variable ‘kNeighbors’ is not literal
+   97 |   constexpr std::array<cv::Point, 4> kNeighbors{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
+      |                                      ^~~~~~~~~~
+In file included from /usr/include/c++/11/tuple:39,
+                 from /usr/include/c++/11/functional:54,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/angle_rescue.cpp:2:
+/usr/include/c++/11/array:95:12: note: ‘std::array<cv::Point_<int>, 4>’ is not literal because:
+   95 |     struct array
+      |            ^~~~~
+/usr/include/c++/11/array:111:56: note:   non-static data member ‘std::array<cv::Point_<int>, 4>::_M_elems’ has non-literal type
+  111 |       typename _AT_Type::_Type                         _M_elems;
+      |                                                        ^~~~~~~~
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp:27:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/subpixel_corners.hpp: In function ‘bool fyt::auto_aim::refineArmorCornersSubpixel(const cv::Mat&, fyt::auto_aim::Armor&, cv::Point, fyt::EnemyColor, const string&, float)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/subpixel_corners.hpp:97:38: error: the type ‘const std::array<cv::Point_<int>, 4>’ of ‘constexpr’ variable ‘kNeighbors’ is not literal
+   97 |   constexpr std::array<cv::Point, 4> kNeighbors{{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}};
+      |                                      ^~~~~~~~~~
+In file included from /usr/include/c++/11/tuple:39,
+                 from /usr/include/c++/11/bits/unique_ptr.h:37,
+                 from /usr/include/c++/11/memory:76,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:22,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp:19:
+/usr/include/c++/11/array:95:12: note: ‘std::array<cv::Point_<int>, 4>’ is not literal because:
+   95 |     struct array
+      |            ^~~~~
+/usr/include/c++/11/array:111:56: note:   non-static data member ‘std::array<cv::Point_<int>, 4>::_M_elems’ has non-literal type
+  111 |       typename _AT_Type::_Type                         _M_elems;
+      |                                                        ^~~~~~~~
+gmake[2]: *** [CMakeFiles/armor_detector.dir/build.make:76：CMakeFiles/armor_detector.dir/src/angle_rescue.cpp.o] 错误 1
+gmake[2]: *** 正在等待未完成的任务....
+gmake[2]: *** [CMakeFiles/armor_detector.dir/build.make:90：CMakeFiles/armor_detector.dir/src/armor_detector.cpp.o] 错误 1
+gmake[1]: *** [CMakeFiles/Makefile2:189：CMakeFiles/armor_detector.dir/all] 错误 2
+gmake: *** [Makefile:146：all] 错误 2

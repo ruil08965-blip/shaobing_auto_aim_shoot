@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_interfaces/rosidl_generator_py/rm_interfaces/msg/_rune_target_s.c

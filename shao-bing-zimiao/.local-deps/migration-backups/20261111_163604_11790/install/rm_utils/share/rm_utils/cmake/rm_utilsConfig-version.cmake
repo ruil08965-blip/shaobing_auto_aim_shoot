@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_utils/ament_cmake_core/rm_utilsConfig-version.cmake

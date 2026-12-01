@@ -1,0 +1,544 @@
+[0.000000] (-) TimerEvent: {}
+[0.000289] (-) JobUnselected: {'identifier': 'hik_camera'}
+[0.000630] (-) JobUnselected: {'identifier': 'rm_auto_aim'}
+[0.000831] (-) JobUnselected: {'identifier': 'rm_bringup'}
+[0.000854] (-) JobUnselected: {'identifier': 'rm_decision_interfaces'}
+[0.000875] (-) JobUnselected: {'identifier': 'rm_interfaces'}
+[0.000893] (-) JobUnselected: {'identifier': 'rm_robot_description'}
+[0.000912] (-) JobUnselected: {'identifier': 'rm_serial_driver'}
+[0.001099] (-) JobUnselected: {'identifier': 'rm_utils'}
+[0.001116] (-) JobUnselected: {'identifier': 'roborts_base'}
+[0.001134] (-) JobUnselected: {'identifier': 'roborts_msgs'}
+[0.001155] (armor_detector) JobQueued: {'identifier': 'armor_detector', 'dependencies': OrderedDict([('rm_interfaces', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils')])}
+[0.001183] (armor_solver) JobQueued: {'identifier': 'armor_solver', 'dependencies': OrderedDict([('rm_interfaces', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils')])}
+[0.001206] (armor_detector) JobStarted: {'identifier': 'armor_detector'}
+[0.023734] (armor_detector) JobProgress: {'identifier': 'armor_detector', 'progress': 'cmake'}
+[0.025496] (armor_detector) Command: {'cmd': ['/usr/bin/cmake', '/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector', '-DBUILD_TESTING=OFF', '-DCMAKE_BUILD_TYPE=Release', '-DPython3_EXECUTABLE=/usr/bin/python3', '-Dg2o_DIR=/opt/g2o-new/lib/cmake/g2o', '-DAMENT_CMAKE_SYMLINK_INSTALL=1', '-DCMAKE_INSTALL_PREFIX=/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector'], 'cwd': '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7897'), ('CMAKE_BUILD_PARALLEL_LEVEL', '1'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'wxa'), ('LC_TIME', 'en_US.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'http://127.0.0.1:7897'), ('XDG_SESSION_TYPE', 'wayland'), ('ALLUSERSPROFILE', '/opt/MVS/MVFG'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/g2o-new/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib'), ('HOME', '/home/wxa'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('OLDPWD', '/home/wxa/shaobing/shao-bing-zimiao'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('NVM_BIN', '/home/wxa/.nvm/versions/node/v22.23.4/bin'), ('NVM_INC', '/home/wxa/.nvm/versions/node/v22.23.4/include/node'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/wxa/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'en_US.UTF-8'), ('MANAGERPID', '2673'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/32f838a7-a10c-43ac-9c11-c4e1842dd14b.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2851'), ('IM_CONFIG_CHECK_ENV', '1'), ('ROS_LOG_DIR', '/home/wxa/shaobing/shao-bing-zimiao/log/ros'), ('MAKEFLAGS', '-j1'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '14293'), ('NVM_DIR', '/home/wxa/.nvm'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897'), ('COLCON_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-6b1e36d0-9883-4e82-ac9c-f9cacbfe5fb3'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'wxa'), ('ALL_PROXY', 'http://127.0.0.1:7897'), ('http_proxy', 'http://127.0.0.1:7897'), ('JOURNAL_STREAM', '8:13571'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('PKG_CONFIG_PATH', '/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'wxa'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('MVCAM_SDK_PATH', '/opt/MVS'), ('PATH', '/usr/bin:/bin:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/home/wxa/.codex/tmp/arg0-linux/codex-arg09nbOGq:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/wxa/.nvm/versions/node/v22.23.4/bin:/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/wxa:@/tmp/.ICE-unix/2818,unix/wxa:/tmp/.ICE-unix/2818'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a19c44-4c97-71a0-8fe4-5c66528e4e8e'), ('INVOCATION_ID', '9ed16e065e0a4f9fab8f93cfddb29aa6'), ('MVCAM_GENICAM_CLPROTOCOL', '/opt/MVS/lib/CLProtocol'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.XHO9X3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAcDcrqI/J2dOmM3KEsqjHL2/0v8+SBoaYM4tLKKsuhYc='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a19c44-4c97-71a0-8fe4-5c66528e4e8e'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAcDcrqI/J2dOmM3KEsqjHL2/0v8+SBoaYM4tLKKsuhYc='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897'), ('LC_NUMERIC', 'en_US.UTF-8'), ('MVCAM_SDK_VERSION', ''), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('MVCAM_COMMON_RUNENV', '/opt/MVS/lib')]), 'shell': False}
+[0.066106] (armor_detector) StdoutLine: {'line': b'-- Found ament_cmake_auto: 1.3.14 (/opt/ros/humble/share/ament_cmake_auto/cmake)\n'}
+[0.099553] (-) TimerEvent: {}
+[0.180982] (armor_detector) StdoutLine: {'line': b'-- Override CMake install command with custom implementation using symlinks instead of copying resources\n'}
+[0.199678] (-) TimerEvent: {}
+[0.299967] (-) TimerEvent: {}
+[0.313219] (armor_detector) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[0.316910] (armor_detector) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.325765] (armor_detector) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[0.336746] (armor_detector) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.349985] (armor_detector) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.389670] (armor_detector) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[0.391754] (armor_detector) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[0.400092] (-) TimerEvent: {}
+[0.494865] (armor_detector) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[0.500216] (-) TimerEvent: {}
+[0.600566] (-) TimerEvent: {}
+[0.701287] (-) TimerEvent: {}
+[0.770151] (armor_detector) StdoutLine: {'line': b'-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)\n'}
+[0.771477] (armor_detector) StdoutLine: {'line': b'-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target\n'}
+[0.793736] (armor_detector) StderrLine: {'line': b'In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_detector` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.\n'}
+[0.801541] (-) TimerEvent: {}
+[0.804992] (armor_detector) StdoutLine: {'line': b'-- Configuring done\n'}
+[0.839758] (armor_detector) StdoutLine: {'line': b'-- Generating done\n'}
+[0.845525] (armor_detector) StdoutLine: {'line': b'-- Build files have been written to: /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector\n'}
+[0.858512] (armor_detector) CommandEnded: {'returncode': 0}
+[0.859075] (armor_detector) JobProgress: {'identifier': 'armor_detector', 'progress': 'build'}
+[0.859614] (armor_detector) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector'], 'cwd': '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7897'), ('CMAKE_BUILD_PARALLEL_LEVEL', '1'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'wxa'), ('LC_TIME', 'en_US.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'http://127.0.0.1:7897'), ('XDG_SESSION_TYPE', 'wayland'), ('ALLUSERSPROFILE', '/opt/MVS/MVFG'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/g2o-new/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib'), ('HOME', '/home/wxa'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('OLDPWD', '/home/wxa/shaobing/shao-bing-zimiao'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('NVM_BIN', '/home/wxa/.nvm/versions/node/v22.23.4/bin'), ('NVM_INC', '/home/wxa/.nvm/versions/node/v22.23.4/include/node'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/wxa/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'en_US.UTF-8'), ('MANAGERPID', '2673'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/32f838a7-a10c-43ac-9c11-c4e1842dd14b.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2851'), ('IM_CONFIG_CHECK_ENV', '1'), ('ROS_LOG_DIR', '/home/wxa/shaobing/shao-bing-zimiao/log/ros'), ('MAKEFLAGS', '-j1'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '14293'), ('NVM_DIR', '/home/wxa/.nvm'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897'), ('COLCON_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-6b1e36d0-9883-4e82-ac9c-f9cacbfe5fb3'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'wxa'), ('ALL_PROXY', 'http://127.0.0.1:7897'), ('http_proxy', 'http://127.0.0.1:7897'), ('JOURNAL_STREAM', '8:13571'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('PKG_CONFIG_PATH', '/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'wxa'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('MVCAM_SDK_PATH', '/opt/MVS'), ('PATH', '/usr/bin:/bin:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/home/wxa/.codex/tmp/arg0-linux/codex-arg09nbOGq:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/wxa/.nvm/versions/node/v22.23.4/bin:/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/wxa:@/tmp/.ICE-unix/2818,unix/wxa:/tmp/.ICE-unix/2818'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a19c44-4c97-71a0-8fe4-5c66528e4e8e'), ('INVOCATION_ID', '9ed16e065e0a4f9fab8f93cfddb29aa6'), ('MVCAM_GENICAM_CLPROTOCOL', '/opt/MVS/lib/CLProtocol'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.XHO9X3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAcDcrqI/J2dOmM3KEsqjHL2/0v8+SBoaYM4tLKKsuhYc='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a19c44-4c97-71a0-8fe4-5c66528e4e8e'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAcDcrqI/J2dOmM3KEsqjHL2/0v8+SBoaYM4tLKKsuhYc='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897'), ('LC_NUMERIC', 'en_US.UTF-8'), ('MVCAM_SDK_VERSION', ''), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('MVCAM_COMMON_RUNENV', '/opt/MVS/lib')]), 'shell': False}
+[0.901631] (-) TimerEvent: {}
+[0.933402] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target armor_detector\n'}
+[0.989739] (armor_detector) StdoutLine: {'line': b'[ 10%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o\n'}
+[1.001701] (-) TimerEvent: {}
+[1.101966] (-) TimerEvent: {}
+[1.202401] (-) TimerEvent: {}
+[1.303274] (-) TimerEvent: {}
+[1.403840] (-) TimerEvent: {}
+[1.504336] (-) TimerEvent: {}
+[1.604578] (-) TimerEvent: {}
+[1.705149] (-) TimerEvent: {}
+[1.805675] (-) TimerEvent: {}
+[1.905895] (-) TimerEvent: {}
+[2.006099] (-) TimerEvent: {}
+[2.106303] (-) TimerEvent: {}
+[2.206591] (-) TimerEvent: {}
+[2.306783] (-) TimerEvent: {}
+[2.406953] (-) TimerEvent: {}
+[2.507146] (-) TimerEvent: {}
+[2.607353] (-) TimerEvent: {}
+[2.707579] (-) TimerEvent: {}
+[2.807840] (-) TimerEvent: {}
+[2.908081] (-) TimerEvent: {}
+[3.008292] (-) TimerEvent: {}
+[3.108543] (-) TimerEvent: {}
+[3.208743] (-) TimerEvent: {}
+[3.308949] (-) TimerEvent: {}
+[3.409137] (-) TimerEvent: {}
+[3.509348] (-) TimerEvent: {}
+[3.609555] (-) TimerEvent: {}
+[3.709765] (-) TimerEvent: {}
+[3.809997] (-) TimerEvent: {}
+[3.910205] (-) TimerEvent: {}
+[4.010420] (-) TimerEvent: {}
+[4.113577] (-) TimerEvent: {}
+[4.214022] (-) TimerEvent: {}
+[4.314227] (-) TimerEvent: {}
+[4.414538] (-) TimerEvent: {}
+[4.514741] (-) TimerEvent: {}
+[4.615049] (-) TimerEvent: {}
+[4.715656] (-) TimerEvent: {}
+[4.816419] (-) TimerEvent: {}
+[4.916976] (-) TimerEvent: {}
+[5.017508] (-) TimerEvent: {}
+[5.118055] (-) TimerEvent: {}
+[5.218261] (-) TimerEvent: {}
+[5.318445] (-) TimerEvent: {}
+[5.418634] (-) TimerEvent: {}
+[5.518807] (-) TimerEvent: {}
+[5.619019] (-) TimerEvent: {}
+[5.719434] (-) TimerEvent: {}
+[5.819822] (-) TimerEvent: {}
+[5.920045] (-) TimerEvent: {}
+[6.020245] (-) TimerEvent: {}
+[6.120436] (-) TimerEvent: {}
+[6.220755] (-) TimerEvent: {}
+[6.321203] (-) TimerEvent: {}
+[6.421417] (-) TimerEvent: {}
+[6.521623] (-) TimerEvent: {}
+[6.621843] (-) TimerEvent: {}
+[6.722198] (-) TimerEvent: {}
+[6.822605] (-) TimerEvent: {}
+[6.922910] (-) TimerEvent: {}
+[7.023403] (-) TimerEvent: {}
+[7.123661] (-) TimerEvent: {}
+[7.223887] (-) TimerEvent: {}
+[7.324306] (-) TimerEvent: {}
+[7.426639] (-) TimerEvent: {}
+[7.526938] (-) TimerEvent: {}
+[7.627165] (-) TimerEvent: {}
+[7.727360] (-) TimerEvent: {}
+[7.827567] (-) TimerEvent: {}
+[7.927882] (-) TimerEvent: {}
+[8.028157] (-) TimerEvent: {}
+[8.128360] (-) TimerEvent: {}
+[8.228569] (-) TimerEvent: {}
+[8.328831] (-) TimerEvent: {}
+[8.429112] (-) TimerEvent: {}
+[8.529455] (-) TimerEvent: {}
+[8.629724] (-) TimerEvent: {}
+[8.730147] (-) TimerEvent: {}
+[8.830972] (-) TimerEvent: {}
+[8.931292] (-) TimerEvent: {}
+[9.031549] (-) TimerEvent: {}
+[9.131747] (-) TimerEvent: {}
+[9.231978] (-) TimerEvent: {}
+[9.332198] (-) TimerEvent: {}
+[9.432397] (-) TimerEvent: {}
+[9.532546] (-) TimerEvent: {}
+[9.632759] (-) TimerEvent: {}
+[9.732991] (-) TimerEvent: {}
+[9.833244] (-) TimerEvent: {}
+[9.933485] (-) TimerEvent: {}
+[10.033770] (-) TimerEvent: {}
+[10.134060] (-) TimerEvent: {}
+[10.234297] (-) TimerEvent: {}
+[10.334542] (-) TimerEvent: {}
+[10.434749] (-) TimerEvent: {}
+[10.535307] (-) TimerEvent: {}
+[10.635787] (-) TimerEvent: {}
+[10.735985] (-) TimerEvent: {}
+[10.836214] (-) TimerEvent: {}
+[10.936424] (-) TimerEvent: {}
+[11.036645] (-) TimerEvent: {}
+[11.137044] (-) TimerEvent: {}
+[11.237459] (-) TimerEvent: {}
+[11.337825] (-) TimerEvent: {}
+[11.438217] (-) TimerEvent: {}
+[11.538560] (-) TimerEvent: {}
+[11.638841] (-) TimerEvent: {}
+[11.739106] (-) TimerEvent: {}
+[11.839359] (-) TimerEvent: {}
+[11.939611] (-) TimerEvent: {}
+[12.039830] (-) TimerEvent: {}
+[12.140070] (-) TimerEvent: {}
+[12.240443] (-) TimerEvent: {}
+[12.340842] (-) TimerEvent: {}
+[12.441277] (-) TimerEvent: {}
+[12.541548] (-) TimerEvent: {}
+[12.641750] (-) TimerEvent: {}
+[12.741965] (-) TimerEvent: {}
+[12.842195] (-) TimerEvent: {}
+[12.942413] (-) TimerEvent: {}
+[13.042636] (-) TimerEvent: {}
+[13.142919] (-) TimerEvent: {}
+[13.243389] (-) TimerEvent: {}
+[13.343602] (-) TimerEvent: {}
+[13.443792] (-) TimerEvent: {}
+[13.544014] (-) TimerEvent: {}
+[13.644233] (-) TimerEvent: {}
+[13.744438] (-) TimerEvent: {}
+[13.844633] (-) TimerEvent: {}
+[13.944772] (-) TimerEvent: {}
+[14.044957] (-) TimerEvent: {}
+[14.145158] (-) TimerEvent: {}
+[14.245342] (-) TimerEvent: {}
+[14.345580] (-) TimerEvent: {}
+[14.445785] (-) TimerEvent: {}
+[14.546017] (-) TimerEvent: {}
+[14.646254] (-) TimerEvent: {}
+[14.746540] (-) TimerEvent: {}
+[14.846807] (-) TimerEvent: {}
+[14.947025] (-) TimerEvent: {}
+[15.047247] (-) TimerEvent: {}
+[15.147478] (-) TimerEvent: {}
+[15.247688] (-) TimerEvent: {}
+[15.347899] (-) TimerEvent: {}
+[15.448086] (-) TimerEvent: {}
+[15.548309] (-) TimerEvent: {}
+[15.648547] (-) TimerEvent: {}
+[15.748794] (-) TimerEvent: {}
+[15.849018] (-) TimerEvent: {}
+[15.949231] (-) TimerEvent: {}
+[16.049456] (-) TimerEvent: {}
+[16.149690] (-) TimerEvent: {}
+[16.249908] (-) TimerEvent: {}
+[16.350160] (-) TimerEvent: {}
+[16.450436] (-) TimerEvent: {}
+[16.550646] (-) TimerEvent: {}
+[16.650911] (-) TimerEvent: {}
+[16.751214] (-) TimerEvent: {}
+[16.851686] (-) TimerEvent: {}
+[16.951905] (-) TimerEvent: {}
+[17.052108] (-) TimerEvent: {}
+[17.152313] (-) TimerEvent: {}
+[17.252502] (-) TimerEvent: {}
+[17.352703] (-) TimerEvent: {}
+[17.453003] (-) TimerEvent: {}
+[17.553225] (-) TimerEvent: {}
+[17.653760] (-) TimerEvent: {}
+[17.753999] (-) TimerEvent: {}
+[17.854225] (-) TimerEvent: {}
+[17.954478] (-) TimerEvent: {}
+[18.054696] (-) TimerEvent: {}
+[18.154963] (-) TimerEvent: {}
+[18.255180] (-) TimerEvent: {}
+[18.355401] (-) TimerEvent: {}
+[18.455626] (-) TimerEvent: {}
+[18.555823] (-) TimerEvent: {}
+[18.656040] (-) TimerEvent: {}
+[18.756311] (-) TimerEvent: {}
+[18.856587] (-) TimerEvent: {}
+[18.956810] (-) TimerEvent: {}
+[19.057056] (-) TimerEvent: {}
+[19.157293] (-) TimerEvent: {}
+[19.257553] (-) TimerEvent: {}
+[19.357787] (-) TimerEvent: {}
+[19.458058] (-) TimerEvent: {}
+[19.558290] (-) TimerEvent: {}
+[19.658515] (-) TimerEvent: {}
+[19.758819] (-) TimerEvent: {}
+[19.859129] (-) TimerEvent: {}
+[19.959324] (-) TimerEvent: {}
+[20.059655] (-) TimerEvent: {}
+[20.159916] (-) TimerEvent: {}
+[20.260324] (-) TimerEvent: {}
+[20.360839] (-) TimerEvent: {}
+[20.461152] (-) TimerEvent: {}
+[20.561568] (-) TimerEvent: {}
+[20.661907] (-) TimerEvent: {}
+[20.762238] (-) TimerEvent: {}
+[20.862549] (-) TimerEvent: {}
+[20.962795] (-) TimerEvent: {}
+[21.063059] (-) TimerEvent: {}
+[21.163293] (-) TimerEvent: {}
+[21.263622] (-) TimerEvent: {}
+[21.363829] (-) TimerEvent: {}
+[21.464056] (-) TimerEvent: {}
+[21.564257] (-) TimerEvent: {}
+[21.664449] (-) TimerEvent: {}
+[21.764649] (-) TimerEvent: {}
+[21.864887] (-) TimerEvent: {}
+[21.965113] (-) TimerEvent: {}
+[22.065310] (-) TimerEvent: {}
+[22.165513] (-) TimerEvent: {}
+[22.265694] (-) TimerEvent: {}
+[22.365985] (-) TimerEvent: {}
+[22.466302] (-) TimerEvent: {}
+[22.566520] (-) TimerEvent: {}
+[22.666690] (-) TimerEvent: {}
+[22.767099] (-) TimerEvent: {}
+[22.867856] (-) TimerEvent: {}
+[22.968536] (-) TimerEvent: {}
+[23.068744] (-) TimerEvent: {}
+[23.168948] (-) TimerEvent: {}
+[23.269152] (-) TimerEvent: {}
+[23.369354] (-) TimerEvent: {}
+[23.469631] (-) TimerEvent: {}
+[23.569871] (-) TimerEvent: {}
+[23.670097] (-) TimerEvent: {}
+[23.770448] (-) TimerEvent: {}
+[23.870690] (-) TimerEvent: {}
+[23.971086] (-) TimerEvent: {}
+[24.071531] (-) TimerEvent: {}
+[24.171757] (-) TimerEvent: {}
+[24.271982] (-) TimerEvent: {}
+[24.372194] (-) TimerEvent: {}
+[24.472456] (-) TimerEvent: {}
+[24.572687] (-) TimerEvent: {}
+[24.672917] (-) TimerEvent: {}
+[24.773142] (-) TimerEvent: {}
+[24.873387] (-) TimerEvent: {}
+[24.973932] (-) TimerEvent: {}
+[25.074461] (-) TimerEvent: {}
+[25.174688] (-) TimerEvent: {}
+[25.274904] (-) TimerEvent: {}
+[25.375113] (-) TimerEvent: {}
+[25.475319] (-) TimerEvent: {}
+[25.575540] (-) TimerEvent: {}
+[25.675770] (-) TimerEvent: {}
+[25.776032] (-) TimerEvent: {}
+[25.876268] (-) TimerEvent: {}
+[25.976489] (-) TimerEvent: {}
+[26.076697] (-) TimerEvent: {}
+[26.176923] (-) TimerEvent: {}
+[26.277145] (-) TimerEvent: {}
+[26.377392] (-) TimerEvent: {}
+[26.477670] (-) TimerEvent: {}
+[26.577941] (-) TimerEvent: {}
+[26.678146] (-) TimerEvent: {}
+[26.778354] (-) TimerEvent: {}
+[26.878544] (-) TimerEvent: {}
+[26.978759] (-) TimerEvent: {}
+[27.078968] (-) TimerEvent: {}
+[27.179175] (-) TimerEvent: {}
+[27.279386] (-) TimerEvent: {}
+[27.379596] (-) TimerEvent: {}
+[27.479911] (-) TimerEvent: {}
+[27.580383] (-) TimerEvent: {}
+[27.680619] (-) TimerEvent: {}
+[27.780838] (-) TimerEvent: {}
+[27.881043] (-) TimerEvent: {}
+[27.981270] (-) TimerEvent: {}
+[28.081481] (-) TimerEvent: {}
+[28.181694] (-) TimerEvent: {}
+[28.281896] (-) TimerEvent: {}
+[28.382120] (-) TimerEvent: {}
+[28.482339] (-) TimerEvent: {}
+[28.582583] (-) TimerEvent: {}
+[28.682845] (-) TimerEvent: {}
+[28.783187] (-) TimerEvent: {}
+[28.883408] (-) TimerEvent: {}
+[28.983593] (-) TimerEvent: {}
+[29.083772] (-) TimerEvent: {}
+[29.183965] (-) TimerEvent: {}
+[29.284141] (-) TimerEvent: {}
+[29.384351] (-) TimerEvent: {}
+[29.484554] (-) TimerEvent: {}
+[29.584729] (-) TimerEvent: {}
+[29.684898] (-) TimerEvent: {}
+[29.785091] (-) TimerEvent: {}
+[29.885301] (-) TimerEvent: {}
+[29.985514] (-) TimerEvent: {}
+[30.085727] (-) TimerEvent: {}
+[30.185980] (-) TimerEvent: {}
+[30.286214] (-) TimerEvent: {}
+[30.386444] (-) TimerEvent: {}
+[30.486722] (-) TimerEvent: {}
+[30.586995] (-) TimerEvent: {}
+[30.680871] (armor_detector) StdoutLine: {'line': b'[ 20%] Linking CXX shared library libarmor_detector.so\n'}
+[30.687079] (-) TimerEvent: {}
+[30.787254] (-) TimerEvent: {}
+[30.887451] (-) TimerEvent: {}
+[30.987762] (-) TimerEvent: {}
+[31.088068] (-) TimerEvent: {}
+[31.187103] (armor_detector) StdoutLine: {'line': b'[ 80%] Built target armor_detector\n'}
+[31.188161] (-) TimerEvent: {}
+[31.203809] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target armor_detector_node\n'}
+[31.219534] (armor_detector) StdoutLine: {'line': b'[100%] Built target armor_detector_node\n'}
+[31.233916] (armor_detector) CommandEnded: {'returncode': 0}
+[31.234650] (armor_detector) JobProgress: {'identifier': 'armor_detector', 'progress': 'install'}
+[31.246092] (armor_detector) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector'], 'cwd': '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7897'), ('CMAKE_BUILD_PARALLEL_LEVEL', '1'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'wxa'), ('LC_TIME', 'en_US.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'http://127.0.0.1:7897'), ('XDG_SESSION_TYPE', 'wayland'), ('ALLUSERSPROFILE', '/opt/MVS/MVFG'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/g2o-new/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib'), ('HOME', '/home/wxa'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('OLDPWD', '/home/wxa/shaobing/shao-bing-zimiao'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('NVM_BIN', '/home/wxa/.nvm/versions/node/v22.23.4/bin'), ('NVM_INC', '/home/wxa/.nvm/versions/node/v22.23.4/include/node'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/wxa/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'en_US.UTF-8'), ('MANAGERPID', '2673'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/32f838a7-a10c-43ac-9c11-c4e1842dd14b.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2851'), ('IM_CONFIG_CHECK_ENV', '1'), ('ROS_LOG_DIR', '/home/wxa/shaobing/shao-bing-zimiao/log/ros'), ('MAKEFLAGS', '-j1'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '14293'), ('NVM_DIR', '/home/wxa/.nvm'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897'), ('COLCON_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-6b1e36d0-9883-4e82-ac9c-f9cacbfe5fb3'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'wxa'), ('ALL_PROXY', 'http://127.0.0.1:7897'), ('http_proxy', 'http://127.0.0.1:7897'), ('JOURNAL_STREAM', '8:13571'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('PKG_CONFIG_PATH', '/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'wxa'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('MVCAM_SDK_PATH', '/opt/MVS'), ('PATH', '/usr/bin:/bin:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/home/wxa/.codex/tmp/arg0-linux/codex-arg09nbOGq:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/wxa/.nvm/versions/node/v22.23.4/bin:/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/wxa:@/tmp/.ICE-unix/2818,unix/wxa:/tmp/.ICE-unix/2818'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a19c44-4c97-71a0-8fe4-5c66528e4e8e'), ('INVOCATION_ID', '9ed16e065e0a4f9fab8f93cfddb29aa6'), ('MVCAM_GENICAM_CLPROTOCOL', '/opt/MVS/lib/CLProtocol'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.XHO9X3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAcDcrqI/J2dOmM3KEsqjHL2/0v8+SBoaYM4tLKKsuhYc='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a19c44-4c97-71a0-8fe4-5c66528e4e8e'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAcDcrqI/J2dOmM3KEsqjHL2/0v8+SBoaYM4tLKKsuhYc='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897'), ('LC_NUMERIC', 'en_US.UTF-8'), ('MVCAM_SDK_VERSION', ''), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('MVCAM_COMMON_RUNENV', '/opt/MVS/lib')]), 'shell': False}
+[31.254732] (armor_detector) StdoutLine: {'line': b'-- Install configuration: "Release"\n'}
+[31.255117] (armor_detector) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[31.255590] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib/armor_detector/armor_detector_node\n'}
+[31.256147] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/include/armor_detector/armor_detector.hpp\n'}
+[31.256317] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/include/armor_detector/armor_detector_node.hpp\n'}
+[31.256435] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/include/armor_detector/armor_pose_estimator.hpp\n'}
+[31.256568] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/include/armor_detector/ba_solver.hpp\n'}
+[31.256691] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/include/armor_detector/graph_optimizer.hpp\n'}
+[31.256820] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/include/armor_detector/light_corner_corrector.hpp\n'}
+[31.256971] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/include/armor_detector/number_classifier.hpp\n'}
+[31.257131] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/include/armor_detector/types.hpp\n'}
+[31.257458] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/environment/library_path.sh\n'}
+[31.257779] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/environment/library_path.dsv\n'}
+[31.258155] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib/libarmor_detector.so\n'}
+[31.259329] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/BA.png\n'}
+[31.259511] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/blue.png\n'}
+[31.259706] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/classify.png\n'}
+[31.259841] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/gray_bin.png\n'}
+[31.260015] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/hsv_bin.png\n'}
+[31.260162] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/model.svg\n'}
+[31.260316] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/num_bin.png\n'}
+[31.260489] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/num_raw.png\n'}
+[31.260720] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/num_roi.png\n'}
+[31.261031] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/num_warp.png\n'}
+[31.261237] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/origin1.png\n'}
+[31.261683] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/origin2.png\n'}
+[31.261905] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/pca1.png\n'}
+[31.262064] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/pca2.png\n'}
+[31.262193] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/raw.png\n'}
+[31.262318] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/red.png\n'}
+[31.262546] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/docs/test.png\n'}
+[31.263152] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/model/label.txt\n'}
+[31.263306] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/model/lenet.onnx\n'}
+[31.263417] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/model/mlp.onnx\n'}
+[31.263528] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/ament_index/resource_index/package_run_dependencies/armor_detector\n'}
+[31.263799] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/ament_index/resource_index/parent_prefix_path/armor_detector\n'}
+[31.263976] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/environment/ament_prefix_path.sh\n'}
+[31.264128] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/environment/ament_prefix_path.dsv\n'}
+[31.264360] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/environment/path.sh\n'}
+[31.264528] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/environment/path.dsv\n'}
+[31.264652] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/local_setup.bash\n'}
+[31.264870] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/local_setup.sh\n'}
+[31.265145] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/local_setup.zsh\n'}
+[31.265289] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/local_setup.dsv\n'}
+[31.265418] (armor_detector) StdoutLine: {'line': b'-- Symlinking: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/package.dsv\n'}
+[31.273944] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/ament_index/resource_index/packages/armor_detector\n'}
+[31.274850] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/ament_index/resource_index/rclcpp_components/armor_detector\n'}
+[31.275005] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[31.275204] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[31.275324] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[31.275414] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/cmake/armor_detectorConfig.cmake\n'}
+[31.275506] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/cmake/armor_detectorConfig-version.cmake\n'}
+[31.275631] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/package.xml\n'}
+[31.277645] (armor_detector) CommandEnded: {'returncode': 0}
+[31.288448] (-) TimerEvent: {}
+[31.301898] (armor_detector) JobEnded: {'identifier': 'armor_detector', 'rc': 0}
+[31.303358] (armor_solver) JobStarted: {'identifier': 'armor_solver'}
+[31.316725] (armor_solver) JobProgress: {'identifier': 'armor_solver', 'progress': 'cmake'}
+[31.317888] (armor_solver) JobProgress: {'identifier': 'armor_solver', 'progress': 'build'}
+[31.318210] (armor_solver) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver'], 'cwd': '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7897'), ('CMAKE_BUILD_PARALLEL_LEVEL', '1'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'wxa'), ('LC_TIME', 'en_US.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'http://127.0.0.1:7897'), ('XDG_SESSION_TYPE', 'wayland'), ('ALLUSERSPROFILE', '/opt/MVS/MVFG'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/g2o-new/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib'), ('HOME', '/home/wxa'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('OLDPWD', '/home/wxa/shaobing/shao-bing-zimiao'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('NVM_BIN', '/home/wxa/.nvm/versions/node/v22.23.4/bin'), ('NVM_INC', '/home/wxa/.nvm/versions/node/v22.23.4/include/node'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/wxa/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'en_US.UTF-8'), ('MANAGERPID', '2673'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/32f838a7-a10c-43ac-9c11-c4e1842dd14b.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2851'), ('IM_CONFIG_CHECK_ENV', '1'), ('ROS_LOG_DIR', '/home/wxa/shaobing/shao-bing-zimiao/log/ros'), ('MAKEFLAGS', '-j1'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '14293'), ('NVM_DIR', '/home/wxa/.nvm'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897'), ('COLCON_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-6b1e36d0-9883-4e82-ac9c-f9cacbfe5fb3'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'wxa'), ('ALL_PROXY', 'http://127.0.0.1:7897'), ('http_proxy', 'http://127.0.0.1:7897'), ('JOURNAL_STREAM', '8:13571'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('PKG_CONFIG_PATH', '/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'wxa'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('MVCAM_SDK_PATH', '/opt/MVS'), ('PATH', '/usr/bin:/bin:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/home/wxa/.codex/tmp/arg0-linux/codex-arg09nbOGq:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/wxa/.nvm/versions/node/v22.23.4/bin:/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/wxa:@/tmp/.ICE-unix/2818,unix/wxa:/tmp/.ICE-unix/2818'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a19c44-4c97-71a0-8fe4-5c66528e4e8e'), ('INVOCATION_ID', '9ed16e065e0a4f9fab8f93cfddb29aa6'), ('MVCAM_GENICAM_CLPROTOCOL', '/opt/MVS/lib/CLProtocol'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.XHO9X3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAcDcrqI/J2dOmM3KEsqjHL2/0v8+SBoaYM4tLKKsuhYc='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a19c44-4c97-71a0-8fe4-5c66528e4e8e'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAcDcrqI/J2dOmM3KEsqjHL2/0v8+SBoaYM4tLKKsuhYc='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897'), ('LC_NUMERIC', 'en_US.UTF-8'), ('MVCAM_SDK_VERSION', ''), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('MVCAM_COMMON_RUNENV', '/opt/MVS/lib')]), 'shell': False}
+[31.388555] (-) TimerEvent: {}
+[31.392099] (armor_solver) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target armor_solver\n'}
+[31.418684] (armor_solver) StdoutLine: {'line': b'[ 16%] Building CXX object CMakeFiles/armor_solver.dir/src/armor_solver.cpp.o\n'}
+[31.488646] (-) TimerEvent: {}
+[31.589628] (-) TimerEvent: {}
+[31.689949] (-) TimerEvent: {}
+[31.790658] (-) TimerEvent: {}
+[31.891212] (-) TimerEvent: {}
+[31.991429] (-) TimerEvent: {}
+[32.091640] (-) TimerEvent: {}
+[32.191838] (-) TimerEvent: {}
+[32.292050] (-) TimerEvent: {}
+[32.392595] (-) TimerEvent: {}
+[32.493075] (-) TimerEvent: {}
+[32.593274] (-) TimerEvent: {}
+[32.693548] (-) TimerEvent: {}
+[32.793810] (-) TimerEvent: {}
+[32.894012] (-) TimerEvent: {}
+[32.994210] (-) TimerEvent: {}
+[33.094420] (-) TimerEvent: {}
+[33.194660] (-) TimerEvent: {}
+[33.294891] (-) TimerEvent: {}
+[33.395223] (-) TimerEvent: {}
+[33.495529] (-) TimerEvent: {}
+[33.595927] (-) TimerEvent: {}
+[33.696233] (-) TimerEvent: {}
+[33.796450] (-) TimerEvent: {}
+[33.896738] (-) TimerEvent: {}
+[33.996957] (-) TimerEvent: {}
+[34.097213] (-) TimerEvent: {}
+[34.197456] (-) TimerEvent: {}
+[34.297716] (-) TimerEvent: {}
+[34.398045] (-) TimerEvent: {}
+[34.498398] (-) TimerEvent: {}
+[34.598771] (-) TimerEvent: {}
+[34.699189] (-) TimerEvent: {}
+[34.799463] (-) TimerEvent: {}
+[34.899663] (-) TimerEvent: {}
+[34.999888] (-) TimerEvent: {}
+[35.100148] (-) TimerEvent: {}
+[35.200444] (-) TimerEvent: {}
+[35.300715] (-) TimerEvent: {}
+[35.400915] (-) TimerEvent: {}
+[35.501129] (-) TimerEvent: {}
+[35.601345] (-) TimerEvent: {}
+[35.701643] (-) TimerEvent: {}
+[35.801911] (-) TimerEvent: {}
+[35.902166] (-) TimerEvent: {}
+[36.002414] (-) TimerEvent: {}
+[36.102765] (-) TimerEvent: {}
+[36.203042] (-) TimerEvent: {}
+[36.303248] (-) TimerEvent: {}
+[36.403485] (-) TimerEvent: {}
+[36.503679] (-) TimerEvent: {}
+[36.603869] (-) TimerEvent: {}
+[36.704078] (-) TimerEvent: {}
+[36.804295] (-) TimerEvent: {}
+[36.904557] (-) TimerEvent: {}
+[37.004824] (-) TimerEvent: {}
+[37.105042] (-) TimerEvent: {}
+[37.205317] (-) TimerEvent: {}
+[37.305540] (-) TimerEvent: {}
+[37.405716] (-) TimerEvent: {}
+[37.505929] (-) TimerEvent: {}
+[37.606128] (-) TimerEvent: {}
+[37.706331] (-) TimerEvent: {}
+[37.806651] (-) TimerEvent: {}
+[37.906893] (-) TimerEvent: {}
+[38.007087] (-) TimerEvent: {}
+[38.107298] (-) TimerEvent: {}
+[38.207524] (-) TimerEvent: {}
+[38.307693] (-) TimerEvent: {}
+[38.407886] (-) TimerEvent: {}
+[38.508216] (-) TimerEvent: {}
+[38.608640] (-) TimerEvent: {}
+[38.708837] (-) TimerEvent: {}
+[38.809079] (-) TimerEvent: {}
+[38.909334] (-) TimerEvent: {}
+[39.009575] (-) TimerEvent: {}
+[39.109975] (-) TimerEvent: {}
+[39.210386] (-) TimerEvent: {}
+[39.310866] (-) TimerEvent: {}
+[39.411089] (-) TimerEvent: {}
+[39.511281] (-) TimerEvent: {}
+[39.611542] (-) TimerEvent: {}
+[39.711733] (-) TimerEvent: {}
+[39.811938] (-) TimerEvent: {}
+[39.839389] (armor_solver) StdoutLine: {'line': b'[ 33%] Linking CXX shared library libarmor_solver.so\n'}
+[39.912063] (-) TimerEvent: {}
+[40.012299] (-) TimerEvent: {}
+[40.112564] (-) TimerEvent: {}
+[40.115441] (armor_solver) StdoutLine: {'line': b'[ 66%] Built target armor_solver\n'}
+[40.142158] (armor_solver) StdoutLine: {'line': b'[100%] Built target armor_solver_node\n'}
+[40.153030] (armor_solver) CommandEnded: {'returncode': 0}
+[40.154002] (armor_solver) JobProgress: {'identifier': 'armor_solver', 'progress': 'install'}
+[40.154204] (armor_solver) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver'], 'cwd': '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7897'), ('CMAKE_BUILD_PARALLEL_LEVEL', '1'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'wxa'), ('LC_TIME', 'en_US.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'http://127.0.0.1:7897'), ('XDG_SESSION_TYPE', 'wayland'), ('ALLUSERSPROFILE', '/opt/MVS/MVFG'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/g2o-new/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib'), ('HOME', '/home/wxa'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('OLDPWD', '/home/wxa/shaobing/shao-bing-zimiao'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('NVM_BIN', '/home/wxa/.nvm/versions/node/v22.23.4/bin'), ('NVM_INC', '/home/wxa/.nvm/versions/node/v22.23.4/include/node'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/wxa/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'en_US.UTF-8'), ('MANAGERPID', '2673'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/32f838a7-a10c-43ac-9c11-c4e1842dd14b.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2851'), ('IM_CONFIG_CHECK_ENV', '1'), ('ROS_LOG_DIR', '/home/wxa/shaobing/shao-bing-zimiao/log/ros'), ('MAKEFLAGS', '-j1'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '14293'), ('NVM_DIR', '/home/wxa/.nvm'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897'), ('COLCON_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-6b1e36d0-9883-4e82-ac9c-f9cacbfe5fb3'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'wxa'), ('ALL_PROXY', 'http://127.0.0.1:7897'), ('http_proxy', 'http://127.0.0.1:7897'), ('JOURNAL_STREAM', '8:13571'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('PKG_CONFIG_PATH', '/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'wxa'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('MVCAM_SDK_PATH', '/opt/MVS'), ('PATH', '/usr/bin:/bin:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/home/wxa/.codex/tmp/arg0-linux/codex-arg09nbOGq:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/wxa/.nvm/versions/node/v22.23.4/bin:/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/wxa:@/tmp/.ICE-unix/2818,unix/wxa:/tmp/.ICE-unix/2818'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a19c44-4c97-71a0-8fe4-5c66528e4e8e'), ('INVOCATION_ID', '9ed16e065e0a4f9fab8f93cfddb29aa6'), ('MVCAM_GENICAM_CLPROTOCOL', '/opt/MVS/lib/CLProtocol'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.XHO9X3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAcDcrqI/J2dOmM3KEsqjHL2/0v8+SBoaYM4tLKKsuhYc='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a19c44-4c97-71a0-8fe4-5c66528e4e8e'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAcDcrqI/J2dOmM3KEsqjHL2/0v8+SBoaYM4tLKKsuhYc='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897'), ('LC_NUMERIC', 'en_US.UTF-8'), ('MVCAM_SDK_VERSION', ''), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('MVCAM_COMMON_RUNENV', '/opt/MVS/lib')]), 'shell': False}
+[40.160622] (armor_solver) StdoutLine: {'line': b'-- Install configuration: "Release"\n'}
+[40.161255] (armor_solver) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[40.162347] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib/armor_solver/armor_solver_node\n'}
+[40.162891] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/include/armor_solver/armor_solver.hpp\n'}
+[40.163013] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/include/armor_solver/armor_solver_node.hpp\n'}
+[40.163179] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/include/armor_solver/armor_tracker.hpp\n'}
+[40.163296] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/include/armor_solver/low_pass_filter.hpp\n'}
+[40.163418] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/include/armor_solver/motion_model.hpp\n'}
+[40.163825] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/environment/library_path.sh\n'}
+[40.163973] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/environment/library_path.dsv\n'}
+[40.164519] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib/libarmor_solver.so\n'}
+[40.164884] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/ament_index/resource_index/package_run_dependencies/armor_solver\n'}
+[40.165238] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/ament_index/resource_index/parent_prefix_path/armor_solver\n'}
+[40.165564] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/environment/ament_prefix_path.sh\n'}
+[40.165703] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/environment/ament_prefix_path.dsv\n'}
+[40.165976] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/environment/path.sh\n'}
+[40.166127] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/environment/path.dsv\n'}
+[40.166389] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/local_setup.bash\n'}
+[40.166664] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/local_setup.sh\n'}
+[40.166835] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/local_setup.zsh\n'}
+[40.166960] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/local_setup.dsv\n'}
+[40.167051] (armor_solver) StdoutLine: {'line': b'-- Symlinking: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/package.dsv\n'}
+[40.174723] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/ament_index/resource_index/packages/armor_solver\n'}
+[40.174961] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/ament_index/resource_index/rclcpp_components/armor_solver\n'}
+[40.175109] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[40.175252] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[40.175392] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[40.175553] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/cmake/armor_solverConfig.cmake\n'}
+[40.175672] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/cmake/armor_solverConfig-version.cmake\n'}
+[40.175813] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/package.xml\n'}
+[40.177044] (armor_solver) CommandEnded: {'returncode': 0}
+[40.189665] (armor_solver) JobEnded: {'identifier': 'armor_solver', 'rc': 0}
+[40.190273] (-) EventReactorShutdown: {}

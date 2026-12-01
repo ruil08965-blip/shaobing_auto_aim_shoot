@@ -1,0 +1,148 @@
+UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/CTestConfiguration.ini
+Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/CTestConfiguration.ini
+   Site: Ubuntu2
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261111-1051 - Experimental
+UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/CTestConfiguration.ini
+Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/CTestConfiguration.ini
+Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: cppcheck
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/cppcheck.xunit.xml" "--package-name" "pointcloud_to_laserscan" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/cppcheck.xunit.xml" "--include_dirs" "/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan/include"
+1: Test timeout computed to be: 300
+1: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan':
+1:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/cppcheck.xunit.xml --include_dirs /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan/include
+1: No problems found
+1: -- run_test.py: return code 0
+1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/cppcheck.xunit.xml'
+1/7 Test #1: cppcheck .........................   Passed    0.22 sec
+test 2
+    Start 2: cpplint
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/cpplint.xunit.xml" "--package-name" "pointcloud_to_laserscan" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/ament_cpplint/cpplint.txt" "--command" "/opt/ros/humble/bin/ament_cpplint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/cpplint.xunit.xml"
+2: Test timeout computed to be: 120
+2: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan':
+2:  - /opt/ros/humble/bin/ament_cpplint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/cpplint.xunit.xml
+2: Using '--root=/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan/include' argument
+2: 
+2: Done processing /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan/include/pointcloud_to_laserscan/laserscan_to_pointcloud_node.hpp
+2: 
+2: Done processing /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan/include/pointcloud_to_laserscan/pointcloud_to_laserscan_node.hpp
+2: 
+2: Done processing /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan/include/pointcloud_to_laserscan/visibility_control.h
+2: 
+2: Using '--root=/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan/src' argument
+2: 
+2: Done processing /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan/src/dummy_pointcloud_publisher.cpp
+2: 
+2: Done processing /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan/src/laserscan_to_pointcloud_node.cpp
+2: 
+2: Done processing /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan/src/pointcloud_to_laserscan_node.cpp
+2: 
+2: No problems found
+2: -- run_test.py: return code 0
+2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/cpplint.xunit.xml'
+2/7 Test #2: cpplint ..........................   Passed    0.22 sec
+test 3
+    Start 3: flake8
+
+3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/flake8.xunit.xml" "--package-name" "pointcloud_to_laserscan" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/ament_flake8/flake8.txt" "--command" "/opt/ros/humble/bin/ament_flake8" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/flake8.xunit.xml"
+3: Test timeout computed to be: 60
+3: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan':
+3:  - /opt/ros/humble/bin/ament_flake8 --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/flake8.xunit.xml
+3: 
+3: 3 files checked
+3: No problems found
+3: 
+3: Checked files:
+3: 
+3: * ./launch/sample_pointcloud_to_laserscan_launch.py
+3: * ./launch/sample_laserscan_to_pointcloud_launch.py
+3: * ./launch/pointcloud_to_laserscan_launch.py
+3: -- run_test.py: return code 0
+3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/flake8.xunit.xml'
+3/7 Test #3: flake8 ...........................   Passed    0.18 sec
+test 4
+    Start 4: lint_cmake
+
+4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/lint_cmake.xunit.xml" "--package-name" "pointcloud_to_laserscan" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/ament_lint_cmake/lint_cmake.txt" "--command" "/opt/ros/humble/bin/ament_lint_cmake" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/lint_cmake.xunit.xml"
+4: Test timeout computed to be: 60
+4: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan':
+4:  - /opt/ros/humble/bin/ament_lint_cmake --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/lint_cmake.xunit.xml
+4: 
+4: No problems found
+4: -- run_test.py: return code 0
+4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/lint_cmake.xunit.xml'
+4/7 Test #4: lint_cmake .......................   Passed    0.11 sec
+test 5
+    Start 5: pep257
+
+5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/pep257.xunit.xml" "--package-name" "pointcloud_to_laserscan" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/ament_pep257/pep257.txt" "--command" "/opt/ros/humble/bin/ament_pep257" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/pep257.xunit.xml"
+5: Test timeout computed to be: 60
+5: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan':
+5:  - /opt/ros/humble/bin/ament_pep257 --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/pep257.xunit.xml
+5: checking ./launch/pointcloud_to_laserscan_launch.py
+5: checking ./launch/sample_laserscan_to_pointcloud_launch.py
+5: checking ./launch/sample_pointcloud_to_laserscan_launch.py
+5: No problems found
+5: -- run_test.py: return code 0
+5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/pep257.xunit.xml'
+5/7 Test #5: pep257 ...........................   Passed    0.15 sec
+test 6
+    Start 6: uncrustify
+
+6: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/uncrustify.xunit.xml" "--package-name" "pointcloud_to_laserscan" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/ament_uncrustify/uncrustify.txt" "--command" "/opt/ros/humble/bin/ament_uncrustify" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/uncrustify.xunit.xml"
+6: Test timeout computed to be: 60
+6: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan':
+6:  - /opt/ros/humble/bin/ament_uncrustify --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/uncrustify.xunit.xml
+6: No code style divergence in file 'include/pointcloud_to_laserscan/laserscan_to_pointcloud_node.hpp'
+6: 
+6: No code style divergence in file 'include/pointcloud_to_laserscan/pointcloud_to_laserscan_node.hpp'
+6: 
+6: No code style divergence in file 'include/pointcloud_to_laserscan/visibility_control.h'
+6: 
+6: No code style divergence in file 'src/dummy_pointcloud_publisher.cpp'
+6: 
+6: No code style divergence in file 'src/laserscan_to_pointcloud_node.cpp'
+6: 
+6: No code style divergence in file 'src/pointcloud_to_laserscan_node.cpp'
+6: 
+6: No problems found
+6: -- run_test.py: return code 0
+6: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/uncrustify.xunit.xml'
+6/7 Test #6: uncrustify .......................   Passed    0.12 sec
+test 7
+    Start 7: xmllint
+
+7: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/xmllint.xunit.xml" "--package-name" "pointcloud_to_laserscan" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/xmllint.xunit.xml"
+7: Test timeout computed to be: 60
+7: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_perception/pointcloud_to_laserscan':
+7:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/xmllint.xunit.xml
+7: File 'package.xml' is valid
+7: 
+7: No problems found
+7: -- run_test.py: return code 0
+7: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/test_results/pointcloud_to_laserscan/xmllint.xunit.xml'
+7/7 Test #7: xmllint ..........................   Passed    0.11 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Label Time Summary:
+cppcheck      =   0.22 sec*proc (1 test)
+cpplint       =   0.22 sec*proc (1 test)
+flake8        =   0.18 sec*proc (1 test)
+lint_cmake    =   0.11 sec*proc (1 test)
+linter        =   1.11 sec*proc (7 tests)
+pep257        =   0.15 sec*proc (1 test)
+uncrustify    =   0.12 sec*proc (1 test)
+xmllint       =   0.11 sec*proc (1 test)
+
+Total Test time (real) =   1.11 sec

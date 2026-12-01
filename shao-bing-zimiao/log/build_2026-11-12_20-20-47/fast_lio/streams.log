@@ -1,0 +1,296 @@
+[0.007s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_localization/FAST_LIO -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DPython3_EXECUTABLE=/usr/bin/python3 -DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4 -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio
+[0.050s] -- The C compiler identification is GNU 11.4.0
+[0.091s] -- The CXX compiler identification is GNU 11.4.0
+[0.096s] -- Detecting C compiler ABI info
+[0.153s] -- Detecting C compiler ABI info - done
+[0.158s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.158s] -- Detecting C compile features
+[0.159s] -- Detecting C compile features - done
+[0.161s] -- Detecting CXX compiler ABI info
+[0.222s] -- Detecting CXX compiler ABI info - done
+[0.227s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.228s] -- Detecting CXX compile features
+[0.228s] -- Detecting CXX compile features - done
+[0.663s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter Development Development.Module Development.Embed 
+[0.665s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.711s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.725s] -- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)
+[0.745s] -- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.748s] -- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.752s] -- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.758s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.766s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.790s] -- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[0.792s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[0.853s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[0.877s] -- Found FastRTPS: /opt/ros/humble/include  
+[0.905s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.910s] -- Looking for pthread.h
+[0.962s] -- Looking for pthread.h - found
+[0.962s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[1.017s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[1.018s] -- Found Threads: TRUE  
+[1.048s] -- Found rclcpp_components: 16.0.21 (/opt/ros/humble/share/rclcpp_components/cmake)
+[1.062s] -- Found tf2: 0.25.24 (/opt/ros/humble/share/tf2/cmake)
+[1.072s] -- Found tf2_ros: 0.25.24 (/opt/ros/humble/share/tf2_ros/cmake)
+[1.110s] -- Found tf2_geometry_msgs: 0.25.24 (/opt/ros/humble/share/tf2_geometry_msgs/cmake)
+[1.116s] -- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+[1.117s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[1.117s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[1.118s] -- Found nav_msgs: 4.9.2 (/opt/ros/humble/share/nav_msgs/cmake)
+[1.128s] -- Found sensor_msgs: 4.9.2 (/opt/ros/humble/share/sensor_msgs/cmake)
+[1.138s] -- Found std_srvs: 4.9.2 (/opt/ros/humble/share/std_srvs/cmake)
+[1.144s] -- Found visualization_msgs: 4.9.2 (/opt/ros/humble/share/visualization_msgs/cmake)
+[1.155s] -- Found pcl_ros: 2.4.5 (/opt/ros/humble/share/pcl_ros/cmake)
+[1.181s] -- Checking for module 'eigen3'
+[1.191s] --   Found eigen3, version 3.4.0
+[1.217s] -- Found Eigen: /usr/include/eigen3 (Required is at least version "3.1") 
+[1.217s] -- Eigen found (include: /usr/include/eigen3, version: 3.4.0)
+[1.241s] -- Checking for module 'flann'
+[1.252s] --   Found flann, version 1.9.1
+[1.284s] -- Found FLANN: /usr/lib/x86_64-linux-gnu/libflann_cpp.so  
+[1.284s] -- FLANN found (include: /usr/include, lib: /usr/lib/x86_64-linux-gnu/libflann_cpp.so)
+[1.929s] -- Checking for module 'libusb-1.0'
+[1.940s] --   Found libusb-1.0, version 1.0.25
+[1.968s] -- Found libusb: /usr/lib/x86_64-linux-gnu/libusb-1.0.so  
+[1.969s] -- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+[2.016s] -- OpenNI2 found (version: 2.2.0.33, include: /usr/include/openni2, lib: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb)
+[2.124s] -- Eigen found (include: /usr/include/eigen3, version: 3.4.0)
+[2.130s] -- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+[2.135s] -- OpenNI2 found (version: 2.2.0.33, include: /usr/include/openni2, lib: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb)
+[2.229s] -- Found Qhull version 8.0.2
+[2.322s] -- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+[2.412s] -- Found PCL_COMMON: /usr/lib/x86_64-linux-gnu/libpcl_common.so  
+[2.412s] -- Found PCL_KDTREE: /usr/lib/x86_64-linux-gnu/libpcl_kdtree.so  
+[2.413s] -- Found PCL_OCTREE: /usr/lib/x86_64-linux-gnu/libpcl_octree.so  
+[2.413s] -- Found PCL_SEARCH: /usr/lib/x86_64-linux-gnu/libpcl_search.so  
+[2.414s] -- Found PCL_SAMPLE_CONSENSUS: /usr/lib/x86_64-linux-gnu/libpcl_sample_consensus.so  
+[2.414s] -- Found PCL_FILTERS: /usr/lib/x86_64-linux-gnu/libpcl_filters.so  
+[2.414s] -- Found PCL_2D: /usr/include/pcl-1.12  
+[2.415s] -- Found PCL_GEOMETRY: /usr/include/pcl-1.12  
+[2.415s] -- Found PCL_IO: /usr/lib/x86_64-linux-gnu/libpcl_io.so  
+[2.416s] -- Found PCL_FEATURES: /usr/lib/x86_64-linux-gnu/libpcl_features.so  
+[2.416s] -- Found PCL_ML: /usr/lib/x86_64-linux-gnu/libpcl_ml.so  
+[2.417s] -- Found PCL_SEGMENTATION: /usr/lib/x86_64-linux-gnu/libpcl_segmentation.so  
+[2.417s] -- Found PCL_VISUALIZATION: /usr/lib/x86_64-linux-gnu/libpcl_visualization.so  
+[2.418s] -- Found PCL_SURFACE: /usr/lib/x86_64-linux-gnu/libpcl_surface.so  
+[2.418s] -- Found PCL_REGISTRATION: /usr/lib/x86_64-linux-gnu/libpcl_registration.so  
+[2.419s] -- Found PCL_KEYPOINTS: /usr/lib/x86_64-linux-gnu/libpcl_keypoints.so  
+[2.420s] -- Found PCL_TRACKING: /usr/lib/x86_64-linux-gnu/libpcl_tracking.so  
+[2.420s] -- Found PCL_RECOGNITION: /usr/lib/x86_64-linux-gnu/libpcl_recognition.so  
+[2.421s] -- Found PCL_STEREO: /usr/lib/x86_64-linux-gnu/libpcl_stereo.so  
+[2.422s] -- Found PCL_APPS: /usr/lib/x86_64-linux-gnu/libpcl_apps.so  
+[2.422s] -- Found PCL_IN_HAND_SCANNER: /usr/include/pcl-1.12  
+[2.422s] -- Found PCL_MODELER: /usr/include/pcl-1.12  
+[2.423s] -- Found PCL_POINT_CLOUD_EDITOR: /usr/include/pcl-1.12  
+[2.424s] -- Found PCL_OUTOFCORE: /usr/lib/x86_64-linux-gnu/libpcl_outofcore.so  
+[2.425s] -- Found PCL_PEOPLE: /usr/lib/x86_64-linux-gnu/libpcl_people.so  
+[2.430s] -- Found livox_ros_driver2: 1.0.0 (/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/share/livox_ros_driver2/cmake)
+[2.443s] -- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+[2.490s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[2.615s] -- Found ament_cmake_ros: 0.10.1 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+[2.829s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[2.916s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[2.931s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[2.932s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[2.960s] -- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[2.960s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[2.960s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[2.960s] -- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+[2.978s] -- Found PythonExtra: .so  
+[3.054s] -- Configuring done
+[3.096s] -- Generating done
+[3.097s] CMake Warning:
+[3.097s]   Manually-specified variables were not used by the project:
+[3.097s] 
+[3.097s]     OpenCV_DIR
+[3.097s] 
+[3.097s] 
+[3.107s] -- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio
+[3.123s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_localization/FAST_LIO -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DPython3_EXECUTABLE=/usr/bin/python3 -DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4 -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio
+[3.124s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio
+[3.160s] [  2%] Generating C code for ROS interfaces
+[3.169s] [  5%] Generating Rust code for ROS interfaces
+[3.349s] [  5%] Built target fast_lio__rs
+[3.367s] [  8%] Generating C++ code for ROS interfaces
+[3.382s] [ 11%] Building C object CMakeFiles/fast_lio__rosidl_generator_c.dir/rosidl_generator_c/fast_lio/msg/detail/pose6_d__functions.c.o
+[3.451s] [ 13%] Linking C shared library libfast_lio__rosidl_generator_c.so
+[3.485s] [ 13%] Built target fast_lio__rosidl_generator_c
+[3.514s] [ 13%] Built target ament_cmake_python_symlink_fast_lio
+[3.522s] [ 16%] Generating C type support for eProsima Fast-RTPS
+[3.595s] [ 16%] Built target fast_lio__cpp
+[3.604s] [ 19%] Generating C introspection for ROS interfaces
+[3.726s] [ 22%] Building CXX object CMakeFiles/fast_lio__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/fast_lio/msg/detail/pose6_d__type_support_c.cpp.o
+[3.794s] [ 25%] Building C object CMakeFiles/fast_lio__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/fast_lio/msg/detail/pose6_d__type_support.c.o
+[3.839s] [ 27%] Linking C shared library libfast_lio__rosidl_typesupport_introspection_c.so
+[3.869s] [ 27%] Built target fast_lio__rosidl_typesupport_introspection_c
+[3.877s] [ 30%] Generating C type support dispatch for ROS interfaces
+[3.918s] [ 33%] Linking CXX shared library libfast_lio__rosidl_typesupport_fastrtps_c.so
+[3.969s] [ 33%] Built target fast_lio__rosidl_typesupport_fastrtps_c
+[3.978s] [ 36%] Generating C++ introspection for ROS interfaces
+[4.044s] [ 38%] Building CXX object CMakeFiles/fast_lio__rosidl_typesupport_c.dir/rosidl_typesupport_c/fast_lio/msg/pose6_d__type_support.cpp.o
+[4.066s] [ 41%] Linking CXX shared library libfast_lio__rosidl_typesupport_c.so
+[4.101s] [ 41%] Built target fast_lio__rosidl_typesupport_c
+[4.110s] [ 44%] Generating C++ type support dispatch for ROS interfaces
+[4.163s] [ 47%] Building CXX object CMakeFiles/fast_lio__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/fast_lio/msg/detail/pose6_d__type_support.cpp.o
+[4.283s] [ 50%] Building CXX object CMakeFiles/fast_lio__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/fast_lio/msg/pose6_d__type_support.cpp.o
+[4.396s] [ 52%] Linking CXX shared library libfast_lio__rosidl_typesupport_introspection_cpp.so
+[4.428s] [ 55%] Linking CXX shared library libfast_lio__rosidl_typesupport_cpp.so
+[4.428s] [ 55%] Built target fast_lio__rosidl_typesupport_introspection_cpp
+[4.464s] [ 55%] Built target fast_lio__rosidl_typesupport_cpp
+[4.471s] [ 58%] Generating C++ type support for eProsima Fast-RTPS
+[4.572s] running egg_info
+[4.572s] creating fast_lio.egg-info
+[4.573s] writing fast_lio.egg-info/PKG-INFO
+[4.573s] writing dependency_links to fast_lio.egg-info/dependency_links.txt
+[4.573s] writing top-level names to fast_lio.egg-info/top_level.txt
+[4.573s] writing manifest file 'fast_lio.egg-info/SOURCES.txt'
+[4.574s] reading manifest file 'fast_lio.egg-info/SOURCES.txt'
+[4.574s] writing manifest file 'fast_lio.egg-info/SOURCES.txt'
+[4.594s] [ 58%] Built target ament_cmake_python_build_fast_lio_egg
+[4.613s] [ 61%] Building CXX object CMakeFiles/fastlio_mapping.dir/src/laserMapping.cpp.o
+[4.660s] [ 63%] Building CXX object CMakeFiles/fast_lio__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/fast_lio/msg/detail/dds_fastrtps/pose6_d__type_support.cpp.o
+[4.910s] [ 66%] Linking CXX shared library libfast_lio__rosidl_typesupport_fastrtps_cpp.so
+[4.964s] [ 66%] Built target fast_lio__rosidl_typesupport_fastrtps_cpp
+[4.971s] [ 69%] Building CXX object CMakeFiles/fastlio_mapping.dir/include/ikd-Tree/ikd_Tree.cpp.o
+[7.819s] [ 72%] Building CXX object CMakeFiles/fastlio_mapping.dir/src/preprocess.cpp.o
+[12.436s] [ 72%] Built target fast_lio
+[12.452s] [ 75%] Generating Python code for ROS interfaces
+[12.741s] [ 75%] Built target fast_lio__py
+[12.761s] [ 77%] Building C object CMakeFiles/fast_lio__rosidl_generator_py.dir/rosidl_generator_py/fast_lio/msg/_pose6_d_s.c.o
+[12.856s] [ 80%] Linking C shared library rosidl_generator_py/fast_lio/libfast_lio__rosidl_generator_py.so
+[12.886s] [ 80%] Built target fast_lio__rosidl_generator_py
+[12.902s] [ 83%] Building C object CMakeFiles/fast_lio__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/fast_lio/_fast_lio_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[12.970s] [ 86%] Linking C shared library rosidl_generator_py/fast_lio/fast_lio_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[12.998s] [ 86%] Built target fast_lio__rosidl_typesupport_fastrtps_c__pyext
+[13.015s] [ 88%] Building C object CMakeFiles/fast_lio__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/fast_lio/_fast_lio_s.ep.rosidl_typesupport_introspection_c.c.o
+[13.078s] [ 91%] Linking C shared library rosidl_generator_py/fast_lio/fast_lio_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[13.107s] [ 91%] Built target fast_lio__rosidl_typesupport_introspection_c__pyext
+[13.126s] [ 94%] Building C object CMakeFiles/fast_lio__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/fast_lio/_fast_lio_s.ep.rosidl_typesupport_c.c.o
+[13.204s] [ 97%] Linking C shared library rosidl_generator_py/fast_lio/fast_lio_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[13.237s] [ 97%] Built target fast_lio__rosidl_typesupport_c__pyext
+[47.200s] [100%] Linking CXX executable fastlio_mapping
+[47.833s] [100%] Built target fastlio_mapping
+[47.844s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio
+[47.845s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio
+[47.852s] -- Install configuration: "Release"
+[47.852s] -- Execute custom install script
+[47.852s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/ament_index/resource_index/rosidl_interfaces/fast_lio
+[47.858s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__functions.h
+[47.865s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__struct.h
+[47.870s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__type_support.h
+[47.876s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/pose6_d.h
+[47.883s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/rosidl_generator_c__visibility_control.h
+[47.888s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/environment/library_path.sh
+[47.893s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/environment/library_path.dsv
+[47.900s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__rosidl_typesupport_fastrtps_c.h
+[47.905s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[47.910s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__builder.hpp
+[47.915s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__struct.hpp
+[47.920s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__traits.hpp
+[47.925s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__type_support.hpp
+[47.929s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/pose6_d.hpp
+[47.935s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/rosidl_generator_cpp__visibility_control.hpp
+[47.942s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__rosidl_typesupport_fastrtps_cpp.hpp
+[47.950s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[47.955s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__rosidl_typesupport_introspection_c.h
+[47.961s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[47.968s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/include/fast_lio/fast_lio/msg/detail/pose6_d__rosidl_typesupport_introspection_cpp.hpp
+[47.974s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/environment/pythonpath.sh
+[47.982s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/environment/pythonpath.dsv
+[47.987s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio-0.0.0-py3.10.egg-info/PKG-INFO
+[47.994s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio-0.0.0-py3.10.egg-info/SOURCES.txt
+[48.000s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio-0.0.0-py3.10.egg-info/dependency_links.txt
+[48.005s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio-0.0.0-py3.10.egg-info/top_level.txt
+[48.012s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/__init__.py
+[48.017s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/_fast_lio_s.ep.rosidl_typesupport_c.c
+[48.024s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/_fast_lio_s.ep.rosidl_typesupport_fastrtps_c.c
+[48.030s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/_fast_lio_s.ep.rosidl_typesupport_introspection_c.c
+[48.037s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/fast_lio_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[48.044s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/fast_lio_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[48.050s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/fast_lio_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[48.057s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/libfast_lio__rosidl_generator_py.so
+[48.063s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/msg/__init__.py
+[48.070s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/msg/_pose6_d.py
+[48.078s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/msg/_pose6_d_s.c
+[48.084s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/fast_lio_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[48.084s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/fast_lio_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[48.084s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/fast_lio_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[48.084s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/rust/Cargo.toml
+[48.088s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/rust/build.rs
+[48.096s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/rust/src/lib.rs
+[48.102s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/rust/src/msg.rs
+[48.108s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/rust/src/msg/rmw.rs
+[48.114s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/msg/Pose6D.idl
+[48.120s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/msg/Pose6D.msg
+[48.128s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/fast_lio/fastlio_mapping
+[48.134s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/config/avia.yaml
+[48.142s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/config/horizon.yaml
+[48.149s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/config/mid360.yaml
+[48.156s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/config/ouster64.yaml
+[48.162s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/config/velodyne.yaml
+[48.169s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/launch/gdb_debug_example.launch
+[48.176s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/launch/mapping.launch.py
+[48.182s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/rviz/fastlio.rviz
+[48.189s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/ament_index/resource_index/package_run_dependencies/fast_lio
+[48.195s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/ament_index/resource_index/parent_prefix_path/fast_lio
+[48.203s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/environment/ament_prefix_path.sh
+[48.210s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/environment/ament_prefix_path.dsv
+[48.217s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/environment/path.sh
+[48.222s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/environment/path.dsv
+[48.228s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/local_setup.bash
+[48.235s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/local_setup.sh
+[48.242s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/local_setup.zsh
+[48.247s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/local_setup.dsv
+[48.251s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/package.dsv
+[48.257s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/ament_index/resource_index/packages/fast_lio
+[48.261s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/rosidl_cmake-extras.cmake
+[48.267s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/ament_cmake_export_include_directories-extras.cmake
+[48.272s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/ament_cmake_export_libraries-extras.cmake
+[48.278s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/ament_cmake_export_targets-extras.cmake
+[48.284s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[48.289s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/ament_cmake_export_dependencies-extras.cmake
+[48.294s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[48.300s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/rosidl_cmake_aggregate_target-extras.cmake
+[48.305s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/fast_lioConfig.cmake
+[48.310s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/fast_lioConfig-version.cmake
+[48.316s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/package.xml
+[48.322s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_generator_c.so
+[48.323s] -- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_generator_c.so" to ""
+[48.323s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_fastrtps_c.so
+[48.323s] -- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_fastrtps_c.so" to ""
+[48.323s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_fastrtps_cpp.so
+[48.323s] -- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_fastrtps_cpp.so" to ""
+[48.323s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_introspection_c.so
+[48.323s] -- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_introspection_c.so" to ""
+[48.323s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_c.so
+[48.323s] -- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_c.so" to ""
+[48.323s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_introspection_cpp.so
+[48.323s] -- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_introspection_cpp.so" to ""
+[48.323s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_cpp.so
+[48.323s] -- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_typesupport_cpp.so" to ""
+[48.344s] Listing '/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio'...
+[48.344s] Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/__init__.py'...
+[48.344s] Listing '/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/msg'...
+[48.344s] Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/msg/__init__.py'...
+[48.344s] Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages/fast_lio/msg/_pose6_d.py'...
+[48.347s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_generator_py.so
+[48.347s] -- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib/libfast_lio__rosidl_generator_py.so" to ""
+[48.347s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/export_fast_lio__rosidl_generator_cExport.cmake
+[48.347s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/export_fast_lio__rosidl_generator_cExport-release.cmake
+[48.347s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/export_fast_lio__rosidl_typesupport_fastrtps_cExport.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/export_fast_lio__rosidl_typesupport_fastrtps_cExport-release.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/export_fast_lio__rosidl_generator_cppExport.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/export_fast_lio__rosidl_typesupport_fastrtps_cppExport.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/export_fast_lio__rosidl_typesupport_fastrtps_cppExport-release.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/fast_lio__rosidl_typesupport_introspection_cExport.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/fast_lio__rosidl_typesupport_introspection_cExport-release.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/fast_lio__rosidl_typesupport_cExport.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/fast_lio__rosidl_typesupport_cExport-release.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/fast_lio__rosidl_typesupport_introspection_cppExport.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/fast_lio__rosidl_typesupport_introspection_cppExport-release.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/fast_lio__rosidl_typesupport_cppExport.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/fast_lio__rosidl_typesupport_cppExport-release.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/export_fast_lio__rosidl_generator_pyExport.cmake
+[48.348s] -- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/share/fast_lio/cmake/export_fast_lio__rosidl_generator_pyExport-release.cmake
+[48.349s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/fast_lio

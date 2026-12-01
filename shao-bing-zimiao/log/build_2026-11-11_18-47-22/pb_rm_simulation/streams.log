@@ -1,0 +1,211 @@
+[0.008s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/pb_rm_simulation': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/pb_rm_simulation
+[0.024s] -- Found ament_cmake_auto: 1.3.14 (/opt/ros/humble/share/ament_cmake_auto/cmake)
+[0.096s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.137s] CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+[0.137s]   The package name passed to `find_package_handle_standard_args` (PkgConfig)
+[0.137s]   does not match the name of the calling package (gazebo).  This can lead to
+[0.137s]   problems in calling code that expects `find_package` result variables
+[0.137s]   (e.g., `_FOUND`) to follow a certain pattern.
+[0.137s] Call Stack (most recent call first):
+[0.137s]   /usr/share/cmake-3.22/Modules/FindPkgConfig.cmake:99 (find_package_handle_standard_args)
+[0.137s]   /usr/lib/x86_64-linux-gnu/cmake/gazebo/gazebo-config.cmake:72 (include)
+[0.137s]   meshes/obstacles/obstacle_plugin/CMakeLists.txt:9 (find_package)
+[0.137s] This warning is for project developers.  Use -Wno-dev to suppress it.
+[0.137s] 
+[0.137s] -- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2") 
+[0.139s] -- Checking for module 'bullet>=2.82'
+[0.148s] --   Found bullet, version 3.05
+[0.219s] -- Found fcl: /usr/include (found suitable version "0.7.0", minimum required is "0.5.0") 
+[0.255s] -- Found assimp: /usr/include (found version "5.2.0") 
+[0.265s] -- Found DART: /usr/include (Required is at least version "6.6") found components: dart 
+[0.385s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found suitable version "1.74.0", minimum required is "1.40.0") found components: thread system filesystem program_options regex iostreams date_time 
+[0.396s] -- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.12.4") 
+[0.398s] -- Looking for ignition-math6 -- found version 6.16.0
+[0.401s] -- Searching for dependencies of ignition-math6
+[0.402s] -- Looking for OGRE...
+[0.402s] -- OGRE_PREFIX_WATCH changed.
+[0.406s] -- Checking for module 'OGRE'
+[0.415s] --   Found OGRE, version 1.9.0
+[0.439s] -- Found Ogre Ghadamon (1.9.0)
+[0.445s] -- Found OGRE: optimized;/usr/lib/x86_64-linux-gnu/libOgreMain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreMain.so
+[0.450s] -- Looking for OGRE_Paging...
+[0.453s] -- Found OGRE_Paging: optimized;/usr/lib/x86_64-linux-gnu/libOgrePaging.so;debug;/usr/lib/x86_64-linux-gnu/libOgrePaging.so
+[0.453s] -- Looking for OGRE_Terrain...
+[0.455s] -- Found OGRE_Terrain: optimized;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so
+[0.455s] -- Looking for OGRE_Property...
+[0.458s] -- Found OGRE_Property: optimized;/usr/lib/x86_64-linux-gnu/libOgreProperty.so;debug;/usr/lib/x86_64-linux-gnu/libOgreProperty.so
+[0.458s] -- Looking for OGRE_RTShaderSystem...
+[0.461s] -- Found OGRE_RTShaderSystem: optimized;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so;debug;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so
+[0.461s] -- Looking for OGRE_Volume...
+[0.463s] -- Found OGRE_Volume: optimized;/usr/lib/x86_64-linux-gnu/libOgreVolume.so;debug;/usr/lib/x86_64-linux-gnu/libOgreVolume.so
+[0.463s] -- Looking for OGRE_Overlay...
+[0.466s] -- Found OGRE_Overlay: optimized;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so;debug;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so
+[0.520s] -- Looking for ignition-math6 -- found version 6.16.0
+[0.521s] -- Looking for ignition-transport8 -- found version 8.2.1
+[0.521s] -- Searching for dependencies of ignition-transport8
+[0.530s] -- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found suitable version "3.12.4", minimum required is "3") 
+[0.535s] -- Config-file not installed for ZeroMQ -- checking for pkg-config
+[0.539s] -- Checking for module 'libzmq >= 4'
+[0.549s] --   Found libzmq , version 4.3.4
+[0.577s] -- Found ZeroMQ: TRUE (Required is at least version "4") 
+[0.582s] -- Checking for module 'uuid'
+[0.592s] --   Found uuid, version 2.37.2
+[0.617s] -- Found UUID: TRUE  
+[0.619s] -- Looking for ignition-msgs5 -- found version 5.8.1
+[0.619s] -- Searching for dependencies of ignition-msgs5
+[0.632s] -- Looking for ignition-math6 -- found version 6.16.0
+[0.636s] -- Checking for module 'tinyxml2'
+[0.646s] --   Found tinyxml2, version 9.0.0
+[0.672s] -- Looking for ignition-msgs5 -- found version 5.8.1
+[0.673s] -- Looking for ignition-common3 -- found version 3.14.0
+[0.674s] -- Searching for dependencies of ignition-common3
+[0.674s] -- Looking for dlfcn.h - found
+[0.675s] -- Looking for libdl - found
+[0.675s] -- Found DL: TRUE  
+[0.684s] -- Found tinyobjloader: /usr/lib/x86_64-linux-gnu/cmake/tinyobjloader/tinyobjloader-config.cmake (found version "2.0.0") 
+[0.685s] -- Searching for <ignition-common3> component [graphics]
+[0.686s] -- Looking for ignition-common3-graphics -- found version 3.14.0
+[0.687s] -- Searching for dependencies of ignition-common3-graphics
+[0.687s] -- Looking for ignition-math6 -- found version 6.16.0
+[0.689s] -- Looking for ignition-fuel_tools4 -- found version 4.4.0
+[0.689s] -- Searching for dependencies of ignition-fuel_tools4
+[0.748s] -- Found CURL: /usr/lib/x86_64-linux-gnu/libcurl.so (found version "7.81.0")  
+[0.754s] -- Checking for module 'jsoncpp'
+[0.763s] --   Found jsoncpp, version 1.9.5
+[0.789s] -- Found JSONCPP: TRUE  
+[0.793s] -- Checking for module 'libzip'
+[0.803s] --   Found libzip, version 1.7.3
+[0.828s] -- Found ZIP: TRUE  
+[0.828s] -- Looking for ignition-common3 -- found version 3.14.0
+[0.828s] -- Looking for ignition-math6 -- found version 6.16.0
+[0.829s] -- Looking for ignition-msgs5 -- found version 5.8.1
+[0.834s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[0.837s] -- Configuring done
+[0.877s] -- Generating done
+[0.884s] -- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/pb_rm_simulation
+[0.909s] [  3%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle2.dir/obstacle2.cc.o
+[0.910s] [  7%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle1.dir/obstacle1.cc.o
+[8.301s] [ 11%] Linking CXX shared library libobstacle2.so
+[8.321s] [ 15%] Linking CXX shared library libobstacle1.so
+[8.425s] [ 15%] Built target obstacle2
+[8.432s] [ 15%] Built target obstacle1
+[8.440s] [ 19%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle3.dir/obstacle3.cc.o
+[8.449s] [ 23%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle4.dir/obstacle4.cc.o
+[18.187s] [ 26%] Linking CXX shared library libobstacle4.so
+[18.400s] [ 26%] Built target obstacle4
+[18.418s] [ 30%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle5.dir/obstacle5.cc.o
+[19.688s] [ 34%] Linking CXX shared library libobstacle3.so
+[19.821s] [ 34%] Built target obstacle3
+[19.843s] [ 38%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle6.dir/obstacle6.cc.o
+[27.612s] [ 42%] Linking CXX shared library libobstacle5.so
+[27.731s] [ 42%] Built target obstacle5
+[27.750s] [ 46%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle7.dir/obstacle7.cc.o
+[28.710s] [ 50%] Linking CXX shared library libobstacle6.so
+[28.821s] [ 50%] Built target obstacle6
+[28.840s] [ 53%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle8.dir/obstacle8.cc.o
+[35.831s] [ 57%] Linking CXX shared library libobstacle7.so
+[35.939s] [ 57%] Built target obstacle7
+[35.957s] [ 61%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle9.dir/obstacle9.cc.o
+[36.746s] [ 65%] Linking CXX shared library libobstacle8.so
+[36.851s] [ 65%] Built target obstacle8
+[36.869s] [ 69%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle10.dir/obstacle10.cc.o
+[43.489s] [ 73%] Linking CXX shared library libobstacle9.so
+[43.598s] [ 73%] Built target obstacle9
+[43.617s] [ 76%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle11.dir/obstacle11.cc.o
+[44.429s] [ 80%] Linking CXX shared library libobstacle10.so
+[44.529s] [ 80%] Built target obstacle10
+[44.545s] [ 84%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacle12.dir/obstacle12.cc.o
+[51.678s] [ 88%] Linking CXX shared library libobstacle11.so
+[51.795s] [ 88%] Built target obstacle11
+[51.812s] [ 92%] Building CXX object meshes/obstacles/obstacle_plugin/CMakeFiles/obstacles.dir/obstacles.cc.o
+[52.662s] [ 96%] Linking CXX shared library libobstacle12.so
+[52.763s] [ 96%] Built target obstacle12
+[59.076s] [100%] Linking CXX shared library libobstacles.so
+[59.170s] [100%] Built target obstacles
+[59.180s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/pb_rm_simulation' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/pb_rm_simulation
+[59.182s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/pb_rm_simulation': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/pb_rm_simulation
+[59.186s] -- Install configuration: "Release"
+[59.186s] -- Execute custom install script
+[59.186s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle1.so
+[59.193s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle2.so
+[59.200s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle3.so
+[59.207s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle4.so
+[59.212s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle5.so
+[59.217s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle6.so
+[59.224s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle7.so
+[59.230s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle8.so
+[59.235s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle9.so
+[59.241s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle10.so
+[59.247s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle11.so
+[59.251s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacle12.so
+[59.258s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib/libobstacles.so
+[59.265s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/environment/gazebo.dsv
+[59.273s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/launch/rm_simulation.launch.py
+[59.273s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/urdf/simulation_waking_robot.xacro
+[59.273s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/world/RMUC2024_world/RMUC2024_world.world
+[59.273s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/world/RMUL2024_world/RMUL2024_world.world
+[59.274s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/world/RMUL2024_world/RMUL2024_world_dynamic_obstacles.world
+[59.274s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/world/RMUL2024_world/model.config
+[59.274s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/world/RMUL2024_world/model.sdf
+[59.274s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/rviz/rviz2.rviz
+[59.274s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/ament_index/resource_index/package_run_dependencies/pb_rm_simulation
+[59.274s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/ament_index/resource_index/parent_prefix_path/pb_rm_simulation
+[59.274s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/environment/ament_prefix_path.sh
+[59.274s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/environment/ament_prefix_path.dsv
+[59.275s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/environment/path.sh
+[59.275s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/environment/path.dsv
+[59.275s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/local_setup.bash
+[59.275s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/local_setup.sh
+[59.275s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/local_setup.zsh
+[59.275s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/local_setup.dsv
+[59.275s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/package.dsv
+[59.282s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/ament_index/resource_index/packages/pb_rm_simulation
+[59.282s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/cmake/ament_cmake_export_dependencies-extras.cmake
+[59.282s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/cmake/pb_rm_simulationConfig.cmake
+[59.282s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/cmake/pb_rm_simulationConfig-version.cmake
+[59.282s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/package.xml
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/RMUC2024_world/meshes/RMUC_2024.stl
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/RMUC2024_world/model.config
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/RMUC2024_world/model.sdf
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/RMUL2024_world/meshes/RMUL_2024.stl
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/mid360.stl
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle1/model.config
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle1/model.sdf
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle10/model.config
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle10/model.sdf
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle11/model.config
+[59.284s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle11/model.sdf
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle12/model.config
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle12/model.sdf
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle2/model.config
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle2/model.sdf
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle3/model.config
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle3/model.sdf
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle4/model.config
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle4/model.sdf
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle5/model.config
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle5/model.sdf
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle6/model.config
+[59.285s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle6/model.sdf
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle7/model.config
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle7/model.sdf
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle8/model.config
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle8/model.sdf
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle9/model.config
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle9/model.sdf
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/CMakeLists.txt
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle1.cc
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle10.cc
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle11.cc
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle12.cc
+[59.286s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle13.cc
+[59.287s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle2.cc
+[59.287s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle3.cc
+[59.287s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle4.cc
+[59.287s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle5.cc
+[59.287s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle6.cc
+[59.287s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle7.cc
+[59.287s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle8.cc
+[59.287s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle9.cc
+[59.287s] -- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacles.cc
+[59.289s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/pb_rm_simulation' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/pb_rm_simulation

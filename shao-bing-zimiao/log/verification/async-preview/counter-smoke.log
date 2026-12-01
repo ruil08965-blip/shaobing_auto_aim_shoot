@@ -1,0 +1,31 @@
+采集 6.5 秒（仅统计，不采集图像或TF）。请让数字清晰保持在相机视野内。
+收到消息： {'/armor_detector/armors': 96, '/armor_detector/debug_armors': 90, '/armor_solver/debug_tracking': 96, '/armor_detector/timing': 3, '/armor_detector/preview_timing': 2}
+每帧通过分类的数字： {0: 90}
+每帧通过轮廓过滤的数字： {0: 90}
+各阶段总数： {'frames': 90, 'candidate_records': 0, 'foreground_components': 0, 'classified_candidates': 0, 'filtered_candidates': 0, 'selected_candidates': 0, 'pose_outputs': 0}
+拒绝原因（候选计数）： {}
+各帧停止阶段： {'无数字前景': 90}
+二维确认/关联原因（帧）： {'无候选': 90}
+二维预测参与/短时续接（帧）： {'diagnostic_frames': 90, 'prediction_used_frames': 0, 'resumed_frames': 0, 'lock_retained_frames': 0, 'valid_candidates': 0, 'association_rejections': 0}
+三维跟踪原因（帧）： {'无PnP输入': 96}
+三维测量匹配/纯预测/续接（帧）： {'frames': 96, 'input_armors': 0, 'valid_armors': 0, 'rejected_type': 0, 'rejected_height': 0, 'rejected_invalid': 0, 'measurement_matched_frames': 0, 'resumed_frames': 0, 'prediction_only_frames': 0}
+同时间戳前后端配对： {'相同图像时间戳配对帧数': 90}
+分段计时：检测与结果发布，窗口2.0251596529997187秒，31样本，累计替换0帧
+  TF查询：均值0.0318246129032258 / P95 0.043932 / 最大0.045653 ms
+  预处理、分类及二维关联：均值3.241665451612904 / P95 4.778302 / 最大4.791904 ms
+  PnP：均值0.00516383870967742 / P95 0.00855 / 最大0.061526 ms
+  Armors发布调用：均值0.04426419354838709 / P95 0.079669 / 最大0.084499 ms
+  图像回调至结果发布：均值3.3229180967741927 / P95 4.888659 / 最大4.904385 ms
+  结果发布时的图像帧龄：均值6.083287387096773 / P95 8.989475 / 最大9.190629000000001 ms
+分段计时：异步预览，窗口2.048071446999529秒，29样本，累计替换0帧
+  预览队列等待：均值0.09386165502605606 / P95 0.5937269997957628 / 最大1.4087079998716945 ms
+  预览绘制及缩放：均值2.348030310344828 / P95 2.775499 / 最大3.231141 ms
+  图像发布调用：均值2.7567682413793104 / P95 4.634803 / 最大4.842655 ms
+  预览发布后的图像帧龄：均值10.916080999999998 / P95 12.963575 / 最大15.09959 ms
+每个主题只保存最近一个低频汇总窗口；mean/max统计该窗口，P95使用最近最多256个样本。detect_ms包含预处理、数字分类和二维关联，不是单独LeNet耗时。SDK等待含等待下一帧，不等于曝光或传感器传输延迟。当前图像header在像素转换后赋值，result/preview帧龄不含取帧等待、转换和曝光。图像publish耗时包含该发布调用中的编码/传输开销，不含查看器解码和GUI；这些指标不能当作曝光到屏幕的端到端延迟。
+诊断提示： 未采集到部分阶段计时：相机取流；请运行超过2秒并确认新版节点已启动。预览计时需要打开预览订阅者，关闭相机时没有真实相机计时；缺数据不代表耗时为0。
+阶段计数来自同帧DebugArmors；拒绝数统计候选，不能直接当作目标漏检率。
+每帧数字候选： {0: 90}
+每帧最终装甲板数： {0: 96}
+识别数字： {}
+结果已保存： /home/z/桌面/shaobing/shao-bing-zimiao/log/verification/async-preview/counter-smoke

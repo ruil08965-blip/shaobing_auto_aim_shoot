@@ -1,0 +1,24 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from roborts_msgs/msg/referee_system/GameStatus.msg
+// generated code does not contain a copyright notice
+
+
+module roborts_msgs {
+  module msg {
+    module GameStatus_Constants {
+      const uint8 READY = 0;
+      const uint8 PREPARATION = 1;
+      const uint8 INITIALIZE = 2;
+      const uint8 FIVE_SEC_CD = 3;
+      const uint8 GAME = 4;
+      const uint8 END = 5;
+    };
+    @verbatim (language="comment", text=
+      "game status")
+    struct GameStatus {
+      uint8 game_status;
+
+      uint16 remaining_time;
+    };
+  };
+};

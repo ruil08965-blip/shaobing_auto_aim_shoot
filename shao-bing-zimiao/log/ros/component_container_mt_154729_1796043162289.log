@@ -1,0 +1,47 @@
+[INFO] [1796043162.529581962] [vision_container]: Load Library: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/libarmor_detector.so
+[INFO] [1796043162.570361770] [vision_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[INFO] [1796043162.570404380] [vision_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[INFO] [1796043162.594705640] [vision_container]: Load Library: /home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib/libhik_camera.so
+[INFO] [1796043162.597123867] [vision_container]: Found class: rclcpp_components::NodeFactoryTemplate<hik_camera::HikCameraNode>
+[INFO] [1796043162.597154272] [vision_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<hik_camera::HikCameraNode>
+[INFO] [1796043162.600927332] [camera_driver]: Starting HikCameraNode!
+[INFO] [1796043162.605151371] [camera_driver]: Found camera count = 1
+[INFO] [1796043163.864377135] [camera_driver]: Full-sensor capture 1440x1080 at (0,0), sensor 1440x1080; no crop or resize
+[INFO] [1796043163.867786982] [camera_driver]: Applied ExposureTime=4000.0 us, Gain=2.00, BayerCvtQuality=1
+[INFO] [1796043163.868770398] [camera_driver]: Camera frame-rate limiter disabled, requested 0.0; device reports 233.8 fps capability
+[INFO] [1796043163.883351888] [camera_driver]: camera calibration URL: package://rm_bringup/config/camera_info.yaml
+[INFO] [1796043163.883960401] [camera_driver]: Full-sensor CameraInfo for 1440x1080: fx=2556.836241 fy=2552.304148 cx=699.657449 cy=606.525879
+[INFO] [1796043163.884144877] [camera_driver]: Publishing image (intra-process zero-copy ready, depth=1)!
+[INFO] [1796043165.898706361] [camera_driver]: Camera timing n=464 mean/P95 ms: SDK wait 1.83/2.63, convert 2.06/2.96, publish 0.01/0.03
+[INFO] [1796043165.910691384] [armor_detector]: detector timing n=465 mean/p95: tf_ms=0.03/0.05ms detect_ms=2.57/3.77ms gate_ms=0.01/0.01ms filter_ms=0.01/0.02ms pnp_ms=0.09/0.14ms pnp_guard_ms=0.00/0.01ms armors_publish_ms=0.05/0.09ms callback_to_result_ms=2.76/4.04ms result_frame_age_ms=7.35/9.41ms (replaced=0)
+[INFO] [1796043167.711732502] [armor_detector]: preview timing n=150 mean/p95: queue_wait_ms=2.61/6.11ms render_ms=2.38/7.05ms image_publish_ms=4.25/6.55ms preview_frame_age_ms=17.89/23.69ms (replaced=278)
+[INFO] [1796043167.899308488] [camera_driver]: Camera timing n=420 mean/P95 ms: SDK wait 1.50/4.00, convert 2.63/3.71, publish 0.02/0.04
+[INFO] [1796043167.910930044] [armor_detector]: detector timing n=420 mean/p95: tf_ms=0.04/0.07ms detect_ms=3.18/4.52ms gate_ms=0.01/0.02ms filter_ms=0.01/0.02ms pnp_ms=0.12/0.18ms pnp_guard_ms=0.01/0.01ms armors_publish_ms=0.06/0.12ms callback_to_result_ms=3.44/4.85ms result_frame_age_ms=8.94/10.96ms (replaced=0)
+[INFO] [1796043169.714824052] [armor_detector]: preview timing n=149 mean/p95: queue_wait_ms=2.46/5.26ms render_ms=2.13/3.19ms image_publish_ms=3.95/6.66ms preview_frame_age_ms=16.96/20.96ms (replaced=550)
+[INFO] [1796043169.902307454] [camera_driver]: Camera timing n=425 mean/P95 ms: SDK wait 1.64/3.85, convert 2.49/3.66, publish 0.02/0.04
+[INFO] [1796043169.915158778] [armor_detector]: detector timing n=424 mean/p95: tf_ms=0.04/0.07ms detect_ms=3.01/4.49ms gate_ms=0.01/0.02ms filter_ms=0.01/0.02ms pnp_ms=0.12/0.18ms pnp_guard_ms=0.01/0.01ms armors_publish_ms=0.06/0.12ms callback_to_result_ms=3.26/4.87ms result_frame_age_ms=8.63/10.94ms (replaced=0)
+[INFO] [1796043171.723501743] [armor_detector]: preview timing n=149 mean/p95: queue_wait_ms=2.54/5.49ms render_ms=2.21/6.09ms image_publish_ms=4.00/6.51ms preview_frame_age_ms=16.80/22.14ms (replaced=831)
+[INFO] [1796043171.903051314] [camera_driver]: Camera timing n=431 mean/P95 ms: SDK wait 1.52/3.31, convert 2.53/3.44, publish 0.02/0.04
+[INFO] [1796043171.919389960] [armor_detector]: detector timing n=433 mean/p95: tf_ms=0.04/0.06ms detect_ms=2.80/4.15ms gate_ms=0.01/0.02ms filter_ms=0.01/0.02ms pnp_ms=0.06/0.16ms pnp_guard_ms=0.00/0.01ms armors_publish_ms=0.06/0.11ms callback_to_result_ms=2.98/4.37ms result_frame_age_ms=8.25/10.20ms (replaced=0)
+[INFO] [1796043173.731567093] [armor_detector]: preview timing n=149 mean/p95: queue_wait_ms=2.65/5.82ms render_ms=2.37/7.05ms image_publish_ms=3.92/6.35ms preview_frame_age_ms=17.09/24.41ms (replaced=1100)
+[INFO] [1796043173.904001029] [camera_driver]: Camera timing n=415 mean/P95 ms: SDK wait 1.65/3.68, convert 2.49/3.62, publish 0.02/0.04
+[INFO] [1796043173.921988849] [armor_detector]: detector timing n=415 mean/p95: tf_ms=0.04/0.07ms detect_ms=2.67/4.28ms gate_ms=0.01/0.01ms filter_ms=0.01/0.02ms pnp_ms=0.06/0.16ms pnp_guard_ms=0.00/0.01ms armors_publish_ms=0.07/0.11ms callback_to_result_ms=2.86/4.50ms result_frame_age_ms=8.16/10.29ms (replaced=0)
+[INFO] [1796043175.732799443] [armor_detector]: preview timing n=149 mean/p95: queue_wait_ms=2.80/5.67ms render_ms=2.12/3.77ms image_publish_ms=3.85/6.52ms preview_frame_age_ms=16.83/21.65ms (replaced=1366)
+[INFO] [1796043175.907233868] [camera_driver]: Camera timing n=411 mean/P95 ms: SDK wait 1.60/4.03, convert 2.57/3.69, publish 0.02/0.04
+[INFO] [1796043175.925589162] [armor_detector]: detector timing n=411 mean/p95: tf_ms=0.04/0.08ms detect_ms=2.69/3.98ms gate_ms=0.01/0.02ms filter_ms=0.01/0.02ms pnp_ms=0.05/0.17ms pnp_guard_ms=0.00/0.01ms armors_publish_ms=0.07/0.12ms callback_to_result_ms=2.87/4.21ms result_frame_age_ms=8.28/10.36ms (replaced=0)
+[INFO] [1796043177.741455877] [armor_detector]: preview timing n=150 mean/p95: queue_wait_ms=2.65/6.12ms render_ms=2.01/3.20ms image_publish_ms=4.03/6.34ms preview_frame_age_ms=16.65/22.03ms (replaced=1631)
+[INFO] [1796043177.911220159] [camera_driver]: Camera timing n=418 mean/P95 ms: SDK wait 1.65/3.82, convert 2.49/3.61, publish 0.02/0.04
+[INFO] [1796043177.928479920] [armor_detector]: detector timing n=418 mean/p95: tf_ms=0.04/0.07ms detect_ms=2.59/4.20ms gate_ms=0.01/0.02ms filter_ms=0.01/0.02ms pnp_ms=0.09/0.19ms pnp_guard_ms=0.00/0.01ms armors_publish_ms=0.07/0.12ms callback_to_result_ms=2.82/4.40ms result_frame_age_ms=8.11/10.20ms (replaced=0)
+[INFO] [1796043179.742819092] [armor_detector]: preview timing n=149 mean/p95: queue_wait_ms=2.64/6.35ms render_ms=2.08/3.16ms image_publish_ms=3.76/6.37ms preview_frame_age_ms=16.17/21.62ms (replaced=1909)
+[INFO] [1796043179.914721492] [camera_driver]: Camera timing n=429 mean/P95 ms: SDK wait 1.59/3.44, convert 2.45/3.46, publish 0.02/0.04
+[INFO] [1796043179.931950247] [armor_detector]: detector timing n=429 mean/p95: tf_ms=0.04/0.07ms detect_ms=2.46/3.86ms gate_ms=0.01/0.02ms filter_ms=0.01/0.02ms pnp_ms=0.12/0.18ms pnp_guard_ms=0.01/0.01ms armors_publish_ms=0.07/0.13ms callback_to_result_ms=2.72/4.16ms result_frame_age_ms=7.93/9.92ms (replaced=0)
+[INFO] [1796043181.752698481] [armor_detector]: preview timing n=150 mean/p95: queue_wait_ms=2.68/6.23ms render_ms=1.99/2.99ms image_publish_ms=3.89/6.39ms preview_frame_age_ms=16.50/21.32ms (replaced=2187)
+[INFO] [1796043181.916322470] [camera_driver]: Camera timing n=420 mean/P95 ms: SDK wait 1.59/3.81, convert 2.52/3.75, publish 0.02/0.04
+[INFO] [1796043181.933177724] [armor_detector]: detector timing n=420 mean/p95: tf_ms=0.04/0.07ms detect_ms=2.59/3.87ms gate_ms=0.01/0.02ms filter_ms=0.01/0.02ms pnp_ms=0.12/0.19ms pnp_guard_ms=0.01/0.01ms armors_publish_ms=0.07/0.13ms callback_to_result_ms=2.85/4.16ms result_frame_age_ms=8.17/10.72ms (replaced=0)
+[INFO] [1796043183.754292059] [armor_detector]: preview timing n=148 mean/p95: queue_wait_ms=2.76/5.62ms render_ms=2.27/4.53ms image_publish_ms=3.98/6.43ms preview_frame_age_ms=16.99/21.91ms (replaced=2446)
+[INFO] [1796043183.920170228] [camera_driver]: Camera timing n=414 mean/P95 ms: SDK wait 1.64/4.01, convert 2.50/3.61, publish 0.02/0.04
+[INFO] [1796043183.936043086] [armor_detector]: detector timing n=413 mean/p95: tf_ms=0.04/0.07ms detect_ms=2.56/3.91ms gate_ms=0.01/0.02ms filter_ms=0.01/0.02ms pnp_ms=0.12/0.18ms pnp_guard_ms=0.01/0.01ms armors_publish_ms=0.06/0.12ms callback_to_result_ms=2.81/4.19ms result_frame_age_ms=8.13/10.61ms (replaced=0)
+[INFO] [1796043185.313432411] [armor_detector]: preview timing n=149 mean/p95: queue_wait_ms=2.55/5.84ms render_ms=2.13/2.96ms image_publish_ms=4.14/6.77ms preview_frame_age_ms=13.03/22.58ms (replaced=2726)
+[INFO] [1796043185.481826761] [camera_driver]: Camera timing n=426 mean/P95 ms: SDK wait 1.60/3.93, convert 2.49/3.73, publish 0.02/0.04
+[INFO] [1796043185.490162445] [armor_detector]: detector timing n=425 mean/p95: tf_ms=0.04/0.07ms detect_ms=2.61/3.89ms gate_ms=0.01/0.02ms filter_ms=0.01/0.02ms pnp_ms=0.11/0.20ms pnp_guard_ms=0.00/0.01ms armors_publish_ms=0.06/0.12ms callback_to_result_ms=2.85/4.27ms result_frame_age_ms=6.29/10.37ms (replaced=0)
+[INFO] [1796043187.100314246] [rclcpp]: signal_handler(SIGINT/SIGTERM)

@@ -1,0 +1,58 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = AngleRescue.MergedFragmentsStillRespectCoarseSizeAreaAndAspectLimits
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AngleRescue
+[ RUN      ] AngleRescue.MergedFragmentsStillRespectCoarseSizeAreaAndAspectLimits
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:310: Failure
+Value of: enabled.detect(image).empty()
+  Actual: false
+Expected: true
+Google Test trace:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:296: 0
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:311: Failure
+Expected equality of these values:
+  enabled.debug_armors.filtered_candidates
+    Which is: 1
+  0U
+    Which is: 0
+Google Test trace:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:296: 0
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:310: Failure
+Value of: enabled.detect(image).empty()
+  Actual: false
+Expected: true
+Google Test trace:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:296: 1
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:311: Failure
+Expected equality of these values:
+  enabled.debug_armors.filtered_candidates
+    Which is: 1
+  0U
+    Which is: 0
+Google Test trace:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:296: 1
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:310: Failure
+Value of: enabled.detect(image).empty()
+  Actual: false
+Expected: true
+Google Test trace:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:296: 2
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:311: Failure
+Expected equality of these values:
+  enabled.debug_armors.filtered_candidates
+    Which is: 1
+  0U
+    Which is: 0
+Google Test trace:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp:296: 2
+[  FAILED  ] AngleRescue.MergedFragmentsStillRespectCoarseSizeAreaAndAspectLimits (11 ms)
+[----------] 1 test from AngleRescue (11 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (11 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] AngleRescue.MergedFragmentsStillRespectCoarseSizeAreaAndAspectLimits
+
+ 1 FAILED TEST

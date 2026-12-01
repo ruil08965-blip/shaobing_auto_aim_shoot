@@ -1,0 +1,1 @@
+/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_msgs/rosidl_typesupport_introspection_cpp/roborts_msgs/msg/detail/robot_heat__rosidl_typesupport_introspection_cpp.hpp

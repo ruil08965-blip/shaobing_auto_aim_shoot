@@ -1,0 +1,646 @@
+[0.000000] (-) TimerEvent: {}
+[0.000142] (-) JobUnselected: {'identifier': 'armor_detector'}
+[0.000161] (-) JobUnselected: {'identifier': 'hik_camera'}
+[0.000169] (-) JobUnselected: {'identifier': 'rm_auto_aim'}
+[0.000175] (-) JobUnselected: {'identifier': 'rm_bringup'}
+[0.000181] (-) JobUnselected: {'identifier': 'rm_decision_interfaces'}
+[0.000188] (-) JobUnselected: {'identifier': 'rm_interfaces'}
+[0.000193] (-) JobUnselected: {'identifier': 'rm_robot_description'}
+[0.000202] (-) JobUnselected: {'identifier': 'rm_serial_driver'}
+[0.000207] (-) JobUnselected: {'identifier': 'rm_utils'}
+[0.000213] (-) JobUnselected: {'identifier': 'roborts_msgs'}
+[0.000220] (armor_solver) JobQueued: {'identifier': 'armor_solver', 'dependencies': OrderedDict([('rm_interfaces', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces'), ('rm_utils', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils')])}
+[0.000234] (roborts_base) JobQueued: {'identifier': 'roborts_base', 'dependencies': OrderedDict([('rm_decision_interfaces', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces'), ('rm_interfaces', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces'), ('roborts_msgs', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs')])}
+[0.000243] (armor_solver) JobStarted: {'identifier': 'armor_solver'}
+[0.013613] (armor_solver) JobProgress: {'identifier': 'armor_solver', 'progress': 'cmake'}
+[0.015188] (armor_solver) Command: {'cmd': ['/usr/bin/cmake', '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4', '-DAMENT_CMAKE_SYMLINK_INSTALL=1', '-DCMAKE_INSTALL_PREFIX=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver', 'env': OrderedDict([('JJ_PAGER', 'cat'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('EGL_PLATFORM', 'wayland'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CHROME_DEVTOOLS_MCP_JS', '/opt/antigravity/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('ANTIGRAVITY_SOURCE_METADATA', '{"tool":{"conversationId":"cc1c32c9-ed17-4927-8623-8770a232f07f", "stepIndex":1812, "toolCall":{"id":"call_438179030717968094", "name":"run_command", "argumentsJson":"{\\"CommandLine\\":\\"cd /home/z/桌面/shaobing/shao-bing-zimiao \\\\u0026\\\\u0026 source /opt/ros/humble/setup.bash \\\\u0026\\\\u0026 (ament_clang_format --reformat JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_solver.hpp JF_vision/rm_auto_aim/armor_solver/src/armor_solver.cpp JF_vision/rm_auto_aim/armor_solver/test/test_solver_wrap.cpp || true) \\\\u0026\\\\u0026 AUTO_AIM_BUILD_TESTING=ON AUTO_AIM_BUILD_JOBS=4 bash scripts/build_auto_aim.bash --packages-select armor_solver roborts_base \\\\u0026\\\\u0026 source scripts/env_auto_aim.bash \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_solver\\\\\\" --output-on-failure \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_detector\\\\\\" --output-on-failure \\\\u0026\\\\u0026 python3 scripts/check_virtual_launch.py\\",\\"NotificationTimeoutSeconds\\":120,\\"WaitMsBeforeAsync\\":10000,\\"toolSummary\\":\\"Format, build solver/base, and run full test suite\\"}"}}}'), ('GIT_EDITOR', 'false'), ('XDG_SESSION_TYPE', 'wayland'), ('ANTIGRAVITY_AGENTAPI_EXE', '/opt/antigravity/resources/bin/language_server'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'antigravity.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/z/.local/share/applications/antigravity.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('JJ_EDITOR', 'false'), ('MANAGERPID', '1024'), ('SYSTEMD_EXEC_PID', '1229'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j4'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('ANTIGRAVITY_AGENT', '1'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '6069'), ('AGY_BROWSER_ACTIVE_PORT_FILE', '/home/z/.config/Antigravity/DevToolsActivePort'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'z'), ('CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS', '1'), ('JOURNAL_STREAM', '8:4850'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTIGRAVITY_APP_DATA_DIR', '/home/z/.gemini/antigravity'), ('ANTIGRAVITY_LS_VERSION', 'hub-2.35.2'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.gemini/antigravity/bin:/home/z/.config/Antigravity/bin:/home/z/.local/bin:/home/z/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1189,unix/Ubuntu2:/tmp/.ICE-unix/1189'), ('CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS', '1'), ('INVOCATION_ID', '2822977e0e2240c9865c5db36d09fa19'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('ANTIGRAVITY_CONVERSATION_ID', 'cc1c32c9-ed17-4927-8623-8770a232f07f'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.T39NZ3'), ('LS_COLORS', ''), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/opt/ros/humble'), ('ANTIGRAVITY_PROJECT_ID', '004ceae3-6f6c-4cf6-af52-b8a5d1261df3'), ('SHELL', '/bin/bash'), ('ANTIGRAVITY_LS_ADDRESS', 'localhost:42971'), ('AUTO_AIM_BUILD_JOBS', '4'), ('QT_ACCESSIBILITY', '1'), ('NO_AT_BRIDGE', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP', '1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('ANTIGRAVITY_TRAJECTORY_ID', '17bd0f38-ef2e-4c2a-ad07-74ae03311c04'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/home/z/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('HGEDITOR', 'false'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('ANTIGRAVITY_CSRF_TOKEN', 'f60cb2b7-7bf3-496b-8787-f15c930eb142'), ('CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[0.043831] (armor_solver) StdoutLine: {'line': b'-- Found ament_cmake_auto: 1.3.14 (/opt/ros/humble/share/ament_cmake_auto/cmake)\n'}
+[0.099710] (-) TimerEvent: {}
+[0.133216] (armor_solver) StdoutLine: {'line': b'-- Override CMake install command with custom implementation using symlinks instead of copying resources\n'}
+[0.199827] (-) TimerEvent: {}
+[0.211185] (armor_solver) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[0.214596] (armor_solver) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.219145] (armor_solver) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[0.226709] (armor_solver) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.234684] (armor_solver) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.259745] (armor_solver) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[0.261207] (armor_solver) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[0.299949] (-) TimerEvent: {}
+[0.327910] (armor_solver) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[0.400083] (-) TimerEvent: {}
+[0.431966] (armor_solver) StdoutLine: {'line': b'-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)\n'}
+[0.432824] (armor_solver) StdoutLine: {'line': b'-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target\n'}
+[0.500251] (-) TimerEvent: {}
+[0.508537] (armor_solver) StdoutLine: {'line': b'-- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)\n'}
+[0.509357] (armor_solver) StdoutLine: {'line': b'-- Found ament_cmake_cppcheck: 0.12.15 (/opt/ros/humble/share/ament_cmake_cppcheck/cmake)\n'}
+[0.516537] (armor_solver) StdoutLine: {'line': b"-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built\n"}
+[0.523403] (armor_solver) StderrLine: {'line': b'In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_solver` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.\n'}
+[0.528079] (armor_solver) StdoutLine: {'line': b"-- Added test 'lint_cmake' to check CMake code style\n"}
+[0.528633] (armor_solver) StdoutLine: {'line': b"-- Added test 'xmllint' to check XML markup files\n"}
+[0.529134] (armor_solver) StdoutLine: {'line': b"-- Added test 'clang_format' to check C / C++ code style\n"}
+[0.531185] (armor_solver) StdoutLine: {'line': b'-- Configuring done\n'}
+[0.578616] (armor_solver) StdoutLine: {'line': b'-- Generating done\n'}
+[0.588823] (armor_solver) StdoutLine: {'line': b'-- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver\n'}
+[0.596336] (armor_solver) CommandEnded: {'returncode': 0}
+[0.596860] (armor_solver) JobProgress: {'identifier': 'armor_solver', 'progress': 'build'}
+[0.597601] (armor_solver) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver', 'env': OrderedDict([('JJ_PAGER', 'cat'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('EGL_PLATFORM', 'wayland'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CHROME_DEVTOOLS_MCP_JS', '/opt/antigravity/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('ANTIGRAVITY_SOURCE_METADATA', '{"tool":{"conversationId":"cc1c32c9-ed17-4927-8623-8770a232f07f", "stepIndex":1812, "toolCall":{"id":"call_438179030717968094", "name":"run_command", "argumentsJson":"{\\"CommandLine\\":\\"cd /home/z/桌面/shaobing/shao-bing-zimiao \\\\u0026\\\\u0026 source /opt/ros/humble/setup.bash \\\\u0026\\\\u0026 (ament_clang_format --reformat JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_solver.hpp JF_vision/rm_auto_aim/armor_solver/src/armor_solver.cpp JF_vision/rm_auto_aim/armor_solver/test/test_solver_wrap.cpp || true) \\\\u0026\\\\u0026 AUTO_AIM_BUILD_TESTING=ON AUTO_AIM_BUILD_JOBS=4 bash scripts/build_auto_aim.bash --packages-select armor_solver roborts_base \\\\u0026\\\\u0026 source scripts/env_auto_aim.bash \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_solver\\\\\\" --output-on-failure \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_detector\\\\\\" --output-on-failure \\\\u0026\\\\u0026 python3 scripts/check_virtual_launch.py\\",\\"NotificationTimeoutSeconds\\":120,\\"WaitMsBeforeAsync\\":10000,\\"toolSummary\\":\\"Format, build solver/base, and run full test suite\\"}"}}}'), ('GIT_EDITOR', 'false'), ('XDG_SESSION_TYPE', 'wayland'), ('ANTIGRAVITY_AGENTAPI_EXE', '/opt/antigravity/resources/bin/language_server'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'antigravity.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/z/.local/share/applications/antigravity.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('JJ_EDITOR', 'false'), ('MANAGERPID', '1024'), ('SYSTEMD_EXEC_PID', '1229'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j4'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('ANTIGRAVITY_AGENT', '1'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '6069'), ('AGY_BROWSER_ACTIVE_PORT_FILE', '/home/z/.config/Antigravity/DevToolsActivePort'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'z'), ('CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS', '1'), ('JOURNAL_STREAM', '8:4850'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTIGRAVITY_APP_DATA_DIR', '/home/z/.gemini/antigravity'), ('ANTIGRAVITY_LS_VERSION', 'hub-2.35.2'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.gemini/antigravity/bin:/home/z/.config/Antigravity/bin:/home/z/.local/bin:/home/z/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1189,unix/Ubuntu2:/tmp/.ICE-unix/1189'), ('CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS', '1'), ('INVOCATION_ID', '2822977e0e2240c9865c5db36d09fa19'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('ANTIGRAVITY_CONVERSATION_ID', 'cc1c32c9-ed17-4927-8623-8770a232f07f'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.T39NZ3'), ('LS_COLORS', ''), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/opt/ros/humble'), ('ANTIGRAVITY_PROJECT_ID', '004ceae3-6f6c-4cf6-af52-b8a5d1261df3'), ('SHELL', '/bin/bash'), ('ANTIGRAVITY_LS_ADDRESS', 'localhost:42971'), ('AUTO_AIM_BUILD_JOBS', '4'), ('QT_ACCESSIBILITY', '1'), ('NO_AT_BRIDGE', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP', '1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('ANTIGRAVITY_TRAJECTORY_ID', '17bd0f38-ef2e-4c2a-ad07-74ae03311c04'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/home/z/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('HGEDITOR', 'false'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('ANTIGRAVITY_CSRF_TOKEN', 'f60cb2b7-7bf3-496b-8787-f15c930eb142'), ('CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[0.600297] (-) TimerEvent: {}
+[0.631440] (armor_solver) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target gtest_main\x1b[0m\n'}
+[0.633113] (armor_solver) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target gtest\x1b[0m\n'}
+[0.633336] (armor_solver) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target armor_solver_node\x1b[0m\n'}
+[0.637255] (armor_solver) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target armor_solver\x1b[0m\n'}
+[0.649789] (armor_solver) StdoutLine: {'line': b'[ 11%] Built target gtest_main\n'}
+[0.650023] (armor_solver) StdoutLine: {'line': b'[ 22%] Built target gtest\n'}
+[0.654370] (armor_solver) StdoutLine: {'line': b'[ 33%] Built target armor_solver_node\n'}
+[0.670968] (armor_solver) StdoutLine: {'line': b'[ 38%] \x1b[32mBuilding CXX object CMakeFiles/armor_solver.dir/src/armor_solver.cpp.o\x1b[0m\n'}
+[0.671136] (armor_solver) StdoutLine: {'line': b'[ 44%] \x1b[32mBuilding CXX object CMakeFiles/armor_solver.dir/src/armor_solver_node.cpp.o\x1b[0m\n'}
+[0.700396] (-) TimerEvent: {}
+[0.800733] (-) TimerEvent: {}
+[0.900959] (-) TimerEvent: {}
+[1.001229] (-) TimerEvent: {}
+[1.101526] (-) TimerEvent: {}
+[1.201864] (-) TimerEvent: {}
+[1.302197] (-) TimerEvent: {}
+[1.402456] (-) TimerEvent: {}
+[1.502720] (-) TimerEvent: {}
+[1.602983] (-) TimerEvent: {}
+[1.703314] (-) TimerEvent: {}
+[1.803626] (-) TimerEvent: {}
+[1.903894] (-) TimerEvent: {}
+[2.004188] (-) TimerEvent: {}
+[2.104497] (-) TimerEvent: {}
+[2.204787] (-) TimerEvent: {}
+[2.305105] (-) TimerEvent: {}
+[2.405379] (-) TimerEvent: {}
+[2.505641] (-) TimerEvent: {}
+[2.605928] (-) TimerEvent: {}
+[2.706219] (-) TimerEvent: {}
+[2.806522] (-) TimerEvent: {}
+[2.906837] (-) TimerEvent: {}
+[3.007157] (-) TimerEvent: {}
+[3.107505] (-) TimerEvent: {}
+[3.207801] (-) TimerEvent: {}
+[3.308142] (-) TimerEvent: {}
+[3.408461] (-) TimerEvent: {}
+[3.508751] (-) TimerEvent: {}
+[3.609062] (-) TimerEvent: {}
+[3.709365] (-) TimerEvent: {}
+[3.809656] (-) TimerEvent: {}
+[3.909944] (-) TimerEvent: {}
+[4.010189] (-) TimerEvent: {}
+[4.110481] (-) TimerEvent: {}
+[4.210766] (-) TimerEvent: {}
+[4.311045] (-) TimerEvent: {}
+[4.411324] (-) TimerEvent: {}
+[4.511615] (-) TimerEvent: {}
+[4.611890] (-) TimerEvent: {}
+[4.712206] (-) TimerEvent: {}
+[4.812481] (-) TimerEvent: {}
+[4.912730] (-) TimerEvent: {}
+[5.012978] (-) TimerEvent: {}
+[5.113241] (-) TimerEvent: {}
+[5.213500] (-) TimerEvent: {}
+[5.313753] (-) TimerEvent: {}
+[5.414007] (-) TimerEvent: {}
+[5.514284] (-) TimerEvent: {}
+[5.614558] (-) TimerEvent: {}
+[5.714805] (-) TimerEvent: {}
+[5.815058] (-) TimerEvent: {}
+[5.915331] (-) TimerEvent: {}
+[6.015589] (-) TimerEvent: {}
+[6.115844] (-) TimerEvent: {}
+[6.216099] (-) TimerEvent: {}
+[6.316369] (-) TimerEvent: {}
+[6.416676] (-) TimerEvent: {}
+[6.517078] (-) TimerEvent: {}
+[6.617335] (-) TimerEvent: {}
+[6.717599] (-) TimerEvent: {}
+[6.817861] (-) TimerEvent: {}
+[6.918218] (-) TimerEvent: {}
+[7.018562] (-) TimerEvent: {}
+[7.118889] (-) TimerEvent: {}
+[7.219252] (-) TimerEvent: {}
+[7.319587] (-) TimerEvent: {}
+[7.419942] (-) TimerEvent: {}
+[7.520334] (-) TimerEvent: {}
+[7.620719] (-) TimerEvent: {}
+[7.721040] (-) TimerEvent: {}
+[7.821273] (-) TimerEvent: {}
+[7.921599] (-) TimerEvent: {}
+[8.021922] (-) TimerEvent: {}
+[8.122277] (-) TimerEvent: {}
+[8.222582] (-) TimerEvent: {}
+[8.322879] (-) TimerEvent: {}
+[8.423259] (-) TimerEvent: {}
+[8.523548] (-) TimerEvent: {}
+[8.623997] (-) TimerEvent: {}
+[8.724313] (-) TimerEvent: {}
+[8.824623] (-) TimerEvent: {}
+[8.924942] (-) TimerEvent: {}
+[9.025312] (-) TimerEvent: {}
+[9.125663] (-) TimerEvent: {}
+[9.225941] (-) TimerEvent: {}
+[9.326250] (-) TimerEvent: {}
+[9.426513] (-) TimerEvent: {}
+[9.526812] (-) TimerEvent: {}
+[9.627189] (-) TimerEvent: {}
+[9.727462] (-) TimerEvent: {}
+[9.827761] (-) TimerEvent: {}
+[9.928093] (-) TimerEvent: {}
+[10.028401] (-) TimerEvent: {}
+[10.128755] (-) TimerEvent: {}
+[10.229045] (-) TimerEvent: {}
+[10.329342] (-) TimerEvent: {}
+[10.429707] (-) TimerEvent: {}
+[10.530060] (-) TimerEvent: {}
+[10.630305] (-) TimerEvent: {}
+[10.730555] (-) TimerEvent: {}
+[10.830913] (-) TimerEvent: {}
+[10.931247] (-) TimerEvent: {}
+[11.031507] (-) TimerEvent: {}
+[11.131856] (-) TimerEvent: {}
+[11.232159] (-) TimerEvent: {}
+[11.332418] (-) TimerEvent: {}
+[11.432710] (-) TimerEvent: {}
+[11.532960] (-) TimerEvent: {}
+[11.633342] (-) TimerEvent: {}
+[11.733605] (-) TimerEvent: {}
+[11.833991] (-) TimerEvent: {}
+[11.934208] (-) TimerEvent: {}
+[12.034473] (-) TimerEvent: {}
+[12.134861] (-) TimerEvent: {}
+[12.235238] (-) TimerEvent: {}
+[12.335529] (-) TimerEvent: {}
+[12.435775] (-) TimerEvent: {}
+[12.536161] (-) TimerEvent: {}
+[12.636421] (-) TimerEvent: {}
+[12.736805] (-) TimerEvent: {}
+[12.837209] (-) TimerEvent: {}
+[12.937565] (-) TimerEvent: {}
+[13.037943] (-) TimerEvent: {}
+[13.138366] (-) TimerEvent: {}
+[13.238606] (-) TimerEvent: {}
+[13.338973] (-) TimerEvent: {}
+[13.387845] (armor_solver) StdoutLine: {'line': b'[ 50%] \x1b[32m\x1b[1mLinking CXX shared library libarmor_solver.so\x1b[0m\n'}
+[13.439218] (-) TimerEvent: {}
+[13.539494] (-) TimerEvent: {}
+[13.622907] (armor_solver) StdoutLine: {'line': b'[ 55%] Built target armor_solver\n'}
+[13.633535] (armor_solver) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target test_small_armor_input\x1b[0m\n'}
+[13.633692] (armor_solver) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target test_nis_gate\x1b[0m\n'}
+[13.634658] (armor_solver) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target test_tracking_recovery\x1b[0m\n'}
+[13.635516] (armor_solver) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target test_solver_wrap\x1b[0m\n'}
+[13.639635] (-) TimerEvent: {}
+[13.649519] (armor_solver) StdoutLine: {'line': b'[ 61%] \x1b[32m\x1b[1mLinking CXX executable test_nis_gate\x1b[0m\n'}
+[13.649726] (armor_solver) StdoutLine: {'line': b'[ 66%] \x1b[32mBuilding CXX object CMakeFiles/test_small_armor_input.dir/test/test_small_armor_input.cpp.o\x1b[0m\n'}
+[13.651431] (armor_solver) StdoutLine: {'line': b'[ 72%] \x1b[32m\x1b[1mLinking CXX executable test_tracking_recovery\x1b[0m\n'}
+[13.652435] (armor_solver) StdoutLine: {'line': b'[ 77%] \x1b[32mBuilding CXX object CMakeFiles/test_solver_wrap.dir/test/test_solver_wrap.cpp.o\x1b[0m\n'}
+[13.739813] (-) TimerEvent: {}
+[13.808890] (armor_solver) StdoutLine: {'line': b'[ 83%] Built target test_nis_gate\n'}
+[13.813979] (armor_solver) StdoutLine: {'line': b'[ 88%] Built target test_tracking_recovery\n'}
+[13.839911] (-) TimerEvent: {}
+[13.940232] (-) TimerEvent: {}
+[14.040503] (-) TimerEvent: {}
+[14.140786] (-) TimerEvent: {}
+[14.241064] (-) TimerEvent: {}
+[14.341353] (-) TimerEvent: {}
+[14.441632] (-) TimerEvent: {}
+[14.541925] (-) TimerEvent: {}
+[14.642184] (-) TimerEvent: {}
+[14.742450] (-) TimerEvent: {}
+[14.842752] (-) TimerEvent: {}
+[14.943169] (-) TimerEvent: {}
+[15.043448] (-) TimerEvent: {}
+[15.143779] (-) TimerEvent: {}
+[15.244103] (-) TimerEvent: {}
+[15.344385] (-) TimerEvent: {}
+[15.444693] (-) TimerEvent: {}
+[15.545132] (-) TimerEvent: {}
+[15.645411] (-) TimerEvent: {}
+[15.745745] (-) TimerEvent: {}
+[15.846132] (-) TimerEvent: {}
+[15.946437] (-) TimerEvent: {}
+[16.046860] (-) TimerEvent: {}
+[16.147558] (-) TimerEvent: {}
+[16.248089] (-) TimerEvent: {}
+[16.348461] (-) TimerEvent: {}
+[16.448858] (-) TimerEvent: {}
+[16.549270] (-) TimerEvent: {}
+[16.649539] (-) TimerEvent: {}
+[16.749933] (-) TimerEvent: {}
+[16.850246] (-) TimerEvent: {}
+[16.950528] (-) TimerEvent: {}
+[17.050829] (-) TimerEvent: {}
+[17.151219] (-) TimerEvent: {}
+[17.251481] (-) TimerEvent: {}
+[17.351776] (-) TimerEvent: {}
+[17.452174] (-) TimerEvent: {}
+[17.552443] (-) TimerEvent: {}
+[17.652826] (-) TimerEvent: {}
+[17.708754] (armor_solver) StdoutLine: {'line': b'[ 94%] \x1b[32m\x1b[1mLinking CXX executable test_solver_wrap\x1b[0m\n'}
+[17.753053] (-) TimerEvent: {}
+[17.843764] (armor_solver) StdoutLine: {'line': b'[ 94%] Built target test_solver_wrap\n'}
+[17.853283] (-) TimerEvent: {}
+[17.953666] (-) TimerEvent: {}
+[18.053936] (-) TimerEvent: {}
+[18.154183] (-) TimerEvent: {}
+[18.254589] (-) TimerEvent: {}
+[18.354980] (-) TimerEvent: {}
+[18.455357] (-) TimerEvent: {}
+[18.555614] (-) TimerEvent: {}
+[18.655882] (-) TimerEvent: {}
+[18.756303] (-) TimerEvent: {}
+[18.856605] (-) TimerEvent: {}
+[18.956950] (-) TimerEvent: {}
+[19.057296] (-) TimerEvent: {}
+[19.157830] (-) TimerEvent: {}
+[19.258137] (-) TimerEvent: {}
+[19.358418] (-) TimerEvent: {}
+[19.458695] (-) TimerEvent: {}
+[19.558935] (-) TimerEvent: {}
+[19.659288] (-) TimerEvent: {}
+[19.759571] (-) TimerEvent: {}
+[19.859865] (-) TimerEvent: {}
+[19.960273] (-) TimerEvent: {}
+[20.060567] (-) TimerEvent: {}
+[20.160977] (-) TimerEvent: {}
+[20.261313] (-) TimerEvent: {}
+[20.361610] (-) TimerEvent: {}
+[20.462026] (-) TimerEvent: {}
+[20.562328] (-) TimerEvent: {}
+[20.662598] (-) TimerEvent: {}
+[20.763002] (-) TimerEvent: {}
+[20.863273] (-) TimerEvent: {}
+[20.963530] (-) TimerEvent: {}
+[21.063937] (-) TimerEvent: {}
+[21.164324] (-) TimerEvent: {}
+[21.264639] (-) TimerEvent: {}
+[21.365007] (-) TimerEvent: {}
+[21.465395] (-) TimerEvent: {}
+[21.565690] (-) TimerEvent: {}
+[21.666086] (-) TimerEvent: {}
+[21.766363] (-) TimerEvent: {}
+[21.866668] (-) TimerEvent: {}
+[21.967060] (-) TimerEvent: {}
+[22.067325] (-) TimerEvent: {}
+[22.167590] (-) TimerEvent: {}
+[22.267933] (-) TimerEvent: {}
+[22.368338] (-) TimerEvent: {}
+[22.468720] (-) TimerEvent: {}
+[22.568970] (-) TimerEvent: {}
+[22.669388] (-) TimerEvent: {}
+[22.769643] (-) TimerEvent: {}
+[22.870063] (-) TimerEvent: {}
+[22.970484] (-) TimerEvent: {}
+[23.070755] (-) TimerEvent: {}
+[23.171102] (-) TimerEvent: {}
+[23.271370] (-) TimerEvent: {}
+[23.371633] (-) TimerEvent: {}
+[23.471898] (-) TimerEvent: {}
+[23.572287] (-) TimerEvent: {}
+[23.672586] (-) TimerEvent: {}
+[23.772881] (-) TimerEvent: {}
+[23.873188] (-) TimerEvent: {}
+[23.973638] (-) TimerEvent: {}
+[24.074013] (-) TimerEvent: {}
+[24.174318] (-) TimerEvent: {}
+[24.274713] (-) TimerEvent: {}
+[24.374993] (-) TimerEvent: {}
+[24.475286] (-) TimerEvent: {}
+[24.575545] (-) TimerEvent: {}
+[24.675897] (-) TimerEvent: {}
+[24.776180] (-) TimerEvent: {}
+[24.876446] (-) TimerEvent: {}
+[24.976783] (-) TimerEvent: {}
+[25.077103] (-) TimerEvent: {}
+[25.177404] (-) TimerEvent: {}
+[25.277838] (-) TimerEvent: {}
+[25.378223] (-) TimerEvent: {}
+[25.478506] (-) TimerEvent: {}
+[25.578912] (-) TimerEvent: {}
+[25.679297] (-) TimerEvent: {}
+[25.779572] (-) TimerEvent: {}
+[25.879828] (-) TimerEvent: {}
+[25.980088] (-) TimerEvent: {}
+[26.080416] (-) TimerEvent: {}
+[26.180880] (-) TimerEvent: {}
+[26.281329] (-) TimerEvent: {}
+[26.381576] (-) TimerEvent: {}
+[26.481966] (-) TimerEvent: {}
+[26.582366] (-) TimerEvent: {}
+[26.682608] (-) TimerEvent: {}
+[26.738883] (armor_solver) StdoutLine: {'line': b'[100%] \x1b[32m\x1b[1mLinking CXX executable test_small_armor_input\x1b[0m\n'}
+[26.782937] (-) TimerEvent: {}
+[26.883348] (-) TimerEvent: {}
+[26.910385] (armor_solver) StdoutLine: {'line': b'[100%] Built target test_small_armor_input\n'}
+[26.921484] (armor_solver) CommandEnded: {'returncode': 0}
+[26.922712] (armor_solver) JobProgress: {'identifier': 'armor_solver', 'progress': 'install'}
+[26.929421] (armor_solver) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver', 'env': OrderedDict([('JJ_PAGER', 'cat'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('EGL_PLATFORM', 'wayland'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CHROME_DEVTOOLS_MCP_JS', '/opt/antigravity/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('ANTIGRAVITY_SOURCE_METADATA', '{"tool":{"conversationId":"cc1c32c9-ed17-4927-8623-8770a232f07f", "stepIndex":1812, "toolCall":{"id":"call_438179030717968094", "name":"run_command", "argumentsJson":"{\\"CommandLine\\":\\"cd /home/z/桌面/shaobing/shao-bing-zimiao \\\\u0026\\\\u0026 source /opt/ros/humble/setup.bash \\\\u0026\\\\u0026 (ament_clang_format --reformat JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_solver.hpp JF_vision/rm_auto_aim/armor_solver/src/armor_solver.cpp JF_vision/rm_auto_aim/armor_solver/test/test_solver_wrap.cpp || true) \\\\u0026\\\\u0026 AUTO_AIM_BUILD_TESTING=ON AUTO_AIM_BUILD_JOBS=4 bash scripts/build_auto_aim.bash --packages-select armor_solver roborts_base \\\\u0026\\\\u0026 source scripts/env_auto_aim.bash \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_solver\\\\\\" --output-on-failure \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_detector\\\\\\" --output-on-failure \\\\u0026\\\\u0026 python3 scripts/check_virtual_launch.py\\",\\"NotificationTimeoutSeconds\\":120,\\"WaitMsBeforeAsync\\":10000,\\"toolSummary\\":\\"Format, build solver/base, and run full test suite\\"}"}}}'), ('GIT_EDITOR', 'false'), ('XDG_SESSION_TYPE', 'wayland'), ('ANTIGRAVITY_AGENTAPI_EXE', '/opt/antigravity/resources/bin/language_server'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'antigravity.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/z/.local/share/applications/antigravity.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('JJ_EDITOR', 'false'), ('MANAGERPID', '1024'), ('SYSTEMD_EXEC_PID', '1229'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j4'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('ANTIGRAVITY_AGENT', '1'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '6069'), ('AGY_BROWSER_ACTIVE_PORT_FILE', '/home/z/.config/Antigravity/DevToolsActivePort'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'z'), ('CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS', '1'), ('JOURNAL_STREAM', '8:4850'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTIGRAVITY_APP_DATA_DIR', '/home/z/.gemini/antigravity'), ('ANTIGRAVITY_LS_VERSION', 'hub-2.35.2'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.gemini/antigravity/bin:/home/z/.config/Antigravity/bin:/home/z/.local/bin:/home/z/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1189,unix/Ubuntu2:/tmp/.ICE-unix/1189'), ('CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS', '1'), ('INVOCATION_ID', '2822977e0e2240c9865c5db36d09fa19'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('ANTIGRAVITY_CONVERSATION_ID', 'cc1c32c9-ed17-4927-8623-8770a232f07f'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.T39NZ3'), ('LS_COLORS', ''), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/opt/ros/humble'), ('ANTIGRAVITY_PROJECT_ID', '004ceae3-6f6c-4cf6-af52-b8a5d1261df3'), ('SHELL', '/bin/bash'), ('ANTIGRAVITY_LS_ADDRESS', 'localhost:42971'), ('AUTO_AIM_BUILD_JOBS', '4'), ('QT_ACCESSIBILITY', '1'), ('NO_AT_BRIDGE', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP', '1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('ANTIGRAVITY_TRAJECTORY_ID', '17bd0f38-ef2e-4c2a-ad07-74ae03311c04'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/home/z/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('HGEDITOR', 'false'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('ANTIGRAVITY_CSRF_TOKEN', 'f60cb2b7-7bf3-496b-8787-f15c930eb142'), ('CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[26.935423] (armor_solver) StdoutLine: {'line': b'-- Install configuration: "Release"\n'}
+[26.935697] (armor_solver) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[26.935780] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib/armor_solver/armor_solver_node\n'}
+[26.935872] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/include/armor_solver/armor_solver.hpp\n'}
+[26.935914] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/include/armor_solver/armor_solver_node.hpp\n'}
+[26.935954] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/include/armor_solver/armor_tracker.hpp\n'}
+[26.935993] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/include/armor_solver/low_pass_filter.hpp\n'}
+[26.936026] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/include/armor_solver/motion_model.hpp\n'}
+[26.936096] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/environment/library_path.sh\n'}
+[26.936160] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/environment/library_path.dsv\n'}
+[26.936267] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib/libarmor_solver.so\n'}
+[26.936393] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/ament_index/resource_index/package_run_dependencies/armor_solver\n'}
+[26.936462] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/ament_index/resource_index/parent_prefix_path/armor_solver\n'}
+[26.936514] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/environment/ament_prefix_path.sh\n'}
+[26.936568] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/environment/ament_prefix_path.dsv\n'}
+[26.936622] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/environment/path.sh\n'}
+[26.936675] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/environment/path.dsv\n'}
+[26.936726] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/local_setup.bash\n'}
+[26.936777] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/local_setup.sh\n'}
+[26.936829] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/local_setup.zsh\n'}
+[26.936879] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/local_setup.dsv\n'}
+[26.936916] (armor_solver) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.dsv\n'}
+[26.944877] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/ament_index/resource_index/packages/armor_solver\n'}
+[26.945026] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/ament_index/resource_index/rclcpp_components/armor_solver\n'}
+[26.945087] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[26.945335] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[26.945404] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[26.945435] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/cmake/armor_solverConfig.cmake\n'}
+[26.945467] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/cmake/armor_solverConfig-version.cmake\n'}
+[26.945496] (armor_solver) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/share/armor_solver/package.xml\n'}
+[26.947399] (armor_solver) CommandEnded: {'returncode': 0}
+[26.961135] (armor_solver) JobEnded: {'identifier': 'armor_solver', 'rc': 0}
+[26.961515] (roborts_base) JobStarted: {'identifier': 'roborts_base'}
+[26.974513] (roborts_base) JobProgress: {'identifier': 'roborts_base', 'progress': 'cmake'}
+[26.976240] (roborts_base) Command: {'cmd': ['/usr/bin/cmake', '/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DPython3_EXECUTABLE=/usr/bin/python3', '-DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4', '-DAMENT_CMAKE_SYMLINK_INSTALL=1', '-DCMAKE_INSTALL_PREFIX=/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_base', 'env': OrderedDict([('JJ_PAGER', 'cat'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('EGL_PLATFORM', 'wayland'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CHROME_DEVTOOLS_MCP_JS', '/opt/antigravity/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('ANTIGRAVITY_SOURCE_METADATA', '{"tool":{"conversationId":"cc1c32c9-ed17-4927-8623-8770a232f07f", "stepIndex":1812, "toolCall":{"id":"call_438179030717968094", "name":"run_command", "argumentsJson":"{\\"CommandLine\\":\\"cd /home/z/桌面/shaobing/shao-bing-zimiao \\\\u0026\\\\u0026 source /opt/ros/humble/setup.bash \\\\u0026\\\\u0026 (ament_clang_format --reformat JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_solver.hpp JF_vision/rm_auto_aim/armor_solver/src/armor_solver.cpp JF_vision/rm_auto_aim/armor_solver/test/test_solver_wrap.cpp || true) \\\\u0026\\\\u0026 AUTO_AIM_BUILD_TESTING=ON AUTO_AIM_BUILD_JOBS=4 bash scripts/build_auto_aim.bash --packages-select armor_solver roborts_base \\\\u0026\\\\u0026 source scripts/env_auto_aim.bash \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_solver\\\\\\" --output-on-failure \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_detector\\\\\\" --output-on-failure \\\\u0026\\\\u0026 python3 scripts/check_virtual_launch.py\\",\\"NotificationTimeoutSeconds\\":120,\\"WaitMsBeforeAsync\\":10000,\\"toolSummary\\":\\"Format, build solver/base, and run full test suite\\"}"}}}'), ('GIT_EDITOR', 'false'), ('XDG_SESSION_TYPE', 'wayland'), ('ANTIGRAVITY_AGENTAPI_EXE', '/opt/antigravity/resources/bin/language_server'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'antigravity.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/z/.local/share/applications/antigravity.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('JJ_EDITOR', 'false'), ('MANAGERPID', '1024'), ('SYSTEMD_EXEC_PID', '1229'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j4'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('ANTIGRAVITY_AGENT', '1'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '6069'), ('AGY_BROWSER_ACTIVE_PORT_FILE', '/home/z/.config/Antigravity/DevToolsActivePort'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'z'), ('CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS', '1'), ('JOURNAL_STREAM', '8:4850'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTIGRAVITY_APP_DATA_DIR', '/home/z/.gemini/antigravity'), ('ANTIGRAVITY_LS_VERSION', 'hub-2.35.2'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.gemini/antigravity/bin:/home/z/.config/Antigravity/bin:/home/z/.local/bin:/home/z/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1189,unix/Ubuntu2:/tmp/.ICE-unix/1189'), ('CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS', '1'), ('INVOCATION_ID', '2822977e0e2240c9865c5db36d09fa19'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('ANTIGRAVITY_CONVERSATION_ID', 'cc1c32c9-ed17-4927-8623-8770a232f07f'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.T39NZ3'), ('LS_COLORS', ''), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/opt/ros/humble'), ('ANTIGRAVITY_PROJECT_ID', '004ceae3-6f6c-4cf6-af52-b8a5d1261df3'), ('SHELL', '/bin/bash'), ('ANTIGRAVITY_LS_ADDRESS', 'localhost:42971'), ('AUTO_AIM_BUILD_JOBS', '4'), ('QT_ACCESSIBILITY', '1'), ('NO_AT_BRIDGE', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP', '1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('ANTIGRAVITY_TRAJECTORY_ID', '17bd0f38-ef2e-4c2a-ad07-74ae03311c04'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_base'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/home/z/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('HGEDITOR', 'false'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('ANTIGRAVITY_CSRF_TOKEN', 'f60cb2b7-7bf3-496b-8787-f15c930eb142'), ('CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[26.983423] (-) TimerEvent: {}
+[26.987673] (roborts_base) StdoutLine: {'line': b'-- Found glog    (include: /usr/include, library: /usr/lib/x86_64-linux-gnu/libglog.so)\n'}
+[26.987776] (roborts_base) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[27.071193] (roborts_base) StdoutLine: {'line': b'-- Override CMake install command with custom implementation using symlinks instead of copying resources\n'}
+[27.077074] (roborts_base) StdoutLine: {'line': b'-- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)\n'}
+[27.083484] (-) TimerEvent: {}
+[27.091644] (roborts_base) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[27.093131] (roborts_base) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[27.096543] (roborts_base) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[27.102195] (roborts_base) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[27.108767] (roborts_base) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[27.125511] (roborts_base) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[27.126140] (roborts_base) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[27.183616] (-) TimerEvent: {}
+[27.185810] (roborts_base) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[27.213042] (roborts_base) StdoutLine: {'line': b'-- Found tf2_ros: 0.25.24 (/opt/ros/humble/share/tf2_ros/cmake)\n'}
+[27.271011] (roborts_base) StdoutLine: {'line': b'-- Found roborts_msgs: 2.0.0 (/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/share/roborts_msgs/cmake)\n'}
+[27.281802] (roborts_base) StdoutLine: {'line': b'-- Found nav_msgs: 4.9.2 (/opt/ros/humble/share/nav_msgs/cmake)\n'}
+[27.283743] (-) TimerEvent: {}
+[27.293352] (roborts_base) StdoutLine: {'line': b'-- Found tf2_geometry_msgs: 0.25.24 (/opt/ros/humble/share/tf2_geometry_msgs/cmake)\n'}
+[27.294932] (roborts_base) StdoutLine: {'line': b'-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)\n'}
+[27.295624] (roborts_base) StdoutLine: {'line': b'-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target\n'}
+[27.297149] (roborts_base) StdoutLine: {'line': b'-- Found glog    (include: /usr/include, library: /usr/lib/x86_64-linux-gnu/libglog.so)\n'}
+[27.297832] (roborts_base) StdoutLine: {'line': b'-- Found std_srvs: 4.9.2 (/opt/ros/humble/share/std_srvs/cmake)\n'}
+[27.305039] (roborts_base) StdoutLine: {'line': b'-- Found visualization_msgs: 4.9.2 (/opt/ros/humble/share/visualization_msgs/cmake)\n'}
+[27.324651] (roborts_base) StdoutLine: {'line': b'-- Found rm_interfaces: 0.0.0 (/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake)\n'}
+[27.332186] (roborts_base) StdoutLine: {'line': b'-- Found rm_decision_interfaces: 0.0.0 (/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/share/rm_decision_interfaces/cmake)\n'}
+[27.383310] (roborts_base) StdoutLine: {'line': b'-- Configuring done\n'}
+[27.383850] (-) TimerEvent: {}
+[27.397572] (roborts_base) StdoutLine: {'line': b'-- Generating done\n'}
+[27.401001] (roborts_base) StdoutLine: {'line': b'-- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_base\n'}
+[27.408054] (roborts_base) CommandEnded: {'returncode': 0}
+[27.408982] (roborts_base) JobProgress: {'identifier': 'roborts_base', 'progress': 'build'}
+[27.409625] (roborts_base) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_base'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_base', 'env': OrderedDict([('JJ_PAGER', 'cat'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('EGL_PLATFORM', 'wayland'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CHROME_DEVTOOLS_MCP_JS', '/opt/antigravity/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('ANTIGRAVITY_SOURCE_METADATA', '{"tool":{"conversationId":"cc1c32c9-ed17-4927-8623-8770a232f07f", "stepIndex":1812, "toolCall":{"id":"call_438179030717968094", "name":"run_command", "argumentsJson":"{\\"CommandLine\\":\\"cd /home/z/桌面/shaobing/shao-bing-zimiao \\\\u0026\\\\u0026 source /opt/ros/humble/setup.bash \\\\u0026\\\\u0026 (ament_clang_format --reformat JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_solver.hpp JF_vision/rm_auto_aim/armor_solver/src/armor_solver.cpp JF_vision/rm_auto_aim/armor_solver/test/test_solver_wrap.cpp || true) \\\\u0026\\\\u0026 AUTO_AIM_BUILD_TESTING=ON AUTO_AIM_BUILD_JOBS=4 bash scripts/build_auto_aim.bash --packages-select armor_solver roborts_base \\\\u0026\\\\u0026 source scripts/env_auto_aim.bash \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_solver\\\\\\" --output-on-failure \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_detector\\\\\\" --output-on-failure \\\\u0026\\\\u0026 python3 scripts/check_virtual_launch.py\\",\\"NotificationTimeoutSeconds\\":120,\\"WaitMsBeforeAsync\\":10000,\\"toolSummary\\":\\"Format, build solver/base, and run full test suite\\"}"}}}'), ('GIT_EDITOR', 'false'), ('XDG_SESSION_TYPE', 'wayland'), ('ANTIGRAVITY_AGENTAPI_EXE', '/opt/antigravity/resources/bin/language_server'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'antigravity.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/z/.local/share/applications/antigravity.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('JJ_EDITOR', 'false'), ('MANAGERPID', '1024'), ('SYSTEMD_EXEC_PID', '1229'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j4'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('ANTIGRAVITY_AGENT', '1'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '6069'), ('AGY_BROWSER_ACTIVE_PORT_FILE', '/home/z/.config/Antigravity/DevToolsActivePort'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'z'), ('CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS', '1'), ('JOURNAL_STREAM', '8:4850'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTIGRAVITY_APP_DATA_DIR', '/home/z/.gemini/antigravity'), ('ANTIGRAVITY_LS_VERSION', 'hub-2.35.2'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.gemini/antigravity/bin:/home/z/.config/Antigravity/bin:/home/z/.local/bin:/home/z/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1189,unix/Ubuntu2:/tmp/.ICE-unix/1189'), ('CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS', '1'), ('INVOCATION_ID', '2822977e0e2240c9865c5db36d09fa19'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('ANTIGRAVITY_CONVERSATION_ID', 'cc1c32c9-ed17-4927-8623-8770a232f07f'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.T39NZ3'), ('LS_COLORS', ''), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/opt/ros/humble'), ('ANTIGRAVITY_PROJECT_ID', '004ceae3-6f6c-4cf6-af52-b8a5d1261df3'), ('SHELL', '/bin/bash'), ('ANTIGRAVITY_LS_ADDRESS', 'localhost:42971'), ('AUTO_AIM_BUILD_JOBS', '4'), ('QT_ACCESSIBILITY', '1'), ('NO_AT_BRIDGE', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP', '1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('ANTIGRAVITY_TRAJECTORY_ID', '17bd0f38-ef2e-4c2a-ad07-74ae03311c04'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_base'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/home/z/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('HGEDITOR', 'false'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('ANTIGRAVITY_CSRF_TOKEN', 'f60cb2b7-7bf3-496b-8787-f15c930eb142'), ('CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[27.441396] (roborts_base) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target roborts_sdk\x1b[0m\n'}
+[27.450015] (roborts_base) StdoutLine: {'line': b'[ 41%] Built target roborts_sdk\n'}
+[27.458017] (roborts_base) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target roborts_sdk_sample\x1b[0m\n'}
+[27.463872] (roborts_base) StdoutLine: {'line': b'\x1b[35m\x1b[1mConsolidate compiler generated dependencies of target roborts_base_node\x1b[0m\n'}
+[27.467303] (roborts_base) StdoutLine: {'line': b'[ 58%] Built target roborts_sdk_sample\n'}
+[27.481796] (roborts_base) StdoutLine: {'line': b'[ 66%] \x1b[32mBuilding CXX object CMakeFiles/roborts_base_node.dir/src/gimbal.cpp.o\x1b[0m\n'}
+[27.482653] (roborts_base) StdoutLine: {'line': b'[ 75%] \x1b[32mBuilding CXX object CMakeFiles/roborts_base_node.dir/src/roborts_base_node.cpp.o\x1b[0m\n'}
+[27.483937] (-) TimerEvent: {}
+[27.584251] (-) TimerEvent: {}
+[27.684662] (-) TimerEvent: {}
+[27.784982] (-) TimerEvent: {}
+[27.885391] (-) TimerEvent: {}
+[27.934613] (roborts_base) StderrLine: {'line': b'In file included from /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/handle.h:23,\n'}
+[27.934796] (roborts_base) StderrLine: {'line': b'                 from /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/roborts_sdk.h:5,\n'}
+[27.934855] (roborts_base) StderrLine: {'line': b'                 from /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/include/gimbal.h:21,\n'}
+[27.934908] (roborts_base) StderrLine: {'line': b'                 from /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/gimbal.cpp:18:\n'}
+[27.934960] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function \xe2\x80\x98void roborts_sdk::Publisher<Cmd>::Publish(Cmd&)\xe2\x80\x99:\n'}
+[27.935012] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:171:27: warning: invalid use of incomplete type \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.935068] (roborts_base) StderrLine: {'line': b'  171 |     bool ret = GetHandle()->GetProtocol()->SendMessage(GetCommandInfo().get(), &message);\n'}
+[27.935126] (roborts_base) StderrLine: {'line': b'      |                           ^~\n'}
+[27.935184] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.935378] (roborts_base) StderrLine: {'line': b'   33 | class Handle;\n'}
+[27.935445] (roborts_base) StderrLine: {'line': b'      |       ^~~~~~\n'}
+[27.935497] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function \xe2\x80\x98roborts_sdk::Client<Cmd, Ack>::SharedFuture roborts_sdk::Client<Cmd, Ack>::AsyncSendRequest(roborts_sdk::Client<Cmd, Ack>::SharedRequest, CallbackType&&)\xe2\x80\x99:\n'}
+[27.935554] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:266:27: warning: invalid use of incomplete type \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.935605] (roborts_base) StderrLine: {'line': b'  266 |     bool ret = GetHandle()->GetProtocol()->SendRequest(GetCommandInfo().get(), request_header.get(), request.get());\n'}
+[27.935654] (roborts_base) StderrLine: {'line': b'      |                           ^~\n'}
+[27.935704] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.935753] (roborts_base) StderrLine: {'line': b'   33 | class Handle;\n'}
+[27.935928] (roborts_base) StderrLine: {'line': b'      |       ^~~~~~\n'}
+[27.935987] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function \xe2\x80\x98void roborts_sdk::Service<Cmd, Ack>::SendResponse(std::shared_ptr<roborts_sdk::MessageHeader>, std::shared_ptr<_Tp>)\xe2\x80\x99:\n'}
+[27.936042] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:353:27: warning: invalid use of incomplete type \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.936093] (roborts_base) StderrLine: {'line': b'  353 |     bool ret = GetHandle()->GetProtocol()->SendResponse(GetCommandInfo().get(), request_header.get(), response.get());\n'}
+[27.936157] (roborts_base) StderrLine: {'line': b'      |                           ^~\n'}
+[27.936211] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.936261] (roborts_base) StderrLine: {'line': b'   33 | class Handle;\n'}
+[27.936314] (roborts_base) StderrLine: {'line': b'      |       ^~~~~~\n'}
+[27.936521] (roborts_base) StderrLine: {'line': b'In file included from /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/handle.h:23,\n'}
+[27.936606] (roborts_base) StderrLine: {'line': b'                 from /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/roborts_sdk.h:5,\n'}
+[27.936664] (roborts_base) StderrLine: {'line': b'                 from /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/roborts_base_node.cpp:18:\n'}
+[27.936719] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function \xe2\x80\x98void roborts_sdk::Publisher<Cmd>::Publish(Cmd&)\xe2\x80\x99:\n'}
+[27.936771] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:171:27: warning: invalid use of incomplete type \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.936834] (roborts_base) StderrLine: {'line': b'  171 |     bool ret = GetHandle()->GetProtocol()->SendMessage(GetCommandInfo().get(), &message);\n'}
+[27.936889] (roborts_base) StderrLine: {'line': b'      |                           ^~\n'}
+[27.936940] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.936990] (roborts_base) StderrLine: {'line': b'   33 | class Handle;\n'}
+[27.937041] (roborts_base) StderrLine: {'line': b'      |       ^~~~~~\n'}
+[27.937202] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function \xe2\x80\x98roborts_sdk::Client<Cmd, Ack>::SharedFuture roborts_sdk::Client<Cmd, Ack>::AsyncSendRequest(roborts_sdk::Client<Cmd, Ack>::SharedRequest, CallbackType&&)\xe2\x80\x99:\n'}
+[27.937290] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:266:27: warning: invalid use of incomplete type \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.937349] (roborts_base) StderrLine: {'line': b'  266 |     bool ret = GetHandle()->GetProtocol()->SendRequest(GetCommandInfo().get(), request_header.get(), request.get());\n'}
+[27.937401] (roborts_base) StderrLine: {'line': b'      |                           ^~\n'}
+[27.937452] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.937505] (roborts_base) StderrLine: {'line': b'   33 | class Handle;\n'}
+[27.937556] (roborts_base) StderrLine: {'line': b'      |       ^~~~~~\n'}
+[27.937823] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function \xe2\x80\x98void roborts_sdk::Service<Cmd, Ack>::SendResponse(std::shared_ptr<roborts_sdk::MessageHeader>, std::shared_ptr<_Tp>)\xe2\x80\x99:\n'}
+[27.937972] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:353:27: warning: invalid use of incomplete type \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.938029] (roborts_base) StderrLine: {'line': b'  353 |     bool ret = GetHandle()->GetProtocol()->SendResponse(GetCommandInfo().get(), request_header.get(), response.get());\n'}
+[27.938081] (roborts_base) StderrLine: {'line': b'      |                           ^~\n'}
+[27.938303] (roborts_base) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of \xe2\x80\x98using element_type = class roborts_sdk::Handle\xe2\x80\x99 {aka \xe2\x80\x98class roborts_sdk::Handle\xe2\x80\x99}\n'}
+[27.938414] (roborts_base) StderrLine: {'line': b'   33 | class Handle;\n'}
+[27.938442] (roborts_base) StderrLine: {'line': b'      |       ^~~~~~\n'}
+[27.985635] (-) TimerEvent: {}
+[28.085923] (-) TimerEvent: {}
+[28.186290] (-) TimerEvent: {}
+[28.286563] (-) TimerEvent: {}
+[28.386833] (-) TimerEvent: {}
+[28.487262] (-) TimerEvent: {}
+[28.587494] (-) TimerEvent: {}
+[28.687868] (-) TimerEvent: {}
+[28.788233] (-) TimerEvent: {}
+[28.888473] (-) TimerEvent: {}
+[28.988828] (-) TimerEvent: {}
+[29.089173] (-) TimerEvent: {}
+[29.189432] (-) TimerEvent: {}
+[29.289697] (-) TimerEvent: {}
+[29.389929] (-) TimerEvent: {}
+[29.490380] (-) TimerEvent: {}
+[29.590773] (-) TimerEvent: {}
+[29.691137] (-) TimerEvent: {}
+[29.791436] (-) TimerEvent: {}
+[29.891701] (-) TimerEvent: {}
+[29.992085] (-) TimerEvent: {}
+[30.092370] (-) TimerEvent: {}
+[30.192680] (-) TimerEvent: {}
+[30.293083] (-) TimerEvent: {}
+[30.393360] (-) TimerEvent: {}
+[30.493787] (-) TimerEvent: {}
+[30.594178] (-) TimerEvent: {}
+[30.694448] (-) TimerEvent: {}
+[30.794769] (-) TimerEvent: {}
+[30.895143] (-) TimerEvent: {}
+[30.995499] (-) TimerEvent: {}
+[31.095958] (-) TimerEvent: {}
+[31.196388] (-) TimerEvent: {}
+[31.296793] (-) TimerEvent: {}
+[31.397236] (-) TimerEvent: {}
+[31.497576] (-) TimerEvent: {}
+[31.597964] (-) TimerEvent: {}
+[31.698347] (-) TimerEvent: {}
+[31.798669] (-) TimerEvent: {}
+[31.899096] (-) TimerEvent: {}
+[31.999395] (-) TimerEvent: {}
+[32.099802] (-) TimerEvent: {}
+[32.200209] (-) TimerEvent: {}
+[32.300613] (-) TimerEvent: {}
+[32.400990] (-) TimerEvent: {}
+[32.501434] (-) TimerEvent: {}
+[32.601728] (-) TimerEvent: {}
+[32.702108] (-) TimerEvent: {}
+[32.802405] (-) TimerEvent: {}
+[32.902803] (-) TimerEvent: {}
+[33.003235] (-) TimerEvent: {}
+[33.103645] (-) TimerEvent: {}
+[33.204043] (-) TimerEvent: {}
+[33.304315] (-) TimerEvent: {}
+[33.404578] (-) TimerEvent: {}
+[33.504964] (-) TimerEvent: {}
+[33.605333] (-) TimerEvent: {}
+[33.705770] (-) TimerEvent: {}
+[33.806165] (-) TimerEvent: {}
+[33.906598] (-) TimerEvent: {}
+[34.006988] (-) TimerEvent: {}
+[34.107415] (-) TimerEvent: {}
+[34.207709] (-) TimerEvent: {}
+[34.308089] (-) TimerEvent: {}
+[34.408478] (-) TimerEvent: {}
+[34.508877] (-) TimerEvent: {}
+[34.609294] (-) TimerEvent: {}
+[34.709728] (-) TimerEvent: {}
+[34.810100] (-) TimerEvent: {}
+[34.910514] (-) TimerEvent: {}
+[35.010917] (-) TimerEvent: {}
+[35.111250] (-) TimerEvent: {}
+[35.211606] (-) TimerEvent: {}
+[35.311998] (-) TimerEvent: {}
+[35.412348] (-) TimerEvent: {}
+[35.512601] (-) TimerEvent: {}
+[35.612867] (-) TimerEvent: {}
+[35.713254] (-) TimerEvent: {}
+[35.813524] (-) TimerEvent: {}
+[35.913830] (-) TimerEvent: {}
+[36.014108] (-) TimerEvent: {}
+[36.114553] (-) TimerEvent: {}
+[36.215054] (-) TimerEvent: {}
+[36.315373] (-) TimerEvent: {}
+[36.418749] (-) TimerEvent: {}
+[36.519022] (-) TimerEvent: {}
+[36.619324] (-) TimerEvent: {}
+[36.719644] (-) TimerEvent: {}
+[36.819997] (-) TimerEvent: {}
+[36.920349] (-) TimerEvent: {}
+[37.020717] (-) TimerEvent: {}
+[37.121096] (-) TimerEvent: {}
+[37.221364] (-) TimerEvent: {}
+[37.321618] (-) TimerEvent: {}
+[37.421911] (-) TimerEvent: {}
+[37.522176] (-) TimerEvent: {}
+[37.622454] (-) TimerEvent: {}
+[37.722747] (-) TimerEvent: {}
+[37.823023] (-) TimerEvent: {}
+[37.923332] (-) TimerEvent: {}
+[38.023617] (-) TimerEvent: {}
+[38.123944] (-) TimerEvent: {}
+[38.224229] (-) TimerEvent: {}
+[38.324503] (-) TimerEvent: {}
+[38.424774] (-) TimerEvent: {}
+[38.525058] (-) TimerEvent: {}
+[38.625380] (-) TimerEvent: {}
+[38.725674] (-) TimerEvent: {}
+[38.825967] (-) TimerEvent: {}
+[38.926287] (-) TimerEvent: {}
+[39.026580] (-) TimerEvent: {}
+[39.126880] (-) TimerEvent: {}
+[39.227175] (-) TimerEvent: {}
+[39.327520] (-) TimerEvent: {}
+[39.427918] (-) TimerEvent: {}
+[39.528268] (-) TimerEvent: {}
+[39.628605] (-) TimerEvent: {}
+[39.708865] (roborts_base) StdoutLine: {'line': b'[ 83%] \x1b[32m\x1b[1mLinking CXX executable roborts_base_node\x1b[0m\n'}
+[39.728707] (-) TimerEvent: {}
+[39.829013] (-) TimerEvent: {}
+[39.929375] (-) TimerEvent: {}
+[39.983193] (roborts_base) StdoutLine: {'line': b'[100%] Built target roborts_base_node\n'}
+[39.992309] (roborts_base) CommandEnded: {'returncode': 0}
+[39.992991] (roborts_base) JobProgress: {'identifier': 'roborts_base', 'progress': 'install'}
+[39.993353] (roborts_base) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_base'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_base', 'env': OrderedDict([('JJ_PAGER', 'cat'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('EGL_PLATFORM', 'wayland'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CHROME_DEVTOOLS_MCP_JS', '/opt/antigravity/resources/app.asar.unpacked/node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js'), ('CMAKE_BUILD_PARALLEL_LEVEL', '4'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('ANTIGRAVITY_SOURCE_METADATA', '{"tool":{"conversationId":"cc1c32c9-ed17-4927-8623-8770a232f07f", "stepIndex":1812, "toolCall":{"id":"call_438179030717968094", "name":"run_command", "argumentsJson":"{\\"CommandLine\\":\\"cd /home/z/桌面/shaobing/shao-bing-zimiao \\\\u0026\\\\u0026 source /opt/ros/humble/setup.bash \\\\u0026\\\\u0026 (ament_clang_format --reformat JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_solver.hpp JF_vision/rm_auto_aim/armor_solver/src/armor_solver.cpp JF_vision/rm_auto_aim/armor_solver/test/test_solver_wrap.cpp || true) \\\\u0026\\\\u0026 AUTO_AIM_BUILD_TESTING=ON AUTO_AIM_BUILD_JOBS=4 bash scripts/build_auto_aim.bash --packages-select armor_solver roborts_base \\\\u0026\\\\u0026 source scripts/env_auto_aim.bash \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_solver\\\\\\" --output-on-failure \\\\u0026\\\\u0026 ctest --test-dir \\\\\\"$(realpath build)/armor_detector\\\\\\" --output-on-failure \\\\u0026\\\\u0026 python3 scripts/check_virtual_launch.py\\",\\"NotificationTimeoutSeconds\\":120,\\"WaitMsBeforeAsync\\":10000,\\"toolSummary\\":\\"Format, build solver/base, and run full test suite\\"}"}}}'), ('GIT_EDITOR', 'false'), ('XDG_SESSION_TYPE', 'wayland'), ('ANTIGRAVITY_AGENTAPI_EXE', '/opt/antigravity/resources/bin/language_server'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'antigravity.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/z/.local/share/applications/antigravity.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('JJ_EDITOR', 'false'), ('MANAGERPID', '1024'), ('SYSTEMD_EXEC_PID', '1229'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j4'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('ANTIGRAVITY_AGENT', '1'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '6069'), ('AGY_BROWSER_ACTIVE_PORT_FILE', '/home/z/.config/Antigravity/DevToolsActivePort'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'z'), ('CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS', '1'), ('JOURNAL_STREAM', '8:4850'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('ANTIGRAVITY_APP_DATA_DIR', '/home/z/.gemini/antigravity'), ('ANTIGRAVITY_LS_VERSION', 'hub-2.35.2'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.gemini/antigravity/bin:/home/z/.config/Antigravity/bin:/home/z/.local/bin:/home/z/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1189,unix/Ubuntu2:/tmp/.ICE-unix/1189'), ('CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS', '1'), ('INVOCATION_ID', '2822977e0e2240c9865c5db36d09fa19'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('ANTIGRAVITY_CONVERSATION_ID', 'cc1c32c9-ed17-4927-8623-8770a232f07f'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.T39NZ3'), ('LS_COLORS', ''), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/opt/ros/humble'), ('ANTIGRAVITY_PROJECT_ID', '004ceae3-6f6c-4cf6-af52-b8a5d1261df3'), ('SHELL', '/bin/bash'), ('ANTIGRAVITY_LS_ADDRESS', 'localhost:42971'), ('AUTO_AIM_BUILD_JOBS', '4'), ('QT_ACCESSIBILITY', '1'), ('NO_AT_BRIDGE', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('AGY_REQUIRE_AUTHENTICATED_UI_BOOTSTRAP', '1'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('ANTIGRAVITY_TRAJECTORY_ID', '17bd0f38-ef2e-4c2a-ad07-74ae03311c04'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_base'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/home/z/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('HGEDITOR', 'false'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('ANTIGRAVITY_CSRF_TOKEN', 'f60cb2b7-7bf3-496b-8787-f15c930eb142'), ('CHROME_DEVTOOLS_MCP_NO_CONFIG_DISCOVERY', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[40.000218] (roborts_base) StdoutLine: {'line': b'-- Install configuration: "Release"\n'}
+[40.000604] (roborts_base) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[40.000975] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/lib/roborts_base/roborts_base_node\n'}
+[40.001355] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/launch/__pycache__/base.launch.cpython-310.pyc\n'}
+[40.001390] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/launch/base.launch\n'}
+[40.001446] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/launch/base.launch.py\n'}
+[40.001673] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/chassis.h\n'}
+[40.001722] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/config.h\n'}
+[40.001809] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/gimbal.h\n'}
+[40.001888] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/module.h\n'}
+[40.001984] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/packet.h\n'}
+[40.002061] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/referee_system.h\n'}
+[40.002150] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/ros_dep.h\n'}
+[40.002239] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/utils/bind_this.h\n'}
+[40.002326] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/utils/factory.h\n'}
+[40.002513] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/config/base.yaml\n'}
+[40.002932] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/CMakeLists.txt\n'}
+[40.003008] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/cmake_module/FindGlog.cmake\n'}
+[40.003082] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/dispatch/dispatch.h\n'}
+[40.003185] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/dispatch/execution.h\n'}
+[40.003276] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/dispatch/handle.h\n'}
+[40.003368] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/hardware/hardware_interface.h\n'}
+[40.003474] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/hardware/serial_device.h\n'}
+[40.003570] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/protocol/protocol.h\n'}
+[40.003672] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/protocol_content.h\n'}
+[40.003770] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/roborts_sdk.h\n'}
+[40.003866] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/utilities/circular_buffer.h\n'}
+[40.003959] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/utilities/crc.h\n'}
+[40.004058] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/utilities/log.h\n'}
+[40.004149] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/utilities/memory_pool.h\n'}
+[40.004253] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/sample/sample.cpp\n'}
+[40.004339] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/src/execution.cpp\n'}
+[40.004433] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/src/handle.cpp\n'}
+[40.004512] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/src/protocol.cpp\n'}
+[40.004593] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/src/serial_device.cpp\n'}
+[40.004744] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/ament_index/resource_index/package_run_dependencies/roborts_base\n'}
+[40.004876] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/ament_index/resource_index/parent_prefix_path/roborts_base\n'}
+[40.005017] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/environment/ament_prefix_path.sh\n'}
+[40.005205] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/environment/ament_prefix_path.dsv\n'}
+[40.005482] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/environment/path.sh\n'}
+[40.005584] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/environment/path.dsv\n'}
+[40.005665] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/local_setup.bash\n'}
+[40.005736] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/local_setup.sh\n'}
+[40.005805] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/local_setup.zsh\n'}
+[40.005871] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/local_setup.dsv\n'}
+[40.005907] (roborts_base) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/package.dsv\n'}
+[40.011963] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/ament_index/resource_index/packages/roborts_base\n'}
+[40.012043] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/cmake/roborts_baseConfig.cmake\n'}
+[40.012086] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/cmake/roborts_baseConfig-version.cmake\n'}
+[40.012130] (roborts_base) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/package.xml\n'}
+[40.012782] (roborts_base) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/lib/roborts_base/libroborts_sdk.so\n'}
+[40.014129] (roborts_base) CommandEnded: {'returncode': 0}
+[40.021182] (roborts_base) JobEnded: {'identifier': 'roborts_base', 'rc': 0}
+[40.021711] (-) EventReactorShutdown: {}

@@ -1,0 +1,1 @@
+/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_simulation/pb_rm_simulation/meshes/obstacles/obstacle_plugin/obstacle1.cc

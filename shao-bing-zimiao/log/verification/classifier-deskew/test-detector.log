@@ -1,0 +1,39 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 12 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 7 tests from DigitDetector
+[ RUN      ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights
+[       OK ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights (7 ms)
+[ RUN      ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds
+[       OK ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds (12 ms)
+[ RUN      ] DigitDetector.DeskewRecognizesTiltAndKeepsSemanticCornersAcrossRoiAndQuarterBoundaries
+[       OK ] DigitDetector.DeskewRecognizesTiltAndKeepsSemanticCornersAcrossRoiAndQuarterBoundaries (38 ms)
+[ RUN      ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners
+[       OK ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners (4 ms)
+[ RUN      ] DigitDetector.TemplateCornersRetainPerspectiveAndOriginalRoiCoordinates
+[       OK ] DigitDetector.TemplateCornersRetainPerspectiveAndOriginalRoiCoordinates (27 ms)
+[ RUN      ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState
+[       OK ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState (6 ms)
+[ RUN      ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters
+[       OK ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters (0 ms)
+[----------] 7 tests from DigitDetector (94 ms total)
+
+[----------] 2 tests from DigitCandidateFilter
+[ RUN      ] DigitCandidateFilter.RejectsUnlistedLabelsSolidBlobsAndThinReflections
+[       OK ] DigitCandidateFilter.RejectsUnlistedLabelsSolidBlobsAndThinReflections (0 ms)
+[ RUN      ] DigitCandidateFilter.UsesUprightAspectAndRejectsInvalidThresholds
+[       OK ] DigitCandidateFilter.UsesUprightAspectAndRejectsInvalidThresholds (0 ms)
+[----------] 2 tests from DigitCandidateFilter (0 ms total)
+
+[----------] 3 tests from DigitClassification
+[ RUN      ] DigitClassification.BatchedCompatibilityModeMatchesSerialNetworkScores
+[       OK ] DigitClassification.BatchedCompatibilityModeMatchesSerialNetworkScores (4 ms)
+[ RUN      ] DigitClassification.InvalidDeskewInputClearsPreviousClassification
+[       OK ] DigitClassification.InvalidDeskewInputClearsPreviousClassification (1 ms)
+[ RUN      ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters
+[       OK ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters (0 ms)
+[----------] 3 tests from DigitClassification (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 12 tests from 3 test suites ran. (99 ms total)
+[  PASSED  ] 12 tests.

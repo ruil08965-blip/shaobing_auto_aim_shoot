@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/roborts_msgs/rosidl_generator_c/roborts_msgs/msg/detail/robot_status__functions.h

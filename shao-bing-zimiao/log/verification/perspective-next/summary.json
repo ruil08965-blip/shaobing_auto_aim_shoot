@@ -1,0 +1,33 @@
+{
+  "production_classifier_changed": false,
+  "runtime_restarted_with_latest_classifier_and_1_88_gate": true,
+  "runtime": {
+    "old_launch_pid": 18757,
+    "launch_pid": 26013,
+    "process_group": 26013,
+    "camera": true,
+    "virtual_serial": true,
+    "log": "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/pitch-live/active-launch.log",
+    "ownership": "assistant-restarted existing single self-aim instance; do not start a duplicate"
+  },
+  "runtime_still_running": true,
+  "changes": [
+    "bounded exact-stamp and frame matching for failure image samples",
+    "wait for a recently accepted nearby target before saving failure samples",
+    "candidate_filters stage name includes whitelist failures"
+  ],
+  "checks": {
+    "python_compile": "passed",
+    "targeted_pairing_and_bounds": "passed"
+  },
+  "full_workspace_checks_run": false,
+  "confirmed_remaining_classification_failure_image": false,
+  "sample_note": "Second capture images contain lights/background, not a complete visible digit; no perspective heuristic or new model enabled. First sampled 201 debug frames: 140 selected, 103 pose outputs; 37 selected frames without pose outputs. These are not ground-truth target recall measurements.",
+  "backup": "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/readme-backups/before-failure-samples-20261114_103644.tar.gz",
+  "sha256": {
+    "scripts/diagnose_detection.py": "873ed7a3aadef45f6d15c860bedfe24b33aea7692e1f6a7cae56f5cde54d38e4",
+    "README.md": "c48f99c81908d6ab4a481ad58d95e963852c0233c2170e6cd4099e061c04f91e",
+    "read.md": "42986ef255fd9c5d626a1c395479bd74a697ae2d219e2793caf8abd769631c8b",
+    "CHANGELOG.md": "70cc73446e14af99a23db67e23aca7f4b65f6c13cf8741f66117e883a7301acd"
+  }
+}

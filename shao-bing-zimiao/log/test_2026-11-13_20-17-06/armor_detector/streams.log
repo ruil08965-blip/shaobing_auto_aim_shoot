@@ -1,0 +1,1392 @@
+[0.034s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector': CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_nav_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_navigation:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rmoss_gz_resources:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/pointcloud_to_laserscan:/home/z/.cache/shaobing/f8083f5c128d7174/install/point_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller:/home/z/.cache/shaobing/f8083f5c128d7174/install/icp_registration:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation_ros:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation:/home/z/.cache/shaobing/f8083f5c128d7174/install/imu_complementary_filter:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_samples:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/behaviortree_ros2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pointcloud_to_laserscan/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/icp_registration/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/imu_complementary_filter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.039s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+[0.039s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+[0.039s]    Site: Ubuntu2
+[0.040s]    Build name: (empty)
+[0.040s]  Add coverage exclude regular expressions.
+[0.040s] Create new tag: 20261113-1217 - Experimental
+[0.040s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+[0.040s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+[0.040s] Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+[0.040s] Constructing a list of tests
+[0.040s] Done constructing a list of tests
+[0.040s] Updating test list for fixtures
+[0.040s] Added 0 tests to meet fixture requirements
+[0.040s] Checking test dependency graph...
+[0.040s] Checking test dependency graph end
+[0.040s] test 1
+[0.040s]     Start 1: cppcheck
+[0.040s] 
+[0.040s] 1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml" "--language" "c++" "--libraries" "googletest" "--include_dirs" "/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include" "/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src"
+[0.041s] 1: Test timeout computed to be: 300
+[0.087s] 1: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':
+[0.087s] 1:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml --language c++ --libraries googletest --include_dirs /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src
+[1.688s] 1: No problems found
+[1.694s] 1: -- run_test.py: return code 0
+[1.694s] 1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml'
+[1.699s] 1/8 Test #1: cppcheck .........................   Passed    1.66 sec
+[1.699s] test 2
+[1.700s]     Start 2: test_detector
+[1.700s] 
+[1.700s] 2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_detector.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml"
+[1.700s] 2: Test timeout computed to be: 60
+[1.744s] 2: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+[1.745s] 2:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml
+[1.785s] 2: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[1.785s] 2: [==========] Running 7 tests from 2 test suites.
+[1.785s] 2: [----------] Global test environment set-up.
+[1.785s] 2: [----------] 6 tests from DigitDetector
+[1.785s] 2: [ RUN      ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights
+[1.791s] 2: [       OK ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights (6 ms)
+[1.791s] 2: [ RUN      ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds
+[1.804s] 2: [       OK ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds (14 ms)
+[1.804s] 2: [ RUN      ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners
+[1.809s] 2: [       OK ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners (4 ms)
+[1.809s] 2: [ RUN      ] DigitDetector.TemplateCornersRetainPerspectiveAndOriginalRoiCoordinates
+[1.830s] 2: [       OK ] DigitDetector.TemplateCornersRetainPerspectiveAndOriginalRoiCoordinates (22 ms)
+[1.831s] 2: [ RUN      ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState
+[1.836s] 2: [       OK ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState (5 ms)
+[1.836s] 2: [ RUN      ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters
+[1.836s] 2: [       OK ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters (1 ms)
+[1.836s] 2: [----------] 6 tests from DigitDetector (52 ms total)
+[1.836s] 2: 
+[1.836s] 2: [----------] 1 test from DigitClassification
+[1.836s] 2: [ RUN      ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters
+[1.837s] 2: [       OK ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters (0 ms)
+[1.837s] 2: [----------] 1 test from DigitClassification (0 ms total)
+[1.837s] 2: 
+[1.837s] 2: [----------] Global test environment tear-down
+[1.837s] 2: [==========] 7 tests from 2 test suites ran. (52 ms total)
+[1.837s] 2: [  PASSED  ] 7 tests.
+[1.841s] 2: -- run_test.py: return code 0
+[1.841s] 2: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'
+[1.846s] 2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'
+[1.853s] 2/8 Test #2: test_detector ....................   Passed    0.15 sec
+[1.853s] test 3
+[1.853s]     Start 3: test_pose_estimator
+[1.853s] 
+[1.853s] 3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_pose_estimator.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml"
+[1.853s] 3: Test timeout computed to be: 60
+[1.891s] 3: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+[1.891s] 3:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml
+[1.928s] 3: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[1.928s] 3: [==========] Running 21 tests from 1 test suite.
+[1.928s] 3: [----------] Global test environment set-up.
+[1.928s] 3: [----------] 21 tests from ArmorPoseEstimatorTest
+[1.928s] 3: [ RUN      ] ArmorPoseEstimatorTest.RejectsUnverifiedEnvelopeAndCoastingPrediction
+[1.928s] 3: [       OK ] ArmorPoseEstimatorTest.RejectsUnverifiedEnvelopeAndCoastingPrediction (1 ms)
+[1.928s] 3: [ RUN      ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns
+[1.929s] 3: [       OK ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns (1 ms)
+[1.929s] 3: [ RUN      ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection
+[1.930s] 3: [       OK ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection (1 ms)
+[1.930s] 3: [ RUN      ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch
+[1.932s] 3: [       OK ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch (2 ms)
+[1.932s] 3: [ RUN      ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight
+[1.933s] 3: [       OK ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight (1 ms)
+[1.933s] 3: [ RUN      ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose
+[1.934s] 3: [       OK ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose (1 ms)
+[1.934s] 3: [ RUN      ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown
+[1.936s] 3: [       OK ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown (2 ms)
+[1.936s] 3: [ RUN      ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty
+[1.936s] 3: [       OK ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty (1 ms)
+[1.936s] 3: [ RUN      ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect
+[1.937s] 3: [       OK ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect (0 ms)
+[1.937s] 3: [ RUN      ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges
+[1.940s] 3: [       OK ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges (3 ms)
+[1.940s] 3: [ RUN      ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry
+[1.941s] 3: [       OK ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry (1 ms)
+[1.941s] 3: [ RUN      ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected
+[1.941s] 3: [       OK ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected (0 ms)
+[1.941s] 3: [ RUN      ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported
+[1.942s] 3: [       OK ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported (1 ms)
+[1.942s] 3: [ RUN      ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation
+[1.942s] 3: [       OK ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation (0 ms)
+[1.942s] 3: [ RUN      ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection
+[1.942s] 3: [       OK ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection (0 ms)
+[1.942s] 3: [ RUN      ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection
+[1.942s] 3: [       OK ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection (0 ms)
+[1.942s] 3: [ RUN      ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection
+[1.961s] 3: [       OK ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection (18 ms)
+[1.961s] 3: [ RUN      ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal
+[1.965s] 3: [       OK ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal (4 ms)
+[1.965s] 3: [ RUN      ] ArmorPoseEstimatorTest.UnconfiguredNumberRequiresExplicitGeometryProfile
+[1.965s] 3: [       OK ] ArmorPoseEstimatorTest.UnconfiguredNumberRequiresExplicitGeometryProfile (0 ms)
+[1.966s] 3: [ RUN      ] ArmorPoseEstimatorTest.ValidIntrinsicsStillRequireCalibrationDimensions
+[1.966s] 3: [       OK ] ArmorPoseEstimatorTest.ValidIntrinsicsStillRequireCalibrationDimensions (0 ms)
+[1.966s] 3: [ RUN      ] ArmorPoseEstimatorTest.ReprojectionLimitAlsoRejectsUnrefinedPose
+[1.966s] 3: [       OK ] ArmorPoseEstimatorTest.ReprojectionLimitAlsoRejectsUnrefinedPose (1 ms)
+[1.966s] 3: [----------] 21 tests from ArmorPoseEstimatorTest (39 ms total)
+[1.966s] 3: 
+[1.966s] 3: [----------] Global test environment tear-down
+[1.966s] 3: [==========] 21 tests from 1 test suite ran. (39 ms total)
+[1.966s] 3: [  PASSED  ] 21 tests.
+[1.969s] 3: -- run_test.py: return code 0
+[1.969s] 3: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'
+[1.974s] 3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'
+[1.979s] 3/8 Test #3: test_pose_estimator ..............   Passed    0.13 sec
+[1.979s] test 4
+[1.979s]     Start 4: test_digit_geometry
+[1.979s] 
+[1.980s] 4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_digit_geometry.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_geometry" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml"
+[1.980s] 4: Test timeout computed to be: 60
+[2.022s] 4: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+[2.022s] 4:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_geometry --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml
+[2.024s] 4: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[2.024s] 4: [==========] Running 3 tests from 1 test suite.
+[2.024s] 4: [----------] Global test environment set-up.
+[2.024s] 4: [----------] 3 tests from DigitGeometry
+[2.024s] 4: [ RUN      ] DigitGeometry.KeepsHandMeasurementsWithoutBalancingMargins
+[2.024s] 4: [       OK ] DigitGeometry.KeepsHandMeasurementsWithoutBalancingMargins (0 ms)
+[2.024s] 4: [ RUN      ] DigitGeometry.RejectsInvalidDimensions
+[2.025s] 4: [       OK ] DigitGeometry.RejectsInvalidDimensions (0 ms)
+[2.025s] 4: [ RUN      ] DigitGeometry.SidewaysDigitKeepsUprightCornerIdsInOriginalPixels
+[2.025s] 4: [       OK ] DigitGeometry.SidewaysDigitKeepsUprightCornerIdsInOriginalPixels (0 ms)
+[2.025s] 4: [----------] 3 tests from DigitGeometry (0 ms total)
+[2.025s] 4: 
+[2.025s] 4: [----------] Global test environment tear-down
+[2.025s] 4: [==========] 3 tests from 1 test suite ran. (0 ms total)
+[2.025s] 4: [  PASSED  ] 3 tests.
+[2.025s] 4: -- run_test.py: return code 0
+[2.025s] 4: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml'
+[2.025s] 4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml'
+[2.029s] 4/8 Test #4: test_digit_geometry ..............   Passed    0.05 sec
+[2.029s] test 5
+[2.029s]     Start 5: test_template_matcher
+[2.029s] 
+[2.030s] 5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_template_matcher.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_template_matcher" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml"
+[2.030s] 5: Test timeout computed to be: 60
+[2.070s] 5: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+[2.070s] 5:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_template_matcher --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml
+[2.107s] 5: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[2.107s] 5: [==========] Running 10 tests from 1 test suite.
+[2.107s] 5: [----------] Global test environment set-up.
+[2.107s] 5: [----------] 10 tests from DigitTemplateMatcher
+[2.107s] 5: [ RUN      ] DigitTemplateMatcher.RecoversPerspectiveCornersInFixedTargetOrder
+[2.116s] 5: [       OK ] DigitTemplateMatcher.RecoversPerspectiveCornersInFixedTargetOrder (9 ms)
+[2.116s] 5: [ RUN      ] DigitTemplateMatcher.QuarterTurnsNeverReorderByScreenPosition
+[2.140s] 5: [       OK ] DigitTemplateMatcher.QuarterTurnsNeverReorderByScreenPosition (24 ms)
+[2.140s] 5: [ RUN      ] DigitTemplateMatcher.RejectsMirrorsWrongShapesAndHeavyOcclusionWithLowEccGate
+[2.160s] 5: [       OK ] DigitTemplateMatcher.RejectsMirrorsWrongShapesAndHeavyOcclusionWithLowEccGate (20 ms)
+[2.160s] 5: [ RUN      ] DigitTemplateMatcher.CalibrationRestoresOriginalPixelsAndNonzeroRoiExactlyOnce
+[2.211s] 5: [       OK ] DigitTemplateMatcher.CalibrationRestoresOriginalPixelsAndNonzeroRoiExactlyOnce (51 ms)
+[2.211s] 5: [ RUN      ] DigitTemplateMatcher.RejectsDegenerateInputsWithoutStaleResult
+[2.216s] 5: [       OK ] DigitTemplateMatcher.RejectsDegenerateInputsWithoutStaleResult (5 ms)
+[2.216s] 5: [ RUN      ] DigitTemplateMatcher.OwnsReferenceWithoutChangingCallersPixels
+[2.216s] 5: [       OK ] DigitTemplateMatcher.OwnsReferenceWithoutChangingCallersPixels (0 ms)
+[2.216s] 5: [ RUN      ] DigitTemplateMatcher.EmptyDistortionRepresentsPinholeCamera
+[2.221s] 5: [       OK ] DigitTemplateMatcher.EmptyDistortionRepresentsPinholeCamera (6 ms)
+[2.221s] 5: [ RUN      ] DigitTemplateMatcher.ReferenceRectangleCannotOmitPartOfTheGlyph
+[2.222s] 5: [       OK ] DigitTemplateMatcher.ReferenceRectangleCannotOmitPartOfTheGlyph (0 ms)
+[2.222s] 5: [ RUN      ] DigitTemplateMatcher.SlightThresholdAndBlurChangesKeepMeasuredCorners
+[2.226s] 5: [       OK ] DigitTemplateMatcher.SlightThresholdAndBlurChangesKeepMeasuredCorners (4 ms)
+[2.226s] 5: [ RUN      ] DigitTemplateMatcher.RejectsCroppedExtremitiesInsteadOfDeformingReference
+[2.282s] 5: [       OK ] DigitTemplateMatcher.RejectsCroppedExtremitiesInsteadOfDeformingReference (56 ms)
+[2.282s] 5: [----------] 10 tests from DigitTemplateMatcher (175 ms total)
+[2.282s] 5: 
+[2.282s] 5: [----------] Global test environment tear-down
+[2.282s] 5: [==========] 10 tests from 1 test suite ran. (175 ms total)
+[2.282s] 5: [  PASSED  ] 10 tests.
+[2.286s] 5: -- run_test.py: return code 0
+[2.286s] 5: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml'
+[2.290s] 5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml'
+[2.295s] 5/8 Test #5: test_template_matcher ............   Passed    0.27 sec
+[2.295s] test 6
+[2.295s]     Start 6: test_digit_tracker
+[2.296s] 
+[2.296s] 6: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_digit_tracker.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_tracker" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml"
+[2.296s] 6: Test timeout computed to be: 60
+[2.333s] 6: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+[2.333s] 6:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_tracker --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml
+[2.369s] 6: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[2.370s] 6: [==========] Running 18 tests from 1 test suite.
+[2.370s] 6: [----------] Global test environment set-up.
+[2.370s] 6: [----------] 18 tests from DigitTracker
+[2.370s] 6: [ RUN      ] DigitTracker.RequiresObservationCountAndElapsedTimeBeforePublishing
+[2.370s] 6: [       OK ] DigitTracker.RequiresObservationCountAndElapsedTimeBeforePublishing (0 ms)
+[2.370s] 6: [ RUN      ] DigitTracker.TentativeConfirmationRestartsAfterAnyMissedFrame
+[2.370s] 6: [       OK ] DigitTracker.TentativeConfirmationRestartsAfterAnyMissedFrame (0 ms)
+[2.370s] 6: [ RUN      ] DigitTracker.SameNumberTargetsKeepIndependentIdsWhenInputOrderChanges
+[2.370s] 6: [       OK ] DigitTracker.SameNumberTargetsKeepIndependentIdsWhenInputOrderChanges (0 ms)
+[2.370s] 6: [ RUN      ] DigitTracker.ASeparateSameNumberArrivalCanConfirmBesideAnAlreadyAssignedTrack
+[2.370s] 6: [       OK ] DigitTracker.ASeparateSameNumberArrivalCanConfirmBesideAnAlreadyAssignedTrack (0 ms)
+[2.370s] 6: [ RUN      ] DigitTracker.AnExtraRelabelAtTheAssignedLocationCannotSeedADuplicateTrack
+[2.370s] 6: [       OK ] DigitTracker.AnExtraRelabelAtTheAssignedLocationCannotSeedADuplicateTrack (0 ms)
+[2.370s] 6: [ RUN      ] DigitTracker.AcceptedObservationsPreserveMeasuredCornersWithoutSmoothing
+[2.370s] 6: [       OK ] DigitTracker.AcceptedObservationsPreserveMeasuredCornersWithoutSmoothing (1 ms)
+[2.370s] 6: [ RUN      ] DigitTracker.PredictionsCannotBeMistakenForRegisteredPoseMeasurements
+[2.370s] 6: [       OK ] DigitTracker.PredictionsCannotBeMistakenForRegisteredPoseMeasurements (0 ms)
+[2.371s] 6: [ RUN      ] DigitTracker.BlankFramesPublishNothingWhilePredictionsMoveAndExpire
+[2.371s] 6: [       OK ] DigitTracker.BlankFramesPublishNothingWhilePredictionsMoveAndExpire (0 ms)
+[2.371s] 6: [ RUN      ] DigitTracker.ShortLossRecoversIdOnlyOnANewMeasurement
+[2.371s] 6: [       OK ] DigitTracker.ShortLossRecoversIdOnlyOnANewMeasurement (0 ms)
+[2.371s] 6: [ RUN      ] DigitTracker.SuddenCyclicCornerRelabelIsRejectedWithoutCreatingAnotherTrack
+[2.371s] 6: [       OK ] DigitTracker.SuddenCyclicCornerRelabelIsRejectedWithoutCreatingAnotherTrack (0 ms)
+[2.371s] 6: [ RUN      ] DigitTracker.ContinuousRealRollKeepsSemanticCornersThroughAFullTurn
+[2.371s] 6: [       OK ] DigitTracker.ContinuousRealRollKeepsSemanticCornersThroughAFullTurn (0 ms)
+[2.371s] 6: [ RUN      ] DigitTracker.AmbiguousSameNumberEncounterRequiresNewIdsAfterFreshConfirmation
+[2.371s] 6: [       OK ] DigitTracker.AmbiguousSameNumberEncounterRequiresNewIdsAfterFreshConfirmation (0 ms)
+[2.371s] 6: [ RUN      ] DigitTracker.IrregularTimesUseSecondsRatherThanFrameCountsForMotion
+[2.371s] 6: [       OK ] DigitTracker.IrregularTimesUseSecondsRatherThanFrameCountsForMotion (0 ms)
+[2.371s] 6: [ RUN      ] DigitTracker.TinyPositiveTimeIntervalsCannotCreateRunawaySearchPredictions
+[2.371s] 6: [       OK ] DigitTracker.TinyPositiveTimeIntervalsCannotCreateRunawaySearchPredictions (0 ms)
+[2.371s] 6: [ RUN      ] DigitTracker.InvalidAndNonincreasingTimestampsClearStateAndEmitNothing
+[2.371s] 6: [       OK ] DigitTracker.InvalidAndNonincreasingTimestampsClearStateAndEmitNothing (0 ms)
+[2.371s] 6: [ RUN      ] DigitTracker.SizeFrameAndLargeGapChangesRequireFreshConfirmation
+[2.371s] 6: [       OK ] DigitTracker.SizeFrameAndLargeGapChangesRequireFreshConfirmation (0 ms)
+[2.371s] 6: [ RUN      ] DigitTracker.ResetInvalidDimensionsAndInvalidQuadsCannotPublish
+[2.371s] 6: [       OK ] DigitTracker.ResetInvalidDimensionsAndInvalidQuadsCannotPublish (0 ms)
+[2.372s] 6: [ RUN      ] DigitTracker.InvalidOptionsAreRejectedInsteadOfDisablingGates
+[2.372s] 6: [       OK ] DigitTracker.InvalidOptionsAreRejectedInsteadOfDisablingGates (0 ms)
+[2.372s] 6: [----------] 18 tests from DigitTracker (1 ms total)
+[2.372s] 6: 
+[2.372s] 6: [----------] Global test environment tear-down
+[2.372s] 6: [==========] 18 tests from 1 test suite ran. (1 ms total)
+[2.372s] 6: [  PASSED  ] 18 tests.
+[2.373s] 6: -- run_test.py: return code 0
+[2.373s] 6: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml'
+[2.373s] 6: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml'
+[2.378s] 6/8 Test #6: test_digit_tracker ...............   Passed    0.08 sec
+[2.378s] test 7
+[2.378s]     Start 7: xmllint
+[2.378s] 
+[2.378s] 7: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml"
+[2.378s] 7: Test timeout computed to be: 60
+[2.415s] 7: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':
+[2.415s] 7:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml
+[4.894s] 7: File 'package.xml' is valid
+[4.894s] 7: 
+[4.894s] 7: No problems found
+[4.904s] 7: -- run_test.py: return code 0
+[4.904s] 7: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml'
+[4.911s] 7/8 Test #7: xmllint ..........................   Passed    2.53 sec
+[4.911s] test 8
+[4.911s]     Start 8: clang_format
+[4.911s] 
+[4.911s] 8: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_clang_format/clang_format.txt" "--command" "/opt/ros/humble/bin/ament_clang_format" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml"
+[4.911s] 8: Test timeout computed to be: 60
+[4.956s] 8: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':
+[4.956s] 8:  - /opt/ros/humble/bin/ament_clang_format --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml
+[5.097s] 8: Code style divergence in file 'include/armor_detector/armor_detector.hpp':
+[5.097s] 8: 
+[5.097s] 8: [include/armor_detector/armor_detector.hpp:21:0]: Replace [#include <memory>\n#include <opencv2/core.hpp>\n\n#include "armor_detector/number_classifier.hpp"\n#include "armor_detector/digit_template_matcher.hpp"\n#include "armor_detector/types.hpp"\n#include "rm_interfaces/msg/debug_armors.hpp"] with [#include <memory>\n#include <opencv2/core.hpp>\n\n#include "armor_detector/digit_template_matcher.hpp"\n#include "armor_detector/number_classifier.hpp"\n#include "armor_detector/types.hpp"\n#include "rm_interfaces/msg/debug_armors.hpp"]
+[5.097s] 8: - #include <memory>
+[5.097s] 8: - #include <opencv2/core.hpp>
+[5.097s] 8: - 
+[5.097s] 8: - #include "armor_detector/number_classifier.hpp"
+[5.097s] 8: - #include "armor_detector/digit_template_matcher.hpp"
+[5.097s] 8: - #include "armor_detector/types.hpp"
+[5.098s] 8: - #include "rm_interfaces/msg/debug_armors.hpp"
+[5.098s] 8: + #include <memory>
+[5.098s] 8: + #include <opencv2/core.hpp>
+[5.098s] 8: + 
+[5.098s] 8: + #include "armor_detector/digit_template_matcher.hpp"
+[5.098s] 8: + #include "armor_detector/number_classifier.hpp"
+[5.098s] 8: + #include "armor_detector/types.hpp"
+[5.098s] 8: + #include "rm_interfaces/msg/debug_armors.hpp"
+[5.098s] 8: 
+[5.098s] 8: Code style divergence in file 'include/armor_detector/digit_template_matcher.hpp':
+[5.098s] 8: 
+[5.098s] 8: [include/armor_detector/digit_template_matcher.hpp:10:23]: Replace [ ] with [\n]
+[5.098s] 8: - namespace fyt::auto_aim {
+[5.098s] 8: + namespace fyt::auto_aim
+[5.098s] 8: + {
+[5.098s] 8: [include/armor_detector/digit_template_matcher.hpp:13:21]: Replace [ ] with [\n]
+[5.099s] 8: - struct GlyphReference {
+[5.099s] 8: + struct GlyphReference
+[5.099s] 8: + {
+[5.099s] 8: [include/armor_detector/digit_template_matcher.hpp:19:21]: Replace [ ] with [\n]
+[5.099s] 8: - struct MatcherOptions {
+[5.099s] 8: + struct MatcherOptions
+[5.099s] 8: + {
+[5.099s] 8: [include/armor_detector/digit_template_matcher.hpp:30:17]: Replace [ ] with [\n]
+[5.099s] 8: - struct GlyphMatch {
+[5.099s] 8: + struct GlyphMatch
+[5.099s] 8: + {
+[5.099s] 8: [include/armor_detector/digit_template_matcher.hpp:42:26]: Replace [ ] with [\n]
+[5.099s] 8: - class DigitTemplateMatcher {
+[5.100s] 8: + class DigitTemplateMatcher
+[5.100s] 8: + {
+[5.100s] 8: [include/armor_detector/digit_template_matcher.hpp:45:37]: Replace [] with [ ]
+[5.100s] 8: -   void setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size original_size);
+[5.100s] 8: +   void setCameraModel(const cv::Mat & K, const cv::Mat &D, cv::Size original_size);
+[5.100s] 8: [include/armor_detector/digit_template_matcher.hpp:45:55]: Replace [] with [ ]
+[5.100s] 8: -   void setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size original_size);
+[5.100s] 8: +   void setCameraModel(const cv::Mat &K, const cv::Mat & D, cv::Size original_size);
+[5.100s] 8: [include/armor_detector/digit_template_matcher.hpp:46:34]: Replace [] with [\n    ]
+[5.100s] 8: -   std::optional<GlyphMatch> match(const cv::Mat &component_mask,
+[5.100s] 8: +   std::optional<GlyphMatch> match(
+[5.100s] 8: +     const cv::Mat &component_mask,
+[5.100s] 8: [include/armor_detector/digit_template_matcher.hpp:46:49]: Replace [] with [ ]
+[5.100s] 8: -   std::optional<GlyphMatch> match(const cv::Mat &component_mask,
+[5.100s] 8: +   std::optional<GlyphMatch> match(const cv::Mat & component_mask,
+[5.101s] 8: [include/armor_detector/digit_template_matcher.hpp:46:64]: Replace [\n                                  ] with [ ]
+[5.101s] 8: -   std::optional<GlyphMatch> match(const cv::Mat &component_mask,
+[5.101s] 8: -                                   cv::Point roi_origin,
+[5.101s] 8: +   std::optional<GlyphMatch> match(const cv::Mat &component_mask, cv::Point roi_origin,
+[5.101s] 8: [include/armor_detector/digit_template_matcher.hpp:47:55]: Replace [\n                                  ] with [\n    ]
+[5.101s] 8: -                                   cv::Point roi_origin,
+[5.101s] 8: -                                   const SemanticQuad &initial_corners_original) const;
+[5.101s] 8: +                                   cv::Point roi_origin,
+[5.101s] 8: +     const SemanticQuad &initial_corners_original) const;
+[5.101s] 8: [include/armor_detector/digit_template_matcher.hpp:48:54]: Replace [] with [ ]
+[5.101s] 8: -                                   const SemanticQuad &initial_corners_original) const;
+[5.101s] 8: +                                   const SemanticQuad & initial_corners_original) const;
+[5.101s] 8: 
+[5.101s] 8: Code style divergence in file 'include/armor_detector/digit_tracker.hpp':
+[5.101s] 8: 
+[5.101s] 8: [include/armor_detector/digit_tracker.hpp:47:74]: Replace [\n    ] with [ ]
+[5.102s] 8: -     const std::vector<Armor> & current_measurements, double stamp_seconds,
+[5.102s] 8: -     cv::Size image_size, const std::string & frame_id);
+[5.102s] 8: +     const std::vector<Armor> & current_measurements, double stamp_seconds, cv::Size image_size, const std::string & frame_id);
+[5.102s] 8: [include/armor_detector/digit_tracker.hpp:48:24]: Replace [ ] with [\n    ]
+[5.102s] 8: -     cv::Size image_size, const std::string & frame_id);
+[5.102s] 8: +     cv::Size image_size,
+[5.102s] 8: +     const std::string & frame_id);
+[5.102s] 8: 
+[5.102s] 8: Code style divergence in file 'src/armor_detector.cpp':
+[5.102s] 8: 
+[5.102s] 8: [src/armor_detector.cpp:70:56]: Replace [\n  ] with [ ]
+[5.102s] 8: -   const cv::Mat & input, const cv::Rect & search_region,
+[5.102s] 8: -   const std::vector<Armor> & predictions)
+[5.102s] 8: +   const cv::Mat & input, const cv::Rect & search_region, const std::vector<Armor> & predictions)
+[5.102s] 8: [src/armor_detector.cpp:132:29]: Replace [ ] with [\n        ]
+[5.102s] 8: -       const double diagonal = std::max(
+[5.102s] 8: +       const double diagonal =
+[5.102s] 8: +         std::max(
+[5.102s] 8: [src/armor_detector.cpp:132:39]: Replace [\n        ] with []
+[5.103s] 8: -       const double diagonal = std::max(
+[5.103s] 8: -         1.0, std::hypot(static_cast<double>(envelope.size.width), envelope.size.height));
+[5.103s] 8: +       const double diagonal = std::max(1.0, std::hypot(static_cast<double>(envelope.size.width), envelope.size.height));
+[5.103s] 8: [src/armor_detector.cpp:136:12]: Replace [] with [\n          ]
+[5.103s] 8: -         if (prediction.number == template_number && distance < 0.75 && distance < nearest_distance) {
+[5.103s] 8: +         if (
+[5.103s] 8: +           prediction.number == template_number && distance < 0.75 && distance < nearest_distance) {
+[5.103s] 8: [src/armor_detector.cpp:156:25]: Replace [ ] with [\n          ]
+[5.103s] 8: -         const int turns = static_cast<int>(std::lround(
+[5.103s] 8: +         const int turns =
+[5.103s] 8: +           static_cast<int>(std::lround(
+[5.103s] 8: [src/armor_detector.cpp:156:55]: Replace [\n          ] with []
+[5.103s] 8: -         const int turns = static_cast<int>(std::lround(
+[5.103s] 8: -           (std::atan2(upward.y, upward.x) + CV_PI / 2) / (CV_PI / 2)));
+[5.103s] 8: +         const int turns = static_cast<int>(std::lround((std::atan2(upward.y, upward.x) + CV_PI / 2) / (CV_PI / 2)));
+[5.103s] 8: [src/armor_detector.cpp:178:39]: Replace [ ] with [\n        ]
+[5.103s] 8: -         armors_.begin(), armors_.end(), [](const Armor & armor) { return !armor.pose_points_valid; }),
+[5.103s] 8: +         armors_.begin(), armors_.end(),
+[5.103s] 8: +         [](const Armor & armor) { return !armor.pose_points_valid; }),
+[5.103s] 8: 
+[5.103s] 8: Code style divergence in file 'src/armor_detector_node.cpp':
+[5.104s] 8: 
+[5.104s] 8: [src/armor_detector_node.cpp:82:31]: Replace [ ] with [\n    ]
+[5.104s] 8: -   pose_descriptor.description = "Model/registration/tracking option; change YAML and restart detector";
+[5.104s] 8: +   pose_descriptor.description =
+[5.104s] 8: +     "Model/registration/tracking option; change YAML and restart detector";
+[5.104s] 8: [src/armor_detector_node.cpp:188:34]: Replace [ ] with [\n          ]
+[5.104s] 8: -         const cv::Mat distortion = camera_info->d.empty()
+[5.104s] 8: +         const cv::Mat distortion =
+[5.104s] 8: +           camera_info->d.empty()
+[5.104s] 8: [src/armor_detector_node.cpp:188:57]: Replace [\n                                    ] with [ ]
+[5.104s] 8: -         const cv::Mat distortion = camera_info->d.empty()
+[5.104s] 8: -                                     ? cv::Mat()
+[5.104s] 8: +         const cv::Mat distortion = camera_info->d.empty() ? cv::Mat()
+[5.104s] 8: [src/armor_detector_node.cpp:189:47]: Replace [\n                                    ] with [\n                                 ]
+[5.104s] 8: -                                     ? cv::Mat()
+[5.104s] 8: -                                     : cv::Mat(1, camera_info->d.size(), CV_64F, camera_info->d.data());
+[5.104s] 8: +                                     ? cv::Mat()
+[5.104s] 8: +                                  : cv::Mat(1, camera_info->d.size(), CV_64F, camera_info->d.data());
+[5.104s] 8: [src/armor_detector_node.cpp:387:6]: Replace [] with [\n    ]
+[5.105s] 8: -   if (std::find(
+[5.105s] 8: +   if (
+[5.105s] 8: +     std::find(
+[5.105s] 8: [src/armor_detector_node.cpp:387:16]: Replace [\n        ] with [\n      ]
+[5.105s] 8: -   if (std::find(
+[5.105s] 8: -         pose_options_.model_number_ids.begin(), pose_options_.model_number_ids.end(),
+[5.105s] 8: +   if (std::find(
+[5.105s] 8: +       pose_options_.model_number_ids.begin(), pose_options_.model_number_ids.end(),
+[5.105s] 8: [src/armor_detector_node.cpp:388:85]: Replace [\n        ] with [\n      ]
+[5.105s] 8: -         pose_options_.model_number_ids.begin(), pose_options_.model_number_ids.end(),
+[5.105s] 8: -         detector_->template_number) == pose_options_.model_number_ids.end())
+[5.105s] 8: +         pose_options_.model_number_ids.begin(), pose_options_.model_number_ids.end(),
+[5.105s] 8: +       detector_->template_number) == pose_options_.model_number_ids.end())
+[5.105s] 8: [src/armor_detector_node.cpp:396:32]: Replace [] with [\n      ]
+[5.105s] 8: -     throw std::invalid_argument("registration.reference_corners must contain BL/TL/TR/BR x,y pairs");
+[5.105s] 8: +     throw std::invalid_argument(
+[5.105s] 8: +       "registration.reference_corners must contain BL/TL/TR/BR x,y pairs");
+[5.105s] 8: [src/armor_detector_node.cpp:417:41]: Replace [ ] with [\n    ]
+[5.106s] 8: -   matcher.max_contour_distance_fraction = parameter(
+[5.106s] 8: +   matcher.max_contour_distance_fraction =
+[5.106s] 8: +     parameter(
+[5.106s] 8: [src/armor_detector_node.cpp:417:52]: Replace [\n    ] with []
+[5.106s] 8: -   matcher.max_contour_distance_fraction = parameter(
+[5.106s] 8: -     "registration.max_contour_distance_fraction", matcher.max_contour_distance_fraction);
+[5.106s] 8: +   matcher.max_contour_distance_fraction = parameter("registration.max_contour_distance_fraction", matcher.max_contour_distance_fraction);
+[5.106s] 8: [src/armor_detector_node.cpp:436:31]: Replace [ ] with [\n    ]
+[5.106s] 8: -   tracking.prediction_horizon = parameter("tracking.prediction_horizon", tracking.prediction_horizon);
+[5.106s] 8: +   tracking.prediction_horizon =
+[5.106s] 8: +     parameter("tracking.prediction_horizon", tracking.prediction_horizon);
+[5.106s] 8: [src/armor_detector_node.cpp:488:24]: Replace [ ] with [\n        ]
+[5.106s] 8: -       const int bottom = static_cast<int>(std::min<double>(img.rows, std::ceil(bounds.br().y + dy)));
+[5.106s] 8: +       const int bottom =
+[5.106s] 8: +         static_cast<int>(std::min<double>(img.rows, std::ceil(bounds.br().y + dy)));
+[5.106s] 8: [src/armor_detector_node.cpp:529:10]: Replace [] with [\n        ]
+[5.106s] 8: -       if (!prediction.confirmed || std::any_of(
+[5.106s] 8: +       if (
+[5.106s] 8: +         !prediction.confirmed || std::any_of(
+[5.106s] 8: [src/armor_detector_node.cpp:529:34]: Replace [ ] with [\n        ]
+[5.107s] 8: -       if (!prediction.confirmed || std::any_of(
+[5.107s] 8: +       if (!prediction.confirmed ||
+[5.107s] 8: +         std::any_of(
+[5.107s] 8: [src/armor_detector_node.cpp:529:47]: Replace [\n            ] with [\n          ]
+[5.107s] 8: -       if (!prediction.confirmed || std::any_of(
+[5.107s] 8: -             measured_digit_tracks_.begin(), measured_digit_tracks_.end(),
+[5.107s] 8: +       if (!prediction.confirmed || std::any_of(
+[5.107s] 8: +           measured_digit_tracks_.begin(), measured_digit_tracks_.end(),
+[5.107s] 8: [src/armor_detector_node.cpp:530:73]: Replace [\n            ] with [\n          ]
+[5.107s] 8: -             measured_digit_tracks_.begin(), measured_digit_tracks_.end(),
+[5.107s] 8: -             [&](const TrackedDigit & measured) { return measured.track_id == prediction.track_id; }))
+[5.107s] 8: +             measured_digit_tracks_.begin(), measured_digit_tracks_.end(),
+[5.107s] 8: +           [&](const TrackedDigit & measured) { return measured.track_id == prediction.track_id; }))
+[5.107s] 8: 
+[5.107s] 8: Code style divergence in file 'src/digit_template_matcher.cpp':
+[5.107s] 8: 
+[5.107s] 8: [src/digit_template_matcher.cpp:16:23]: Replace [ ] with [\n]
+[5.107s] 8: - namespace fyt::auto_aim {
+[5.107s] 8: + namespace fyt::auto_aim
+[5.107s] 8: + {
+[5.107s] 8: [src/digit_template_matcher.cpp:17:9]: Replace [ ] with [\n]
+[5.108s] 8: - namespace {
+[5.108s] 8: + namespace
+[5.108s] 8: + {
+[5.108s] 8: [src/digit_template_matcher.cpp:19:31]: Replace [] with [ ]
+[5.108s] 8: - bool finite(const cv::Point2f &p) {
+[5.108s] 8: + bool finite(const cv::Point2f & p) {
+[5.108s] 8: [src/digit_template_matcher.cpp:19:33]: Replace [ ] with [\n]
+[5.108s] 8: - bool finite(const cv::Point2f &p) {
+[5.108s] 8: + bool finite(const cv::Point2f &p)
+[5.108s] 8: + {
+[5.108s] 8: [src/digit_template_matcher.cpp:23:35]: Replace [] with [ ]
+[5.108s] 8: - bool validQuad(const SemanticQuad &q, double min_edge = 3.0) {
+[5.108s] 8: + bool validQuad(const SemanticQuad & q, double min_edge = 3.0) {
+[5.108s] 8: [src/digit_template_matcher.cpp:23:60]: Replace [ ] with [\n]
+[5.108s] 8: - bool validQuad(const SemanticQuad &q, double min_edge = 3.0) {
+[5.108s] 8: + bool validQuad(const SemanticQuad &q, double min_edge = 3.0)
+[5.108s] 8: + {
+[5.108s] 8: [src/digit_template_matcher.cpp:31:34]: Replace [] with [ ]
+[5.108s] 8: - cv::Matx33d matrix(const cv::Mat &source) {
+[5.108s] 8: + cv::Matx33d matrix(const cv::Mat & source) {
+[5.109s] 8: [src/digit_template_matcher.cpp:31:41]: Replace [ ] with [\n]
+[5.109s] 8: - cv::Matx33d matrix(const cv::Mat &source) {
+[5.109s] 8: + cv::Matx33d matrix(const cv::Mat &source)
+[5.109s] 8: + {
+[5.109s] 8: [src/digit_template_matcher.cpp:39:56]: Replace [] with [ ]
+[5.109s] 8: - std::optional<cv::Point2f> transform(const cv::Matx33d &H, const cv::Point2f &p) {
+[5.109s] 8: + std::optional<cv::Point2f> transform(const cv::Matx33d & H, const cv::Point2f &p) {
+[5.109s] 8: [src/digit_template_matcher.cpp:39:78]: Replace [] with [ ]
+[5.109s] 8: - std::optional<cv::Point2f> transform(const cv::Matx33d &H, const cv::Point2f &p) {
+[5.109s] 8: + std::optional<cv::Point2f> transform(const cv::Matx33d &H, const cv::Point2f & p) {
+[5.109s] 8: [src/digit_template_matcher.cpp:39:80]: Replace [ ] with [\n]
+[5.109s] 8: - std::optional<cv::Point2f> transform(const cv::Matx33d &H, const cv::Point2f &p) {
+[5.109s] 8: + std::optional<cv::Point2f> transform(const cv::Matx33d &H, const cv::Point2f &p)
+[5.109s] 8: + {
+[5.109s] 8: [src/digit_template_matcher.cpp:45:36]: Replace [] with [ ]
+[5.109s] 8: - bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad &output) {
+[5.109s] 8: + bool projectQuad(const cv::Matx33d & H, const SemanticQuad &source, SemanticQuad &output) {
+[5.109s] 8: [src/digit_template_matcher.cpp:45:59]: Replace [] with [ ]
+[5.109s] 8: - bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad &output) {
+[5.109s] 8: + bool projectQuad(const cv::Matx33d &H, const SemanticQuad & source, SemanticQuad &output) {
+[5.110s] 8: [src/digit_template_matcher.cpp:45:81]: Replace [] with [ ]
+[5.110s] 8: - bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad &output) {
+[5.110s] 8: + bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad & output) {
+[5.110s] 8: [src/digit_template_matcher.cpp:45:88]: Replace [ ] with [\n]
+[5.110s] 8: - bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad &output) {
+[5.110s] 8: + bool projectQuad(const cv::Matx33d &H, const SemanticQuad &source, SemanticQuad &output)
+[5.110s] 8: + {
+[5.110s] 8: [src/digit_template_matcher.cpp:58:48]: Replace [] with [ ]
+[5.110s] 8: - cv::Point2f referenceCenter(const SemanticQuad &q) {
+[5.110s] 8: + cv::Point2f referenceCenter(const SemanticQuad & q) {
+[5.110s] 8: [src/digit_template_matcher.cpp:58:50]: Replace [ ] with [\n]
+[5.110s] 8: - cv::Point2f referenceCenter(const SemanticQuad &q) {
+[5.110s] 8: + cv::Point2f referenceCenter(const SemanticQuad &q)
+[5.110s] 8: + {
+[5.110s] 8: [src/digit_template_matcher.cpp:65:55]: Replace [] with [ ]
+[5.110s] 8: - std::vector<cv::Point2f> contourSamples(const cv::Mat &mask, size_t max_samples = 512) {
+[5.110s] 8: + std::vector<cv::Point2f> contourSamples(const cv::Mat & mask, size_t max_samples = 512) {
+[5.110s] 8: [src/digit_template_matcher.cpp:65:86]: Replace [ ] with [\n]
+[5.110s] 8: - std::vector<cv::Point2f> contourSamples(const cv::Mat &mask, size_t max_samples = 512) {
+[5.110s] 8: + std::vector<cv::Point2f> contourSamples(const cv::Mat &mask, size_t max_samples = 512)
+[5.111s] 8: + {
+[5.111s] 8: [src/digit_template_matcher.cpp:69:48]: Replace [ ] with [\n    ]
+[5.111s] 8: -     contours.begin(), contours.end(), size_t{0}, [](size_t sum, const auto &contour) {
+[5.111s] 8: +     contours.begin(), contours.end(), size_t{0},
+[5.111s] 8: +     [](size_t sum, const auto &contour) {
+[5.111s] 8: [src/digit_template_matcher.cpp:69:76]: Replace [] with [ ]
+[5.111s] 8: -     contours.begin(), contours.end(), size_t{0}, [](size_t sum, const auto &contour) {
+[5.111s] 8: +     contours.begin(), contours.end(), size_t{0}, [](size_t sum, const auto & contour) {
+[5.111s] 8: [src/digit_template_matcher.cpp:69:86]: Replace [\n      ] with [ ]
+[5.111s] 8: -     contours.begin(), contours.end(), size_t{0}, [](size_t sum, const auto &contour) {
+[5.111s] 8: -       return sum + contour.size();
+[5.111s] 8: +     contours.begin(), contours.end(), size_t{0}, [](size_t sum, const auto &contour) { return sum + contour.size();
+[5.111s] 8: [src/digit_template_matcher.cpp:70:34]: Replace [\n    ] with [ ]
+[5.111s] 8: -       return sum + contour.size();
+[5.111s] 8: -     });
+[5.112s] 8: +       return sum + contour.size(); });
+[5.112s] 8: [src/digit_template_matcher.cpp:75:19]: Replace [] with [ ]
+[5.112s] 8: -   for (const auto &contour : contours)
+[5.112s] 8: +   for (const auto & contour : contours)
+[5.112s] 8: [src/digit_template_matcher.cpp:76:21]: Replace [] with [ ]
+[5.112s] 8: -     for (const auto &p : contour)
+[5.112s] 8: +     for (const auto & p : contour)
+[5.112s] 8: [src/digit_template_matcher.cpp:80:37]: Replace [] with [\n  ]
+[5.112s] 8: - std::vector<double> nearestDistances(const std::vector<cv::Point2f> &from,
+[5.112s] 8: + std::vector<double> nearestDistances(
+[5.112s] 8: +   const std::vector<cv::Point2f> &from,
+[5.112s] 8: [src/digit_template_matcher.cpp:80:69]: Replace [] with [ ]
+[5.112s] 8: - std::vector<double> nearestDistances(const std::vector<cv::Point2f> &from,
+[5.112s] 8: + std::vector<double> nearestDistances(const std::vector<cv::Point2f> & from,
+[5.112s] 8: [src/digit_template_matcher.cpp:80:74]: Replace [\n                                     ] with [ ]
+[5.112s] 8: - std::vector<double> nearestDistances(const std::vector<cv::Point2f> &from,
+[5.112s] 8: -                                      const std::vector<cv::Point2f> &to) {
+[5.112s] 8: + std::vector<double> nearestDistances(const std::vector<cv::Point2f> &from, const std::vector<cv::Point2f> &to) {
+[5.112s] 8: [src/digit_template_matcher.cpp:81:69]: Replace [] with [ ]
+[5.113s] 8: -                                      const std::vector<cv::Point2f> &to) {
+[5.113s] 8: +                                      const std::vector<cv::Point2f> & to) {
+[5.113s] 8: [src/digit_template_matcher.cpp:81:72]: Replace [ ] with [\n]
+[5.113s] 8: -                                      const std::vector<cv::Point2f> &to) {
+[5.113s] 8: +                                      const std::vector<cv::Point2f> &to)
+[5.113s] 8: + {
+[5.113s] 8: [src/digit_template_matcher.cpp:84:19]: Replace [] with [ ]
+[5.113s] 8: -   for (const auto &p : from) {
+[5.113s] 8: +   for (const auto & p : from) {
+[5.113s] 8: [src/digit_template_matcher.cpp:86:21]: Replace [] with [ ]
+[5.113s] 8: -     for (const auto &q : to) {
+[5.113s] 8: +     for (const auto & q : to) {
+[5.113s] 8: [src/digit_template_matcher.cpp:94:47]: Replace [ ] with [\n]
+[5.113s] 8: - double percentile90(std::vector<double> values) {
+[5.113s] 8: + double percentile90(std::vector<double> values)
+[5.113s] 8: + {
+[5.113s] 8: [src/digit_template_matcher.cpp:102:53]: Replace [ ] with [\n]
+[5.113s] 8: - : reference_(std::move(reference)), options_(options) {
+[5.114s] 8: + : reference_(std::move(reference)), options_(options)
+[5.114s] 8: + {
+[5.114s] 8: [src/digit_template_matcher.cpp:103:34]: Replace [] with [\n    ]
+[5.114s] 8: -   const double probabilities[] = {options.min_ecc,
+[5.114s] 8: +   const double probabilities[] = {
+[5.114s] 8: +     options.min_ecc,
+[5.114s] 8: [src/digit_template_matcher.cpp:103:50]: Replace [\n                                  ] with [ ]
+[5.114s] 8: -   const double probabilities[] = {options.min_ecc,
+[5.114s] 8: -                                   options.min_iou,
+[5.114s] 8: +   const double probabilities[] = {options.min_ecc, options.min_iou,
+[5.114s] 8: [src/digit_template_matcher.cpp:104:50]: Replace [\n                                  ] with [ ]
+[5.114s] 8: -                                   options.min_iou,
+[5.114s] 8: -                                   options.min_foreground_precision,
+[5.114s] 8: +                                   options.min_iou, options.min_foreground_precision,
+[5.114s] 8: [src/digit_template_matcher.cpp:105:67]: Replace [\n                                  ] with [\n    ]
+[5.114s] 8: -                                   options.min_foreground_precision,
+[5.114s] 8: -                                   options.min_foreground_recall,
+[5.115s] 8: +                                   options.min_foreground_precision,
+[5.115s] 8: +     options.min_foreground_recall,
+[5.115s] 8: [src/digit_template_matcher.cpp:106:64]: Replace [\n                                  ] with [ ]
+[5.115s] 8: -                                   options.min_foreground_recall,
+[5.115s] 8: -                                   options.min_quadrant_support};
+[5.115s] 8: +                                   options.min_foreground_recall, options.min_quadrant_support};
+[5.115s] 8: [src/digit_template_matcher.cpp:111:6]: Replace [] with [\n    ]
+[5.115s] 8: -   if (options.max_working_side < 64 || options.max_working_side > 192 || options.iterations < 1 ||
+[5.115s] 8: +   if (
+[5.115s] 8: +     options.max_working_side < 64 || options.max_working_side > 192 || options.iterations < 1 ||
+[5.116s] 8: [src/digit_template_matcher.cpp:111:98]: Replace [\n      ] with [\n    ]
+[5.116s] 8: -   if (options.max_working_side < 64 || options.max_working_side > 192 || options.iterations < 1 ||
+[5.116s] 8: -       options.iterations > 40 || !std::isfinite(options.max_contour_distance_fraction) ||
+[5.116s] 8: +   if (options.max_working_side < 64 || options.max_working_side > 192 || options.iterations < 1 ||
+[5.116s] 8: +     options.iterations > 40 || !std::isfinite(options.max_contour_distance_fraction) ||
+[5.116s] 8: [src/digit_template_matcher.cpp:112:89]: Replace [\n      ] with [\n    ]
+[5.116s] 8: -       options.iterations > 40 || !std::isfinite(options.max_contour_distance_fraction) ||
+[5.116s] 8: -       options.max_contour_distance_fraction <= 0 || options.max_contour_distance_fraction > 0.1 ||
+[5.116s] 8: +       options.iterations > 40 || !std::isfinite(options.max_contour_distance_fraction) ||
+[5.116s] 8: +     options.max_contour_distance_fraction <= 0 || options.max_contour_distance_fraction > 0.1 ||
+[5.116s] 8: [src/digit_template_matcher.cpp:113:98]: Replace [\n      ] with [\n    ]
+[5.116s] 8: -       options.max_contour_distance_fraction <= 0 || options.max_contour_distance_fraction > 0.1 ||
+[5.117s] 8: -       reference_.mask.empty() || reference_.mask.type() != CV_8UC1 ||
+[5.117s] 8: +       options.max_contour_distance_fraction <= 0 || options.max_contour_distance_fraction > 0.1 ||
+[5.117s] 8: +     reference_.mask.empty() || reference_.mask.type() != CV_8UC1 ||
+[5.117s] 8: [src/digit_template_matcher.cpp:114:69]: Replace [\n      ] with [\n    ]
+[5.117s] 8: -       reference_.mask.empty() || reference_.mask.type() != CV_8UC1 ||
+[5.117s] 8: -       reference_.mask.total() > 8U * 1024 * 1024 || reference_.mask.cols > 8192 ||
+[5.117s] 8: +       reference_.mask.empty() || reference_.mask.type() != CV_8UC1 ||
+[5.117s] 8: +     reference_.mask.total() > 8U * 1024 * 1024 || reference_.mask.cols > 8192 ||
+[5.117s] 8: [src/digit_template_matcher.cpp:115:82]: Replace [\n      ] with [\n    ]
+[5.117s] 8: -       reference_.mask.total() > 8U * 1024 * 1024 || reference_.mask.cols > 8192 ||
+[5.117s] 8: -       reference_.mask.rows > 8192 || !validQuad(reference_.reference_corners))
+[5.117s] 8: +       reference_.mask.total() > 8U * 1024 * 1024 || reference_.mask.cols > 8192 ||
+[5.117s] 8: +     reference_.mask.rows > 8192 || !validQuad(reference_.reference_corners))
+[5.117s] 8: [src/digit_template_matcher.cpp:118:18]: Replace [] with [\n        ]
+[5.117s] 8: -   if (std::any_of(reference_.reference_corners.begin(),
+[5.117s] 8: +   if (std::any_of(
+[5.117s] 8: +         reference_.reference_corners.begin(),
+[5.117s] 8: [src/digit_template_matcher.cpp:118:55]: Replace [\n                  ] with [ ]
+[5.117s] 8: -   if (std::any_of(reference_.reference_corners.begin(),
+[5.117s] 8: -                   reference_.reference_corners.end(),
+[5.118s] 8: +   if (std::any_of(reference_.reference_corners.begin(), reference_.reference_corners.end(),
+[5.118s] 8: [src/digit_template_matcher.cpp:119:53]: Replace [\n                  ] with [\n        ]
+[5.118s] 8: -                   reference_.reference_corners.end(),
+[5.118s] 8: -                   [&](const auto &point) {
+[5.118s] 8: +                   reference_.reference_corners.end(),
+[5.118s] 8: +         [&](const auto &point) {
+[5.118s] 8: [src/digit_template_matcher.cpp:120:34]: Replace [] with [ ]
+[5.118s] 8: -                   [&](const auto &point) {
+[5.118s] 8: +                   [&](const auto & point) {
+[5.118s] 8: [src/digit_template_matcher.cpp:120:42]: Replace [\n                    ] with [\n          ]
+[5.118s] 8: -                   [&](const auto &point) {
+[5.118s] 8: -                     return point.x < 0 || point.y < 0 || point.x > reference_.mask.cols - 1 ||
+[5.118s] 8: +                   [&](const auto &point) {
+[5.118s] 8: +           return point.x < 0 || point.y < 0 || point.x > reference_.mask.cols - 1 ||
+[5.118s] 8: [src/digit_template_matcher.cpp:121:94]: Replace [\n                           ] with [\n                 ]
+[5.118s] 8: -                     return point.x < 0 || point.y < 0 || point.x > reference_.mask.cols - 1 ||
+[5.118s] 8: -                            point.y > reference_.mask.rows - 1;
+[5.118s] 8: +                     return point.x < 0 || point.y < 0 || point.x > reference_.mask.cols - 1 ||
+[5.118s] 8: +                  point.y > reference_.mask.rows - 1;
+[5.118s] 8: [src/digit_template_matcher.cpp:122:62]: Replace [\n                  ] with [\n        ]
+[5.118s] 8: -                            point.y > reference_.mask.rows - 1;
+[5.118s] 8: -                   }))
+[5.118s] 8: +                            point.y > reference_.mask.rows - 1;
+[5.118s] 8: +         }))
+[5.118s] 8: [src/digit_template_matcher.cpp:132:17]: Replace [] with [\n    ]
+[5.118s] 8: -   std::transform(reference_.reference_corners.begin(),
+[5.118s] 8: +   std::transform(
+[5.118s] 8: +     reference_.reference_corners.begin(),
+[5.118s] 8: [src/digit_template_matcher.cpp:132:54]: Replace [\n                 ] with [ ]
+[5.118s] 8: -   std::transform(reference_.reference_corners.begin(),
+[5.118s] 8: -                  reference_.reference_corners.end(),
+[5.118s] 8: +   std::transform(reference_.reference_corners.begin(), reference_.reference_corners.end(),
+[5.118s] 8: [src/digit_template_matcher.cpp:133:52]: Replace [\n                 ] with [\n    ]
+[5.118s] 8: -                  reference_.reference_corners.end(),
+[5.118s] 8: -                  std::back_inserter(polygon),
+[5.118s] 8: +                  reference_.reference_corners.end(),
+[5.118s] 8: +     std::back_inserter(polygon),
+[5.118s] 8: [src/digit_template_matcher.cpp:134:45]: Replace [\n                 ] with [\n    ]
+[5.118s] 8: -                  std::back_inserter(polygon),
+[5.118s] 8: -                  [](const auto &point) { return cv::Point(cvRound(point.x), cvRound(point.y)); });
+[5.118s] 8: +                  std::back_inserter(polygon),
+[5.118s] 8: +     [](const auto &point) { return cv::Point(cvRound(point.x), cvRound(point.y)); });
+[5.118s] 8: [src/digit_template_matcher.cpp:135:32]: Replace [] with [ ]
+[5.118s] 8: -                  [](const auto &point) { return cv::Point(cvRound(point.x), cvRound(point.y)); });
+[5.118s] 8: +                  [](const auto & point) { return cv::Point(cvRound(point.x), cvRound(point.y)); });
+[5.118s] 8: [src/digit_template_matcher.cpp:146:22]: Replace [] with [\n    ]
+[5.118s] 8: -   const cv::Size size(cvRound(reference_.mask.cols * scale) + 2 * padding,
+[5.118s] 8: +   const cv::Size size(
+[5.118s] 8: +     cvRound(reference_.mask.cols * scale) + 2 * padding,
+[5.119s] 8: [src/digit_template_matcher.cpp:146:74]: Replace [\n                      ] with [\n    ]
+[5.119s] 8: -   const cv::Size size(cvRound(reference_.mask.cols * scale) + 2 * padding,
+[5.119s] 8: -                       cvRound(reference_.mask.rows * scale) + 2 * padding);
+[5.119s] 8: +   const cv::Size size(cvRound(reference_.mask.cols * scale) + 2 * padding,
+[5.119s] 8: +     cvRound(reference_.mask.rows * scale) + 2 * padding);
+[5.119s] 8: [src/digit_template_matcher.cpp:162:13]: Replace [] with [ ]
+[5.119s] 8: -   for (auto &point : reference_boundary_) {
+[5.119s] 8: +   for (auto & point : reference_boundary_) {
+[5.119s] 8: [src/digit_template_matcher.cpp:167:57]: Replace [] with [ ]
+[5.119s] 8: - void DigitTemplateMatcher::setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size size) {
+[5.119s] 8: + void DigitTemplateMatcher::setCameraModel(const cv::Mat & K, const cv::Mat &D, cv::Size size) {
+[5.119s] 8: [src/digit_template_matcher.cpp:167:75]: Replace [] with [ ]
+[5.119s] 8: - void DigitTemplateMatcher::setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size size) {
+[5.119s] 8: + void DigitTemplateMatcher::setCameraModel(const cv::Mat &K, const cv::Mat & D, cv::Size size) {
+[5.119s] 8: [src/digit_template_matcher.cpp:167:92]: Replace [ ] with [\n]
+[5.119s] 8: - void DigitTemplateMatcher::setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size size) {
+[5.119s] 8: + void DigitTemplateMatcher::setCameraModel(const cv::Mat &K, const cv::Mat &D, cv::Size size)
+[5.119s] 8: + {
+[5.119s] 8: [src/digit_template_matcher.cpp:168:6]: Replace [] with [\n    ]
+[5.119s] 8: -   if (K.rows != 3 || K.cols != 3 || K.channels() != 1 ||
+[5.119s] 8: +   if (
+[5.119s] 8: +     K.rows != 3 || K.cols != 3 || K.channels() != 1 ||
+[5.119s] 8: [src/digit_template_matcher.cpp:168:56]: Replace [\n      ] with [\n    ]
+[5.119s] 8: -   if (K.rows != 3 || K.cols != 3 || K.channels() != 1 ||
+[5.119s] 8: -       (K.depth() != CV_64F && K.depth() != CV_32F) || size.width <= 0 || size.height <= 0 ||
+[5.119s] 8: +   if (K.rows != 3 || K.cols != 3 || K.channels() != 1 ||
+[5.119s] 8: +     (K.depth() != CV_64F && K.depth() != CV_32F) || size.width <= 0 || size.height <= 0 ||
+[5.119s] 8: [src/digit_template_matcher.cpp:169:92]: Replace [\n      ] with [\n    ]
+[5.119s] 8: -       (K.depth() != CV_64F && K.depth() != CV_32F) || size.width <= 0 || size.height <= 0 ||
+[5.119s] 8: -       size.width > 32768 || size.height > 32768 ||
+[5.119s] 8: +       (K.depth() != CV_64F && K.depth() != CV_32F) || size.width <= 0 || size.height <= 0 ||
+[5.119s] 8: +     size.width > 32768 || size.height > 32768 ||
+[5.119s] 8: [src/digit_template_matcher.cpp:170:50]: Replace [\n      ] with [\n    ]
+[5.119s] 8: -       size.width > 32768 || size.height > 32768 ||
+[5.119s] 8: -       (!D.empty() && (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||
+[5.119s] 8: +       size.width > 32768 || size.height > 32768 ||
+[5.119s] 8: +     (!D.empty() && (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||
+[5.119s] 8: [src/digit_template_matcher.cpp:171:20]: Replace [ ] with [\n     ]
+[5.119s] 8: -       (!D.empty() && (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||
+[5.119s] 8: +       (!D.empty() &&
+[5.119s] 8: +      (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||
+[5.119s] 8: [src/digit_template_matcher.cpp:171:90]: Replace [\n                      ] with [\n      ]
+[5.119s] 8: -       (!D.empty() && (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||
+[5.119s] 8: -                       (D.total() != 4 && D.total() != 5 && D.total() != 8 && D.total() != 12 &&
+[5.119s] 8: +       (!D.empty() && (D.channels() != 1 || (D.depth() != CV_64F && D.depth() != CV_32F) ||
+[5.119s] 8: +       (D.total() != 4 && D.total() != 5 && D.total() != 8 && D.total() != 12 &&
+[5.119s] 8: [src/digit_template_matcher.cpp:172:95]: Replace [\n                       ] with [ ]
+[5.119s] 8: -                       (D.total() != 4 && D.total() != 5 && D.total() != 8 && D.total() != 12 &&
+[5.119s] 8: -                        D.total() != 14))))
+[5.119s] 8: +                       (D.total() != 4 && D.total() != 5 && D.total() != 8 && D.total() != 12 && D.total() != 14))))
+[5.119s] 8: [src/digit_template_matcher.cpp:178:6]: Replace [] with [\n    ]
+[5.119s] 8: -   if (!cv::checkRange(camera) || (!distortion.empty() && !cv::checkRange(distortion)) ||
+[5.119s] 8: +   if (
+[5.120s] 8: +     !cv::checkRange(camera) || (!distortion.empty() && !cv::checkRange(distortion)) ||
+[5.120s] 8: [src/digit_template_matcher.cpp:178:88]: Replace [\n      ] with [\n    ]
+[5.120s] 8: -   if (!cv::checkRange(camera) || (!distortion.empty() && !cv::checkRange(distortion)) ||
+[5.120s] 8: -       camera.at<double>(0, 0) <= 0 || camera.at<double>(1, 1) <= 0 ||
+[5.120s] 8: +   if (!cv::checkRange(camera) || (!distortion.empty() && !cv::checkRange(distortion)) ||
+[5.120s] 8: +     camera.at<double>(0, 0) <= 0 || camera.at<double>(1, 1) <= 0 ||
+[5.120s] 8: [src/digit_template_matcher.cpp:179:69]: Replace [\n      ] with [\n    ]
+[5.120s] 8: -       camera.at<double>(0, 0) <= 0 || camera.at<double>(1, 1) <= 0 ||
+[5.120s] 8: -       std::abs(camera.at<double>(0, 1)) > 1e-9 || std::abs(camera.at<double>(1, 0)) > 1e-9 ||
+[5.120s] 8: +       camera.at<double>(0, 0) <= 0 || camera.at<double>(1, 1) <= 0 ||
+[5.120s] 8: +     std::abs(camera.at<double>(0, 1)) > 1e-9 || std::abs(camera.at<double>(1, 0)) > 1e-9 ||
+[5.120s] 8: [src/digit_template_matcher.cpp:180:93]: Replace [\n      ] with [\n    ]
+[5.120s] 8: -       std::abs(camera.at<double>(0, 1)) > 1e-9 || std::abs(camera.at<double>(1, 0)) > 1e-9 ||
+[5.120s] 8: -       std::abs(camera.at<double>(2, 0)) > 1e-9 || std::abs(camera.at<double>(2, 1)) > 1e-9 ||
+[5.120s] 8: +       std::abs(camera.at<double>(0, 1)) > 1e-9 || std::abs(camera.at<double>(1, 0)) > 1e-9 ||
+[5.120s] 8: +     std::abs(camera.at<double>(2, 0)) > 1e-9 || std::abs(camera.at<double>(2, 1)) > 1e-9 ||
+[5.120s] 8: [src/digit_template_matcher.cpp:181:93]: Replace [\n      ] with [\n    ]
+[5.120s] 8: -       std::abs(camera.at<double>(2, 0)) > 1e-9 || std::abs(camera.at<double>(2, 1)) > 1e-9 ||
+[5.120s] 8: -       std::abs(camera.at<double>(2, 2) - 1) > 1e-9)
+[5.120s] 8: +       std::abs(camera.at<double>(2, 0)) > 1e-9 || std::abs(camera.at<double>(2, 1)) > 1e-9 ||
+[5.120s] 8: +     std::abs(camera.at<double>(2, 2) - 1) > 1e-9)
+[5.120s] 8: [src/digit_template_matcher.cpp:188:54]: Replace [] with [\n  ]
+[5.120s] 8: - std::optional<GlyphMatch> DigitTemplateMatcher::match(const cv::Mat &component,
+[5.120s] 8: + std::optional<GlyphMatch> DigitTemplateMatcher::match(
+[5.120s] 8: +   const cv::Mat &component,
+[5.120s] 8: [src/digit_template_matcher.cpp:188:69]: Replace [] with [ ]
+[5.120s] 8: - std::optional<GlyphMatch> DigitTemplateMatcher::match(const cv::Mat &component,
+[5.120s] 8: + std::optional<GlyphMatch> DigitTemplateMatcher::match(const cv::Mat & component,
+[5.120s] 8: [src/digit_template_matcher.cpp:188:79]: Replace [\n                                                      ] with [ ]
+[5.120s] 8: - std::optional<GlyphMatch> DigitTemplateMatcher::match(const cv::Mat &component,
+[5.120s] 8: -                                                       cv::Point origin,
+[5.120s] 8: + std::optional<GlyphMatch> DigitTemplateMatcher::match(const cv::Mat &component, cv::Point origin,
+[5.120s] 8: [src/digit_template_matcher.cpp:189:71]: Replace [\n                                                      ] with [ ]
+[5.120s] 8: -                                                       cv::Point origin,
+[5.120s] 8: -                                                       const SemanticQuad &seed_original) const {
+[5.120s] 8: +                                                       cv::Point origin, const SemanticQuad &seed_original) const {
+[5.120s] 8: [src/digit_template_matcher.cpp:190:74]: Replace [] with [ ]
+[5.120s] 8: -                                                       const SemanticQuad &seed_original) const {
+[5.120s] 8: +                                                       const SemanticQuad & seed_original) const {
+[5.120s] 8: [src/digit_template_matcher.cpp:190:94]: Replace [ ] with [\n]
+[5.120s] 8: -                                                       const SemanticQuad &seed_original) const {
+[5.120s] 8: +                                                       const SemanticQuad &seed_original) const
+[5.120s] 8: + {
+[5.120s] 8: [src/digit_template_matcher.cpp:191:6]: Replace [] with [\n    ]
+[5.120s] 8: -   if (component.empty() || component.type() != CV_8UC1 || component.total() > 8U * 1024 * 1024 ||
+[5.120s] 8: +   if (
+[5.120s] 8: +     component.empty() || component.type() != CV_8UC1 || component.total() > 8U * 1024 * 1024 ||
+[5.120s] 8: [src/digit_template_matcher.cpp:191:97]: Replace [\n      ] with [\n    ]
+[5.120s] 8: -   if (component.empty() || component.type() != CV_8UC1 || component.total() > 8U * 1024 * 1024 ||
+[5.120s] 8: -       component.cols > 8192 || component.rows > 8192 || origin.x < 0 || origin.y < 0 ||
+[5.120s] 8: +   if (component.empty() || component.type() != CV_8UC1 || component.total() > 8U * 1024 * 1024 ||
+[5.120s] 8: +     component.cols > 8192 || component.rows > 8192 || origin.x < 0 || origin.y < 0 ||
+[5.120s] 8: [src/digit_template_matcher.cpp:192:87]: Replace [\n      ] with [\n    ]
+[5.121s] 8: -       component.cols > 8192 || component.rows > 8192 || origin.x < 0 || origin.y < 0 ||
+[5.121s] 8: -       origin.x > 100000 || origin.y > 100000 || !validQuad(seed_original))
+[5.121s] 8: +       component.cols > 8192 || component.rows > 8192 || origin.x < 0 || origin.y < 0 ||
+[5.121s] 8: +     origin.x > 100000 || origin.y > 100000 || !validQuad(seed_original))
+[5.121s] 8: [src/digit_template_matcher.cpp:195:6]: Replace [] with [\n    ]
+[5.121s] 8: -   if (!camera_matrix_.empty() && (origin.x + component.cols > original_size_.width ||
+[5.121s] 8: +   if (
+[5.121s] 8: +     !camera_matrix_.empty() && (origin.x + component.cols > original_size_.width ||
+[5.121s] 8: [src/digit_template_matcher.cpp:195:85]: Replace [\n                                  ] with [\n                                ]
+[5.121s] 8: -   if (!camera_matrix_.empty() && (origin.x + component.cols > original_size_.width ||
+[5.121s] 8: -                                   origin.y + component.rows > original_size_.height))
+[5.121s] 8: +   if (!camera_matrix_.empty() && (origin.x + component.cols > original_size_.width ||
+[5.121s] 8: +                                 origin.y + component.rows > original_size_.height))
+[5.121s] 8: [src/digit_template_matcher.cpp:202:63]: Replace [] with [ ]
+[5.121s] 8: -     const auto undistort = [&](const std::vector<cv::Point2f> &points) {
+[5.121s] 8: +     const auto undistort = [&](const std::vector<cv::Point2f> & points) {
+[5.121s] 8: [src/digit_template_matcher.cpp:209:61]: Replace [] with [ ]
+[5.121s] 8: -     const auto distort = [&](const std::vector<cv::Point2f> &points) {
+[5.121s] 8: +     const auto distort = [&](const std::vector<cv::Point2f> & points) {
+[5.121s] 8: [src/digit_template_matcher.cpp:215:93]: Replace [] with [ ]
+[5.121s] 8: -       std::transform(points.begin(), points.end(), std::back_inserter(rays), [&](const auto &p) {
+[5.121s] 8: +       std::transform(points.begin(), points.end(), std::back_inserter(rays), [&](const auto & p) {
+[5.121s] 8: [src/digit_template_matcher.cpp:243:21]: Replace [] with [ ]
+[5.121s] 8: -     for (const auto &p : undistort(boundary)) {
+[5.121s] 8: +     for (const auto & p : undistort(boundary)) {
+[5.121s] 8: [src/digit_template_matcher.cpp:260:30]: Replace [] with [\n      ]
+[5.121s] 8: -     const cv::Size scene_size(std::max(8, cvRound((xmax - xmin) * scale) + 1),
+[5.121s] 8: +     const cv::Size scene_size(
+[5.121s] 8: +       std::max(8, cvRound((xmax - xmin) * scale) + 1),
+[5.121s] 8: [src/digit_template_matcher.cpp:260:78]: Replace [\n                              ] with [\n      ]
+[5.121s] 8: -     const cv::Size scene_size(std::max(8, cvRound((xmax - xmin) * scale) + 1),
+[5.121s] 8: -                               std::max(8, cvRound((ymax - ymin) * scale) + 1));
+[5.121s] 8: +     const cv::Size scene_size(std::max(8, cvRound((xmax - xmin) * scale) + 1),
+[5.121s] 8: +       std::max(8, cvRound((ymax - ymin) * scale) + 1));
+[5.121s] 8: [src/digit_template_matcher.cpp:275:20]: Replace [] with [ ]
+[5.121s] 8: -         const auto &p = raw_points[row * scene_size.width + col];
+[5.121s] 8: +         const auto & p = raw_points[row * scene_size.width + col];
+[5.121s] 8: [src/digit_template_matcher.cpp:309:8]: Replace [] with [\n      ]
+[5.121s] 8: -     if (!projectQuad(fitted, template_corners_, fitted_scene) ||
+[5.121s] 8: +     if (
+[5.121s] 8: +       !projectQuad(fitted, template_corners_, fitted_scene) ||
+[5.121s] 8: [src/digit_template_matcher.cpp:309:64]: Replace [\n        ] with [\n      ]
+[5.121s] 8: -     if (!projectQuad(fitted, template_corners_, fitted_scene) ||
+[5.121s] 8: -         !projectQuad(scene_to_undistorted * fitted, template_corners_, fitted_undistorted))
+[5.121s] 8: +     if (!projectQuad(fitted, template_corners_, fitted_scene) ||
+[5.121s] 8: +       !projectQuad(scene_to_undistorted * fitted, template_corners_, fitted_undistorted))
+[5.121s] 8: [src/digit_template_matcher.cpp:313:78]: Replace [] with [ ]
+[5.121s] 8: -     if (std::any_of(fitted_scene.begin(), fitted_scene.end(), [&](const auto &p) {
+[5.121s] 8: +     if (std::any_of(fitted_scene.begin(), fitted_scene.end(), [&](const auto & p) {
+[5.121s] 8: [src/digit_template_matcher.cpp:327:21]: Replace [] with [ ]
+[5.121s] 8: -     for (const auto &point : reference_boundary_) {
+[5.121s] 8: +     for (const auto & point : reference_boundary_) {
+[5.121s] 8: [src/digit_template_matcher.cpp:335:20]: Replace [] with [\n          ]
+[5.121s] 8: -     if (std::any_of(reference_boundary_original.begin(),
+[5.122s] 8: +     if (std::any_of(
+[5.122s] 8: +           reference_boundary_original.begin(),
+[5.122s] 8: [src/digit_template_matcher.cpp:335:56]: Replace [\n                    ] with [ ]
+[5.122s] 8: -     if (std::any_of(reference_boundary_original.begin(),
+[5.122s] 8: -                     reference_boundary_original.end(),
+[5.122s] 8: +     if (std::any_of(reference_boundary_original.begin(), reference_boundary_original.end(),
+[5.122s] 8: [src/digit_template_matcher.cpp:336:54]: Replace [\n                    ] with [\n          ]
+[5.122s] 8: -                     reference_boundary_original.end(),
+[5.122s] 8: -                     [&](const auto &point) {
+[5.122s] 8: +                     reference_boundary_original.end(),
+[5.122s] 8: +           [&](const auto &point) {
+[5.122s] 8: [src/digit_template_matcher.cpp:337:36]: Replace [] with [ ]
+[5.122s] 8: -                     [&](const auto &point) {
+[5.122s] 8: +                     [&](const auto & point) {
+[5.122s] 8: [src/digit_template_matcher.cpp:337:44]: Replace [\n                      ] with [\n            ]
+[5.122s] 8: -                     [&](const auto &point) {
+[5.122s] 8: -                       return !finite(point) || point.x < origin.x - 2.0 ||
+[5.122s] 8: +                     [&](const auto &point) {
+[5.122s] 8: +             return !finite(point) || point.x < origin.x - 2.0 ||
+[5.122s] 8: [src/digit_template_matcher.cpp:338:74]: Replace [\n                             ] with [ ]
+[5.122s] 8: -                       return !finite(point) || point.x < origin.x - 2.0 ||
+[5.122s] 8: -                              point.y < origin.y - 2.0 ||
+[5.122s] 8: +                       return !finite(point) || point.x < origin.x - 2.0 || point.y < origin.y - 2.0 ||
+[5.122s] 8: [src/digit_template_matcher.cpp:339:56]: Replace [\n                             ] with [\n                   ]
+[5.122s] 8: -                              point.y < origin.y - 2.0 ||
+[5.122s] 8: -                              point.x > origin.x + component.cols - 1 + 2.0 ||
+[5.122s] 8: +                              point.y < origin.y - 2.0 ||
+[5.122s] 8: +                    point.x > origin.x + component.cols - 1 + 2.0 ||
+[5.122s] 8: [src/digit_template_matcher.cpp:340:77]: Replace [\n                             ] with [\n                   ]
+[5.122s] 8: -                              point.x > origin.x + component.cols - 1 + 2.0 ||
+[5.122s] 8: -                              point.y > origin.y + component.rows - 1 + 2.0;
+[5.122s] 8: +                              point.x > origin.x + component.cols - 1 + 2.0 ||
+[5.122s] 8: +                    point.y > origin.y + component.rows - 1 + 2.0;
+[5.122s] 8: [src/digit_template_matcher.cpp:341:75]: Replace [\n                    ] with [\n          ]
+[5.122s] 8: -                              point.y > origin.y + component.rows - 1 + 2.0;
+[5.122s] 8: -                     }))
+[5.122s] 8: +                              point.y > origin.y + component.rows - 1 + 2.0;
+[5.122s] 8: +           }))
+[5.122s] 8: [src/digit_template_matcher.cpp:358:8]: Replace [] with [\n      ]
+[5.122s] 8: -     if (result.iou < options_.min_iou ||
+[5.122s] 8: +     if (
+[5.122s] 8: +       result.iou < options_.min_iou ||
+[5.122s] 8: [src/digit_template_matcher.cpp:358:40]: Replace [\n        ] with [\n      ]
+[5.122s] 8: -     if (result.iou < options_.min_iou ||
+[5.122s] 8: -         result.foreground_precision < options_.min_foreground_precision ||
+[5.122s] 8: +     if (result.iou < options_.min_iou ||
+[5.122s] 8: +       result.foreground_precision < options_.min_foreground_precision ||
+[5.122s] 8: [src/digit_template_matcher.cpp:359:74]: Replace [\n        ] with [\n      ]
+[5.122s] 8: -         result.foreground_precision < options_.min_foreground_precision ||
+[5.122s] 8: -         result.foreground_recall < options_.min_foreground_recall)
+[5.122s] 8: +         result.foreground_precision < options_.min_foreground_precision ||
+[5.122s] 8: +       result.foreground_recall < options_.min_foreground_recall)
+[5.122s] 8: [src/digit_template_matcher.cpp:365:21]: Replace [] with [ ]
+[5.123s] 8: -     for (const auto &p : predicted_edges_scene) {
+[5.123s] 8: +     for (const auto & p : predicted_edges_scene) {
+[5.123s] 8: [src/digit_template_matcher.cpp:370:21]: Replace [] with [ ]
+[5.123s] 8: -     for (const auto &p : observed_edges_scene) {
+[5.123s] 8: +     for (const auto & p : observed_edges_scene) {
+[5.123s] 8: [src/digit_template_matcher.cpp:391:18]: Replace [] with [ ]
+[5.123s] 8: -       const auto &point = reference_boundary_units_[i];
+[5.123s] 8: +       const auto & point = reference_boundary_units_[i];
+[5.123s] 8: [src/digit_template_matcher.cpp:397:76]: Replace [] with [ ]
+[5.123s] 8: -     if (std::any_of(extremities.begin(), extremities.end(), [&](const auto &distances) {
+[5.123s] 8: +     if (std::any_of(extremities.begin(), extremities.end(), [&](const auto & distances) {
+[5.123s] 8: [src/digit_template_matcher.cpp:417:8]: Replace [] with [\n      ]
+[5.123s] 8: -     if (!camera_matrix_.empty() &&
+[5.123s] 8: +     if (
+[5.123s] 8: +       !camera_matrix_.empty() &&
+[5.123s] 8: [src/digit_template_matcher.cpp:417:34]: Replace [\n        ] with [\n      ]
+[5.123s] 8: -     if (!camera_matrix_.empty() &&
+[5.123s] 8: -         std::any_of(
+[5.123s] 8: +     if (!camera_matrix_.empty() &&
+[5.123s] 8: +       std::any_of(
+[5.123s] 8: [src/digit_template_matcher.cpp:418:20]: Replace [\n          ] with [\n        ]
+[5.123s] 8: -         std::any_of(
+[5.123s] 8: -           result.corners_original.begin(), result.corners_original.end(), [&](const auto &p) {
+[5.123s] 8: +         std::any_of(
+[5.123s] 8: +         result.corners_original.begin(), result.corners_original.end(), [&](const auto &p) {
+[5.123s] 8: [src/digit_template_matcher.cpp:419:90]: Replace [] with [ ]
+[5.123s] 8: -           result.corners_original.begin(), result.corners_original.end(), [&](const auto &p) {
+[5.123s] 8: +           result.corners_original.begin(), result.corners_original.end(), [&](const auto & p) {
+[5.123s] 8: [src/digit_template_matcher.cpp:419:94]: Replace [\n            ] with [\n          ]
+[5.123s] 8: -           result.corners_original.begin(), result.corners_original.end(), [&](const auto &p) {
+[5.123s] 8: -             return p.x < 0 || p.y < 0 || p.x >= original_size_.width ||
+[5.123s] 8: +           result.corners_original.begin(), result.corners_original.end(), [&](const auto &p) {
+[5.123s] 8: +           return p.x < 0 || p.y < 0 || p.x >= original_size_.width ||
+[5.123s] 8: [src/digit_template_matcher.cpp:420:71]: Replace [\n                   ] with [ ]
+[5.123s] 8: -             return p.x < 0 || p.y < 0 || p.x >= original_size_.width ||
+[5.123s] 8: -                    p.y >= original_size_.height;
+[5.123s] 8: +             return p.x < 0 || p.y < 0 || p.x >= original_size_.width || p.y >= original_size_.height;
+[5.123s] 8: [src/digit_template_matcher.cpp:421:48]: Replace [\n          ] with [\n        ]
+[5.123s] 8: -                    p.y >= original_size_.height;
+[5.123s] 8: -           }))
+[5.123s] 8: +                    p.y >= original_size_.height;
+[5.123s] 8: +         }))
+[5.123s] 8: 
+[5.123s] 8: Code style divergence in file 'src/digit_tracker.cpp':
+[5.123s] 8: 
+[5.123s] 8: [src/digit_tracker.cpp:30:50]: Replace [\n    ] with [ ]
+[5.123s] 8: -     cv::norm(armor.corners[0] - armor.corners[2]),
+[5.123s] 8: -     cv::norm(armor.corners[1] - armor.corners[3]));
+[5.123s] 8: +     cv::norm(armor.corners[0] - armor.corners[2]), cv::norm(armor.corners[1] - armor.corners[3]));
+[5.123s] 8: [src/digit_tracker.cpp:38:27]: Replace [ ] with [\n      ]
+[5.123s] 8: -     const auto difference = (measured.corners[i] - measured.center) -
+[5.123s] 8: +     const auto difference =
+[5.123s] 8: +       (measured.corners[i] - measured.center) -
+[5.124s] 8: [src/digit_tracker.cpp:38:69]: Replace [\n                            ] with [ ]
+[5.124s] 8: -     const auto difference = (measured.corners[i] - measured.center) -
+[5.124s] 8: -                             (predicted.corners[i] - predicted.center);
+[5.124s] 8: +     const auto difference = (measured.corners[i] - measured.center) - (predicted.corners[i] - predicted.center);
+[5.124s] 8: [src/digit_tracker.cpp:57:27]: Replace [ ] with [\n       ]
+[5.124s] 8: -   for (const double value : {
+[5.124s] 8: +   for (const double value :
+[5.124s] 8: +        {
+[5.124s] 8: [src/digit_tracker.cpp:57:29]: Replace [\n      ] with []
+[5.124s] 8: -   for (const double value : {
+[5.124s] 8: -       confirm_time, loss_timeout, reset_gap, center_gate_px, center_gate_scale,
+[5.124s] 8: +   for (const double value : {confirm_time, loss_timeout, reset_gap, center_gate_px, center_gate_scale,
+[5.124s] 8: [src/digit_tracker.cpp:58:79]: Replace [\n      ] with [ ]
+[5.124s] 8: -       confirm_time, loss_timeout, reset_gap, center_gate_px, center_gate_scale,
+[5.124s] 8: -       max_scale_ratio, corner_gate_scale, ambiguity_margin, prediction_horizon})
+[5.124s] 8: +       confirm_time, loss_timeout, reset_gap, center_gate_px, center_gate_scale, max_scale_ratio, corner_gate_scale, ambiguity_margin, prediction_horizon})
+[5.124s] 8: [src/digit_tracker.cpp:59:22]: Replace [ ] with [\n        ]
+[5.124s] 8: -       max_scale_ratio, corner_gate_scale, ambiguity_margin, prediction_horizon})
+[5.124s] 8: +       max_scale_ratio,
+[5.124s] 8: +         corner_gate_scale, ambiguity_margin, prediction_horizon})
+[5.124s] 8: [src/digit_tracker.cpp:98:72]: Replace [\n  ] with [ ]
+[5.124s] 8: -   const std::vector<Armor> & current_measurements, double stamp_seconds,
+[5.124s] 8: -   cv::Size image_size, const std::string & frame_id)
+[5.124s] 8: +   const std::vector<Armor> & current_measurements, double stamp_seconds, cv::Size image_size, const std::string & frame_id)
+[5.124s] 8: [src/digit_tracker.cpp:99:22]: Replace [ ] with [\n  ]
+[5.124s] 8: -   cv::Size image_size, const std::string & frame_id)
+[5.124s] 8: +   cv::Size image_size,
+[5.124s] 8: +   const std::string & frame_id)
+[5.124s] 8: [src/digit_tracker.cpp:109:75]: Replace [\n    ] with [\n                        ]
+[5.124s] 8: -     last_stamp_ > 0 && (stamp_seconds - last_stamp_ > options_.reset_gap ||
+[5.124s] 8: -     image_size != image_size_ || frame_id != frame_id_))
+[5.124s] 8: +     last_stamp_ > 0 && (stamp_seconds - last_stamp_ > options_.reset_gap ||
+[5.124s] 8: +                         image_size != image_size_ || frame_id != frame_id_))
+[5.124s] 8: [src/digit_tracker.cpp:116:19]: Replace [] with [\n      ]
+[5.124s] 8: -     std::remove_if(tracks_.begin(), tracks_.end(), [&](const Track & track) {
+[5.124s] 8: +     std::remove_if(
+[5.124s] 8: +       tracks_.begin(), tracks_.end(), [&](const Track & track) {
+[5.124s] 8: [src/digit_tracker.cpp:116:50]: Replace [ ] with [\n      ]
+[5.124s] 8: -     std::remove_if(tracks_.begin(), tracks_.end(), [&](const Track & track) {
+[5.124s] 8: +     std::remove_if(tracks_.begin(), tracks_.end(),
+[5.124s] 8: +       [&](const Track & track) {
+[5.124s] 8: [src/digit_tracker.cpp:116:77]: Replace [\n      ] with [ ]
+[5.124s] 8: -     std::remove_if(tracks_.begin(), tracks_.end(), [&](const Track & track) {
+[5.124s] 8: -       return stamp_seconds - track.last_seen > options_.loss_timeout;
+[5.124s] 8: +     std::remove_if(tracks_.begin(), tracks_.end(), [&](const Track & track) { return stamp_seconds - track.last_seen > options_.loss_timeout;
+[5.124s] 8: [src/digit_tracker.cpp:117:69]: Replace [\n    ] with [ ]
+[5.124s] 8: -       return stamp_seconds - track.last_seen > options_.loss_timeout;
+[5.124s] 8: -     }), tracks_.end());
+[5.124s] 8: +       return stamp_seconds - track.last_seen > options_.loss_timeout; }), tracks_.end());
+[5.124s] 8: [src/digit_tracker.cpp:118:7]: Replace [ ] with [\n    ]
+[5.124s] 8: -     }), tracks_.end());
+[5.124s] 8: +     }),
+[5.125s] 8: +     tracks_.end());
+[5.125s] 8: [src/digit_tracker.cpp:135:32]: Replace [ ] with [\n        ]
+[5.125s] 8: -       const double scale_ratio = std::sqrt(
+[5.125s] 8: +       const double scale_ratio =
+[5.125s] 8: +         std::sqrt(
+[5.125s] 8: [src/digit_tracker.cpp:135:43]: Replace [\n        ] with []
+[5.125s] 8: -       const double scale_ratio = std::sqrt(
+[5.125s] 8: -         cv::contourArea(measured.landmarks()) / cv::contourArea(estimate.landmarks()));
+[5.125s] 8: +       const double scale_ratio = std::sqrt(cv::contourArea(measured.landmarks()) / cv::contourArea(estimate.landmarks()));
+[5.125s] 8: [src/digit_tracker.cpp:137:32]: Replace [ ] with [\n        ]
+[5.125s] 8: -       const double center_gate = options_.center_gate_px + options_.center_gate_scale *
+[5.125s] 8: +       const double center_gate =
+[5.125s] 8: +         options_.center_gate_px + options_.center_gate_scale *
+[5.125s] 8: [src/digit_tracker.cpp:137:58]: Replace [ ] with [\n        ]
+[5.125s] 8: -       const double center_gate = options_.center_gate_px + options_.center_gate_scale *
+[5.125s] 8: +       const double center_gate = options_.center_gate_px +
+[5.125s] 8: +         options_.center_gate_scale *
+[5.125s] 8: [src/digit_tracker.cpp:137:87]: Replace [\n        ] with [ ]
+[5.125s] 8: -       const double center_gate = options_.center_gate_px + options_.center_gate_scale *
+[5.125s] 8: -         std::max(diagonal(estimate), diagonal(measured));
+[5.125s] 8: +       const double center_gate = options_.center_gate_px + options_.center_gate_scale * std::max(diagonal(estimate), diagonal(measured));
+[5.125s] 8: [src/digit_tracker.cpp:167:45]: Replace [\n      ] with [ ]
+[5.125s] 8: -     if (!std::isfinite(best) || ambiguous[t])
+[5.125s] 8: -       best_measurement[t] = -1;
+[5.125s] 8: +     if (!std::isfinite(best) || ambiguous[t]) best_measurement[t] = -1;
+[5.125s] 8: [src/digit_tracker.cpp:214:23]: Replace [ ] with [\n        ]
+[5.125s] 8: -       track.confirmed = track.confirmed ||
+[5.125s] 8: +       track.confirmed =
+[5.125s] 8: +         track.confirmed ||
+[5.125s] 8: [src/digit_tracker.cpp:214:42]: Replace [\n        ] with [ ]
+[5.125s] 8: -       track.confirmed = track.confirmed ||
+[5.125s] 8: -         (track.observations >= options_.min_observations &&
+[5.125s] 8: +       track.confirmed = track.confirmed || (track.observations >= options_.min_observations &&
+[5.125s] 8: [src/digit_tracker.cpp:215:59]: Replace [\n        ] with [\n                            ]
+[5.125s] 8: -         (track.observations >= options_.min_observations &&
+[5.125s] 8: -         stamp_seconds - track.first_seen >= options_.confirm_time);
+[5.125s] 8: +         (track.observations >= options_.min_observations &&
+[5.125s] 8: +                             stamp_seconds - track.first_seen >= options_.confirm_time);
+[5.125s] 8: [src/digit_tracker.cpp:227:35]: Replace [\n            ] with []
+[5.125s] 8: -           assigned < 0 || cv::norm(
+[5.125s] 8: -             measured.center - current_measurements[assigned].center) <= options_.center_gate_px)
+[5.125s] 8: +           assigned < 0 || cv::norm(measured.center - current_measurements[assigned].center) <= options_.center_gate_px)
+[5.125s] 8: [src/digit_tracker.cpp:228:71]: Replace [ ] with [\n                            ]
+[5.125s] 8: -             measured.center - current_measurements[assigned].center) <= options_.center_gate_px)
+[5.125s] 8: +             measured.center - current_measurements[assigned].center) <=
+[5.125s] 8: +                             options_.center_gate_px)
+[5.125s] 8: 
+[5.125s] 8: Code style divergence in file 'test/test_digit_tracker.cpp':
+[5.125s] 8: 
+[5.125s] 8: [test/test_digit_tracker.cpp:26:50]: Replace [\n      ] with [\n                                        ]
+[5.125s] 8: -     armor.corners[i] = armor.center + cv::Point2f(
+[5.125s] 8: -       std::cos(angle) * p.x - std::sin(angle) * p.y,
+[5.125s] 8: +     armor.corners[i] = armor.center + cv::Point2f(
+[5.125s] 8: +                                         std::cos(angle) * p.x - std::sin(angle) * p.y,
+[5.126s] 8: [test/test_digit_tracker.cpp:27:52]: Replace [\n      ] with [\n                                        ]
+[5.126s] 8: -       std::cos(angle) * p.x - std::sin(angle) * p.y,
+[5.126s] 8: -       std::sin(angle) * p.x + std::cos(angle) * p.y);
+[5.126s] 8: +       std::cos(angle) * p.x - std::sin(angle) * p.y,
+[5.126s] 8: +                                         std::sin(angle) * p.x + std::cos(angle) * p.y);
+[5.126s] 8: [test/test_digit_tracker.cpp:67:52]: Replace [\n    ] with [ ]
+[5.126s] 8: -   for (const double time : {1.05, 1.10, 1.15, 1.20})
+[5.126s] 8: -     EXPECT_TRUE(feed(tracker, {}, time).empty());
+[5.126s] 8: +   for (const double time : {1.05, 1.10, 1.15, 1.20}) EXPECT_TRUE(feed(tracker, {}, time).empty());
+[5.126s] 8: [test/test_digit_tracker.cpp:269:29]: Replace [ ] with [\n       ]
+[5.126s] 8: -   for (const double invalid : {0.0, -1.0, 1.05, 1.04,
+[5.126s] 8: +   for (const double invalid :
+[5.126s] 8: +        {0.0, -1.0, 1.05, 1.04,
+[5.126s] 8: [test/test_digit_tracker.cpp:269:53]: Replace [\n       ] with [ ]
+[5.126s] 8: -   for (const double invalid : {0.0, -1.0, 1.05, 1.04,
+[5.126s] 8: -        std::numeric_limits<double>::infinity(), std::numeric_limits<double>::quiet_NaN()}) {
+[5.126s] 8: +   for (const double invalid : {0.0, -1.0, 1.05, 1.04, std::numeric_limits<double>::infinity(), std::numeric_limits<double>::quiet_NaN()}) {
+[5.126s] 8: [test/test_digit_tracker.cpp:270:47]: Replace [ ] with [\n        ]
+[5.126s] 8: -        std::numeric_limits<double>::infinity(), std::numeric_limits<double>::quiet_NaN()}) {
+[5.126s] 8: +        std::numeric_limits<double>::infinity(),
+[5.126s] 8: +         std::numeric_limits<double>::quiet_NaN()}) {
+[5.126s] 8: [test/test_digit_tracker.cpp:321:13]: Replace [ ] with [\n        ]
+[5.126s] 8: -       case 0: options.min_observations = 1; break;
+[5.126s] 8: +       case 0:
+[5.126s] 8: +         options.min_observations = 1; break;
+[5.126s] 8: [test/test_digit_tracker.cpp:321:43]: Replace [ ] with [\n        ]
+[5.126s] 8: -       case 0: options.min_observations = 1; break;
+[5.126s] 8: +       case 0: options.min_observations = 1;
+[5.126s] 8: +         break;
+[5.126s] 8: [test/test_digit_tracker.cpp:322:13]: Replace [ ] with [\n        ]
+[5.126s] 8: -       case 1: options.confirm_time = invalid; break;
+[5.126s] 8: +       case 1:
+[5.126s] 8: +         options.confirm_time = invalid; break;
+[5.126s] 8: [test/test_digit_tracker.cpp:322:45]: Replace [ ] with [\n        ]
+[5.126s] 8: -       case 1: options.confirm_time = invalid; break;
+[5.126s] 8: +       case 1: options.confirm_time = invalid;
+[5.126s] 8: +         break;
+[5.126s] 8: [test/test_digit_tracker.cpp:323:13]: Replace [ ] with [\n        ]
+[5.126s] 8: -       case 2: options.loss_timeout = -1; break;
+[5.126s] 8: +       case 2:
+[5.126s] 8: +         options.loss_timeout = -1; break;
+[5.126s] 8: [test/test_digit_tracker.cpp:323:40]: Replace [ ] with [\n        ]
+[5.126s] 8: -       case 2: options.loss_timeout = -1; break;
+[5.126s] 8: +       case 2: options.loss_timeout = -1;
+[5.126s] 8: +         break;
+[5.126s] 8: [test/test_digit_tracker.cpp:324:13]: Replace [ ] with [\n        ]
+[5.126s] 8: -       case 3: options.reset_gap = 0; break;
+[5.126s] 8: +       case 3:
+[5.126s] 8: +         options.reset_gap = 0; break;
+[5.126s] 8: [test/test_digit_tracker.cpp:324:36]: Replace [ ] with [\n        ]
+[5.126s] 8: -       case 3: options.reset_gap = 0; break;
+[5.126s] 8: +       case 3: options.reset_gap = 0;
+[5.126s] 8: +         break;
+[5.127s] 8: [test/test_digit_tracker.cpp:325:13]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 4: options.center_gate_px = invalid; break;
+[5.127s] 8: +       case 4:
+[5.127s] 8: +         options.center_gate_px = invalid; break;
+[5.127s] 8: [test/test_digit_tracker.cpp:325:47]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 4: options.center_gate_px = invalid; break;
+[5.127s] 8: +       case 4: options.center_gate_px = invalid;
+[5.127s] 8: +         break;
+[5.127s] 8: [test/test_digit_tracker.cpp:326:13]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 5: options.center_gate_scale = 0; break;
+[5.127s] 8: +       case 5:
+[5.127s] 8: +         options.center_gate_scale = 0; break;
+[5.127s] 8: [test/test_digit_tracker.cpp:326:44]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 5: options.center_gate_scale = 0; break;
+[5.127s] 8: +       case 5: options.center_gate_scale = 0;
+[5.127s] 8: +         break;
+[5.127s] 8: [test/test_digit_tracker.cpp:327:13]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 6: options.max_scale_ratio = 1; break;
+[5.127s] 8: +       case 6:
+[5.127s] 8: +         options.max_scale_ratio = 1; break;
+[5.127s] 8: [test/test_digit_tracker.cpp:327:42]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 6: options.max_scale_ratio = 1; break;
+[5.127s] 8: +       case 6: options.max_scale_ratio = 1;
+[5.127s] 8: +         break;
+[5.127s] 8: [test/test_digit_tracker.cpp:328:13]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 7: options.corner_gate_scale = -1; break;
+[5.127s] 8: +       case 7:
+[5.127s] 8: +         options.corner_gate_scale = -1; break;
+[5.127s] 8: [test/test_digit_tracker.cpp:328:45]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 7: options.corner_gate_scale = -1; break;
+[5.127s] 8: +       case 7: options.corner_gate_scale = -1;
+[5.127s] 8: +         break;
+[5.127s] 8: [test/test_digit_tracker.cpp:329:13]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 8: options.ambiguity_margin = invalid; break;
+[5.127s] 8: +       case 8:
+[5.127s] 8: +         options.ambiguity_margin = invalid; break;
+[5.127s] 8: [test/test_digit_tracker.cpp:329:49]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 8: options.ambiguity_margin = invalid; break;
+[5.127s] 8: +       case 8: options.ambiguity_margin = invalid;
+[5.127s] 8: +         break;
+[5.127s] 8: [test/test_digit_tracker.cpp:330:13]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 9: options.prediction_horizon = -1; break;
+[5.127s] 8: +       case 9:
+[5.127s] 8: +         options.prediction_horizon = -1; break;
+[5.127s] 8: [test/test_digit_tracker.cpp:330:46]: Replace [ ] with [\n        ]
+[5.127s] 8: -       case 9: options.prediction_horizon = -1; break;
+[5.127s] 8: +       case 9: options.prediction_horizon = -1;
+[5.127s] 8: +         break;
+[5.127s] 8: 
+[5.127s] 8: Code style divergence in file 'test/test_pose_estimator.cpp':
+[5.127s] 8: 
+[5.127s] 8: [test/test_pose_estimator.cpp:112:12]: Replace [] with [\n    ]
+[5.127s] 8: -   EXPECT_EQ(estimator.extractArmorPoses({armor}, rotation, Eigen::Vector3d::Zero(), 1.1).size(), 1U);
+[5.127s] 8: +   EXPECT_EQ(
+[5.127s] 8: +     estimator.extractArmorPoses({armor}, rotation, Eigen::Vector3d::Zero(), 1.1).size(), 1U);
+[5.127s] 8: 
+[5.128s] 8: Code style divergence in file 'test/test_template_matcher.cpp':
+[5.128s] 8: 
+[5.128s] 8: [test/test_template_matcher.cpp:13:23]: Replace [ ] with [\n]
+[5.128s] 8: - namespace fyt::auto_aim {
+[5.128s] 8: + namespace fyt::auto_aim
+[5.128s] 8: + {
+[5.128s] 8: [test/test_template_matcher.cpp:14:9]: Replace [ ] with [\n]
+[5.128s] 8: - namespace {
+[5.128s] 8: + namespace
+[5.128s] 8: + {
+[5.128s] 8: [test/test_template_matcher.cpp:15:26]: Replace [ ] with [\n]
+[5.128s] 8: - GlyphReference reference() {
+[5.128s] 8: + GlyphReference reference()
+[5.128s] 8: + {
+[5.128s] 8: [test/test_template_matcher.cpp:21:13]: Replace [] with [\n    ]
+[5.128s] 8: -   cv::resize(text(cv::boundingRect(foreground)),
+[5.128s] 8: +   cv::resize(
+[5.128s] 8: +     text(cv::boundingRect(foreground)),
+[5.128s] 8: [test/test_template_matcher.cpp:21:48]: Replace [\n             ] with [ ]
+[5.128s] 8: -   cv::resize(text(cv::boundingRect(foreground)),
+[5.128s] 8: -              mask(cv::Rect(10, 10, 100, 160)),
+[5.128s] 8: +   cv::resize(text(cv::boundingRect(foreground)), mask(cv::Rect(10, 10, 100, 160)),
+[5.128s] 8: [test/test_template_matcher.cpp:22:46]: Replace [\n             ] with [ ]
+[5.128s] 8: -              mask(cv::Rect(10, 10, 100, 160)),
+[5.128s] 8: -              {100, 160},
+[5.128s] 8: +              mask(cv::Rect(10, 10, 100, 160)), {100, 160},
+[5.128s] 8: [test/test_template_matcher.cpp:23:24]: Replace [\n             ] with [ ]
+[5.128s] 8: -              {100, 160},
+[5.128s] 8: -              0,
+[5.128s] 8: +              {100, 160}, 0,
+[5.128s] 8: [test/test_template_matcher.cpp:24:15]: Replace [\n             ] with [ ]
+[5.128s] 8: -              0,
+[5.128s] 8: -              0,
+[5.128s] 8: +              0, 0,
+[5.128s] 8: [test/test_template_matcher.cpp:25:15]: Replace [\n             ] with [\n    ]
+[5.128s] 8: -              0,
+[5.128s] 8: -              cv::INTER_NEAREST);
+[5.128s] 8: +              0,
+[5.128s] 8: +     cv::INTER_NEAREST);
+[5.128s] 8: [test/test_template_matcher.cpp:30:12]: Replace [ ] with [\n]
+[5.128s] 8: - struct Scene {
+[5.128s] 8: + struct Scene
+[5.128s] 8: + {
+[5.128s] 8: [test/test_template_matcher.cpp:35:35]: Replace [] with [ ]
+[5.128s] 8: - Scene render(const GlyphReference &glyph, const SemanticQuad &truth, cv::Size size = {500, 440}) {
+[5.128s] 8: + Scene render(const GlyphReference & glyph, const SemanticQuad &truth, cv::Size size = {500, 440}) {
+[5.128s] 8: [test/test_template_matcher.cpp:35:62]: Replace [] with [ ]
+[5.128s] 8: - Scene render(const GlyphReference &glyph, const SemanticQuad &truth, cv::Size size = {500, 440}) {
+[5.128s] 8: + Scene render(const GlyphReference &glyph, const SemanticQuad & truth, cv::Size size = {500, 440}) {
+[5.128s] 8: [test/test_template_matcher.cpp:35:96]: Replace [ ] with [\n]
+[5.128s] 8: - Scene render(const GlyphReference &glyph, const SemanticQuad &truth, cv::Size size = {500, 440}) {
+[5.128s] 8: + Scene render(const GlyphReference &glyph, const SemanticQuad &truth, cv::Size size = {500, 440})
+[5.128s] 8: + {
+[5.128s] 8: [test/test_template_matcher.cpp:45:33]: Replace [] with [\n  ]
+[5.128s] 8: - std::vector<cv::Point2f> distort(const std::vector<cv::Point2f> &undistorted,
+[5.129s] 8: + std::vector<cv::Point2f> distort(
+[5.129s] 8: +   const std::vector<cv::Point2f> &undistorted,
+[5.129s] 8: [test/test_template_matcher.cpp:45:65]: Replace [] with [ ]
+[5.129s] 8: - std::vector<cv::Point2f> distort(const std::vector<cv::Point2f> &undistorted,
+[5.129s] 8: + std::vector<cv::Point2f> distort(const std::vector<cv::Point2f> & undistorted,
+[5.129s] 8: [test/test_template_matcher.cpp:45:77]: Replace [\n                                 ] with [ ]
+[5.129s] 8: - std::vector<cv::Point2f> distort(const std::vector<cv::Point2f> &undistorted,
+[5.129s] 8: -                                  const cv::Mat &K,
+[5.129s] 8: + std::vector<cv::Point2f> distort(const std::vector<cv::Point2f> &undistorted, const cv::Mat &K,
+[5.129s] 8: [test/test_template_matcher.cpp:46:48]: Replace [] with [ ]
+[5.129s] 8: -                                  const cv::Mat &K,
+[5.129s] 8: +                                  const cv::Mat & K,
+[5.129s] 8: [test/test_template_matcher.cpp:46:50]: Replace [\n                                 ] with [ ]
+[5.129s] 8: -                                  const cv::Mat &K,
+[5.129s] 8: -                                  const cv::Mat &D) {
+[5.129s] 8: +                                  const cv::Mat &K, const cv::Mat &D) {
+[5.129s] 8: [test/test_template_matcher.cpp:47:48]: Replace [] with [ ]
+[5.129s] 8: -                                  const cv::Mat &D) {
+[5.129s] 8: +                                  const cv::Mat & D) {
+[5.129s] 8: [test/test_template_matcher.cpp:47:50]: Replace [ ] with [\n]
+[5.129s] 8: -                                  const cv::Mat &D) {
+[5.129s] 8: +                                  const cv::Mat &D)
+[5.129s] 8: + {
+[5.129s] 8: [test/test_template_matcher.cpp:50:86]: Replace [] with [ ]
+[5.129s] 8: -     undistorted.begin(), undistorted.end(), std::back_inserter(rays), [&](const auto &p) {
+[5.129s] 8: +     undistorted.begin(), undistorted.end(), std::back_inserter(rays), [&](const auto & p) {
+[5.129s] 8: [test/test_template_matcher.cpp:51:25]: Replace [] with [\n        ]
+[5.129s] 8: -       return cv::Point3f((p.x - K.at<double>(0, 2)) / K.at<double>(0, 0),
+[5.129s] 8: +       return cv::Point3f(
+[5.129s] 8: +         (p.x - K.at<double>(0, 2)) / K.at<double>(0, 0),
+[5.129s] 8: [test/test_template_matcher.cpp:51:73]: Replace [\n                         ] with [\n        ]
+[5.129s] 8: -       return cv::Point3f((p.x - K.at<double>(0, 2)) / K.at<double>(0, 0),
+[5.129s] 8: -                          (p.y - K.at<double>(1, 2)) / K.at<double>(1, 1),
+[5.129s] 8: +       return cv::Point3f((p.x - K.at<double>(0, 2)) / K.at<double>(0, 0),
+[5.129s] 8: +         (p.y - K.at<double>(1, 2)) / K.at<double>(1, 1),
+[5.129s] 8: [test/test_template_matcher.cpp:52:73]: Replace [\n                         ] with [ ]
+[5.129s] 8: -                          (p.y - K.at<double>(1, 2)) / K.at<double>(1, 1),
+[5.129s] 8: -                          1);
+[5.129s] 8: +                          (p.y - K.at<double>(1, 2)) / K.at<double>(1, 1), 1);
+[5.129s] 8: [test/test_template_matcher.cpp:60:72]: Replace [ ] with [\n]
+[5.129s] 8: - TEST(DigitTemplateMatcher, RecoversPerspectiveCornersInFixedTargetOrder) {
+[5.129s] 8: + TEST(DigitTemplateMatcher, RecoversPerspectiveCornersInFixedTargetOrder)
+[5.129s] 8: + {
+[5.129s] 8: [test/test_template_matcher.cpp:78:68]: Replace [ ] with [\n]
+[5.129s] 8: - TEST(DigitTemplateMatcher, QuarterTurnsNeverReorderByScreenPosition) {
+[5.129s] 8: + TEST(DigitTemplateMatcher, QuarterTurnsNeverReorderByScreenPosition)
+[5.129s] 8: + {
+[5.129s] 8: [test/test_template_matcher.cpp:80:40]: Replace [] with [\n    ]
+[5.129s] 8: -   const std::vector<SemanticQuad> cases{{{{146, 72}, {389, 110}, {357, 263}, {181, 307}}},
+[5.129s] 8: +   const std::vector<SemanticQuad> cases{
+[5.129s] 8: +     {{{146, 72}, {389, 110}, {357, 263}, {181, 307}}},
+[5.129s] 8: [test/test_template_matcher.cpp:80:90]: Replace [\n                                        ] with [\n    ]
+[5.129s] 8: -   const std::vector<SemanticQuad> cases{{{{146, 72}, {389, 110}, {357, 263}, {181, 307}}},
+[5.129s] 8: -                                         {{{398, 116}, {360, 359}, {207, 327}, {163, 151}}},
+[5.130s] 8: +   const std::vector<SemanticQuad> cases{{{{146, 72}, {389, 110}, {357, 263}, {181, 307}}},
+[5.130s] 8: +     {{{398, 116}, {360, 359}, {207, 327}, {163, 151}}},
+[5.130s] 8: [test/test_template_matcher.cpp:81:91]: Replace [\n                                        ] with [\n    ]
+[5.130s] 8: -                                         {{{398, 116}, {360, 359}, {207, 327}, {163, 151}}},
+[5.130s] 8: -                                         {{{354, 368}, {111, 330}, {143, 177}, {319, 133}}},
+[5.130s] 8: +                                         {{{398, 116}, {360, 359}, {207, 327}, {163, 151}}},
+[5.130s] 8: +     {{{354, 368}, {111, 330}, {143, 177}, {319, 133}}},
+[5.130s] 8: [test/test_template_matcher.cpp:82:91]: Replace [\n                                        ] with [\n    ]
+[5.130s] 8: -                                         {{{354, 368}, {111, 330}, {143, 177}, {319, 133}}},
+[5.130s] 8: -                                         {{{337, 333}, {97, 282}, {141, 113}, {316, 73}}}};
+[5.130s] 8: +                                         {{{354, 368}, {111, 330}, {143, 177}, {319, 133}}},
+[5.130s] 8: +     {{{337, 333}, {97, 282}, {141, 113}, {316, 73}}}};
+[5.130s] 8: [test/test_template_matcher.cpp:87:16]: Replace [] with [ ]
+[5.130s] 8: -     const auto &truth = cases[index];
+[5.130s] 8: +     const auto & truth = cases[index];
+[5.130s] 8: [test/test_template_matcher.cpp:99:84]: Replace [ ] with [\n]
+[5.130s] 8: - TEST(DigitTemplateMatcher, RejectsMirrorsWrongShapesAndHeavyOcclusionWithLowEccGate) {
+[5.130s] 8: + TEST(DigitTemplateMatcher, RejectsMirrorsWrongShapesAndHeavyOcclusionWithLowEccGate)
+[5.130s] 8: + {
+[5.130s] 8: [test/test_template_matcher.cpp:124:85]: Replace [ ] with [\n]
+[5.130s] 8: - TEST(DigitTemplateMatcher, CalibrationRestoresOriginalPixelsAndNonzeroRoiExactlyOnce) {
+[5.130s] 8: + TEST(DigitTemplateMatcher, CalibrationRestoresOriginalPixelsAndNonzeroRoiExactlyOnce)
+[5.130s] 8: + {
+[5.130s] 8: [test/test_template_matcher.cpp:166:14]: Replace [\n    ] with [ ]
+[5.130s] 8: -     projected,
+[5.130s] 8: -     cv::Mat(result->template_to_undistorted));
+[5.130s] 8: +     projected, cv::Mat(result->template_to_undistorted));
+[5.130s] 8: [test/test_template_matcher.cpp:175:69]: Replace [ ] with [\n]
+[5.130s] 8: - TEST(DigitTemplateMatcher, RejectsDegenerateInputsWithoutStaleResult) {
+[5.130s] 8: + TEST(DigitTemplateMatcher, RejectsDegenerateInputsWithoutStaleResult)
+[5.130s] 8: + {
+[5.130s] 8: [test/test_template_matcher.cpp:192:15]: Replace [] with [\n    ]
+[5.130s] 8: -   EXPECT_THROW(matcher.setCameraModel(cv::Mat::eye(2, 2, CV_64F), {}, {500, 440}),
+[5.130s] 8: +   EXPECT_THROW(
+[5.130s] 8: +     matcher.setCameraModel(cv::Mat::eye(2, 2, CV_64F), {}, {500, 440}),
+[5.130s] 8: [test/test_template_matcher.cpp:192:82]: Replace [\n               ] with [ ]
+[5.130s] 8: -   EXPECT_THROW(matcher.setCameraModel(cv::Mat::eye(2, 2, CV_64F), {}, {500, 440}),
+[5.130s] 8: -                std::invalid_argument);
+[5.130s] 8: +   EXPECT_THROW(matcher.setCameraModel(cv::Mat::eye(2, 2, CV_64F), {}, {500, 440}), std::invalid_argument);
+[5.130s] 8: [test/test_template_matcher.cpp:199:69]: Replace [ ] with [\n]
+[5.130s] 8: - TEST(DigitTemplateMatcher, OwnsReferenceWithoutChangingCallersPixels) {
+[5.130s] 8: + TEST(DigitTemplateMatcher, OwnsReferenceWithoutChangingCallersPixels)
+[5.130s] 8: + {
+[5.130s] 8: [test/test_template_matcher.cpp:207:66]: Replace [ ] with [\n]
+[5.130s] 8: - TEST(DigitTemplateMatcher, EmptyDistortionRepresentsPinholeCamera) {
+[5.130s] 8: + TEST(DigitTemplateMatcher, EmptyDistortionRepresentsPinholeCamera)
+[5.130s] 8: + {
+[5.130s] 8: [test/test_template_matcher.cpp:217:70]: Replace [ ] with [\n]
+[5.130s] 8: - TEST(DigitTemplateMatcher, ReferenceRectangleCannotOmitPartOfTheGlyph) {
+[5.130s] 8: + TEST(DigitTemplateMatcher, ReferenceRectangleCannotOmitPartOfTheGlyph)
+[5.130s] 8: + {
+[5.130s] 8: [test/test_template_matcher.cpp:223:76]: Replace [ ] with [\n]
+[5.130s] 8: - TEST(DigitTemplateMatcher, SlightThresholdAndBlurChangesKeepMeasuredCorners) {
+[5.131s] 8: + TEST(DigitTemplateMatcher, SlightThresholdAndBlurChangesKeepMeasuredCorners)
+[5.131s] 8: + {
+[5.131s] 8: [test/test_template_matcher.cpp:238:80]: Replace [ ] with [\n]
+[5.131s] 8: - TEST(DigitTemplateMatcher, RejectsCroppedExtremitiesInsteadOfDeformingReference) {
+[5.131s] 8: + TEST(DigitTemplateMatcher, RejectsCroppedExtremitiesInsteadOfDeformingReference)
+[5.131s] 8: + {
+[5.131s] 8: [test/test_template_matcher.cpp:245:70]: Replace [] with [ ]
+[5.131s] 8: -   EXPECT_TRUE(std::any_of(truth.begin(), truth.end(), [&](const auto &p) {
+[5.131s] 8: +   EXPECT_TRUE(std::any_of(truth.begin(), truth.end(), [&](const auto & p) {
+[5.131s] 8: [test/test_template_matcher.cpp:251:42]: Replace [\n     ] with [ ]
+[5.131s] 8: -     {cvRound(scene.component.cols * 0.20),
+[5.131s] 8: -      0,
+[5.131s] 8: +     {cvRound(scene.component.cols * 0.20), 0,
+[5.131s] 8: [test/test_template_matcher.cpp:253:65]: Replace [\n     ] with [ ]
+[5.131s] 8: -      scene.component.cols - cvRound(scene.component.cols * 0.20),
+[5.131s] 8: -      scene.component.rows},
+[5.131s] 8: +      scene.component.cols - cvRound(scene.component.cols * 0.20), scene.component.rows},
+[5.131s] 8: [test/test_template_matcher.cpp:255:7]: Replace [\n     ] with [ ]
+[5.131s] 8: -     {0,
+[5.131s] 8: -      cvRound(scene.component.rows * 0.05),
+[5.131s] 8: +     {0, cvRound(scene.component.rows * 0.05),
+[5.131s] 8: [test/test_template_matcher.cpp:256:42]: Replace [\n     ] with [ ]
+[5.131s] 8: -      cvRound(scene.component.rows * 0.05),
+[5.131s] 8: -      scene.component.cols,
+[5.131s] 8: +      cvRound(scene.component.rows * 0.05), scene.component.cols,
+[5.131s] 8: 
+[5.131s] 8: 10 files with 258 code style divergences
+[5.131s] 8: No code style divergence in file 'include/armor_detector/armor_detector_node.hpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'include/armor_detector/armor_pose_estimator.hpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'include/armor_detector/ba_solver.hpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'include/armor_detector/graph_optimizer.hpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'include/armor_detector/number_classifier.hpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'include/armor_detector/target_geometry.hpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'include/armor_detector/types.hpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'src/armor_pose_estimator.cpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'src/ba_solver.cpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'src/graph_optimizer.cpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'src/number_classifier.cpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'test/test_detector.cpp'
+[5.131s] 8: 
+[5.131s] 8: No code style divergence in file 'test/test_digit_geometry.cpp'
+[5.131s] 8: 
+[5.131s] 8: -- run_test.py: return code 1
+[5.132s] 8: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml'
+[5.132s] 8/8 Test #8: clang_format .....................***Failed    0.20 sec
+[5.132s] 
+[5.132s] 88% tests passed, 1 tests failed out of 8
+[5.132s] 
+[5.132s] Label Time Summary:
+[5.132s] clang_format    =   0.20 sec*proc (1 test)
+[5.132s] cppcheck        =   1.66 sec*proc (1 test)
+[5.132s] gtest           =   0.68 sec*proc (5 tests)
+[5.132s] linter          =   4.39 sec*proc (3 tests)
+[5.132s] xmllint         =   2.53 sec*proc (1 test)
+[5.132s] 
+[5.132s] Total Test time (real) =   5.07 sec
+[5.132s] 
+[5.132s] The following tests FAILED:
+[5.132s] 	  8 - clang_format (Failed)
+[5.132s] Errors while running CTest
+[5.132s] Output from these tests are in: /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/Testing/Temporary/LastTest.log
+[5.132s] Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+[5.132s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector' returned '8': CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_nav_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_navigation:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rmoss_gz_resources:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/pointcloud_to_laserscan:/home/z/.cache/shaobing/f8083f5c128d7174/install/point_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller:/home/z/.cache/shaobing/f8083f5c128d7174/install/icp_registration:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation_ros:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation:/home/z/.cache/shaobing/f8083f5c128d7174/install/imu_complementary_filter:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_samples:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/behaviortree_ros2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pointcloud_to_laserscan/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/icp_registration/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/imu_complementary_filter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

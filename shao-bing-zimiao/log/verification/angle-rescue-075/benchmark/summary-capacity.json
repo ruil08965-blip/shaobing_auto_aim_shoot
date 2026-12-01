@@ -1,0 +1,38 @@
+{
+  "opencv": "4.5.4",
+  "opencv_threads": 16,
+  "rounds": 200,
+  "warmup": 30,
+  "threshold": 0.75,
+  "scenes": [
+    {
+      "name": "shear2",
+      "before_count": 0,
+      "after_count": 2,
+      "after_confidence": 0.788893,
+      "disabled": {
+        "median_ms": 2.56022,
+        "p95_ms": 3.17748
+      },
+      "enabled": {
+        "median_ms": 2.97733,
+        "p95_ms": 3.62542
+      }
+    },
+    {
+      "name": "shear3_cap2",
+      "before_count": 0,
+      "after_count": 2,
+      "after_confidence": 0.788893,
+      "disabled": {
+        "median_ms": 2.94862,
+        "p95_ms": 4.4082
+      },
+      "enabled": {
+        "median_ms": 3.30545,
+        "p95_ms": 4.5349
+      }
+    }
+  ],
+  "scope": "Paired isolated Detector::detect benchmark, full1440x1080 images, identical classifier threshold.75 and current model. Excludes camera, ROS transport, TF, PnP and preview. Controlled fixtures are not live recall/false-positive-rate evidence."
+}

@@ -1,0 +1,2968 @@
+UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+   Site: Ubuntu2
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261111-1029 - Experimental
+UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_detector
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_detector.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml"
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+1:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml
+1: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+1: [==========] Running 6 tests from 3 test suites.
+1: [----------] Global test environment set-up.
+1: [----------] 1 test from ArmorDetectorNodeTest
+1: [ RUN      ] ArmorDetectorNodeTest.NodeStartupTest
+1: [       OK ] ArmorDetectorNodeTest.NodeStartupTest (15 ms)
+1: [----------] 1 test from ArmorDetectorNodeTest (15 ms total)
+1: 
+1: [----------] 3 tests from SmallArmorGeometry
+1: [ RUN      ] SmallArmorGeometry.RejectsUpperBoundaryAndFormerLargeRange
+1: [       OK ] SmallArmorGeometry.RejectsUpperBoundaryAndFormerLargeRange (0 ms)
+1: [ RUN      ] SmallArmorGeometry.PreservesUnequalLightPairsInEitherOrder
+1: [       OK ] SmallArmorGeometry.PreservesUnequalLightPairsInEitherOrder (0 ms)
+1: [ RUN      ] SmallArmorGeometry.KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry
+1: [       OK ] SmallArmorGeometry.KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry (0 ms)
+1: [----------] 3 tests from SmallArmorGeometry (0 ms total)
+1: 
+1: [----------] 2 tests from SmallArmorClassification
+1: [ RUN      ] SmallArmorClassification.AllowsOneAndPreservesOtherSmallClasses
+1: [       OK ] SmallArmorClassification.AllowsOneAndPreservesOtherSmallClasses (1 ms)
+1: [ RUN      ] SmallArmorClassification.PreservesThresholdIgnoreAndBaseFilters
+1: [       OK ] SmallArmorClassification.PreservesThresholdIgnoreAndBaseFilters (1 ms)
+1: [----------] 2 tests from SmallArmorClassification (2 ms total)
+1: 
+1: [----------] Global test environment tear-down
+1: [==========] 6 tests from 3 test suites ran. (17 ms total)
+1: [  PASSED  ] 6 tests.
+1: -- run_test.py: return code 0
+1: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'
+1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'
+1/5 Test #1: test_detector ....................   Passed    0.17 sec
+test 2
+    Start 2: test_pose_estimator
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_pose_estimator.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml"
+2: Test timeout computed to be: 60
+2: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+2:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml
+2: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+2: [==========] Running 18 tests from 1 test suite.
+2: [----------] Global test environment set-up.
+2: [----------] 18 tests from ArmorPoseEstimatorTest
+2: [ RUN      ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns
+2: [       OK ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns (3 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection
+2: [       OK ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection (2 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch
+2: [       OK ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch (2 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight
+2: [       OK ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight (1 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose
+2: [       OK ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose (3 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown
+2: [       OK ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown (2 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty
+2: [       OK ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty (2 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect
+2: [       OK ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect (1 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges
+2: [       OK ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges (6 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry
+2: [       OK ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry (2 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected
+2: [       OK ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected (1 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported
+2: [       OK ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported (1 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation
+2: [       OK ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation (0 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection
+2: [       OK ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection (0 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection
+2: [       OK ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection (1 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection
+2: [       OK ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection (34 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal
+2: [       OK ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal (9 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.SmallOneRetainsNumberAndPoseWithAndWithoutBA
+2: [       OK ] ArmorPoseEstimatorTest.SmallOneRetainsNumberAndPoseWithAndWithoutBA (1 ms)
+2: [----------] 18 tests from ArmorPoseEstimatorTest (71 ms total)
+2: 
+2: [----------] Global test environment tear-down
+2: [==========] 18 tests from 1 test suite ran. (71 ms total)
+2: [  PASSED  ] 18 tests.
+2: -- run_test.py: return code 0
+2: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'
+2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'
+2/5 Test #2: test_pose_estimator ..............   Passed    0.19 sec
+test 3
+    Start 3: cppcheck
+
+3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml" "--include_dirs" "/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include"
+3: Test timeout computed to be: 300
+3: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':
+3:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml --include_dirs /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include
+3: cppcheck 2.7 has known performance issues and therefore will not be used, set the AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS environment variable to override this.
+3: -- run_test.py: return code 0
+3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml'
+3/5 Test #3: cppcheck .........................   Passed    0.13 sec
+test 4
+    Start 4: xmllint
+
+4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml"
+4: Test timeout computed to be: 60
+4: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':
+4:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml
+4: File 'package.xml' is valid
+4: 
+4: No problems found
+4: -- run_test.py: return code 0
+4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml'
+4/5 Test #4: xmllint ..........................   Passed    1.92 sec
+test 5
+    Start 5: clang_format
+
+5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_clang_format/clang_format.txt" "--command" "/opt/ros/humble/bin/ament_clang_format" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml"
+5: Test timeout computed to be: 60
+5: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':
+5:  - /opt/ros/humble/bin/ament_clang_format --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml
+5: Code style divergence in file 'include/armor_detector/armor_detector.hpp':
+5: 
+5: [include/armor_detector/armor_detector.hpp:27:14]: Replace [ \n#include <opencv2/core.hpp>\n#include <opencv2/core/types.hpp>\n#include <fmt/core.h>] with [\n#include <fmt/core.h>\n\n#include <opencv2/core.hpp>\n#include <opencv2/core/types.hpp>]
+5: - // third party 
+5: - #include <opencv2/core.hpp>
+5: - #include <opencv2/core/types.hpp>
+5: - #include <fmt/core.h>
+5: + // third party
+5: + #include <fmt/core.h>
+5: + 
+5: + #include <opencv2/core.hpp>
+5: + #include <opencv2/core/types.hpp>
+5: [include/armor_detector/armor_detector.hpp:32:0]: Replace [#include "armor_detector/light_corner_corrector.hpp"\n#include "armor_detector/types.hpp"\n#include "armor_detector/number_classifier.hpp"\n#include "rm_interfaces/msg/debug_armors.hpp"\n#include "rm_interfaces/msg/debug_lights.hpp"] with [#include "armor_detector/light_corner_corrector.hpp"\n#include "armor_detector/number_classifier.hpp"\n#include "armor_detector/types.hpp"\n#include "rm_interfaces/msg/debug_armors.hpp"\n#include "rm_interfaces/msg/debug_lights.hpp"]
+5: - #include "armor_detector/light_corner_corrector.hpp"
+5: - #include "armor_detector/types.hpp"
+5: - #include "armor_detector/number_classifier.hpp"
+5: - #include "rm_interfaces/msg/debug_armors.hpp"
+5: - #include "rm_interfaces/msg/debug_lights.hpp"
+5: + #include "armor_detector/light_corner_corrector.hpp"
+5: + #include "armor_detector/number_classifier.hpp"
+5: + #include "armor_detector/types.hpp"
+5: + #include "rm_interfaces/msg/debug_armors.hpp"
+5: + #include "rm_interfaces/msg/debug_lights.hpp"
+5: [include/armor_detector/armor_detector.hpp:38:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [include/armor_detector/armor_detector.hpp:39:14]: Replace [ ] with [\n]
+5: - class Detector {
+5: + class Detector
+5: + {
+5: [include/armor_detector/armor_detector.hpp:41:20]: Replace [ ] with [\n  ]
+5: -   struct LightParams {
+5: +   struct LightParams
+5: +   {
+5: [include/armor_detector/armor_detector.hpp:51:20]: Replace [ ] with [\n  ]
+5: -   struct ArmorParams {
+5: +   struct ArmorParams
+5: +   {
+5: [include/armor_detector/armor_detector.hpp:60:11]: Replace [] with [\n    ]
+5: -   Detector(const int &bin_thres, const EnemyColor &color, const LightParams &l,
+5: +   Detector(
+5: +     const int &bin_thres, const EnemyColor &color, const LightParams &l,
+5: [include/armor_detector/armor_detector.hpp:60:22]: Replace [] with [ ]
+5: -   Detector(const int &bin_thres, const EnemyColor &color, const LightParams &l,
+5: +   Detector(const int & bin_thres, const EnemyColor &color, const LightParams &l,
+5: [include/armor_detector/armor_detector.hpp:60:51]: Replace [] with [ ]
+5: -   Detector(const int &bin_thres, const EnemyColor &color, const LightParams &l,
+5: +   Detector(const int &bin_thres, const EnemyColor & color, const LightParams &l,
+5: [include/armor_detector/armor_detector.hpp:60:77]: Replace [] with [ ]
+5: -   Detector(const int &bin_thres, const EnemyColor &color, const LightParams &l,
+5: +   Detector(const int &bin_thres, const EnemyColor &color, const LightParams & l,
+5: [include/armor_detector/armor_detector.hpp:60:79]: Replace [\n           ] with [ ]
+5: -   Detector(const int &bin_thres, const EnemyColor &color, const LightParams &l,
+5: -            const ArmorParams &a);
+5: +   Detector(const int &bin_thres, const EnemyColor &color, const LightParams &l, const ArmorParams &a);
+5: [include/armor_detector/armor_detector.hpp:61:30]: Replace [] with [ ]
+5: -            const ArmorParams &a);
+5: +            const ArmorParams & a);
+5: [include/armor_detector/armor_detector.hpp:63:43]: Replace [] with [ ]
+5: -   std::vector<Armor> detect(const cv::Mat &input) noexcept;
+5: +   std::vector<Armor> detect(const cv::Mat & input) noexcept;
+5: [include/armor_detector/armor_detector.hpp:65:41]: Replace [] with [ ]
+5: -   cv::Mat preprocessImage(const cv::Mat &input) noexcept;
+5: +   cv::Mat preprocessImage(const cv::Mat & input) noexcept;
+5: [include/armor_detector/armor_detector.hpp:66:47]: Replace [] with [ ]
+5: -   std::vector<Light> findLights(const cv::Mat &rbg_img,
+5: +   std::vector<Light> findLights(const cv::Mat & rbg_img,
+5: [include/armor_detector/armor_detector.hpp:66:55]: Replace [\n                                ] with [ ]
+5: -   std::vector<Light> findLights(const cv::Mat &rbg_img,
+5: -                                 const cv::Mat &binary_img) noexcept;
+5: +   std::vector<Light> findLights(const cv::Mat &rbg_img, const cv::Mat &binary_img) noexcept;
+5: [include/armor_detector/armor_detector.hpp:67:47]: Replace [] with [ ]
+5: -                                 const cv::Mat &binary_img) noexcept;
+5: +                                 const cv::Mat & binary_img) noexcept;
+5: [include/armor_detector/armor_detector.hpp:68:59]: Replace [] with [ ]
+5: -   std::vector<Armor> matchLights(const std::vector<Light> &lights) noexcept;
+5: +   std::vector<Armor> matchLights(const std::vector<Light> & lights) noexcept;
+5: [include/armor_detector/armor_detector.hpp:72:28]: Replace [] with [ ]
+5: -   void drawResults(cv::Mat &img) const noexcept;
+5: +   void drawResults(cv::Mat & img) const noexcept;
+5: [include/armor_detector/armor_detector.hpp:89:28]: Replace [] with [ ]
+5: -   bool isLight(const Light &possible_light) noexcept;
+5: +   bool isLight(const Light & possible_light) noexcept;
+5: [include/armor_detector/armor_detector.hpp:90:32]: Replace [] with [ ]
+5: -   bool containLight(const int i,const int j,const std::vector<Light> &lights) noexcept;
+5: +   bool containLight(const int i, const int j,const std::vector<Light> &lights) noexcept;
+5: [include/armor_detector/armor_detector.hpp:90:44]: Replace [] with [ ]
+5: -   bool containLight(const int i,const int j,const std::vector<Light> &lights) noexcept;
+5: +   bool containLight(const int i,const int j, const std::vector<Light> &lights) noexcept;
+5: [include/armor_detector/armor_detector.hpp:90:70]: Replace [] with [ ]
+5: -   bool containLight(const int i,const int j,const std::vector<Light> &lights) noexcept;
+5: +   bool containLight(const int i,const int j,const std::vector<Light> & lights) noexcept;
+5: [include/armor_detector/armor_detector.hpp:91:33]: Replace [] with [ ]
+5: -   ArmorType isArmor(const Light &light_1, const Light &light_2) noexcept;
+5: +   ArmorType isArmor(const Light & light_1, const Light &light_2) noexcept;
+5: [include/armor_detector/armor_detector.hpp:91:55]: Replace [] with [ ]
+5: -   ArmorType isArmor(const Light &light_1, const Light &light_2) noexcept;
+5: +   ArmorType isArmor(const Light &light_1, const Light & light_2) noexcept;
+5: [include/armor_detector/armor_detector.hpp:99:1]: Replace [ ] with [  ]
+5: - } // namespace fyt::auto_aim
+5: + }  // namespace fyt::auto_aim
+5: [include/armor_detector/armor_detector.hpp:101:6]: Replace [ ] with [  ]
+5: - #endif // ARMOR_DETECTOR_DETECTOR_HPP_
+5: + #endif  // ARMOR_DETECTOR_DETECTOR_HPP_
+5: 
+5: Code style divergence in file 'include/armor_detector/armor_detector_node.hpp':
+5: 
+5: [include/armor_detector/armor_detector_node.hpp:53:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [include/armor_detector/armor_detector_node.hpp:58:45]: Replace [ ] with [\n]
+5: - class ArmorDetectorNode : public rclcpp::Node {
+5: + class ArmorDetectorNode : public rclcpp::Node
+5: + {
+5: [include/armor_detector/armor_detector_node.hpp:60:47]: Replace [] with [ ]
+5: -   ArmorDetectorNode(const rclcpp::NodeOptions &options);
+5: +   ArmorDetectorNode(const rclcpp::NodeOptions & options);
+5: [include/armor_detector/armor_detector_node.hpp:69:20]: Replace [\n  ] with [ ]
+5: -   std::vector<Armor>
+5: -   detectArmors(const sensor_msgs::msg::Image::ConstSharedPtr &img_msg);
+5: +   std::vector<Armor> detectArmors(const sensor_msgs::msg::Image::ConstSharedPtr &img_msg);
+5: [include/armor_detector/armor_detector_node.hpp:70:62]: Replace [] with [ ]
+5: -   detectArmors(const sensor_msgs::msg::Image::ConstSharedPtr &img_msg);
+5: +   detectArmors(const sensor_msgs::msg::Image::ConstSharedPtr & img_msg);
+5: [include/armor_detector/armor_detector_node.hpp:77:23]: Replace [\n      ] with [\n    ]
+5: -   void setModeCallback(
+5: -       const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+5: +   void setModeCallback(
+5: +     const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+5: [include/armor_detector/armor_detector_node.hpp:78:74]: Replace [\n      ] with [\n    ]
+5: -       const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+5: -       std::shared_ptr<rm_interfaces::srv::SetMode::Response> response);
+5: +       const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+5: +     std::shared_ptr<rm_interfaces::srv::SetMode::Response> response);
+5: [include/armor_detector/armor_detector_node.hpp:82:42]: Replace [\n  ] with [ ]
+5: -   rcl_interfaces::msg::SetParametersResult
+5: -   onSetParameters(std::vector<rclcpp::Parameter> parameters);
+5: +   rcl_interfaces::msg::SetParametersResult onSetParameters(std::vector<rclcpp::Parameter> parameters);
+5: [include/armor_detector/armor_detector_node.hpp:83:18]: Replace [] with [\n    ]
+5: -   onSetParameters(std::vector<rclcpp::Parameter> parameters);
+5: +   onSetParameters(
+5: +     std::vector<rclcpp::Parameter> parameters);
+5: [include/armor_detector/armor_detector_node.hpp:84:56]: Replace [\n      ] with [ ]
+5: -   rclcpp::Node::OnSetParametersCallbackHandle::SharedPtr
+5: -       on_set_parameters_callback_handle_;
+5: +   rclcpp::Node::OnSetParametersCallbackHandle::SharedPtr on_set_parameters_callback_handle_;
+5: [include/armor_detector/armor_detector_node.hpp:106:68]: Replace [\n      ] with [ ]
+5: -   rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr
+5: -       marker_pub_;
+5: +   rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr marker_pub_;
+5: [include/armor_detector/armor_detector_node.hpp:136:63]: Replace [\n      ] with [ ]
+5: -   rclcpp::Publisher<rm_interfaces::msg::DebugLights>::SharedPtr
+5: -       lights_data_pub_;
+5: +   rclcpp::Publisher<rm_interfaces::msg::DebugLights>::SharedPtr lights_data_pub_;
+5: [include/armor_detector/armor_detector_node.hpp:138:63]: Replace [\n      ] with [ ]
+5: -   rclcpp::Publisher<rm_interfaces::msg::DebugArmors>::SharedPtr
+5: -       armors_data_pub_;
+5: +   rclcpp::Publisher<rm_interfaces::msg::DebugArmors>::SharedPtr armors_data_pub_;
+5: [include/armor_detector/armor_detector_node.hpp:146:1]: Replace [ ] with [  ]
+5: - } // namespace fyt::auto_aim
+5: + }  // namespace fyt::auto_aim
+5: [include/armor_detector/armor_detector_node.hpp:148:6]: Replace [ ] with [  ]
+5: - #endif // ARMOR_DETECTOR_DETECTOR_NODE_HPP_
+5: + #endif  // ARMOR_DETECTOR_DETECTOR_NODE_HPP_
+5: 
+5: Code style divergence in file 'include/armor_detector/armor_pose_estimator.hpp':
+5: 
+5: [include/armor_detector/armor_pose_estimator.hpp:28:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [include/armor_detector/armor_pose_estimator.hpp:29:27]: Replace [ ] with [\n]
+5: - struct PoseEstimatorOptions {
+5: + struct PoseEstimatorOptions
+5: + {
+5: [include/armor_detector/armor_pose_estimator.hpp:49:12]: Replace [] with [ ]
+5: - const char *armorDirectionName(ArmorDirection direction);
+5: + const char * armorDirectionName(ArmorDirection direction);
+5: [include/armor_detector/armor_pose_estimator.hpp:51:23]: Replace [ ] with [\n]
+5: - struct ArmorOrientation {
+5: + struct ArmorOrientation
+5: + {
+5: [include/armor_detector/armor_pose_estimator.hpp:62:24]: Replace [ ] with [\n]
+5: - class ArmorPoseEstimator {
+5: + class ArmorPoseEstimator
+5: + {
+5: [include/armor_detector/armor_pose_estimator.hpp:66:30]: Replace [] with [ ]
+5: -     const std::vector<Armor> &armors,
+5: +     const std::vector<Armor> & armors,
+5: [include/armor_detector/armor_pose_estimator.hpp:66:37]: Replace [\n    ] with [ ]
+5: -     const std::vector<Armor> &armors,
+5: -     const Eigen::Matrix3d &R_world_camera,
+5: +     const std::vector<Armor> &armors, const Eigen::Matrix3d &R_world_camera,
+5: [include/armor_detector/armor_pose_estimator.hpp:67:27]: Replace [] with [ ]
+5: -     const Eigen::Matrix3d &R_world_camera,
+5: +     const Eigen::Matrix3d & R_world_camera,
+5: [include/armor_detector/armor_pose_estimator.hpp:68:27]: Replace [] with [ ]
+5: -     const Eigen::Vector3d &t_world_camera = Eigen::Vector3d::Zero(),
+5: +     const Eigen::Vector3d & t_world_camera = Eigen::Vector3d::Zero(),
+5: [include/armor_detector/armor_pose_estimator.hpp:68:68]: Replace [\n    ] with [ ]
+5: -     const Eigen::Vector3d &t_world_camera = Eigen::Vector3d::Zero(),
+5: -     double stamp_seconds = 0.0);
+5: +     const Eigen::Vector3d &t_world_camera = Eigen::Vector3d::Zero(), double stamp_seconds = 0.0);
+5: [include/armor_detector/armor_pose_estimator.hpp:71:46]: Replace [] with [ ]
+5: -   void setOptions(const PoseEstimatorOptions &options);
+5: +   void setOptions(const PoseEstimatorOptions & options);
+5: [include/armor_detector/armor_pose_estimator.hpp:72:39]: Replace [] with [ ]
+5: -   const std::vector<ArmorOrientation> &orientations() const { return orientations_; }
+5: +   const std::vector<ArmorOrientation> & orientations() const { return orientations_; }
+5: [include/armor_detector/armor_pose_estimator.hpp:75:18]: Replace [ ] with [\n  ]
+5: -   struct Candidate {
+5: +   struct Candidate
+5: +   {
+5: [include/armor_detector/armor_pose_estimator.hpp:84:16]: Replace [ ] with [\n  ]
+5: -   struct History {
+5: +   struct History
+5: +   {
+5: [include/armor_detector/armor_pose_estimator.hpp:93:35]: Replace [] with [\n    ]
+5: -   std::vector<cv::Point2d> project(const Eigen::Matrix3d &rotation,
+5: +   std::vector<cv::Point2d> project(
+5: +     const Eigen::Matrix3d &rotation,
+5: [include/armor_detector/armor_pose_estimator.hpp:93:58]: Replace [] with [ ]
+5: -   std::vector<cv::Point2d> project(const Eigen::Matrix3d &rotation,
+5: +   std::vector<cv::Point2d> project(const Eigen::Matrix3d & rotation,
+5: [include/armor_detector/armor_pose_estimator.hpp:93:67]: Replace [\n                                   ] with [ ]
+5: -   std::vector<cv::Point2d> project(const Eigen::Matrix3d &rotation,
+5: -                                    const Eigen::Vector3d &translation) const;
+5: +   std::vector<cv::Point2d> project(const Eigen::Matrix3d &rotation, const Eigen::Vector3d &translation) const;
+5: [include/armor_detector/armor_pose_estimator.hpp:94:58]: Replace [] with [ ]
+5: -                                    const Eigen::Vector3d &translation) const;
+5: +                                    const Eigen::Vector3d & translation) const;
+5: [include/armor_detector/armor_pose_estimator.hpp:95:38]: Replace [] with [ ]
+5: -   double reprojectionRms(const Armor &armor, const Candidate &candidate) const;
+5: +   double reprojectionRms(const Armor & armor, const Candidate &candidate) const;
+5: [include/armor_detector/armor_pose_estimator.hpp:95:62]: Replace [] with [ ]
+5: -   double reprojectionRms(const Armor &armor, const Candidate &candidate) const;
+5: +   double reprojectionRms(const Armor &armor, const Candidate & candidate) const;
+5: [include/armor_detector/armor_pose_estimator.hpp:96:24]: Replace [] with [\n    ]
+5: -   double yawUncertainty(const Armor &armor,
+5: +   double yawUncertainty(
+5: +     const Armor &armor,
+5: [include/armor_detector/armor_pose_estimator.hpp:96:37]: Replace [] with [ ]
+5: -   double yawUncertainty(const Armor &armor,
+5: +   double yawUncertainty(const Armor & armor,
+5: [include/armor_detector/armor_pose_estimator.hpp:96:43]: Replace [\n                        ] with [ ]
+5: -   double yawUncertainty(const Armor &armor,
+5: -                         const Candidate &candidate,
+5: +   double yawUncertainty(const Armor &armor, const Candidate &candidate,
+5: [include/armor_detector/armor_pose_estimator.hpp:97:41]: Replace [] with [ ]
+5: -                         const Candidate &candidate,
+5: +                         const Candidate & candidate,
+5: [include/armor_detector/armor_pose_estimator.hpp:97:51]: Replace [\n                        ] with [ ]
+5: -                         const Candidate &candidate,
+5: -                         const Eigen::Matrix3d &R_world_camera) const;
+5: +                         const Candidate &candidate, const Eigen::Matrix3d &R_world_camera) const;
+5: [include/armor_detector/armor_pose_estimator.hpp:98:47]: Replace [] with [ ]
+5: -                         const Eigen::Matrix3d &R_world_camera) const;
+5: +                         const Eigen::Matrix3d & R_world_camera) const;
+5: [include/armor_detector/armor_pose_estimator.hpp:99:39]: Replace [] with [ ]
+5: -   bool validCandidate(const Candidate &candidate) const;
+5: +   bool validCandidate(const Candidate & candidate) const;
+5: 
+5: Code style divergence in file 'include/armor_detector/ba_solver.hpp':
+5: 
+5: [include/armor_detector/ba_solver.hpp:29:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [include/armor_detector/ba_solver.hpp:30:23]: Replace [ ] with [\n]
+5: - struct RefinedArmorPose {
+5: + struct RefinedArmorPose
+5: + {
+5: [include/armor_detector/ba_solver.hpp:36:14]: Replace [ ] with [\n]
+5: - class BaSolver {
+5: + class BaSolver
+5: + {
+5: [include/armor_detector/ba_solver.hpp:38:40]: Replace [] with [ ]
+5: -   BaSolver(const std::array<double, 9> &camera_matrix, const std::vector<double> &dist_coeffs);
+5: +   BaSolver(const std::array<double, 9> & camera_matrix, const std::vector<double> &dist_coeffs);
+5: [include/armor_detector/ba_solver.hpp:38:82]: Replace [] with [ ]
+5: -   BaSolver(const std::array<double, 9> &camera_matrix, const std::vector<double> &dist_coeffs);
+5: +   BaSolver(const std::array<double, 9> &camera_matrix, const std::vector<double> & dist_coeffs);
+5: [include/armor_detector/ba_solver.hpp:39:27]: Replace [] with [\n    ]
+5: -   RefinedArmorPose solveBa(const Armor &armor,
+5: +   RefinedArmorPose solveBa(
+5: +     const Armor &armor,
+5: [include/armor_detector/ba_solver.hpp:39:40]: Replace [] with [ ]
+5: -   RefinedArmorPose solveBa(const Armor &armor,
+5: +   RefinedArmorPose solveBa(const Armor & armor,
+5: [include/armor_detector/ba_solver.hpp:39:46]: Replace [\n                           ] with [ ]
+5: -   RefinedArmorPose solveBa(const Armor &armor,
+5: -                            const Eigen::Vector3d &t_camera_armor,
+5: +   RefinedArmorPose solveBa(const Armor &armor, const Eigen::Vector3d &t_camera_armor,
+5: [include/armor_detector/ba_solver.hpp:40:50]: Replace [] with [ ]
+5: -                            const Eigen::Vector3d &t_camera_armor,
+5: +                            const Eigen::Vector3d & t_camera_armor,
+5: [include/armor_detector/ba_solver.hpp:40:65]: Replace [\n                           ] with [\n    ]
+5: -                            const Eigen::Vector3d &t_camera_armor,
+5: -                            const Eigen::Matrix3d &R_camera_armor,
+5: +                            const Eigen::Vector3d &t_camera_armor,
+5: +     const Eigen::Matrix3d &R_camera_armor,
+5: [include/armor_detector/ba_solver.hpp:41:50]: Replace [] with [ ]
+5: -                            const Eigen::Matrix3d &R_camera_armor,
+5: +                            const Eigen::Matrix3d & R_camera_armor,
+5: [include/armor_detector/ba_solver.hpp:41:65]: Replace [\n                           ] with [ ]
+5: -                            const Eigen::Matrix3d &R_camera_armor,
+5: -                            const Eigen::Matrix3d &R_world_camera,
+5: +                            const Eigen::Matrix3d &R_camera_armor, const Eigen::Matrix3d &R_world_camera,
+5: [include/armor_detector/ba_solver.hpp:42:50]: Replace [] with [ ]
+5: -                            const Eigen::Matrix3d &R_world_camera,
+5: +                            const Eigen::Matrix3d & R_world_camera,
+5: [include/armor_detector/ba_solver.hpp:42:65]: Replace [\n                           ] with [\n    ]
+5: -                            const Eigen::Matrix3d &R_world_camera,
+5: -                            double pitch_deg,
+5: +                            const Eigen::Matrix3d &R_world_camera,
+5: +     double pitch_deg,
+5: [include/armor_detector/ba_solver.hpp:43:44]: Replace [\n                           ] with [ ]
+5: -                            double pitch_deg,
+5: -                            int iterations);
+5: +                            double pitch_deg, int iterations);
+5: 
+5: Code style divergence in file 'include/armor_detector/graph_optimizer.hpp':
+5: 
+5: [include/armor_detector/graph_optimizer.hpp:26:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [include/armor_detector/graph_optimizer.hpp:28:66]: Replace [ ] with [\n]
+5: - class VertexArmorPose : public g2o::BaseVertex<4, Eigen::Vector4d> {
+5: + class VertexArmorPose : public g2o::BaseVertex<4, Eigen::Vector4d>
+5: + {
+5: [include/armor_detector/graph_optimizer.hpp:32:31]: Replace [] with [ ]
+5: -   void oplusImpl(const double *update) override;
+5: +   void oplusImpl(const double * update) override;
+5: [include/armor_detector/graph_optimizer.hpp:37:85]: Replace [ ] with [\n]
+5: - class EdgeProjection : public g2o::BaseUnaryEdge<2, Eigen::Vector2d, VertexArmorPose> {
+5: + class EdgeProjection : public g2o::BaseUnaryEdge<2, Eigen::Vector2d, VertexArmorPose>
+5: + {
+5: [include/armor_detector/graph_optimizer.hpp:40:17]: Replace [] with [\n    ]
+5: -   EdgeProjection(const Eigen::Vector3d &point,
+5: +   EdgeProjection(
+5: +     const Eigen::Vector3d &point,
+5: [include/armor_detector/graph_optimizer.hpp:40:40]: Replace [] with [ ]
+5: -   EdgeProjection(const Eigen::Vector3d &point,
+5: +   EdgeProjection(const Eigen::Vector3d & point,
+5: [include/armor_detector/graph_optimizer.hpp:40:46]: Replace [\n                 ] with [ ]
+5: -   EdgeProjection(const Eigen::Vector3d &point,
+5: -                  const Eigen::Matrix3d &R_camera_world,
+5: +   EdgeProjection(const Eigen::Vector3d &point, const Eigen::Matrix3d &R_camera_world,
+5: [include/armor_detector/graph_optimizer.hpp:41:40]: Replace [] with [ ]
+5: -                  const Eigen::Matrix3d &R_camera_world,
+5: +                  const Eigen::Matrix3d & R_camera_world,
+5: [include/armor_detector/graph_optimizer.hpp:41:55]: Replace [\n                 ] with [ ]
+5: -                  const Eigen::Matrix3d &R_camera_world,
+5: -                  double pitch,
+5: +                  const Eigen::Matrix3d &R_camera_world, double pitch,
+5: [include/armor_detector/graph_optimizer.hpp:42:30]: Replace [\n                 ] with [\n    ]
+5: -                  double pitch,
+5: -                  const cv::Mat &camera_matrix,
+5: +                  double pitch,
+5: +     const cv::Mat &camera_matrix,
+5: [include/armor_detector/graph_optimizer.hpp:43:32]: Replace [] with [ ]
+5: -                  const cv::Mat &camera_matrix,
+5: +                  const cv::Mat & camera_matrix,
+5: [include/armor_detector/graph_optimizer.hpp:43:46]: Replace [\n                 ] with [ ]
+5: -                  const cv::Mat &camera_matrix,
+5: -                  const cv::Mat &distortion);
+5: +                  const cv::Mat &camera_matrix, const cv::Mat &distortion);
+5: [include/armor_detector/graph_optimizer.hpp:44:32]: Replace [] with [ ]
+5: -                  const cv::Mat &distortion);
+5: +                  const cv::Mat & distortion);
+5: 
+5: Code style divergence in file 'include/armor_detector/light_corner_corrector.hpp':
+5: 
+5: [include/armor_detector/light_corner_corrector.hpp:24:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [include/armor_detector/light_corner_corrector.hpp:26:19]: Replace [ ] with [\n]
+5: - struct SymmetryAxis {
+5: + struct SymmetryAxis
+5: + {
+5: [include/armor_detector/light_corner_corrector.hpp:29:17]: Replace [ ] with [  ]
+5: -   float mean_val; // Mean brightness
+5: +   float mean_val;  // Mean brightness
+5: [include/armor_detector/light_corner_corrector.hpp:35:26]: Replace [ ] with [\n]
+5: - class LightCornerCorrector {
+5: + class LightCornerCorrector
+5: + {
+5: [include/armor_detector/light_corner_corrector.hpp:40:29]: Replace [] with [ ]
+5: -   void correctCorners(Armor &armor, const cv::Mat &gray_img);
+5: +   void correctCorners(Armor & armor, const cv::Mat &gray_img);
+5: [include/armor_detector/light_corner_corrector.hpp:40:51]: Replace [] with [ ]
+5: -   void correctCorners(Armor &armor, const cv::Mat &gray_img);
+5: +   void correctCorners(Armor &armor, const cv::Mat & gray_img);
+5: [include/armor_detector/light_corner_corrector.hpp:44:47]: Replace [] with [ ]
+5: -   SymmetryAxis findSymmetryAxis(const cv::Mat &gray_img, const Light &light);
+5: +   SymmetryAxis findSymmetryAxis(const cv::Mat & gray_img, const Light &light);
+5: [include/armor_detector/light_corner_corrector.hpp:44:70]: Replace [] with [ ]
+5: -   SymmetryAxis findSymmetryAxis(const cv::Mat &gray_img, const Light &light);
+5: +   SymmetryAxis findSymmetryAxis(const cv::Mat &gray_img, const Light & light);
+5: [include/armor_detector/light_corner_corrector.hpp:47:25]: Replace [] with [\n    ]
+5: -   cv::Point2f findCorner(const cv::Mat &gray_img,
+5: +   cv::Point2f findCorner(
+5: +     const cv::Mat &gray_img,
+5: [include/armor_detector/light_corner_corrector.hpp:47:40]: Replace [] with [ ]
+5: -   cv::Point2f findCorner(const cv::Mat &gray_img,
+5: +   cv::Point2f findCorner(const cv::Mat & gray_img,
+5: [include/armor_detector/light_corner_corrector.hpp:47:49]: Replace [\n                         ] with [ ]
+5: -   cv::Point2f findCorner(const cv::Mat &gray_img,
+5: -                          const Light &light,
+5: +   cv::Point2f findCorner(const cv::Mat &gray_img, const Light &light,
+5: [include/armor_detector/light_corner_corrector.hpp:48:38]: Replace [] with [ ]
+5: -                          const Light &light,
+5: +                          const Light & light,
+5: [include/armor_detector/light_corner_corrector.hpp:48:44]: Replace [\n                         ] with [ ]
+5: -                          const Light &light,
+5: -                          const SymmetryAxis &axis,
+5: +                          const Light &light, const SymmetryAxis &axis,
+5: [include/armor_detector/light_corner_corrector.hpp:49:45]: Replace [] with [ ]
+5: -                          const SymmetryAxis &axis,
+5: +                          const SymmetryAxis & axis,
+5: [include/armor_detector/light_corner_corrector.hpp:49:50]: Replace [\n                         ] with [ ]
+5: -                          const SymmetryAxis &axis,
+5: -                          std::string order);
+5: +                          const SymmetryAxis &axis, std::string order);
+5: 
+5: Code style divergence in file 'include/armor_detector/number_classifier.hpp':
+5: 
+5: [include/armor_detector/number_classifier.hpp:33:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [include/armor_detector/number_classifier.hpp:35:22]: Replace [ ] with [\n]
+5: - class NumberClassifier {
+5: + class NumberClassifier
+5: + {
+5: [include/armor_detector/number_classifier.hpp:37:19]: Replace [] with [\n    ]
+5: -   NumberClassifier(const std::string &model_path,
+5: +   NumberClassifier(
+5: +     const std::string &model_path,
+5: [include/armor_detector/number_classifier.hpp:37:38]: Replace [] with [ ]
+5: -   NumberClassifier(const std::string &model_path,
+5: +   NumberClassifier(const std::string & model_path,
+5: [include/armor_detector/number_classifier.hpp:37:49]: Replace [\n                   ] with [ ]
+5: -   NumberClassifier(const std::string &model_path,
+5: -                    const std::string &label_path,
+5: +   NumberClassifier(const std::string &model_path, const std::string &label_path,
+5: [include/armor_detector/number_classifier.hpp:38:38]: Replace [] with [ ]
+5: -                    const std::string &label_path,
+5: +                    const std::string & label_path,
+5: [include/armor_detector/number_classifier.hpp:38:49]: Replace [\n                   ] with [ ]
+5: -                    const std::string &label_path,
+5: -                    const double threshold,
+5: +                    const std::string &label_path, const double threshold,
+5: [include/armor_detector/number_classifier.hpp:39:42]: Replace [\n                   ] with [\n    ]
+5: -                    const double threshold,
+5: -                    const std::vector<std::string> &ignore_classes = {});
+5: +                    const double threshold,
+5: +     const std::vector<std::string> &ignore_classes = {});
+5: [include/armor_detector/number_classifier.hpp:40:51]: Replace [] with [ ]
+5: -                    const std::vector<std::string> &ignore_classes = {});
+5: +                    const std::vector<std::string> & ignore_classes = {});
+5: [include/armor_detector/number_classifier.hpp:43:39]: Replace [] with [ ]
+5: -   cv::Mat extractNumber(const cv::Mat &src, const Armor &armor) const noexcept;
+5: +   cv::Mat extractNumber(const cv::Mat & src, const Armor &armor) const noexcept;
+5: [include/armor_detector/number_classifier.hpp:43:57]: Replace [] with [ ]
+5: -   cv::Mat extractNumber(const cv::Mat &src, const Armor &armor) const noexcept;
+5: +   cv::Mat extractNumber(const cv::Mat &src, const Armor & armor) const noexcept;
+5: [include/armor_detector/number_classifier.hpp:46:31]: Replace [] with [ ]
+5: -   void classify(const cv::Mat &src, Armor &armor) noexcept;
+5: +   void classify(const cv::Mat & src, Armor &armor) noexcept;
+5: [include/armor_detector/number_classifier.hpp:46:43]: Replace [] with [ ]
+5: -   void classify(const cv::Mat &src, Armor &armor) noexcept;
+5: +   void classify(const cv::Mat &src, Armor & armor) noexcept;
+5: [include/armor_detector/number_classifier.hpp:49:46]: Replace [] with [ ]
+5: -   void eraseIgnoreClasses(std::vector<Armor> &armors) noexcept;
+5: +   void eraseIgnoreClasses(std::vector<Armor> & armors) noexcept;
+5: 
+5: Code style divergence in file 'include/armor_detector/types.hpp':
+5: 
+5: [include/armor_detector/types.hpp:34:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [include/armor_detector/types.hpp:38:2]: Replace [n] with [  ]
+5: - constexpr double SMALL_ARMOR_HEIGHT = 50.0 / 1000.0; // 55
+5: + co  stexpr double SMALL_ARMOR_HEIGHT = 50.0 / 1000.0; // 55
+5: [include/armor_detector/types.hpp:40:2]: Replace [ ] with [  ]
+5: - // 15 degree in rad
+5: + //  15 degree in rad
+5: [include/armor_detector/types.hpp:46:2]: Replace [] with [ ]
+5: -   switch (type) {
+5: +    switch (type) {
+5: [include/armor_detector/types.hpp:46:7]: Replace [h] with [\n]
+5: -   switch (type) {
+5: +   switc
+5: +  (type) {
+5: [include/armor_detector/types.hpp:56:7]: Replace [(] with [\n]
+5: -   Light() = default;
+5: +   Light
+5: + ) = default;
+5: [include/armor_detector/types.hpp:58:1]: Replace [] with [ ]
+5: -   : cv::RotatedRect(cv::minAreaRect(contour)), color(EnemyColor::WHITE) {
+5: +    : cv::RotatedRect(cv::minAreaRect(contour)), color(EnemyColor::WHITE) {
+5: [include/armor_detector/types.hpp:59:7]: Replace [_] with [\n  ]
+5: -     FYT_ASSERT(contour.size() > 0);
+5: +     FYT
+5: +   ASSERT(contour.size() > 0);
+5: [include/armor_detector/types.hpp:63:9]: Replace [tour.en] with [ ]
+5: -       contour.end(),
+5: +       con d(),
+5: [include/armor_detector/types.hpp:64:9]: Replace [:Point2] with [ ]
+5: -       cv::Point2f(0, 0),
+5: +       cv: f(0, 0),
+5: [include/armor_detector/types.hpp:65:76]: Replace [] with [ ]
+5: -       [n = static_cast<float>(contour.size())](const cv::Point2f &a, const cv::Point &b) {
+5: +       [n = static_cast<float>(contour.size())](const cv::Point2f &a, const c v::Point &b) {
+5: [include/armor_detector/types.hpp:66:5]: Replace [] with [ ]
+5: -         return a + cv::Point2f(b.x, b.y) / n;
+5: +          return a + cv::Point2f(b.x, b.y) / n;
+5: [include/armor_detector/types.hpp:71:56]: Replace [] with [ ]
+5: -     std::sort(p, p + 4, [](const cv::Point2f &a, const cv::Point2f &b) { return a.y < b.y; });
+5: +     std::sort(p, p + 4, [](const cv::Point2f &a, const c v::Point2f &b) { return a.y < b.y; });
+5: [include/armor_detector/types.hpp:71:78]: Replace [] with [ ]
+5: -     std::sort(p, p + 4, [](const cv::Point2f &a, const cv::Point2f &b) { return a.y < b.y; });
+5: +     std::sort(p, p + 4, [](const cv::Point2f &a, const cv::Point2f &b) { retur n a.y < b.y; });
+5: [include/armor_detector/types.hpp:96:7]: Replace [c] with [\n]
+5: -   static constexpr const int N_LANDMARKS = 6;
+5: +   stati
+5: +  constexpr const int N_LANDMARKS = 6;
+5: [include/armor_detector/types.hpp:99:31]: Replace [] with [ ]
+5: -   Armor(const Light &l1, const Light &l2) {
+5: +   Armor(const Light &l1, const  Light &l2) {
+5: [include/armor_detector/types.hpp:100:4]: Replace [] with [ ]
+5: -     if (l1.center.x < l2.center.x) {
+5: +      if (l1.center.x < l2.center.x) {
+5: [include/armor_detector/types.hpp:100:7]: Replace [(] with [\n  ]
+5: -     if (l1.center.x < l2.center.x) {
+5: +     if 
+5: +   l1.center.x < l2.center.x) {
+5: [include/armor_detector/types.hpp:112:67]: Replace [] with [\n    ]
+5: -   static inline std::vector<PointType> buildObjectPoints(const double &w,
+5: +   static inline std::vector<PointType> buildObjectPoints(const doub
+5: +     le &w,
+5: [include/armor_detector/types.hpp:113:7]: Replace [] with [ ]
+5: -                                                          const double &h) noexcept {
+5: +                                                           const double &h) noexcept {
+5: [include/armor_detector/types.hpp:113:9]: Replace [                                                const doub] with [ ]
+5: -                                                          const double &h) noexcept {
+5: +           le &h) noexcept {
+5: [include/armor_detector/types.hpp:113:81]: Replace [] with [ ]
+5: -                                                          const double &h) noexcept {
+5: +                                                          const double &h) noexcep t {
+5: [include/armor_detector/types.hpp:114:7]: Replace [c] with [\n  ]
+5: -     if constexpr (N_LANDMARKS == 4) {
+5: +     if 
+5: +   onstexpr (N_LANDMARKS == 4) {
+5: [include/armor_detector/types.hpp:115:24]: Replace [] with [\n        ]
+5: -       return {PointType(0, w / 2, -h / 2),
+5: +       return {PointType(
+5: +         0, w / 2, -h / 2),
+5: [include/armor_detector/types.hpp:116:9]: Replace [     PointType(] with [ ]
+5: -               PointType(0, w / 2, h / 2),
+5: +           0, w / 2, h / 2),
+5: [include/armor_detector/types.hpp:117:9]: Replace [     PointType(] with [ ]
+5: -               PointType(0, -w / 2, h / 2),
+5: +           0, -w / 2, h / 2),
+5: [include/armor_detector/types.hpp:118:9]: Replace [     PointType(] with [\n        ]
+5: -               PointType(0, -w / 2, -h / 2)};
+5: +          
+5: +         0, -w / 2, -h / 2)};
+5: [include/armor_detector/types.hpp:121:9]: Replace [     PointType(] with [ ]
+5: -               PointType(0, w / 2, 0),
+5: +           0, w / 2, 0),
+5: [include/armor_detector/types.hpp:122:9]: Replace [     PointType(] with [  ]
+5: -               PointType(0, w / 2, h / 2),
+5: +            0, w / 2, h / 2),
+5: [include/armor_detector/types.hpp:124:9]: Replace [     PointType(] with [ ]
+5: -               PointType(0, -w / 2, 0),
+5: +           0, -w / 2, 0),
+5: [include/armor_detector/types.hpp:125:9]: Replace [     PointType(] with [ ]
+5: -               PointType(0, -w / 2, -h / 2)};
+5: +           0, -w / 2, -h / 2)};
+5: [include/armor_detector/types.hpp:131:7]: Replace [c] with [\n  ]
+5: -     if constexpr (N_LANDMARKS == 4) {
+5: +     if 
+5: +   onstexpr (N_LANDMARKS == 4) {
+5: [include/armor_detector/types.hpp:135:9]: Replace [     left_light] with [ ]
+5: -               left_light.center,
+5: +           .center,
+5: [include/armor_detector/types.hpp:136:9]: Replace [     left_light] with [  ]
+5: -               left_light.top,
+5: +            .top,
+5: [include/armor_detector/types.hpp:138:9]: Replace [     right_ligh] with [   ]
+5: -               right_light.center,
+5: +             t.center,
+5: [include/armor_detector/types.hpp:139:9]: Replace [     right_ligh] with [ ]
+5: -               right_light.bottom};
+5: +           t.bottom};
+5: 
+5: Code style divergence in file 'src/armor_detector.cpp':
+5: 
+5: [src/armor_detector.cpp:37:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [src/armor_detector.cpp:38:19]: Replace [] with [\n  ]
+5: - Detector::Detector(const int &bin_thres,
+5: + Detector::Detector(
+5: +   const int &bin_thres,
+5: [src/armor_detector.cpp:38:30]: Replace [] with [ ]
+5: - Detector::Detector(const int &bin_thres,
+5: + Detector::Detector(const int & bin_thres,
+5: [src/armor_detector.cpp:38:40]: Replace [\n                   ] with [ ]
+5: - Detector::Detector(const int &bin_thres,
+5: -                    const EnemyColor &color,
+5: + Detector::Detector(const int &bin_thres, const EnemyColor &color,
+5: [src/armor_detector.cpp:39:37]: Replace [] with [ ]
+5: -                    const EnemyColor &color,
+5: +                    const EnemyColor & color,
+5: [src/armor_detector.cpp:39:43]: Replace [\n                   ] with [ ]
+5: -                    const EnemyColor &color,
+5: -                    const LightParams &l,
+5: +                    const EnemyColor &color, const LightParams &l,
+5: [src/armor_detector.cpp:40:38]: Replace [] with [ ]
+5: -                    const LightParams &l,
+5: +                    const LightParams & l,
+5: [src/armor_detector.cpp:40:40]: Replace [\n                   ] with [ ]
+5: -                    const LightParams &l,
+5: -                    const ArmorParams &a)
+5: +                    const LightParams &l, const ArmorParams &a)
+5: [src/armor_detector.cpp:41:38]: Replace [] with [ ]
+5: -                    const ArmorParams &a)
+5: +                    const ArmorParams & a)
+5: [src/armor_detector.cpp:42:80]: Replace [ ] with [\n]
+5: - : binary_thres(bin_thres), detect_color(color), light_params(l), armor_params(a) {}
+5: + : binary_thres(bin_thres), detect_color(color), light_params(l), armor_params(a)
+5: + {}
+5: [src/armor_detector.cpp:42:82]: Replace [] with [\n]
+5: - : binary_thres(bin_thres), detect_color(color), light_params(l), armor_params(a) {}
+5: + : binary_thres(bin_thres), detect_color(color), light_params(l), armor_params(a) {
+5: + }
+5: [src/armor_detector.cpp:44:51]: Replace [] with [ ]
+5: - std::vector<Armor> Detector::detect(const cv::Mat &input) noexcept {
+5: + std::vector<Armor> Detector::detect(const cv::Mat & input) noexcept {
+5: [src/armor_detector.cpp:44:66]: Replace [ ] with [\n]
+5: - std::vector<Armor> Detector::detect(const cv::Mat &input) noexcept {
+5: + std::vector<Armor> Detector::detect(const cv::Mat &input) noexcept
+5: + {
+5: [src/armor_detector.cpp:55:81]: Replace [] with [ ]
+5: -       std::execution::par, armors_.begin(), armors_.end(), [this, &input](Armor &armor) {
+5: +       std::execution::par, armors_.begin(), armors_.end(), [this, &input](Armor & armor) {
+5: [src/armor_detector.cpp:73:49]: Replace [] with [ ]
+5: - cv::Mat Detector::preprocessImage(const cv::Mat &rgb_img) noexcept {
+5: + cv::Mat Detector::preprocessImage(const cv::Mat & rgb_img) noexcept {
+5: [src/armor_detector.cpp:73:66]: Replace [ ] with [\n]
+5: - cv::Mat Detector::preprocessImage(const cv::Mat &rgb_img) noexcept {
+5: + cv::Mat Detector::preprocessImage(const cv::Mat &rgb_img) noexcept
+5: + {
+5: [src/armor_detector.cpp:82:40]: Replace [] with [\n  ]
+5: - std::vector<Light> Detector::findLights(const cv::Mat &rgb_img,
+5: + std::vector<Light> Detector::findLights(
+5: +   const cv::Mat &rgb_img,
+5: [src/armor_detector.cpp:82:55]: Replace [] with [ ]
+5: - std::vector<Light> Detector::findLights(const cv::Mat &rgb_img,
+5: + std::vector<Light> Detector::findLights(const cv::Mat & rgb_img,
+5: [src/armor_detector.cpp:82:63]: Replace [\n                                        ] with [ ]
+5: - std::vector<Light> Detector::findLights(const cv::Mat &rgb_img,
+5: -                                         const cv::Mat &binary_img) noexcept {
+5: + std::vector<Light> Detector::findLights(const cv::Mat &rgb_img, const cv::Mat &binary_img) noexcept {
+5: [src/armor_detector.cpp:83:55]: Replace [] with [ ]
+5: -                                         const cv::Mat &binary_img) noexcept {
+5: +                                         const cv::Mat & binary_img) noexcept {
+5: [src/armor_detector.cpp:83:75]: Replace [ ] with [\n]
+5: -                                         const cv::Mat &binary_img) noexcept {
+5: +                                         const cv::Mat &binary_img) noexcept
+5: + {
+5: [src/armor_detector.cpp:92:19]: Replace [] with [ ]
+5: -   for (const auto &contour : contours) {
+5: +   for (const auto & contour : contours) {
+5: [src/armor_detector.cpp:99:23]: Replace [] with [ ]
+5: -       for (const auto &point : contour) {
+5: +       for (const auto & point : contour) {
+5: [src/armor_detector.cpp:103:10]: Replace [] with [\n        ]
+5: -       if (std::abs(sum_r - sum_b) / static_cast<int>(contour.size()) >
+5: +       if (
+5: +         std::abs(sum_r - sum_b) / static_cast<int>(contour.size()) >
+5: [src/armor_detector.cpp:103:70]: Replace [\n          ] with [\n        ]
+5: -       if (std::abs(sum_r - sum_b) / static_cast<int>(contour.size()) >
+5: -           light_params.color_diff_thresh) {
+5: +       if (std::abs(sum_r - sum_b) / static_cast<int>(contour.size()) >
+5: +         light_params.color_diff_thresh) {
+5: [src/armor_detector.cpp:110:58]: Replace [] with [ ]
+5: -   std::sort(lights.begin(), lights.end(), [](const Light &l1, const Light &l2) {
+5: +   std::sort(lights.begin(), lights.end(), [](const Light & l1, const Light &l2) {
+5: [src/armor_detector.cpp:110:75]: Replace [] with [ ]
+5: -   std::sort(lights.begin(), lights.end(), [](const Light &l1, const Light &l2) {
+5: +   std::sort(lights.begin(), lights.end(), [](const Light &l1, const Light & l2) {
+5: [src/armor_detector.cpp:116:36]: Replace [] with [ ]
+5: - bool Detector::isLight(const Light &light) noexcept {
+5: + bool Detector::isLight(const Light & light) noexcept {
+5: [src/armor_detector.cpp:116:51]: Replace [ ] with [\n]
+5: - bool Detector::isLight(const Light &light) noexcept {
+5: + bool Detector::isLight(const Light &light) noexcept
+5: + {
+5: [src/armor_detector.cpp:136:67]: Replace [] with [ ]
+5: - std::vector<Armor> Detector::matchLights(const std::vector<Light> &lights) noexcept {
+5: + std::vector<Armor> Detector::matchLights(const std::vector<Light> & lights) noexcept {
+5: [src/armor_detector.cpp:136:83]: Replace [ ] with [\n]
+5: - std::vector<Armor> Detector::matchLights(const std::vector<Light> &lights) noexcept {
+5: + std::vector<Armor> Detector::matchLights(const std::vector<Light> &lights) noexcept
+5: + {
+5: [src/armor_detector.cpp:142:19]: Replace [] with [ ]
+5: -   for (const auto &light : lights) {
+5: +   for (const auto & light : lights) {
+5: [src/armor_detector.cpp:171:80]: Replace [] with [ ]
+5: - bool Detector::containLight(const int i, const int j, const std::vector<Light> &lights) noexcept {
+5: + bool Detector::containLight(const int i, const int j, const std::vector<Light> & lights) noexcept {
+5: [src/armor_detector.cpp:171:96]: Replace [ ] with [\n]
+5: - bool Detector::containLight(const int i, const int j, const std::vector<Light> &lights) noexcept {
+5: + bool Detector::containLight(const int i, const int j, const std::vector<Light> &lights) noexcept
+5: + {
+5: [src/armor_detector.cpp:179:17]: Replace [] with [ ]
+5: -     const Light &test_light = lights.at(k);
+5: +     const Light & test_light = lights.at(k);
+5: [src/armor_detector.cpp:190:42]: Replace [] with [\n      ]
+5: -     if (bounding_rect.contains(test_light.top) || bounding_rect.contains(test_light.bottom) ||
+5: +     if (bounding_rect.contains(test_light.
+5: +       top) || bounding_rect.contains(test_light.bottom) ||
+5: [src/armor_detector.cpp:191:33]: Replace [st_light.] with [\n      ]
+5: -         bounding_rect.contains(test_light.center)) {
+5: +         bounding_rect.contains(te
+5: +       center)) {
+5: [src/armor_detector.cpp:198:75]: Replace [] with [ ]
+5: - ArmorType Detector::isArmor(const Light &light_1, const Light &light_2) noexcept {
+5: + ArmorType Detector::isArmor(const Light &light_1, const Light &light_2) noe xcept {
+5: [src/armor_detector.cpp:199:14]: Replace [] with [ ]
+5: -   // Ratio of the length of 2 lights (short side / long side)
+5: +   // Ratio of  the length of 2 lights (short side / long side)
+5: [src/armor_detector.cpp:199:31]: Replace [i] with [\n]
+5: -   // Ratio of the length of 2 lights (short side / long side)
+5: +   // Ratio of the length of 2 l
+5: + ghts (short side / long side)
+5: [src/armor_detector.cpp:207:61]: Replace [s] with [\n    ]
+5: -   bool center_distance_ok = (armor_params.min_small_center_distance <= center_distance &&
+5: +   bool center_distance_ok = (armor_params.min_small_center_di
+5: +     tance <= center_distance &&
+5: [src/armor_detector.cpp:208:33]: Replace [er_distance < armor_params.max] with [\n     ]
+5: -                              center_distance < armor_params.max_small_center_distance);
+5: +                              cent
+5: +      _small_center_distance);
+5: [src/armor_detector.cpp:234:6]: Replace [t] with [\n]
+5: -     return cv::Mat(cv::Size(20, 28), CV_8UC1);
+5: +     re
+5: + urn cv::Mat(cv::Size(20, 28), CV_8UC1);
+5: [src/armor_detector.cpp:239:15]: Replace [] with [ ]
+5: -       number_imgs.emplace_back(armor.number_img);
+5: +       number_im gs.emplace_back(armor.number_img);
+5: [src/armor_detector.cpp:248:12]: Replace [] with [ ]
+5: -   // Draw Lights
+5: +   // Draw Li ghts
+5: [src/armor_detector.cpp:250:13]: Replace [s] with [\n]
+5: -   // for (const auto &light : lights_) {
+5: +   // for (con
+5: + t auto &light : lights_) {
+5: [src/armor_detector.cpp:259:15]: Replace [] with [ ]
+5: -     // cv::line(img, armor.left_light.top, armor.right_light.bottom, cv::Scalar(0, 255, 0), 1);
+5: +     // cv::line (img, armor.left_light.top, armor.right_light.bottom, cv::Scalar(0, 255, 0), 1);
+5: [src/armor_detector.cpp:269:29]: Replace [] with [\n      ]
+5: -              armor.right_light.bottom,
+5: +              armor.right_ligh
+5: +       t.bottom,
+5: [src/armor_detector.cpp:269:33]: Replace [ttom,\n        ] with [ ]
+5: -              armor.right_light.bottom,
+5: -              armor.left_light.bottom,
+5: +              armor.right_light.bo      armor.left_light.bottom,
+5: [src/armor_detector.cpp:270:33]: Replace [tom,\n         ] with [ ]
+5: -              armor.left_light.bottom,
+5: -              cv::Scalar(0, 255, 0),
+5: +              armor.left_light.bot     cv::Scalar(0, 255, 0),
+5: [src/armor_detector.cpp:271:33]: Replace [),\n           ] with [ ]
+5: -              cv::Scalar(0, 255, 0),
+5: -              1,
+5: +              cv::Scalar(0, 255, 0   1,
+5: [src/armor_detector.cpp:273:17]: Replace [LINE_AA);\n  }\n] with [ ]
+5: -              cv::LINE_AA);
+5: -   }
+5: -   // Show numbers and confidence
+5: +              cv::   // Show numbers and confidence
+5: [src/armor_detector.cpp:275:2]: Replace [// Show number] with [\n      ]
+5: -   // Show numbers and confidence
+5: +   
+5: +       s and confidence
+5: [src/armor_detector.cpp:277:15]: Replace [] with [ ]
+5: -     std::string text =
+5: +     std::string  text =
+5: 
+5: Code style divergence in file 'src/armor_detector_node.cpp':
+5: 
+5: [src/armor_detector_node.cpp:57:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [src/armor_detector_node.cpp:58:64]: Replace [] with [ ]
+5: - ArmorDetectorNode::ArmorDetectorNode(const rclcpp::NodeOptions &options)
+5: + ArmorDetectorNode::ArmorDetectorNode(const rclcpp::NodeOptions & options)
+5: [src/armor_detector_node.cpp:58:72]: Replace [\n    ] with [\n]
+5: - ArmorDetectorNode::ArmorDetectorNode(const rclcpp::NodeOptions &options)
+5: -     : Node("armor_detector", options) {
+5: + ArmorDetectorNode::ArmorDetectorNode(const rclcpp::NodeOptions &options)
+5: + : Node("armor_detector", options) {
+5: [src/armor_detector_node.cpp:59:37]: Replace [ ] with [\n]
+5: -     : Node("armor_detector", options) {
+5: +     : Node("armor_detector", options)
+5: + {
+5: [src/armor_detector_node.cpp:70:74]: Replace [] with [ ]
+5: -   const auto pose_parameter = [this, &pose_descriptor](const std::string &name, double value) {
+5: +   const auto pose_parameter = [this, &pose_descriptor](const std::string & name, double value) {
+5: [src/armor_detector_node.cpp:74:35]: Replace [ ] with [\n    ]
+5: -   pose_options_.outpost_pitch_deg = pose_parameter("outpost_pitch_deg", pose_options_.outpost_pitch_deg);
+5: +   pose_options_.outpost_pitch_deg =
+5: +     pose_parameter("outpost_pitch_deg", pose_options_.outpost_pitch_deg);
+5: [src/armor_detector_node.cpp:76:43]: Replace [ ] with [\n    ]
+5: -   pose_options_.max_reprojection_error_px = pose_parameter("max_reprojection_error_px", pose_options_.max_reprojection_error_px);
+5: +   pose_options_.max_reprojection_error_px =
+5: +     pose_parameter("max_reprojection_error_px", pose_options_.max_reprojection_error_px);
+5: [src/armor_detector_node.cpp:79:34]: Replace [ ] with [\n    ]
+5: -   pose_options_.min_error_gap_px = pose_parameter("min_error_gap_px", pose_options_.min_error_gap_px);
+5: +   pose_options_.min_error_gap_px =
+5: +     pose_parameter("min_error_gap_px", pose_options_.min_error_gap_px);
+5: [src/armor_detector_node.cpp:80:40]: Replace [ ] with [\n    ]
+5: -   pose_options_.min_relative_error_gap = pose_parameter("min_relative_error_gap", pose_options_.min_relative_error_gap);
+5: +   pose_options_.min_relative_error_gap =
+5: +     pose_parameter("min_relative_error_gap", pose_options_.min_relative_error_gap);
+5: [src/armor_detector_node.cpp:81:37]: Replace [ ] with [\n    ]
+5: -   pose_options_.front_threshold_deg = pose_parameter("front_threshold_deg", pose_options_.front_threshold_deg);
+5: +   pose_options_.front_threshold_deg =
+5: +     pose_parameter("front_threshold_deg", pose_options_.front_threshold_deg);
+5: [src/armor_detector_node.cpp:82:37]: Replace [ ] with [\n    ]
+5: -   pose_options_.min_light_length_px = pose_parameter("min_light_length_px", pose_options_.min_light_length_px);
+5: +   pose_options_.min_light_length_px =
+5: +     pose_parameter("min_light_length_px", pose_options_.min_light_length_px);
+5: [src/armor_detector_node.cpp:84:38]: Replace [ ] with [\n    ]
+5: -   pose_options_.association_distance = pose_parameter("association_distance", pose_options_.association_distance);
+5: +   pose_options_.association_distance =
+5: +     pose_parameter("association_distance", pose_options_.association_distance);
+5: [src/armor_detector_node.cpp:85:47]: Replace [ ] with [\n    ]
+5: -   pose_options_.history_max_error_increase_px = pose_parameter("history_max_error_increase_px", pose_options_.history_max_error_increase_px);
+5: +   pose_options_.history_max_error_increase_px =
+5: +     pose_parameter("history_max_error_increase_px", pose_options_.history_max_error_increase_px);
+5: [src/armor_detector_node.cpp:86:43]: Replace [ ] with [\n    ]
+5: -   pose_options_.history_max_yaw_delta_deg = pose_parameter("history_max_yaw_delta_deg", pose_options_.history_max_yaw_delta_deg);
+5: +   pose_options_.history_max_yaw_delta_deg =
+5: +     pose_parameter("history_max_yaw_delta_deg", pose_options_.history_max_yaw_delta_deg);
+5: [src/armor_detector_node.cpp:87:34]: Replace [ ] with [\n    ]
+5: -   pose_options_.yaw_display_sign = pose_parameter("yaw_display_sign", pose_options_.yaw_display_sign);
+5: +   pose_options_.yaw_display_sign =
+5: +     pose_parameter("yaw_display_sign", pose_options_.yaw_display_sign);
+5: [src/armor_detector_node.cpp:88:64]: Replace [\n      ] with [\n    ]
+5: -   pose_options_.refinement_iterations = this->declare_parameter(
+5: -       "pose.refinement_iterations", pose_options_.refinement_iterations, pose_descriptor);
+5: +   pose_options_.refinement_iterations = this->declare_parameter(
+5: +     "pose.refinement_iterations", pose_options_.refinement_iterations, pose_descriptor);
+5: [src/armor_detector_node.cpp:92:67]: Replace [\n      ] with [\n    ]
+5: -   armors_pub_ = this->create_publisher<rm_interfaces::msg::Armors>(
+5: -       "armor_detector/armors", rclcpp::SensorDataQoS());
+5: +   armors_pub_ = this->create_publisher<rm_interfaces::msg::Armors>(
+5: +     "armor_detector/armors", rclcpp::SensorDataQoS());
+5: [src/armor_detector_node.cpp:121:15]: Replace [ ] with [\n    ]
+5: -   marker_pub_ = this->create_publisher<visualization_msgs::msg::MarkerArray>(
+5: +   marker_pub_ =
+5: +     this->create_publisher<visualization_msgs::msg::MarkerArray>(
+5: [src/armor_detector_node.cpp:121:77]: Replace [\n      ] with []
+5: -   marker_pub_ = this->create_publisher<visualization_msgs::msg::MarkerArray>(
+5: -       "armor_detector/marker", 10);
+5: +   marker_pub_ = this->create_publisher<visualization_msgs::msg::MarkerArray>("armor_detector/marker", 10);
+5: [src/armor_detector_node.cpp:131:20]: Replace [ ] with [\n    ]
+5: -   debug_cb_handle_ = debug_param_sub_->add_parameter_callback(
+5: +   debug_cb_handle_ =
+5: +     debug_param_sub_->add_parameter_callback(
+5: [src/armor_detector_node.cpp:131:62]: Replace [\n      ] with []
+5: -   debug_cb_handle_ = debug_param_sub_->add_parameter_callback(
+5: -       "debug", [this](const rclcpp::Parameter &p) {
+5: +   debug_cb_handle_ = debug_param_sub_->add_parameter_callback("debug", [this](const rclcpp::Parameter &p) {
+5: [src/armor_detector_node.cpp:132:47]: Replace [] with [ ]
+5: -       "debug", [this](const rclcpp::Parameter &p) {
+5: +       "debug", [this](const rclcpp::Parameter & p) {
+5: [src/armor_detector_node.cpp:132:51]: Replace [\n        ] with [\n      ]
+5: -       "debug", [this](const rclcpp::Parameter &p) {
+5: -         debug_ = p.as_bool();
+5: +       "debug", [this](const rclcpp::Parameter &p) {
+5: +       debug_ = p.as_bool();
+5: [src/armor_detector_node.cpp:133:29]: Replace [\n        ] with [\n      ]
+5: -         debug_ = p.as_bool();
+5: -         debug_ ? createDebugPublishers() : destroyDebugPublishers();
+5: +         debug_ = p.as_bool();
+5: +       debug_ ? createDebugPublishers() : destroyDebugPublishers();
+5: [src/armor_detector_node.cpp:134:68]: Replace [\n      ] with [\n    ]
+5: -         debug_ ? createDebugPublishers() : destroyDebugPublishers();
+5: -       });
+5: +         debug_ ? createDebugPublishers() : destroyDebugPublishers();
+5: +     });
+5: [src/armor_detector_node.cpp:137:74]: Replace [\n      ] with [\n    ]
+5: -   cam_info_sub_ = this->create_subscription<sensor_msgs::msg::CameraInfo>(
+5: -       "camera_info", rclcpp::SensorDataQoS(),
+5: +   cam_info_sub_ = this->create_subscription<sensor_msgs::msg::CameraInfo>(
+5: +     "camera_info", rclcpp::SensorDataQoS(),
+5: [src/armor_detector_node.cpp:138:45]: Replace [\n      ] with [\n    ]
+5: -       "camera_info", rclcpp::SensorDataQoS(),
+5: -       [this](sensor_msgs::msg::CameraInfo::SharedPtr camera_info) {
+5: +       "camera_info", rclcpp::SensorDataQoS(),
+5: +     [this](sensor_msgs::msg::CameraInfo::SharedPtr camera_info) {
+5: [src/armor_detector_node.cpp:139:67]: Replace [\n        ] with [\n      ]
+5: -       [this](sensor_msgs::msg::CameraInfo::SharedPtr camera_info) {
+5: -         try {
+5: +       [this](sensor_msgs::msg::CameraInfo::SharedPtr camera_info) {
+5: +       try {
+5: [src/armor_detector_node.cpp:140:13]: Replace [\n          ] with [\n        ]
+5: -         try {
+5: -           auto estimator = std::make_unique<ArmorPoseEstimator>(camera_info);
+5: +         try {
+5: +         auto estimator = std::make_unique<ArmorPoseEstimator>(camera_info);
+5: [src/armor_detector_node.cpp:141:77]: Replace [\n          ] with [\n        ]
+5: -           auto estimator = std::make_unique<ArmorPoseEstimator>(camera_info);
+5: -           estimator->setOptions(pose_options_);
+5: +           auto estimator = std::make_unique<ArmorPoseEstimator>(camera_info);
+5: +         estimator->setOptions(pose_options_);
+5: [src/armor_detector_node.cpp:142:47]: Replace [\n          ] with [\n        ]
+5: -           estimator->setOptions(pose_options_);
+5: -           estimator->enableBA(use_ba_);
+5: +           estimator->setOptions(pose_options_);
+5: +         estimator->enableBA(use_ba_);
+5: [src/armor_detector_node.cpp:143:39]: Replace [\n          ] with [\n        ]
+5: -           estimator->enableBA(use_ba_);
+5: -           cam_center_ = cv::Point2f(camera_info->k[2], camera_info->k[5]);
+5: +           estimator->enableBA(use_ba_);
+5: +         cam_center_ = cv::Point2f(camera_info->k[2], camera_info->k[5]);
+5: [src/armor_detector_node.cpp:144:74]: Replace [\n          ] with [\n        ]
+5: -           cam_center_ = cv::Point2f(camera_info->k[2], camera_info->k[5]);
+5: -           cam_info_ = std::make_shared<sensor_msgs::msg::CameraInfo>(*camera_info);
+5: +           cam_center_ = cv::Point2f(camera_info->k[2], camera_info->k[5]);
+5: +         cam_info_ = std::make_shared<sensor_msgs::msg::CameraInfo>(*camera_info);
+5: [src/armor_detector_node.cpp:145:83]: Replace [\n          ] with [\n        ]
+5: -           cam_info_ = std::make_shared<sensor_msgs::msg::CameraInfo>(*camera_info);
+5: -           armor_pose_estimator_ = std::move(estimator);
+5: +           cam_info_ = std::make_shared<sensor_msgs::msg::CameraInfo>(*camera_info);
+5: +         armor_pose_estimator_ = std::move(estimator);
+5: [src/armor_detector_node.cpp:146:55]: Replace [\n          ] with [\n        ]
+5: -           armor_pose_estimator_ = std::move(estimator);
+5: -           cam_info_sub_.reset();
+5: +           armor_pose_estimator_ = std::move(estimator);
+5: +         cam_info_sub_.reset();
+5: [src/armor_detector_node.cpp:147:32]: Replace [\n        ] with [\n      ]
+5: -           cam_info_sub_.reset();
+5: -         } catch (const std::exception &error) {
+5: +           cam_info_sub_.reset();
+5: +       } catch (const std::exception &error) {
+5: [src/armor_detector_node.cpp:148:39]: Replace [] with [ ]
+5: -         } catch (const std::exception &error) {
+5: +         } catch (const std::exception & error) {
+5: [src/armor_detector_node.cpp:148:47]: Replace [\n          ] with [\n        ]
+5: -         } catch (const std::exception &error) {
+5: -           FYT_ERROR("armor_detector", "Invalid camera/pose configuration: {}", error.what());
+5: +         } catch (const std::exception &error) {
+5: +         FYT_ERROR("armor_detector", "Invalid camera/pose configuration: {}", error.what());
+5: [src/armor_detector_node.cpp:149:93]: Replace [\n        ] with [\n      ]
+5: -           FYT_ERROR("armor_detector", "Invalid camera/pose configuration: {}", error.what());
+5: -         }
+5: +           FYT_ERROR("armor_detector", "Invalid camera/pose configuration: {}", error.what());
+5: +       }
+5: [src/armor_detector_node.cpp:150:9]: Replace [\n      ] with [\n    ]
+5: -         }
+5: -       });
+5: +         }
+5: +     });
+5: [src/armor_detector_node.cpp:153:64]: Replace [\n      ] with [\n    ]
+5: -   img_sub_ = this->create_subscription<sensor_msgs::msg::Image>(
+5: -       "image_raw", rclcpp::SensorDataQoS(),
+5: +   img_sub_ = this->create_subscription<sensor_msgs::msg::Image>(
+5: +     "image_raw", rclcpp::SensorDataQoS(),
+5: [src/armor_detector_node.cpp:154:43]: Replace [\n      ] with [\n    ]
+5: -       "image_raw", rclcpp::SensorDataQoS(),
+5: -       std::bind(&ArmorDetectorNode::imageCallback, this,
+5: +       "image_raw", rclcpp::SensorDataQoS(),
+5: +     std::bind(&ArmorDetectorNode::imageCallback, this,
+5: [src/armor_detector_node.cpp:155:56]: Replace [\n                ] with [ ]
+5: -       std::bind(&ArmorDetectorNode::imageCallback, this,
+5: -                 std::placeholders::_1));
+5: +       std::bind(&ArmorDetectorNode::imageCallback, this, std::placeholders::_1));
+5: [src/armor_detector_node.cpp:165:67]: Replace [\n      ] with [\n    ]
+5: -   auto timer_interface = std::make_shared<tf2_ros::CreateTimerROS>(
+5: -       this->get_node_base_interface(), this->get_node_timers_interface());
+5: +   auto timer_interface = std::make_shared<tf2_ros::CreateTimerROS>(
+5: +     this->get_node_base_interface(), this->get_node_timers_interface());
+5: [src/armor_detector_node.cpp:170:68]: Replace [\n      ] with [\n    ]
+5: -   set_mode_srv_ = this->create_service<rm_interfaces::srv::SetMode>(
+5: -       "armor_detector/set_mode",
+5: +   set_mode_srv_ = this->create_service<rm_interfaces::srv::SetMode>(
+5: +     "armor_detector/set_mode",
+5: [src/armor_detector_node.cpp:171:32]: Replace [\n      ] with [\n    ]
+5: -       "armor_detector/set_mode",
+5: -       std::bind(&ArmorDetectorNode::setModeCallback, this,
+5: +       "armor_detector/set_mode",
+5: +     std::bind(&ArmorDetectorNode::setModeCallback, this,
+5: [src/armor_detector_node.cpp:172:16]: Replace [] with [\n      ]
+5: -       std::bind(&ArmorDetectorNode::setModeCallback, this,
+5: +       std::bind(
+5: +       &ArmorDetectorNode::setModeCallback, this,
+5: [src/armor_detector_node.cpp:172:58]: Replace [\n                ] with [ ]
+5: -       std::bind(&ArmorDetectorNode::setModeCallback, this,
+5: -                 std::placeholders::_1, std::placeholders::_2));
+5: +       std::bind(&ArmorDetectorNode::setModeCallback, this, std::placeholders::_1, std::placeholders::_2));
+5: [src/armor_detector_node.cpp:178:38]: Replace [\n    ] with []
+5: - void ArmorDetectorNode::imageCallback(
+5: -     const sensor_msgs::msg::Image::ConstSharedPtr img_msg) {
+5: + void ArmorDetectorNode::imageCallback(const sensor_msgs::msg::Image::ConstSharedPtr img_msg) {
+5: [src/armor_detector_node.cpp:179:58]: Replace [ ] with [\n]
+5: -     const sensor_msgs::msg::Image::ConstSharedPtr img_msg) {
+5: +     const sensor_msgs::msg::Image::ConstSharedPtr img_msg)
+5: + {
+5: [src/armor_detector_node.cpp:183:55]: Replace [\n        ] with [\n      ]
+5: -     auto odom_to_gimbal = tf2_buffer_->lookupTransform(
+5: -         odom_frame_, img_msg->header.frame_id, target_time,
+5: +     auto odom_to_gimbal = tf2_buffer_->lookupTransform(
+5: +       odom_frame_, img_msg->header.frame_id, target_time,
+5: [src/armor_detector_node.cpp:184:59]: Replace [\n        ] with [ ]
+5: -         odom_frame_, img_msg->header.frame_id, target_time,
+5: -         rclcpp::Duration::from_seconds(0.01));
+5: +         odom_frame_, img_msg->header.frame_id, target_time, rclcpp::Duration::from_seconds(0.01));
+5: [src/armor_detector_node.cpp:190:71]: Replace [\n        ] with [ ]
+5: -     imu_to_camera_ << tf2_matrix.getRow(0)[0], tf2_matrix.getRow(0)[1],
+5: -         tf2_matrix.getRow(0)[2], tf2_matrix.getRow(1)[0],
+5: +     imu_to_camera_ << tf2_matrix.getRow(0)[0], tf2_matrix.getRow(0)[1], tf2_matrix.getRow(0)[2], tf2_matrix.getRow(1)[0],
+5: [src/armor_detector_node.cpp:191:32]: Replace [ ] with [\n      ]
+5: -         tf2_matrix.getRow(0)[2], tf2_matrix.getRow(1)[0],
+5: +         tf2_matrix.getRow(0)[2],
+5: +       tf2_matrix.getRow(1)[0],
+5: [src/armor_detector_node.cpp:191:57]: Replace [\n        ] with [ ]
+5: -         tf2_matrix.getRow(0)[2], tf2_matrix.getRow(1)[0],
+5: -         tf2_matrix.getRow(1)[1], tf2_matrix.getRow(1)[2],
+5: +         tf2_matrix.getRow(0)[2], tf2_matrix.getRow(1)[0], tf2_matrix.getRow(1)[1], tf2_matrix.getRow(1)[2],
+5: [src/armor_detector_node.cpp:192:57]: Replace [\n        ] with [\n      ]
+5: -         tf2_matrix.getRow(1)[1], tf2_matrix.getRow(1)[2],
+5: -         tf2_matrix.getRow(2)[0], tf2_matrix.getRow(2)[1],
+5: +         tf2_matrix.getRow(1)[1], tf2_matrix.getRow(1)[2],
+5: +       tf2_matrix.getRow(2)[0], tf2_matrix.getRow(2)[1],
+5: [src/armor_detector_node.cpp:193:57]: Replace [\n        ] with [ ]
+5: -         tf2_matrix.getRow(2)[0], tf2_matrix.getRow(2)[1],
+5: -         tf2_matrix.getRow(2)[2];
+5: +         tf2_matrix.getRow(2)[0], tf2_matrix.getRow(2)[1], tf2_matrix.getRow(2)[2];
+5: [src/armor_detector_node.cpp:195:63]: Replace [\n        ] with [\n      ]
+5: -     camera_position_ << odom_to_gimbal.transform.translation.x,
+5: -         odom_to_gimbal.transform.translation.y, odom_to_gimbal.transform.translation.z;
+5: +     camera_position_ << odom_to_gimbal.transform.translation.x,
+5: +       odom_to_gimbal.transform.translation.y, odom_to_gimbal.transform.translation.z;
+5: [src/armor_detector_node.cpp:211:24]: Replace [\n        ] with [ ]
+5: -     armors_msg_.armors =
+5: -         armor_pose_estimator_->extractArmorPoses(
+5: +     armors_msg_.armors = armor_pose_estimator_->extractArmorPoses(
+5: [src/armor_detector_node.cpp:212:49]: Replace [\n            ] with [\n      ]
+5: -         armor_pose_estimator_->extractArmorPoses(
+5: -             armors, imu_to_camera_, camera_position_, rclcpp::Time(img_msg->header.stamp).seconds());
+5: +         armor_pose_estimator_->extractArmorPoses(
+5: +       armors, imu_to_camera_, camera_position_, rclcpp::Time(img_msg->header.stamp).seconds());
+5: [src/armor_detector_node.cpp:231:18]: Replace [] with [ ]
+5: -       const auto &armor = armors_msg_.armors[i];
+5: +       const auto & armor = armors_msg_.armors[i];
+5: [src/armor_detector_node.cpp:240:20]: Replace [] with [ ]
+5: -         const auto &orientation = armor_pose_estimator_->orientations()[i];
+5: +         const auto & orientation = armor_pose_estimator_->orientations()[i];
+5: [src/armor_detector_node.cpp:242:81]: Replace [\n              ] with [ ]
+5: -         label << armorDirectionName(orientation.direction) << " " << std::showpos
+5: -               << std::fixed << std::setprecision(1) << orientation.relative_yaw_deg
+5: +         label << armorDirectionName(orientation.direction) << " " << std::showpos << std::fixed << std::setprecision(1) << orientation.relative_yaw_deg
+5: [src/armor_detector_node.cpp:243:27]: Replace [ ] with [\n              ]
+5: -               << std::fixed << std::setprecision(1) << orientation.relative_yaw_deg
+5: +               << std::fixed
+5: +               << std::setprecision(1) << orientation.relative_yaw_deg
+5: [src/armor_detector_node.cpp:243:83]: Replace [\n              ] with [ ]
+5: -               << std::fixed << std::setprecision(1) << orientation.relative_yaw_deg
+5: -               << "deg q=" << std::noshowpos << std::setprecision(2) << orientation.confidence;
+5: +               << std::fixed << std::setprecision(1) << orientation.relative_yaw_deg << "deg q=" << std::noshowpos << std::setprecision(2) << orientation.confidence;
+5: [src/armor_detector_node.cpp:244:43]: Replace [ ] with [\n              ]
+5: -               << "deg q=" << std::noshowpos << std::setprecision(2) << orientation.confidence;
+5: +               << "deg q=" << std::noshowpos
+5: +               << std::setprecision(2) << orientation.confidence;
+5: [src/armor_detector_node.cpp:248:33]: Replace [] with [\n            ]
+5: -           const cv::Point origin(std::clamp(static_cast<int>(center.x) - 90, 0,
+5: +           const cv::Point origin(
+5: +             std::clamp(static_cast<int>(center.x) - 90, 0,
+5: [src/armor_detector_node.cpp:248:44]: Replace [] with [\n              ]
+5: -           const cv::Point origin(std::clamp(static_cast<int>(center.x) - 90, 0,
+5: +           const cv::Point origin(std::clamp(
+5: +               static_cast<int>(center.x) - 90, 0,
+5: [src/armor_detector_node.cpp:248:79]: Replace [\n                                            ] with [ ]
+5: -           const cv::Point origin(std::clamp(static_cast<int>(center.x) - 90, 0,
+5: -                                             std::max(0, debug_result_image_.cols - 320)),
+5: +           const cv::Point origin(std::clamp(static_cast<int>(center.x) - 90, 0, std::max(0, debug_result_image_.cols - 320)),
+5: [src/armor_detector_node.cpp:249:89]: Replace [\n                                 ] with [\n            ]
+5: -                                             std::max(0, debug_result_image_.cols - 320)),
+5: -                                  std::clamp(static_cast<int>(center.y) + 45, 20,
+5: +                                             std::max(0, debug_result_image_.cols - 320)),
+5: +             std::clamp(static_cast<int>(center.y) + 45, 20,
+5: [src/armor_detector_node.cpp:250:44]: Replace [] with [\n              ]
+5: -                                  std::clamp(static_cast<int>(center.y) + 45, 20,
+5: +                                  std::clamp(
+5: +               static_cast<int>(center.y) + 45, 20,
+5: [src/armor_detector_node.cpp:250:80]: Replace [\n                                            ] with [ ]
+5: -                                  std::clamp(static_cast<int>(center.y) + 45, 20,
+5: -                                             std::max(20, debug_result_image_.rows - 5)));
+5: +                                  std::clamp(static_cast<int>(center.y) + 45, 20, std::max(20, debug_result_image_.rows - 5)));
+5: [src/armor_detector_node.cpp:252:83]: Replace [ ] with [\n                                     ]
+5: -           const cv::Scalar color = orientation.direction == ArmorDirection::UNKNOWN ?
+5: +           const cv::Scalar color = orientation.direction == ArmorDirection::UNKNOWN
+5: +                                      ?
+5: [src/armor_detector_node.cpp:252:85]: Replace [\n              ] with [ ]
+5: -           const cv::Scalar color = orientation.direction == ArmorDirection::UNKNOWN ?
+5: -               cv::Scalar(255, 180, 0) : cv::Scalar(0, 255, 0);
+5: +           const cv::Scalar color = orientation.direction == ArmorDirection::UNKNOWN ? cv::Scalar(255, 180, 0) : cv::Scalar(0, 255, 0);
+5: [src/armor_detector_node.cpp:253:37]: Replace [ ] with [\n                                     ]
+5: -               cv::Scalar(255, 180, 0) : cv::Scalar(0, 255, 0);
+5: +               cv::Scalar(255, 180, 0)
+5: +                                      : cv::Scalar(0, 255, 0);
+5: [src/armor_detector_node.cpp:254:22]: Replace [] with [\n            ]
+5: -           cv::putText(debug_result_image_, label.str(), origin, cv::FONT_HERSHEY_SIMPLEX,
+5: +           cv::putText(
+5: +             debug_result_image_, label.str(), origin, cv::FONT_HERSHEY_SIMPLEX,
+5: [src/armor_detector_node.cpp:254:89]: Replace [\n                      ] with [ ]
+5: -           cv::putText(debug_result_image_, label.str(), origin, cv::FONT_HERSHEY_SIMPLEX,
+5: -                       0.55, color, 2);
+5: +           cv::putText(debug_result_image_, label.str(), origin, cv::FONT_HERSHEY_SIMPLEX, 0.55, color, 2);
+5: [src/armor_detector_node.cpp:263:30]: Replace [] with [\n        ]
+5: -       result_img_pub_.publish(cv_bridge::CvImage(
+5: +       result_img_pub_.publish(
+5: +         cv_bridge::CvImage(
+5: [src/armor_detector_node.cpp:263:49]: Replace [\n          ] with []
+5: -       result_img_pub_.publish(cv_bridge::CvImage(
+5: -           img_msg->header, "rgb8", debug_result_image_).toImageMsg());
+5: +       result_img_pub_.publish(cv_bridge::CvImage(img_msg->header, "rgb8", debug_result_image_).toImageMsg());
+5: [src/armor_detector_node.cpp:272:59]: Replace [ ] with [\n]
+5: - std::unique_ptr<Detector> ArmorDetectorNode::initDetector() {
+5: + std::unique_ptr<Detector> ArmorDetectorNode::initDetector()
+5: + {
+5: [src/armor_detector_node.cpp:285:24]: Replace [ ] with [  ]
+5: -   if (enemy_color_int == 1) {
+5: +   if (enemy_color_int ==  1) {
+5: [src/armor_detector_node.cpp:292:37]: Replace ["light.] with [\n    ]
+5: -       .min_ratio = declare_parameter("light.min_ratio", 0.08),
+5: +       .min_ratio = declare_parameter(
+5: +     min_ratio", 0.08),
+5: [src/armor_detector_node.cpp:293:37]: Replace ["light.] with [\n    ]
+5: -       .max_ratio = declare_parameter("light.max_ratio", 0.4),
+5: +       .max_ratio = declare_parameter(
+5: +     max_ratio", 0.4),
+5: [src/armor_detector_node.cpp:294:37]: Replace ["light.] with [\n    ]
+5: -       .max_angle = declare_parameter("light.max_angle", 40.0),
+5: +       .max_angle = declare_parameter(
+5: +     max_angle", 40.0),
+5: [src/armor_detector_node.cpp:296:10]: Replace [static_] with [\n    ]
+5: -           static_cast<int>(declare_parameter("light.color_diff_thresh", 25))};
+5: +           
+5: +     cast<int>(declare_parameter("light.color_diff_thresh", 25))};
+5: [src/armor_detector_node.cpp:296:37]: Replace [rameter("li] with [ ]
+5: -           static_cast<int>(declare_parameter("light.color_diff_thresh", 25))};
+5: +           static_cast<int>(declare_pa ght.color_diff_thresh", 25))};
+5: [src/armor_detector_node.cpp:299:37]: Replace [meter("] with [\n    ]
+5: -       .min_light_ratio = declare_parameter("armor.min_light_ratio", 0.6),
+5: +       .min_light_ratio = declare_para
+5: +     armor.min_light_ratio", 0.6),
+5: [src/armor_detector_node.cpp:301:2]: Replace [       ] with [\n    ]
+5: -           declare_parameter("armor.min_small_center_distance", 0.8),
+5: +   
+5: +      declare_parameter("armor.min_small_center_distance", 0.8),
+5: [src/armor_detector_node.cpp:301:37]: Replace [n_small_cen] with [ ]
+5: -           declare_parameter("armor.min_small_center_distance", 0.8),
+5: +           declare_parameter("armor.mi ter_distance", 0.8),
+5: [src/armor_detector_node.cpp:303:2]: Replace [       ] with [\n    ]
+5: -           declare_parameter("armor.max_small_center_distance", 3.2),
+5: +   
+5: +      declare_parameter("armor.max_small_center_distance", 3.2),
+5: [src/armor_detector_node.cpp:303:37]: Replace [x_small_cen] with [ ]
+5: -           declare_parameter("armor.max_small_center_distance", 3.2),
+5: +           declare_parameter("armor.ma ter_distance", 3.2),
+5: [src/armor_detector_node.cpp:304:37]: Replace ["armor.] with [\n    ]
+5: -       .max_angle = declare_parameter("armor.max_angle", 35.0)};
+5: +       .max_angle = declare_parameter(
+5: +     max_angle", 35.0)};
+5: [src/armor_detector_node.cpp:311:0]: Replace [ ] with [\n    ]
+5: -       "package://armor_detector/model/lenet.onnx");
+5: + 
+5: +          "package://armor_detector/model/lenet.onnx");
+5: [src/armor_detector_node.cpp:311:37]: Replace [/lenet.] with []
+5: -       "package://armor_detector/model/lenet.onnx");
+5: +       "package://armor_detector/modelonnx");
+5: [src/armor_detector_node.cpp:313:0]: Replace [ ] with [\n    ]
+5: -       "package://armor_detector/model/label.txt");
+5: + 
+5: +          "package://armor_detector/model/label.txt");
+5: [src/armor_detector_node.cpp:313:37]: Replace [/label.] with []
+5: -       "package://armor_detector/model/label.txt");
+5: +       "package://armor_detector/modeltxt");
+5: [src/armor_detector_node.cpp:314:55]: Replace [] with [\n    ]
+5: -   FYT_ASSERT_MSG(fs::exists(model_path) && fs::exists(label_path),
+5: +   FYT_ASSERT_MSG(fs::exists(model_path) && fs::exists(l
+5: +     abel_path),
+5: [src/armor_detector_node.cpp:315:37]: Replace [+ " Not Found!");\n] with [ ]
+5: -                  model_path.string() + " Not Found!");
+5: - 
+5: +                  model_path.string()  
+5: [src/armor_detector_node.cpp:319:12]: Replace [e] with [\n    ]
+5: -       "ignore_classes", std::vector<std::string>{"negative"});
+5: +       "ignor
+5: +     _classes", std::vector<std::string>{"negative"});
+5: [src/armor_detector_node.cpp:319:37]: Replace [td::str] with []
+5: -       "ignore_classes", std::vector<std::string>{"negative"});
+5: +       "ignore_classes", std::vector<sing>{"negative"});
+5: [src/armor_detector_node.cpp:321:1]: Replace [ ] with [\n    ]
+5: -       model_path, label_path, threshold, ignore_classes);
+5: +  
+5: +         model_path, label_path, threshold, ignore_classes);
+5: [src/armor_detector_node.cpp:321:37]: Replace [ld, ign] with []
+5: -       model_path, label_path, threshold, ignore_classes);
+5: +       model_path, label_path, threshoore_classes);
+5: [src/armor_detector_node.cpp:331:37]: Replace [lback(s] with [ ]
+5: -       this->add_on_set_parameters_callback(std::bind(
+5: +       this->add_on_set_parameters_cal td::bind(
+5: [src/armor_detector_node.cpp:332:27]: Replace [] with [\n    ]
+5: -           &ArmorDetectorNode::onSetParameters, this, std::placeholders::_1));
+5: +           &ArmorDetectorNod
+5: +     e::onSetParameters, this, std::placeholders::_1));
+5: [src/armor_detector_node.cpp:332:37]: Replace [rameters, t] with []
+5: -           &ArmorDetectorNode::onSetParameters, this, std::placeholders::_1));
+5: +           &ArmorDetectorNode::onSetPahis, std::placeholders::_1));
+5: [src/armor_detector_node.cpp:338:37]: Replace [nstSh] with [\n  ]
+5: -     const sensor_msgs::msg::Image::ConstSharedPtr &img_msg) {
+5: +     const sensor_msgs::msg::Image::Co
+5: +   aredPtr &img_msg) {
+5: [src/armor_detector_node.cpp:339:27]: Replace [] with [ ]
+5: -   // Convert ROS img to cv::Mat
+5: +   // Convert ROS img to cv: :Mat
+5: [src/armor_detector_node.cpp:340:3]: Replace [u] with [\n]
+5: -   auto img = cv_bridge::toCvShare(img_msg, "rgb8")->image;
+5: +   a
+5: + to img = cv_bridge::toCvShare(img_msg, "rgb8")->image;
+5: [src/armor_detector_node.cpp:351:37]: Replace [eader, "m] with [\n      ]
+5: -         cv_bridge::CvImage(img_msg->header, "mono8", detector_->binary_img)
+5: +         cv_bridge::CvImage(img_msg->h
+5: +       ono8", detector_->binary_img)
+5: [src/armor_detector_node.cpp:354:8]: Replace [ort lights an] with []
+5: -     // Sort lights and armors data by x coordinate
+5: +     // Sd armors data by x coordinate
+5: [src/armor_detector_node.cpp:356:0]: Replace [] with [\n      ]
+5: -               detector_->debug_lights.data.end(),
+5: + 
+5: +                     detector_->debug_lights.data.end(),
+5: [src/armor_detector_node.cpp:356:37]: Replace [.data.end(),\n  ] with [ ]
+5: -               detector_->debug_lights.data.end(),
+5: -               [](const auto &l1, const auto &l2) {
+5: +               detector_->debug_lights             [](const auto &l1, const auto &l2) {
+5: [src/armor_detector_node.cpp:357:37]: Replace [t auto &l2) {\n ] with [\n      ]
+5: -               [](const auto &l1, const auto &l2) {
+5: -                 return l1.center_x < l2.center_x;
+5: +               [](const auto &l1, cons
+5: +                      return l1.center_x < l2.center_x;
+5: [src/armor_detector_node.cpp:358:16]: Replace [] with [ ]
+5: -                 return l1.center_x < l2.center_x;
+5: +                  return l1.center_x < l2.center_x;
+5: [src/armor_detector_node.cpp:358:32]: Replace [] with [ ]
+5: -                 return l1.center_x < l2.center_x;
+5: +                 return l1.center _x < l2.center_x;
+5: [src/armor_detector_node.cpp:358:37]: Replace [l2.center_x;\n    ] with [ ]
+5: -                 return l1.center_x < l2.center_x;
+5: -               });
+5: +                 return l1.center_x <            });
+5: [src/armor_detector_node.cpp:360:19]: Replace [tor_->debug_arm] with [ ]
+5: -     std::sort(detector_->debug_armors.data.begin(),
+5: +     std::sort(detec ors.data.begin(),
+5: [src/armor_detector_node.cpp:361:0]: Replace [] with [\n      ]
+5: -               detector_->debug_armors.data.end(),
+5: + 
+5: +                     detector_->debug_armors.data.end(),
+5: [src/armor_detector_node.cpp:361:37]: Replace [.data.end(),\n  ] with [ ]
+5: -               detector_->debug_armors.data.end(),
+5: -               [](const auto &a1, const auto &a2) {
+5: +               detector_->debug_armors             [](const auto &a1, const auto &a2) {
+5: [src/armor_detector_node.cpp:362:37]: Replace [t auto &a2) {\n ] with [\n      ]
+5: -               [](const auto &a1, const auto &a2) {
+5: -                 return a1.center_x < a2.center_x;
+5: +               [](const auto &a1, cons
+5: +                      return a1.center_x < a2.center_x;
+5: [src/armor_detector_node.cpp:363:16]: Replace [] with [ ]
+5: -                 return a1.center_x < a2.center_x;
+5: +                  return a1.center_x < a2.center_x;
+5: [src/armor_detector_node.cpp:363:32]: Replace [] with [ ]
+5: -                 return a1.center_x < a2.center_x;
+5: +                 return a1.center _x < a2.center_x;
+5: [src/armor_detector_node.cpp:363:37]: Replace [a2.center_x;\n    ] with [ ]
+5: -                 return a1.center_x < a2.center_x;
+5: -               });
+5: +                 return a1.center_x <            });
+5: [src/armor_detector_node.cpp:366:18]: Replace [b_->publish(det] with [ ]
+5: -     lights_data_pub_->publish(detector_->debug_lights);
+5: +     lights_data_pu ector_->debug_lights);
+5: [src/armor_detector_node.cpp:372:37]: Replace [->header, "] with [\n        ]
+5: -           *cv_bridge::CvImage(img_msg->header, "mono8", all_num_img)
+5: +           *cv_bridge::CvImage(img_msg
+5: +         mono8", all_num_img)
+5: [src/armor_detector_node.cpp:375:0]: Replace [\n    // Keep the] with []
+5: - 
+5: -     // Keep the incoming image intact and publish once, after pose labels are ready.
+5: +  incoming image intact and publish once, after pose labels are ready.
+5: [src/armor_detector_node.cpp:379:2]: Replace [] with [ ]
+5: -     detector_->drawResults(result_image);
+5: +      detector_->drawResults(result_image);
+5: [src/armor_detector_node.cpp:387:13]: Replace [ncy_s = latency_] with [ ]
+5: -     auto latency_s = latency_ss.str();
+5: +     auto late ss.str();
+5: [src/armor_detector_node.cpp:388:54]: Replace [] with [\n      ]
+5: -     cv::putText(result_image, latency_s, cv::Point(10, 30), cv::FONT_HERSHEY_SIMPLEX,
+5: +     cv::putText(result_image, latency_s, cv::Point(10,
+5: +        30), cv::FONT_HERSHEY_SIMPLEX,
+5: [src/armor_detector_node.cpp:389:37]: Replace [5, 0), 2);\n  }\n\n ] with [ ]
+5: -                 1.0, cv::Scalar(0, 255, 0), 2);
+5: -   }
+5: - 
+5: -   return armors;
+5: +                 1.0, cv::Scalar(0, 25  return armors;
+5: [src/armor_detector_node.cpp:392:5]: Replace [u] with [\n      ]
+5: -   return armors;
+5: +   ret
+5: +       rn armors;
+5: [src/armor_detector_node.cpp:396:37]: Replace [d] with [ ]
+5: - ArmorDetectorNode::onSetParameters(std::vector<rclcpp::Parameter> parameters) {
+5: + ArmorDetectorNode::onSetParameters(st ::vector<rclcpp::Parameter> parameters) {
+5: [src/armor_detector_node.cpp:396:73]: Replace [] with [\n  ]
+5: - ArmorDetectorNode::onSetParameters(std::vector<rclcpp::Parameter> parameters) {
+5: + ArmorDetectorNode::onSetParameters(std::vector<rclcpp::Parameter> paramet
+5: +   ers) {
+5: [src/armor_detector_node.cpp:397:35]: Replace [s] with [\n]
+5: -   rcl_interfaces::msg::SetParametersResult result;
+5: +   rcl_interfaces::msg::SetParameter
+5: + Result result;
+5: [src/armor_detector_node.cpp:400:16]: Replace [] with [ ]
+5: -     if (param.get_name() == "binary_thres") {
+5: +     if (param.ge t_name() == "binary_thres") {
+5: [src/armor_detector_node.cpp:438:35]: Replace [u] with [\n]
+5: -   lights_data_pub_ = this->create_publisher<rm_interfaces::msg::DebugLights>(
+5: +   lights_data_pub_ = this->create_p
+5: + blisher<rm_interfaces::msg::DebugLights>(
+5: [src/armor_detector_node.cpp:438:58]: Replace [:] with [\n    ]
+5: -   lights_data_pub_ = this->create_publisher<rm_interfaces::msg::DebugLights>(
+5: +   lights_data_pub_ = this->create_publisher<rm_interfaces:
+5: +     msg::DebugLights>(
+5: [src/armor_detector_node.cpp:439:37]: Replace [10);\n  ] with []
+5: -       "armor_detector/debug_lights", 10);
+5: -   armors_data_pub_ = this->create_publisher<rm_interfaces::msg::DebugArmors>(
+5: +       "armor_detector/debug_lights", armors_data_pub_ = this->create_publisher<rm_interfaces::msg::DebugArmors>(
+5: [src/armor_detector_node.cpp:440:58]: Replace [:] with [\n    ]
+5: -   armors_data_pub_ = this->create_publisher<rm_interfaces::msg::DebugArmors>(
+5: +   armors_data_pub_ = this->create_publisher<rm_interfaces:
+5: +     msg::DebugArmors>(
+5: [src/armor_detector_node.cpp:441:37]: Replace [10);\n  ] with []
+5: -       "armor_detector/debug_armors", 10);
+5: -   if (!this->has_parameter("armor_detector.result_img.jpeg_quality"))
+5: +       "armor_detector/debug_armors", if (!this->has_parameter("armor_detector.result_img.jpeg_quality"))
+5: [src/armor_detector_node.cpp:447:37]: Replace [er(this] with [ ]
+5: -       image_transport::create_publisher(this, "armor_detector/binary_img");
+5: +       image_transport::create_publish , "armor_detector/binary_img");
+5: [src/armor_detector_node.cpp:449:37]: Replace [er(this] with [ ]
+5: -       image_transport::create_publisher(this, "armor_detector/number_img");
+5: +       image_transport::create_publish , "armor_detector/number_img");
+5: [src/armor_detector_node.cpp:451:37]: Replace [er(this] with [ ]
+5: -       image_transport::create_publisher(this, "armor_detector/result_img");
+5: +       image_transport::create_publish , "armor_detector/result_img");
+5: [src/armor_detector_node.cpp:456:7]: Replace [s] with [\n]
+5: -   armors_data_pub_.reset();
+5: +   armor
+5: + _data_pub_.reset();
+5: [src/armor_detector_node.cpp:464:35]: Replace [:] with [\n]
+5: -   using Marker = visualization_msgs::msg::Marker;
+5: +   using Marker = visualization_msgs
+5: + :msg::Marker;
+5: [src/armor_detector_node.cpp:466:37]: Replace [rker::D] with [ ]
+5: -       armors_msg_.armors.empty() ? Marker::DELETEALL : Marker::ADD;
+5: +       armors_msg_.armors.empty() ? Ma ELETEALL : Marker::ADD;
+5: [src/armor_detector_node.cpp:472:37]: Replace [es::s] with [\n  ]
+5: -     const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+5: +     const std::shared_ptr<rm_interfac
+5: +   rv::SetMode::Request> request,
+5: [src/armor_detector_node.cpp:473:37]: Replace [v::Se] with [\n  ]
+5: -     std::shared_ptr<rm_interfaces::srv::SetMode::Response> response) {
+5: +     std::shared_ptr<rm_interfaces::sr
+5: +   tMode::Response> response) {
+5: [src/armor_detector_node.cpp:475:7]: Replace [n] with [\n]
+5: -   response->message = "0";
+5: +   respo
+5: + se->message = "0";
+5: [src/armor_detector_node.cpp:487:37]: Replace [DataQoS(),\n] with [\n        ]
+5: -           "image_raw", rclcpp::SensorDataQoS(),
+5: -           std::bind(&ArmorDetectorNode::imageCallback, this,
+5: +           "image_raw", rclcpp::Sensor
+5: +                   std::bind(&ArmorDetectorNode::imageCallback, this,
+5: [src/armor_detector_node.cpp:488:37]: Replace [e::imageCal] with [\n        ]
+5: -           std::bind(&ArmorDetectorNode::imageCallback, this,
+5: +           std::bind(&ArmorDetectorNod
+5: +         lback, this,
+5: [src/armor_detector_node.cpp:489:37]: Replace [::_1));\n    }\n  };\n\n ] with [ ]
+5: -                     std::placeholders::_1));
+5: -     }
+5: -   };
+5: - 
+5: -   switch (mode) {
+5: +                     std::placeholders  switch (mode) {
+5: [src/armor_detector_node.cpp:495:2]: Replace [  d] with [\n    ]
+5: -     detector_->detect_color = EnemyColor::RED;
+5: +   
+5: +     etector_->detect_color = EnemyColor::RED;
+5: [src/armor_detector_node.cpp:495:37]: Replace [lor::] with [\n      ]
+5: -     detector_->detect_color = EnemyColor::RED;
+5: +     detector_->detect_color = EnemyCo
+5: +       RED;
+5: [src/armor_detector_node.cpp:499:0]: Replace [  cas] with [\n      ]
+5: -   case VisionMode::AUTO_AIM_BLUE: {
+5: + 
+5: +       e VisionMode::AUTO_AIM_BLUE: {
+5: [src/armor_detector_node.cpp:499:22]: Replace [O_AIM] with [\n      ]
+5: -   case VisionMode::AUTO_AIM_BLUE: {
+5: +   case VisionMode::AUT
+5: +       _BLUE: {
+5: [src/armor_detector_node.cpp:499:33]: Replace [ {\n] with [\n    ]
+5: -   case VisionMode::AUTO_AIM_BLUE: {
+5: -     detector_->detect_color = EnemyColor::BLUE;
+5: +   case VisionMode::AUTO_AIM_BLUE:
+5: +         detector_->detect_color = EnemyColor::BLUE;
+5: [src/armor_detector_node.cpp:500:1]: Replace [   ] with [\n    ]
+5: -     detector_->detect_color = EnemyColor::BLUE;
+5: +  
+5: +     detector_->detect_color = EnemyColor::BLUE;
+5: [src/armor_detector_node.cpp:500:37]: Replace [lor::] with [\n      ]
+5: -     detector_->detect_color = EnemyColor::BLUE;
+5: +     detector_->detect_color = EnemyCo
+5: +       BLUE;
+5: [src/armor_detector_node.cpp:504:0]: Replace [  def] with [\n      ]
+5: -   default: {
+5: + 
+5: +       ault: {
+5: [src/armor_detector_node.cpp:505:9]: Replace [ub_.r] with [\n      ]
+5: -     img_sub_.reset();
+5: +     img_s
+5: +       eset();
+5: [src/armor_detector_node.cpp:505:20]: Replace [;\n ] with [\n    ]
+5: -     img_sub_.reset();
+5: -   }
+5: +     img_sub_.reset()
+5: +      }
+5: [src/armor_detector_node.cpp:506:2]: Replace [}\n ] with [\n    ]
+5: -   }
+5: -   }
+5: +   
+5: +      }
+5: [src/armor_detector_node.cpp:509:6]: Replace [WARN(] with [\n      ]
+5: -   FYT_WARN("armor_detector", "Set mode to {}", mode_name);
+5: +   FYT_
+5: +       "armor_detector", "Set mode to {}", mode_name);
+5: [src/armor_detector_node.cpp:509:28]: Replace [ "S] with [\n    ]
+5: -   FYT_WARN("armor_detector", "Set mode to {}", mode_name);
+5: +   FYT_WARN("armor_detector",
+5: +     et mode to {}", mode_name);
+5: [src/armor_detector_node.cpp:514:9]: Replace ["] with [  ]
+5: - #include "rclcpp_components/register_node_macro.hpp"
+5: + #include   rclcpp_components/register_node_macro.hpp"
+5: 
+5: Code style divergence in file 'src/armor_pose_estimator.cpp':
+5: 
+5: [src/armor_pose_estimator.cpp:25:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [src/armor_pose_estimator.cpp:26:9]: Replace [ ] with [\n]
+5: - namespace {
+5: + namespace
+5: + {
+5: [src/armor_pose_estimator.cpp:29:38]: Replace [] with [ ]
+5: - double heading(const Eigen::Vector3d &v) { return std::atan2(v.y(), v.x()); }
+5: + double heading(const Eigen::Vector3d & v) { return std::atan2(v.y(), v.x()); }
+5: [src/armor_pose_estimator.cpp:30:45]: Replace [] with [ ]
+5: - Eigen::Matrix3d eigenRotation(const cv::Mat &rvec) {
+5: + Eigen::Matrix3d eigenRotation(const cv::Mat & rvec) {
+5: [src/armor_pose_estimator.cpp:30:50]: Replace [ ] with [\n]
+5: - Eigen::Matrix3d eigenRotation(const cv::Mat &rvec) {
+5: + Eigen::Matrix3d eigenRotation(const cv::Mat &rvec)
+5: + {
+5: [src/armor_pose_estimator.cpp:38:48]: Replace [] with [ ]
+5: - Eigen::Vector3d eigenTranslation(const cv::Mat &tvec) {
+5: + Eigen::Vector3d eigenTranslation(const cv::Mat & tvec) {
+5: [src/armor_pose_estimator.cpp:38:53]: Replace [ ] with [\n]
+5: - Eigen::Vector3d eigenTranslation(const cv::Mat &tvec) {
+5: + Eigen::Vector3d eigenTranslation(const cv::Mat &tvec)
+5: + {
+5: [src/armor_pose_estimator.cpp:43:12]: Replace [] with [ ]
+5: - const char *armorDirectionName(ArmorDirection direction) {
+5: + const char * armorDirectionName(ArmorDirection direction) {
+5: [src/armor_pose_estimator.cpp:43:56]: Replace [ ] with [\n]
+5: - const char *armorDirectionName(ArmorDirection direction) {
+5: + const char *armorDirectionName(ArmorDirection direction)
+5: + {
+5: [src/armor_pose_estimator.cpp:56:84]: Replace [ ] with [\n]
+5: - ArmorPoseEstimator::ArmorPoseEstimator(sensor_msgs::msg::CameraInfo::SharedPtr info) {
+5: + ArmorPoseEstimator::ArmorPoseEstimator(sensor_msgs::msg::CameraInfo::SharedPtr info)
+5: + {
+5: [src/armor_pose_estimator.cpp:57:6]: Replace [] with [\n    ]
+5: -   if (!info ||
+5: +   if (
+5: +     !info ||
+5: [src/armor_pose_estimator.cpp:57:14]: Replace [\n      ] with [\n    ]
+5: -   if (!info ||
+5: -       !std::all_of(info->k.begin(), info->k.end(), [](double x) { return std::isfinite(x); }) ||
+5: +   if (!info ||
+5: +     !std::all_of(info->k.begin(), info->k.end(), [](double x) { return std::isfinite(x); }) ||
+5: [src/armor_pose_estimator.cpp:58:96]: Replace [\n      ] with [\n    ]
+5: -       !std::all_of(info->k.begin(), info->k.end(), [](double x) { return std::isfinite(x); }) ||
+5: -       info->k[0] <= 0 || info->k[4] <= 0)
+5: +       !std::all_of(info->k.begin(), info->k.end(), [](double x) { return std::isfinite(x); }) ||
+5: +     info->k[0] <= 0 || info->k[4] <= 0)
+5: [src/armor_pose_estimator.cpp:62:6]: Replace [] with [\n    ]
+5: -   if ((size != 0 && size != 4 && size != 5 && size != 8 && size != 12 && size != 14) ||
+5: +   if (
+5: +     (size != 0 && size != 4 && size != 5 && size != 8 && size != 12 && size != 14) ||
+5: [src/armor_pose_estimator.cpp:62:87]: Replace [\n      ] with [\n    ]
+5: -   if ((size != 0 && size != 4 && size != 5 && size != 8 && size != 12 && size != 14) ||
+5: -       !std::all_of(info->d.begin(), info->d.end(), [](double x) { return std::isfinite(x); }) ||
+5: +   if ((size != 0 && size != 4 && size != 5 && size != 8 && size != 12 && size != 14) ||
+5: +     !std::all_of(info->d.begin(), info->d.end(), [](double x) { return std::isfinite(x); }) ||
+5: [src/armor_pose_estimator.cpp:63:96]: Replace [\n      ] with [\n    ]
+5: -       !std::all_of(info->d.begin(), info->d.end(), [](double x) { return std::isfinite(x); }) ||
+5: -       (!info->distortion_model.empty() && info->distortion_model != "plumb_bob" &&
+5: +       !std::all_of(info->d.begin(), info->d.end(), [](double x) { return std::isfinite(x); }) ||
+5: +     (!info->distortion_model.empty() && info->distortion_model != "plumb_bob" &&
+5: [src/armor_pose_estimator.cpp:64:82]: Replace [\n       ] with [\n     ]
+5: -       (!info->distortion_model.empty() && info->distortion_model != "plumb_bob" &&
+5: -        info->distortion_model != "rational_polynomial"))
+5: +       (!info->distortion_model.empty() && info->distortion_model != "plumb_bob" &&
+5: +      info->distortion_model != "rational_polynomial"))
+5: [src/armor_pose_estimator.cpp:75:64]: Replace [] with [ ]
+5: - void ArmorPoseEstimator::setOptions(const PoseEstimatorOptions &options) {
+5: + void ArmorPoseEstimator::setOptions(const PoseEstimatorOptions & options) {
+5: [src/armor_pose_estimator.cpp:75:72]: Replace [ ] with [\n]
+5: - void ArmorPoseEstimator::setOptions(const PoseEstimatorOptions &options) {
+5: + void ArmorPoseEstimator::setOptions(const PoseEstimatorOptions &options)
+5: + {
+5: [src/armor_pose_estimator.cpp:76:50]: Replace [\n                             ] with [         ]
+5: -   const double positive[] = {options.max_roll_deg,
+5: -                              options.max_reprojection_error_px,
+5: +   const double positive[] = {options.max_roll_deg,         options.max_reprojection_error_px,
+5: [src/armor_pose_estimator.cpp:78:53]: Replace [\n                             ] with [      ]
+5: -                              options.pixel_noise_std,
+5: -                              options.max_yaw_std_deg,
+5: +                              options.pixel_noise_std,      options.max_yaw_std_deg,
+5: [src/armor_pose_estimator.cpp:80:54]: Replace [\n                             ] with [     ]
+5: -                              options.min_error_gap_px,
+5: -                              options.front_threshold_deg,
+5: +                              options.min_error_gap_px,     options.front_threshold_deg,
+5: [src/armor_pose_estimator.cpp:82:57]: Replace [\n                             ] with [  ]
+5: -                              options.min_light_length_px,
+5: -                              options.history_timeout,
+5: +                              options.min_light_length_px,  options.history_timeout,
+5: [src/armor_pose_estimator.cpp:84:58]: Replace [\n                             ] with [ ]
+5: -                              options.association_distance,
+5: -                              options.history_max_yaw_delta_deg};
+5: +                              options.association_distance, options.history_max_yaw_delta_deg};
+5: [src/armor_pose_estimator.cpp:89:6]: Replace [] with [\n    ]
+5: -   if (!std::isfinite(options.armor_pitch_deg) || !std::isfinite(options.outpost_pitch_deg) ||
+5: +   if (
+5: +     !std::isfinite(options.armor_pitch_deg) || !std::isfinite(options.outpost_pitch_deg) ||
+5: [src/armor_pose_estimator.cpp:89:93]: Replace [\n      ] with [\n    ]
+5: -   if (!std::isfinite(options.armor_pitch_deg) || !std::isfinite(options.outpost_pitch_deg) ||
+5: -       std::abs(options.armor_pitch_deg) >= 80 || std::abs(options.outpost_pitch_deg) >= 80 ||
+5: +   if (!std::isfinite(options.armor_pitch_deg) || !std::isfinite(options.outpost_pitch_deg) ||
+5: +     std::abs(options.armor_pitch_deg) >= 80 || std::abs(options.outpost_pitch_deg) >= 80 ||
+5: [src/armor_pose_estimator.cpp:90:93]: Replace [\n      ] with [\n    ]
+5: -       std::abs(options.armor_pitch_deg) >= 80 || std::abs(options.outpost_pitch_deg) >= 80 ||
+5: -       !std::isfinite(options.min_relative_error_gap) || options.min_relative_error_gap < 0 ||
+5: +       std::abs(options.armor_pitch_deg) >= 80 || std::abs(options.outpost_pitch_deg) >= 80 ||
+5: +     !std::isfinite(options.min_relative_error_gap) || options.min_relative_error_gap < 0 ||
+5: [src/armor_pose_estimator.cpp:91:93]: Replace [\n      ] with [\n    ]
+5: -       !std::isfinite(options.min_relative_error_gap) || options.min_relative_error_gap < 0 ||
+5: -       !std::isfinite(options.history_max_error_increase_px) ||
+5: +       !std::isfinite(options.min_relative_error_gap) || options.min_relative_error_gap < 0 ||
+5: +     !std::isfinite(options.history_max_error_increase_px) ||
+5: [src/armor_pose_estimator.cpp:92:62]: Replace [\n      ] with [\n    ]
+5: -       !std::isfinite(options.history_max_error_increase_px) ||
+5: -       options.history_max_error_increase_px < 0 || std::abs(options.yaw_display_sign) != 1.0 ||
+5: +       !std::isfinite(options.history_max_error_increase_px) ||
+5: +     options.history_max_error_increase_px < 0 || std::abs(options.yaw_display_sign) != 1.0 ||
+5: [src/armor_pose_estimator.cpp:93:95]: Replace [\n      ] with [\n    ]
+5: -       options.history_max_error_increase_px < 0 || std::abs(options.yaw_display_sign) != 1.0 ||
+5: -       options.refinement_iterations < 1 || options.refinement_iterations > 100)
+5: +       options.history_max_error_increase_px < 0 || std::abs(options.yaw_display_sign) != 1.0 ||
+5: +     options.refinement_iterations < 1 || options.refinement_iterations > 100)
+5: [src/armor_pose_estimator.cpp:101:53]: Replace [] with [\n  ]
+5: - std::vector<cv::Point2d> ArmorPoseEstimator::project(const Eigen::Matrix3d &rotation,
+5: + std::vector<cv::Point2d> ArmorPoseEstimator::project(
+5: +   const Eigen::Matrix3d &rotation,
+5: [src/armor_pose_estimator.cpp:101:76]: Replace [] with [ ]
+5: - std::vector<cv::Point2d> ArmorPoseEstimator::project(const Eigen::Matrix3d &rotation,
+5: + std::vector<cv::Point2d> ArmorPoseEstimator::project(const Eigen::Matrix3d & rotation,
+5: [src/armor_pose_estimator.cpp:101:85]: Replace [\n                                                     ] with [ ]
+5: - std::vector<cv::Point2d> ArmorPoseEstimator::project(const Eigen::Matrix3d &rotation,
+5: -                                                      const Eigen::Vector3d &translation) const {
+5: + std::vector<cv::Point2d> ArmorPoseEstimator::project(const Eigen::Matrix3d &rotation, const Eigen::Vector3d &translation) const {
+5: [src/armor_pose_estimator.cpp:102:76]: Replace [] with [ ]
+5: -                                                      const Eigen::Vector3d &translation) const {
+5: +                                                      const Eigen::Vector3d & translation) const {
+5: [src/armor_pose_estimator.cpp:102:94]: Replace [ ] with [\n]
+5: -                                                      const Eigen::Vector3d &translation) const {
+5: +                                                      const Eigen::Vector3d &translation) const
+5: + {
+5: [src/armor_pose_estimator.cpp:111:20]: Replace [] with [\n    ]
+5: -   cv::projectPoints(points,
+5: +   cv::projectPoints(
+5: +     points,
+5: [src/armor_pose_estimator.cpp:111:27]: Replace [\n                    ] with [ ]
+5: -   cv::projectPoints(points,
+5: -                     rvec,
+5: +   cv::projectPoints(points, rvec,
+5: [src/armor_pose_estimator.cpp:112:25]: Replace [\n                    ] with [ ]
+5: -                     rvec,
+5: -                     cv::Vec3d(translation.x(), translation.y(), translation.z()),
+5: +                     rvec, cv::Vec3d(translation.x(), translation.y(), translation.z()),
+5: [src/armor_pose_estimator.cpp:113:81]: Replace [\n                    ] with [ ]
+5: -                     cv::Vec3d(translation.x(), translation.y(), translation.z()),
+5: -                     camera_matrix_,
+5: +                     cv::Vec3d(translation.x(), translation.y(), translation.z()), camera_matrix_,
+5: [src/armor_pose_estimator.cpp:114:35]: Replace [\n                    ] with [\n    ]
+5: -                     camera_matrix_,
+5: -                     distortion_,
+5: +                     camera_matrix_,
+5: +     distortion_,
+5: [src/armor_pose_estimator.cpp:115:32]: Replace [\n                    ] with [ ]
+5: -                     distortion_,
+5: -                     projected);
+5: +                     distortion_, projected);
+5: [src/armor_pose_estimator.cpp:120:57]: Replace [] with [ ]
+5: - bool ArmorPoseEstimator::validCandidate(const Candidate &candidate) const {
+5: + bool ArmorPoseEstimator::validCandidate(const Candidate & candidate) const {
+5: [src/armor_pose_estimator.cpp:120:73]: Replace [ ] with [\n]
+5: - bool ArmorPoseEstimator::validCandidate(const Candidate &candidate) const {
+5: + bool ArmorPoseEstimator::validCandidate(const Candidate &candidate) const
+5: + {
+5: [src/armor_pose_estimator.cpp:121:6]: Replace [] with [\n    ]
+5: -   if (!candidate.rotation.allFinite() || !candidate.translation.allFinite() ||
+5: +   if (
+5: +     !candidate.rotation.allFinite() || !candidate.translation.allFinite() ||
+5: [src/armor_pose_estimator.cpp:121:78]: Replace [\n      ] with [\n    ]
+5: -   if (!candidate.rotation.allFinite() || !candidate.translation.allFinite() ||
+5: -       candidate.translation.z() <= 1e-4 ||
+5: +   if (!candidate.rotation.allFinite() || !candidate.translation.allFinite() ||
+5: +     candidate.translation.z() <= 1e-4 ||
+5: [src/armor_pose_estimator.cpp:122:42]: Replace [\n      ] with [ ]
+5: -       candidate.translation.z() <= 1e-4 ||
+5: -       candidate.rotation.col(0).dot(candidate.translation) <= 0)
+5: +       candidate.translation.z() <= 1e-4 || candidate.rotation.col(0).dot(candidate.translation) <= 0)
+5: [src/armor_pose_estimator.cpp:127:19]: Replace [] with [ ]
+5: -   for (const auto &point : Armor::buildObjectPoints<Eigen::Vector3d>(width, height))
+5: +   for (const auto & point : Armor::buildObjectPoints<Eigen::Vector3d>(width, height))
+5: [src/armor_pose_estimator.cpp:132:56]: Replace [] with [ ]
+5: - double ArmorPoseEstimator::reprojectionRms(const Armor &armor, const Candidate &candidate) const {
+5: + double ArmorPoseEstimator::reprojectionRms(const Armor & armor, const Candidate &candidate) const {
+5: [src/armor_pose_estimator.cpp:132:80]: Replace [] with [ ]
+5: - double ArmorPoseEstimator::reprojectionRms(const Armor &armor, const Candidate &candidate) const {
+5: + double ArmorPoseEstimator::reprojectionRms(const Armor &armor, const Candidate & candidate) const {
+5: [src/armor_pose_estimator.cpp:132:96]: Replace [ ] with [\n]
+5: - double ArmorPoseEstimator::reprojectionRms(const Armor &armor, const Candidate &candidate) const {
+5: + double ArmorPoseEstimator::reprojectionRms(const Armor &armor, const Candidate &candidate) const
+5: + {
+5: [src/armor_pose_estimator.cpp:146:42]: Replace [] with [\n  ]
+5: - double ArmorPoseEstimator::yawUncertainty(const Armor &armor,
+5: + double ArmorPoseEstimator::yawUncertainty(
+5: +   const Armor &armor,
+5: [src/armor_pose_estimator.cpp:146:55]: Replace [] with [ ]
+5: - double ArmorPoseEstimator::yawUncertainty(const Armor &armor,
+5: + double ArmorPoseEstimator::yawUncertainty(const Armor & armor,
+5: [src/armor_pose_estimator.cpp:146:61]: Replace [\n                                          ] with [ ]
+5: - double ArmorPoseEstimator::yawUncertainty(const Armor &armor,
+5: -                                           const Candidate &candidate,
+5: + double ArmorPoseEstimator::yawUncertainty(const Armor &armor, const Candidate &candidate,
+5: [src/armor_pose_estimator.cpp:147:59]: Replace [] with [ ]
+5: -                                           const Candidate &candidate,
+5: +                                           const Candidate & candidate,
+5: [src/armor_pose_estimator.cpp:147:69]: Replace [\n                                          ] with [ ]
+5: -                                           const Candidate &candidate,
+5: -                                           const Eigen::Matrix3d &R_world_camera) const {
+5: +                                           const Candidate &candidate, const Eigen::Matrix3d &R_world_camera) const {
+5: [src/armor_pose_estimator.cpp:148:65]: Replace [] with [ ]
+5: -                                           const Eigen::Matrix3d &R_world_camera) const {
+5: +                                           const Eigen::Matrix3d & R_world_camera) const {
+5: [src/armor_pose_estimator.cpp:148:86]: Replace [ ] with [\n]
+5: -                                           const Eigen::Matrix3d &R_world_camera) const {
+5: +                                           const Eigen::Matrix3d &R_world_camera) const
+5: + {
+5: [src/armor_pose_estimator.cpp:172:28]: Replace [] with [\n      ]
+5: -     const int indices[4] = {0,
+5: +     const int indices[4] = {
+5: +       0,
+5: [src/armor_pose_estimator.cpp:172:30]: Replace [\n                            ] with [ ]
+5: -     const int indices[4] = {0,
+5: -                             Armor::N_LANDMARKS == 6 ? 2 : 1,
+5: +     const int indices[4] = {0, Armor::N_LANDMARKS == 6 ? 2 : 1,
+5: [src/armor_pose_estimator.cpp:173:60]: Replace [\n                            ] with [ ]
+5: -                             Armor::N_LANDMARKS == 6 ? 2 : 1,
+5: -                             Armor::N_LANDMARKS == 6 ? 3 : 2,
+5: +                             Armor::N_LANDMARKS == 6 ? 2 : 1, Armor::N_LANDMARKS == 6 ? 3 : 2,
+5: [src/armor_pose_estimator.cpp:174:60]: Replace [\n                            ] with [\n      ]
+5: -                             Armor::N_LANDMARKS == 6 ? 3 : 2,
+5: -                             Armor::N_LANDMARKS == 6 ? 5 : 3};
+5: +                             Armor::N_LANDMARKS == 6 ? 3 : 2,
+5: +       Armor::N_LANDMARKS == 6 ? 5 : 3};
+5: [src/armor_pose_estimator.cpp:185:6]: Replace [] with [\n    ]
+5: -   if (eigen.info() != Eigen::Success || !information.allFinite() ||
+5: +   if (
+5: +     eigen.info() != Eigen::Success || !information.allFinite() ||
+5: [src/armor_pose_estimator.cpp:185:67]: Replace [\n      ] with [\n    ]
+5: -   if (eigen.info() != Eigen::Success || !information.allFinite() ||
+5: -       eigen.eigenvalues().minCoeff() < 1e-10)
+5: +   if (eigen.info() != Eigen::Success || !information.allFinite() ||
+5: +     eigen.eigenvalues().minCoeff() < 1e-10)
+5: [src/armor_pose_estimator.cpp:196:28]: Replace [] with [ ]
+5: -   const std::vector<Armor> &armors,
+5: +   const std::vector<Armor> & armors,
+5: [src/armor_pose_estimator.cpp:196:35]: Replace [\n  ] with [ ]
+5: -   const std::vector<Armor> &armors,
+5: -   const Eigen::Matrix3d &R_world_camera,
+5: +   const std::vector<Armor> &armors, const Eigen::Matrix3d &R_world_camera,
+5: [src/armor_pose_estimator.cpp:197:25]: Replace [] with [ ]
+5: -   const Eigen::Matrix3d &R_world_camera,
+5: +   const Eigen::Matrix3d & R_world_camera,
+5: [src/armor_pose_estimator.cpp:198:25]: Replace [] with [ ]
+5: -   const Eigen::Vector3d &t_world_camera,
+5: +   const Eigen::Vector3d & t_world_camera,
+5: [src/armor_pose_estimator.cpp:198:40]: Replace [\n  ] with [ ]
+5: -   const Eigen::Vector3d &t_world_camera,
+5: -   double stamp_seconds) {
+5: +   const Eigen::Vector3d &t_world_camera, double stamp_seconds) {
+5: [src/armor_pose_estimator.cpp:199:23]: Replace [ ] with [\n]
+5: -   double stamp_seconds) {
+5: +   double stamp_seconds)
+5: + {
+5: [src/armor_pose_estimator.cpp:202:6]: Replace [] with [\n    ]
+5: -   if (!R_world_camera.allFinite() || !t_world_camera.allFinite() ||
+5: +   if (
+5: +     !R_world_camera.allFinite() || !t_world_camera.allFinite() ||
+5: [src/armor_pose_estimator.cpp:202:67]: Replace [\n      ] with [\n    ]
+5: -   if (!R_world_camera.allFinite() || !t_world_camera.allFinite() ||
+5: -       (R_world_camera.transpose() * R_world_camera - Eigen::Matrix3d::Identity()).norm() > 1e-3 ||
+5: +   if (!R_world_camera.allFinite() || !t_world_camera.allFinite() ||
+5: +     (R_world_camera.transpose() * R_world_camera - Eigen::Matrix3d::Identity()).norm() > 1e-3 ||
+5: [src/armor_pose_estimator.cpp:203:98]: Replace [\n      ] with [\n    ]
+5: -       (R_world_camera.transpose() * R_world_camera - Eigen::Matrix3d::Identity()).norm() > 1e-3 ||
+5: -       R_world_camera.determinant() < 0.99)
+5: +       (R_world_camera.transpose() * R_world_camera - Eigen::Matrix3d::Identity()).norm() > 1e-3 ||
+5: +     R_world_camera.determinant() < 0.99)
+5: [src/armor_pose_estimator.cpp:208:17]: Replace [] with [\n    ]
+5: -   history_.erase(std::remove_if(history_.begin(),
+5: +   history_.erase(
+5: +     std::remove_if(history_.begin(),
+5: [src/armor_pose_estimator.cpp:208:32]: Replace [] with [\n      ]
+5: -   history_.erase(std::remove_if(history_.begin(),
+5: +   history_.erase(std::remove_if(
+5: +       history_.begin(),
+5: [src/armor_pose_estimator.cpp:208:49]: Replace [\n                                ] with [ ]
+5: -   history_.erase(std::remove_if(history_.begin(),
+5: -                                 history_.end(),
+5: +   history_.erase(std::remove_if(history_.begin(), history_.end(),
+5: [src/armor_pose_estimator.cpp:209:47]: Replace [\n                                ] with [\n      ]
+5: -                                 history_.end(),
+5: -                                 [&](const History &h) {
+5: +                                 history_.end(),
+5: +       [&](const History &h) {
+5: [src/armor_pose_estimator.cpp:210:51]: Replace [] with [ ]
+5: -                                 [&](const History &h) {
+5: +                                 [&](const History & h) {
+5: [src/armor_pose_estimator.cpp:210:55]: Replace [\n                                  ] with [ ]
+5: -                                 [&](const History &h) {
+5: -                                   return stamp_seconds - h.stamp > options_.history_timeout;
+5: +                                 [&](const History &h) { return stamp_seconds - h.stamp > options_.history_timeout;
+5: [src/armor_pose_estimator.cpp:211:92]: Replace [\n                                ] with [ ]
+5: -                                   return stamp_seconds - h.stamp > options_.history_timeout;
+5: -                                 }),
+5: +                                   return stamp_seconds - h.stamp > options_.history_timeout; }),
+5: [src/armor_pose_estimator.cpp:212:35]: Replace [\n                 ] with [\n    ]
+5: -                                 }),
+5: -                  history_.end());
+5: +                                 }),
+5: +     history_.end());
+5: [src/armor_pose_estimator.cpp:216:18]: Replace [ ] with [\n  ]
+5: -   struct Detection {
+5: +   struct Detection
+5: +   {
+5: [src/armor_pose_estimator.cpp:223:16]: Replace [] with [ ]
+5: -     const auto &armor = armors[index];
+5: +     const auto & armor = armors[index];
+5: [src/armor_pose_estimator.cpp:226:8]: Replace [] with [\n      ]
+5: -     if (!std::all_of(
+5: +     if (
+5: +       !std::all_of(
+5: [src/armor_pose_estimator.cpp:226:21]: Replace [\n          ] with [\n        ]
+5: -     if (!std::all_of(
+5: -           landmarks.begin(),
+5: +     if (!std::all_of(
+5: +         landmarks.begin(),
+5: [src/armor_pose_estimator.cpp:227:28]: Replace [\n          ] with [ ]
+5: -           landmarks.begin(),
+5: -           landmarks.end(),
+5: +           landmarks.begin(), landmarks.end(),
+5: [src/armor_pose_estimator.cpp:228:26]: Replace [\n          ] with [\n        ]
+5: -           landmarks.end(),
+5: -           [](const cv::Point2f &p) { return std::isfinite(p.x) && std::isfinite(p.y); }) ||
+5: +           landmarks.end(),
+5: +         [](const cv::Point2f &p) { return std::isfinite(p.x) && std::isfinite(p.y); }) ||
+5: [src/armor_pose_estimator.cpp:229:32]: Replace [] with [ ]
+5: -           [](const cv::Point2f &p) { return std::isfinite(p.x) && std::isfinite(p.y); }) ||
+5: +           [](const cv::Point2f & p) { return std::isfinite(p.x) && std::isfinite(p.y); }) ||
+5: [src/armor_pose_estimator.cpp:229:91]: Replace [\n        ] with [\n      ]
+5: -           [](const cv::Point2f &p) { return std::isfinite(p.x) && std::isfinite(p.y); }) ||
+5: -         !std::isfinite(armor.center.x) || !std::isfinite(armor.center.y) ||
+5: +           [](const cv::Point2f &p) { return std::isfinite(p.x) && std::isfinite(p.y); }) ||
+5: +       !std::isfinite(armor.center.x) || !std::isfinite(armor.center.y) ||
+5: [src/armor_pose_estimator.cpp:230:75]: Replace [\n        ] with [\n      ]
+5: -         !std::isfinite(armor.center.x) || !std::isfinite(armor.center.y) ||
+5: -         cv::norm(armor.left_light.top - armor.left_light.bottom) < 0.5 ||
+5: +         !std::isfinite(armor.center.x) || !std::isfinite(armor.center.y) ||
+5: +       cv::norm(armor.left_light.top - armor.left_light.bottom) < 0.5 ||
+5: [src/armor_pose_estimator.cpp:231:73]: Replace [\n        ] with [\n      ]
+5: -         cv::norm(armor.left_light.top - armor.left_light.bottom) < 0.5 ||
+5: -         cv::norm(armor.right_light.top - armor.right_light.bottom) < 0.5 ||
+5: +         cv::norm(armor.left_light.top - armor.left_light.bottom) < 0.5 ||
+5: +       cv::norm(armor.right_light.top - armor.right_light.bottom) < 0.5 ||
+5: [src/armor_pose_estimator.cpp:232:75]: Replace [\n        ] with [\n      ]
+5: -         cv::norm(armor.right_light.top - armor.right_light.bottom) < 0.5 ||
+5: -         cv::norm(armor.left_light.center - armor.right_light.center) < 0.5)
+5: +         cv::norm(armor.right_light.top - armor.right_light.bottom) < 0.5 ||
+5: +       cv::norm(armor.left_light.center - armor.right_light.center) < 0.5)
+5: [src/armor_pose_estimator.cpp:237:40]: Replace [\n            ] with []
+5: -       if (!pnp_solver_->solvePnPGeneric(
+5: -             landmarks, rvecs, tvecs, "small"))
+5: +       if (!pnp_solver_->solvePnPGeneric(landmarks, rvecs, tvecs, "small"))
+5: [src/armor_pose_estimator.cpp:238:46]: Replace [\n        ] with [ ]
+5: -             landmarks, rvecs, tvecs, "small"))
+5: -         continue;
+5: +             landmarks, rvecs, tvecs, "small")) continue;
+5: [src/armor_pose_estimator.cpp:250:18]: Replace [\n            ] with [ ]
+5: -             armor,
+5: -             candidate.translation,
+5: +             armor, candidate.translation,
+5: [src/armor_pose_estimator.cpp:251:34]: Replace [\n            ] with [ ]
+5: -             candidate.translation,
+5: -             candidate.rotation,
+5: +             candidate.translation, candidate.rotation,
+5: [src/armor_pose_estimator.cpp:252:31]: Replace [\n            ] with [ ]
+5: -             candidate.rotation,
+5: -             R_world_camera,
+5: +             candidate.rotation, R_world_camera,
+5: [src/armor_pose_estimator.cpp:277:43]: Replace [] with [\n        ]
+5: -       const bool has_refined = std::any_of(detection.candidates.begin(),
+5: +       const bool has_refined = std::any_of(
+5: +         detection.candidates.begin(),
+5: [src/armor_pose_estimator.cpp:277:72]: Replace [\n                                           ] with [ ]
+5: -       const bool has_refined = std::any_of(detection.candidates.begin(),
+5: -                                            detection.candidates.end(),
+5: +       const bool has_refined = std::any_of(detection.candidates.begin(), detection.candidates.end(),
+5: [src/armor_pose_estimator.cpp:278:70]: Replace [\n                                           ] with [\n        ]
+5: -                                            detection.candidates.end(),
+5: -                                            [](const Candidate &c) { return c.refined; });
+5: +                                            detection.candidates.end(),
+5: +         [](const Candidate &c) { return c.refined; });
+5: [src/armor_pose_estimator.cpp:279:63]: Replace [] with [ ]
+5: -                                            [](const Candidate &c) { return c.refined; });
+5: +                                            [](const Candidate & c) { return c.refined; });
+5: [src/armor_pose_estimator.cpp:281:35]: Replace [] with [\n          ]
+5: -         detection.candidates.erase(std::remove_if(detection.candidates.begin(),
+5: +         detection.candidates.erase(
+5: +           std::remove_if(detection.candidates.begin(),
+5: [src/armor_pose_estimator.cpp:281:50]: Replace [] with [\n            ]
+5: -         detection.candidates.erase(std::remove_if(detection.candidates.begin(),
+5: +         detection.candidates.erase(std::remove_if(
+5: +             detection.candidates.begin(),
+5: [src/armor_pose_estimator.cpp:281:79]: Replace [\n                                                  ] with [ ]
+5: -         detection.candidates.erase(std::remove_if(detection.candidates.begin(),
+5: -                                                   detection.candidates.end(),
+5: +         detection.candidates.erase(std::remove_if(detection.candidates.begin(), detection.candidates.end(),
+5: [src/armor_pose_estimator.cpp:282:77]: Replace [\n                                                  ] with [\n            ]
+5: -                                                   detection.candidates.end(),
+5: -                                                   [](const Candidate &c) { return !c.refined; }),
+5: +                                                   detection.candidates.end(),
+5: +             [](const Candidate &c) { return !c.refined; }),
+5: [src/armor_pose_estimator.cpp:283:70]: Replace [] with [ ]
+5: -                                                   [](const Candidate &c) { return !c.refined; }),
+5: +                                                   [](const Candidate & c) { return !c.refined; }),
+5: [src/armor_pose_estimator.cpp:283:97]: Replace [\n                                   ] with [\n          ]
+5: -                                                   [](const Candidate &c) { return !c.refined; }),
+5: -                                    detection.candidates.end());
+5: +                                                   [](const Candidate &c) { return !c.refined; }),
+5: +           detection.candidates.end());
+5: [src/armor_pose_estimator.cpp:285:16]: Replace [] with [\n        ]
+5: -       std::sort(detection.candidates.begin(),
+5: +       std::sort(
+5: +         detection.candidates.begin(),
+5: [src/armor_pose_estimator.cpp:285:45]: Replace [\n                ] with [ ]
+5: -       std::sort(detection.candidates.begin(),
+5: -                 detection.candidates.end(),
+5: +       std::sort(detection.candidates.begin(), detection.candidates.end(),
+5: [src/armor_pose_estimator.cpp:286:43]: Replace [\n                ] with [\n        ]
+5: -                 detection.candidates.end(),
+5: -                 [](const Candidate &a, const Candidate &b) { return a.rms < b.rms; });
+5: +                 detection.candidates.end(),
+5: +         [](const Candidate &a, const Candidate &b) { return a.rms < b.rms; });
+5: [src/armor_pose_estimator.cpp:287:36]: Replace [] with [ ]
+5: -                 [](const Candidate &a, const Candidate &b) { return a.rms < b.rms; });
+5: +                 [](const Candidate & a, const Candidate &b) { return a.rms < b.rms; });
+5: [src/armor_pose_estimator.cpp:287:56]: Replace [] with [ ]
+5: -                 [](const Candidate &a, const Candidate &b) { return a.rms < b.rms; });
+5: +                 [](const Candidate &a, const Candidate & b) { return a.rms < b.rms; });
+5: [src/armor_pose_estimator.cpp:290:23]: Replace [] with [ ]
+5: -       for (const auto &c : detection.candidates) {
+5: +       for (const auto & c : detection.candidates) {
+5: [src/armor_pose_estimator.cpp:292:77]: Replace [] with [ ]
+5: -           std::any_of(distinct.begin(), distinct.end(), [&](const Candidate &d) {
+5: +           std::any_of(distinct.begin(), distinct.end(), [&](const Candidate & d) {
+5: [src/armor_pose_estimator.cpp:308:19]: Replace [] with [ ]
+5: -   for (const auto &d : detections)
+5: +   for (const auto & d : detections)
+5: [src/armor_pose_estimator.cpp:312:18]: Replace [] with [ ]
+5: -       const auto &armor = armors[detections[i].source];
+5: +       const auto & armor = armors[detections[i].source];
+5: [src/armor_pose_estimator.cpp:331:20]: Replace [] with [ ]
+5: -         const auto &other = armors[detections[j].source];
+5: +         const auto & other = armors[detections[j].source];
+5: [src/armor_pose_estimator.cpp:332:12]: Replace [] with [\n          ]
+5: -         if (other.number == armor.number && other.type == armor.type &&
+5: +         if (
+5: +           other.number == armor.number && other.type == armor.type &&
+5: [src/armor_pose_estimator.cpp:332:71]: Replace [\n            ] with [\n          ]
+5: -         if (other.number == armor.number && other.type == armor.type &&
+5: -             (history_[match].position - positions[j]).norm() <= nearest + 0.05)
+5: +         if (other.number == armor.number && other.type == armor.type &&
+5: +           (history_[match].position - positions[j]).norm() <= nearest + 0.05)
+5: [src/armor_pose_estimator.cpp:342:16]: Replace [] with [ ]
+5: -     const auto &detection = detections[i];
+5: +     const auto & detection = detections[i];
+5: [src/armor_pose_estimator.cpp:343:16]: Replace [] with [ ]
+5: -     const auto &armor = armors[detection.source];
+5: +     const auto & armor = armors[detection.source];
+5: [src/armor_pose_estimator.cpp:344:16]: Replace [] with [ ]
+5: -     const auto &candidates = detection.candidates;
+5: +     const auto & candidates = detection.candidates;
+5: [src/armor_pose_estimator.cpp:356:8]: Replace [] with [\n      ]
+5: -     if (!separated && has_history && previous.reliable &&
+5: +     if (
+5: +       !separated && has_history && previous.reliable &&
+5: [src/armor_pose_estimator.cpp:356:57]: Replace [\n        ] with [\n      ]
+5: -     if (!separated && has_history && previous.reliable &&
+5: -         stamp_seconds - previous.reliable_stamp <= options_.history_timeout) {
+5: +     if (!separated && has_history && previous.reliable &&
+5: +       stamp_seconds - previous.reliable_stamp <= options_.history_timeout) {
+5: [src/armor_pose_estimator.cpp:374:16]: Replace [] with [ ]
+5: -     const auto &candidate = candidates[chosen];
+5: +     const auto & candidate = candidates[chosen];
+5: [src/armor_pose_estimator.cpp:381:31]: Replace [\n      ] with [ ]
+5: -     const double light_length =
+5: -       std::min(cv::norm(armor.left_light.top - armor.left_light.bottom),
+5: +     const double light_length = std::min(cv::norm(armor.left_light.top - armor.left_light.bottom),
+5: [src/armor_pose_estimator.cpp:382:15]: Replace [] with [\n      ]
+5: -       std::min(cv::norm(armor.left_light.top - armor.left_light.bottom),
+5: +       std::min(
+5: +       cv::norm(armor.left_light.top - armor.left_light.bottom),
+5: [src/armor_pose_estimator.cpp:382:72]: Replace [\n               ] with [\n      ]
+5: -       std::min(cv::norm(armor.left_light.top - armor.left_light.bottom),
+5: -                cv::norm(armor.right_light.top - armor.right_light.bottom));
+5: +       std::min(cv::norm(armor.left_light.top - armor.left_light.bottom),
+5: +       cv::norm(armor.right_light.top - armor.right_light.bottom));
+5: [src/armor_pose_estimator.cpp:397:30]: Replace [\n        ] with [ ]
+5: -       orientation.confidence =
+5: -         std::clamp(std::min(1 - candidate.rms / options_.max_reprojection_error_px,
+5: +       orientation.confidence = std::clamp(std::min(1 - candidate.rms / options_.max_reprojection_error_px,
+5: [src/armor_pose_estimator.cpp:398:19]: Replace [] with [\n        ]
+5: -         std::clamp(std::min(1 - candidate.rms / options_.max_reprojection_error_px,
+5: +         std::clamp(
+5: +         std::min(1 - candidate.rms / options_.max_reprojection_error_px,
+5: [src/armor_pose_estimator.cpp:398:28]: Replace [] with [\n          ]
+5: -         std::clamp(std::min(1 - candidate.rms / options_.max_reprojection_error_px,
+5: +         std::clamp(std::min(
+5: +           1 - candidate.rms / options_.max_reprojection_error_px,
+5: [src/armor_pose_estimator.cpp:398:83]: Replace [\n                            ] with [\n          ]
+5: -         std::clamp(std::min(1 - candidate.rms / options_.max_reprojection_error_px,
+5: -                             1 - candidate.yaw_std_deg / (2 * options_.max_yaw_std_deg)),
+5: +         std::clamp(std::min(1 - candidate.rms / options_.max_reprojection_error_px,
+5: +           1 - candidate.yaw_std_deg / (2 * options_.max_yaw_std_deg)),
+5: [src/armor_pose_estimator.cpp:399:88]: Replace [\n                   ] with [\n        ]
+5: -                             1 - candidate.yaw_std_deg / (2 * options_.max_yaw_std_deg)),
+5: -                    0.0,
+5: +                             1 - candidate.yaw_std_deg / (2 * options_.max_yaw_std_deg)),
+5: +         0.0,
+5: [src/armor_pose_estimator.cpp:400:23]: Replace [\n                   ] with [ ]
+5: -                    0.0,
+5: -                    1.0);
+5: +                    0.0, 1.0);
+5: 
+5: Code style divergence in file 'src/ba_solver.cpp':
+5: 
+5: [src/ba_solver.cpp:29:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [src/ba_solver.cpp:32:19]: Replace [] with [\n  ]
+5: - BaSolver::BaSolver(const std::array<double, 9> &camera_matrix,
+5: + BaSolver::BaSolver(
+5: +   const std::array<double, 9> &camera_matrix,
+5: [src/ba_solver.cpp:32:48]: Replace [] with [ ]
+5: - BaSolver::BaSolver(const std::array<double, 9> &camera_matrix,
+5: + BaSolver::BaSolver(const std::array<double, 9> & camera_matrix,
+5: [src/ba_solver.cpp:32:62]: Replace [\n                   ] with [ ]
+5: - BaSolver::BaSolver(const std::array<double, 9> &camera_matrix,
+5: -                    const std::vector<double> &dist_coeffs)
+5: + BaSolver::BaSolver(const std::array<double, 9> &camera_matrix, const std::vector<double> &dist_coeffs)
+5: [src/ba_solver.cpp:33:46]: Replace [] with [ ]
+5: -                    const std::vector<double> &dist_coeffs)
+5: +                    const std::vector<double> & dist_coeffs)
+5: [src/ba_solver.cpp:34:91]: Replace [\n] with []
+5: - : camera_matrix_(cv::Mat(3, 3, CV_64F, const_cast<double *>(camera_matrix.data())).clone())
+5: - , distortion_(cv::Mat(dist_coeffs).clone()) {
+5: + : camera_matrix_(cv::Mat(3, 3, CV_64F, const_cast<double *>(camera_matrix.data())).clone()), distortion_(cv::Mat(dist_coeffs).clone()) {
+5: [src/ba_solver.cpp:35:1]: Replace [ ] with [\n  ]
+5: - , distortion_(cv::Mat(dist_coeffs).clone()) {
+5: + ,
+5: +   distortion_(cv::Mat(dist_coeffs).clone()) {
+5: [src/ba_solver.cpp:35:43]: Replace [ ] with [\n]
+5: - , distortion_(cv::Mat(dist_coeffs).clone()) {
+5: + , distortion_(cv::Mat(dist_coeffs).clone())
+5: + {
+5: [src/ba_solver.cpp:37:8]: Replace [] with [ ]
+5: -   auto *algorithm = g2o::OptimizationAlgorithmFactory::instance()->construct("lm_dense", property);
+5: +   auto * algorithm = g2o::OptimizationAlgorithmFactory::instance()->construct("lm_dense", property);
+5: [src/ba_solver.cpp:43:35]: Replace [] with [\n  ]
+5: - RefinedArmorPose BaSolver::solveBa(const Armor &armor,
+5: + RefinedArmorPose BaSolver::solveBa(
+5: +   const Armor &armor,
+5: [src/ba_solver.cpp:43:48]: Replace [] with [ ]
+5: - RefinedArmorPose BaSolver::solveBa(const Armor &armor,
+5: + RefinedArmorPose BaSolver::solveBa(const Armor & armor,
+5: [src/ba_solver.cpp:43:54]: Replace [\n                                   ] with [ ]
+5: - RefinedArmorPose BaSolver::solveBa(const Armor &armor,
+5: -                                    const Eigen::Vector3d &t_camera_armor,
+5: + RefinedArmorPose BaSolver::solveBa(const Armor &armor, const Eigen::Vector3d &t_camera_armor,
+5: [src/ba_solver.cpp:44:58]: Replace [] with [ ]
+5: -                                    const Eigen::Vector3d &t_camera_armor,
+5: +                                    const Eigen::Vector3d & t_camera_armor,
+5: [src/ba_solver.cpp:44:73]: Replace [\n                                   ] with [\n  ]
+5: -                                    const Eigen::Vector3d &t_camera_armor,
+5: -                                    const Eigen::Matrix3d &R_camera_armor,
+5: +                                    const Eigen::Vector3d &t_camera_armor,
+5: +   const Eigen::Matrix3d &R_camera_armor,
+5: [src/ba_solver.cpp:45:58]: Replace [] with [ ]
+5: -                                    const Eigen::Matrix3d &R_camera_armor,
+5: +                                    const Eigen::Matrix3d & R_camera_armor,
+5: [src/ba_solver.cpp:45:73]: Replace [\n                                   ] with [ ]
+5: -                                    const Eigen::Matrix3d &R_camera_armor,
+5: -                                    const Eigen::Matrix3d &R_world_camera,
+5: +                                    const Eigen::Matrix3d &R_camera_armor, const Eigen::Matrix3d &R_world_camera,
+5: [src/ba_solver.cpp:46:58]: Replace [] with [ ]
+5: -                                    const Eigen::Matrix3d &R_world_camera,
+5: +                                    const Eigen::Matrix3d & R_world_camera,
+5: [src/ba_solver.cpp:46:73]: Replace [\n                                   ] with [ ]
+5: -                                    const Eigen::Matrix3d &R_world_camera,
+5: -                                    double pitch_deg,
+5: +                                    const Eigen::Matrix3d &R_world_camera, double pitch_deg,
+5: [src/ba_solver.cpp:47:52]: Replace [\n                                   ] with [\n  ]
+5: -                                    double pitch_deg,
+5: -                                    int iterations) {
+5: +                                    double pitch_deg,
+5: +   int iterations) {
+5: [src/ba_solver.cpp:48:50]: Replace [ ] with [\n]
+5: -                                    int iterations) {
+5: +                                    int iterations)
+5: + {
+5: [src/ba_solver.cpp:54:8]: Replace [] with [ ]
+5: -   auto *pose = new VertexArmorPose();
+5: +   auto * pose = new VertexArmorPose();
+5: [src/ba_solver.cpp:65:10]: Replace [] with [ ]
+5: -     auto *edge =
+5: +     auto * edge =
+5: [src/ba_solver.cpp:73:10]: Replace [] with [ ]
+5: -     auto *kernel = new g2o::RobustKernelHuber();
+5: +     auto * kernel = new g2o::RobustKernelHuber();
+5: 
+5: Code style divergence in file 'src/graph_optimizer.cpp':
+5: 
+5: [src/graph_optimizer.cpp:23:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [src/graph_optimizer.cpp:26:46]: Replace [] with [ ]
+5: - void VertexArmorPose::oplusImpl(const double *update) {
+5: + void VertexArmorPose::oplusImpl(const double * update) {
+5: [src/graph_optimizer.cpp:26:53]: Replace [ ] with [\n]
+5: - void VertexArmorPose::oplusImpl(const double *update) {
+5: + void VertexArmorPose::oplusImpl(const double *update)
+5: + {
+5: [src/graph_optimizer.cpp:31:31]: Replace [] with [\n  ]
+5: - EdgeProjection::EdgeProjection(const Eigen::Vector3d &point,
+5: + EdgeProjection::EdgeProjection(
+5: +   const Eigen::Vector3d &point,
+5: [src/graph_optimizer.cpp:31:54]: Replace [] with [ ]
+5: - EdgeProjection::EdgeProjection(const Eigen::Vector3d &point,
+5: + EdgeProjection::EdgeProjection(const Eigen::Vector3d & point,
+5: [src/graph_optimizer.cpp:31:60]: Replace [\n                               ] with [ ]
+5: - EdgeProjection::EdgeProjection(const Eigen::Vector3d &point,
+5: -                                const Eigen::Matrix3d &R_camera_world,
+5: + EdgeProjection::EdgeProjection(const Eigen::Vector3d &point, const Eigen::Matrix3d &R_camera_world,
+5: [src/graph_optimizer.cpp:32:54]: Replace [] with [ ]
+5: -                                const Eigen::Matrix3d &R_camera_world,
+5: +                                const Eigen::Matrix3d & R_camera_world,
+5: [src/graph_optimizer.cpp:32:69]: Replace [\n                               ] with [ ]
+5: -                                const Eigen::Matrix3d &R_camera_world,
+5: -                                double pitch,
+5: +                                const Eigen::Matrix3d &R_camera_world, double pitch,
+5: [src/graph_optimizer.cpp:33:44]: Replace [\n                               ] with [\n  ]
+5: -                                double pitch,
+5: -                                const cv::Mat &camera_matrix,
+5: +                                double pitch,
+5: +   const cv::Mat &camera_matrix,
+5: [src/graph_optimizer.cpp:34:46]: Replace [] with [ ]
+5: -                                const cv::Mat &camera_matrix,
+5: +                                const cv::Mat & camera_matrix,
+5: [src/graph_optimizer.cpp:34:60]: Replace [\n                               ] with [ ]
+5: -                                const cv::Mat &camera_matrix,
+5: -                                const cv::Mat &distortion)
+5: +                                const cv::Mat &camera_matrix, const cv::Mat &distortion)
+5: [src/graph_optimizer.cpp:35:46]: Replace [] with [ ]
+5: -                                const cv::Mat &distortion)
+5: +                                const cv::Mat & distortion)
+5: [src/graph_optimizer.cpp:36:15]: Replace [\n] with []
+5: - : point_(point)
+5: - , R_camera_world_(R_camera_world)
+5: + : point_(point), R_camera_world_(R_camera_world)
+5: [src/graph_optimizer.cpp:37:1]: Replace [ ] with [\n  ]
+5: - , R_camera_world_(R_camera_world)
+5: + ,
+5: +   R_camera_world_(R_camera_world)
+5: [src/graph_optimizer.cpp:37:33]: Replace [\n] with []
+5: - , R_camera_world_(R_camera_world)
+5: - , pitch_(pitch)
+5: + , R_camera_world_(R_camera_world), pitch_(pitch)
+5: [src/graph_optimizer.cpp:38:1]: Replace [ ] with [\n  ]
+5: - , pitch_(pitch)
+5: + ,
+5: +   pitch_(pitch)
+5: [src/graph_optimizer.cpp:38:15]: Replace [\n] with []
+5: - , pitch_(pitch)
+5: - , camera_matrix_(camera_matrix)
+5: + , pitch_(pitch), camera_matrix_(camera_matrix)
+5: [src/graph_optimizer.cpp:39:1]: Replace [ ] with [\n  ]
+5: - , camera_matrix_(camera_matrix)
+5: + ,
+5: +   camera_matrix_(camera_matrix)
+5: [src/graph_optimizer.cpp:39:31]: Replace [\n] with []
+5: - , camera_matrix_(camera_matrix)
+5: - , distortion_(distortion) {}
+5: + , camera_matrix_(camera_matrix), distortion_(distortion) {}
+5: [src/graph_optimizer.cpp:40:1]: Replace [ ] with [\n  ]
+5: - , distortion_(distortion) {}
+5: + ,
+5: +   distortion_(distortion) {}
+5: [src/graph_optimizer.cpp:40:25]: Replace [ ] with [\n]
+5: - , distortion_(distortion) {}
+5: + , distortion_(distortion)
+5: + {}
+5: [src/graph_optimizer.cpp:40:27]: Replace [] with [\n]
+5: - , distortion_(distortion) {}
+5: + , distortion_(distortion) {
+5: + }
+5: [src/graph_optimizer.cpp:42:35]: Replace [ ] with [\n]
+5: - void EdgeProjection::computeError() {
+5: + void EdgeProjection::computeError()
+5: + {
+5: [src/graph_optimizer.cpp:43:14]: Replace [] with [ ]
+5: -   const auto &state = static_cast<const VertexArmorPose *>(_vertices[0])->estimate();
+5: +   const auto & state = static_cast<const VertexArmorPose *>(_vertices[0])->estimate();
+5: 
+5: Code style divergence in file 'src/light_corner_corrector.cpp':
+5: 
+5: [src/light_corner_corrector.cpp:20:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [src/light_corner_corrector.cpp:22:49]: Replace [] with [ ]
+5: - void LightCornerCorrector::correctCorners(Armor &armor, const cv::Mat &gray_img) {
+5: + void LightCornerCorrector::correctCorners(Armor & armor, const cv::Mat &gray_img) {
+5: [src/light_corner_corrector.cpp:22:71]: Replace [] with [ ]
+5: - void LightCornerCorrector::correctCorners(Armor &armor, const cv::Mat &gray_img) {
+5: + void LightCornerCorrector::correctCorners(Armor &armor, const cv::Mat & gray_img) {
+5: [src/light_corner_corrector.cpp:22:80]: Replace [ ] with [\n]
+5: - void LightCornerCorrector::correctCorners(Armor &armor, const cv::Mat &gray_img) {
+5: + void LightCornerCorrector::correctCorners(Armor &armor, const cv::Mat &gray_img)
+5: + {
+5: [src/light_corner_corrector.cpp:55:67]: Replace [] with [ ]
+5: - SymmetryAxis LightCornerCorrector::findSymmetryAxis(const cv::Mat &gray_img, const Light &light) {
+5: + SymmetryAxis LightCornerCorrector::findSymmetryAxis(const cv::Mat & gray_img, const Light &light) {
+5: [src/light_corner_corrector.cpp:55:90]: Replace [] with [ ]
+5: - SymmetryAxis LightCornerCorrector::findSymmetryAxis(const cv::Mat &gray_img, const Light &light) {
+5: + SymmetryAxis LightCornerCorrector::findSymmetryAxis(const cv::Mat &gray_img, const Light & light) {
+5: [src/light_corner_corrector.cpp:55:96]: Replace [ ] with [\n]
+5: - SymmetryAxis LightCornerCorrector::findSymmetryAxis(const cv::Mat &gray_img, const Light &light) {
+5: + SymmetryAxis LightCornerCorrector::findSymmetryAxis(const cv::Mat &gray_img, const Light &light)
+5: + {
+5: [src/light_corner_corrector.cpp:113:45]: Replace [] with [\n  ]
+5: - cv::Point2f LightCornerCorrector::findCorner(const cv::Mat &gray_img,
+5: + cv::Point2f LightCornerCorrector::findCorner(
+5: +   const cv::Mat &gray_img,
+5: [src/light_corner_corrector.cpp:113:60]: Replace [] with [ ]
+5: - cv::Point2f LightCornerCorrector::findCorner(const cv::Mat &gray_img,
+5: + cv::Point2f LightCornerCorrector::findCorner(const cv::Mat & gray_img,
+5: [src/light_corner_corrector.cpp:113:69]: Replace [\n                                             ] with [ ]
+5: - cv::Point2f LightCornerCorrector::findCorner(const cv::Mat &gray_img,
+5: -                                              const Light &light,
+5: + cv::Point2f LightCornerCorrector::findCorner(const cv::Mat &gray_img, const Light &light,
+5: [src/light_corner_corrector.cpp:114:58]: Replace [] with [ ]
+5: -                                              const Light &light,
+5: +                                              const Light & light,
+5: [src/light_corner_corrector.cpp:114:64]: Replace [\n                                             ] with [ ]
+5: -                                              const Light &light,
+5: -                                              const SymmetryAxis &axis,
+5: +                                              const Light &light, const SymmetryAxis &axis,
+5: [src/light_corner_corrector.cpp:115:65]: Replace [] with [ ]
+5: -                                              const SymmetryAxis &axis,
+5: +                                              const SymmetryAxis & axis,
+5: [src/light_corner_corrector.cpp:115:70]: Replace [\n                                             ] with [ ]
+5: -                                              const SymmetryAxis &axis,
+5: -                                              std::string order) {
+5: +                                              const SymmetryAxis &axis, std::string order) {
+5: [src/light_corner_corrector.cpp:116:63]: Replace [ ] with [\n]
+5: -                                              std::string order) {
+5: +                                              std::string order)
+5: + {
+5: [src/light_corner_corrector.cpp:120:46]: Replace [] with [ ]
+5: -   auto inImage = [&gray_img](const cv::Point &point) -> bool {
+5: +   auto inImage = [&gray_img](const cv::Point & point) -> bool {
+5: 
+5: Code style divergence in file 'src/number_classifier.cpp':
+5: 
+5: [src/number_classifier.cpp:43:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [src/number_classifier.cpp:44:35]: Replace [] with [\n  ]
+5: - NumberClassifier::NumberClassifier(const std::string &model_path,
+5: + NumberClassifier::NumberClassifier(
+5: +   const std::string &model_path,
+5: [src/number_classifier.cpp:44:54]: Replace [] with [ ]
+5: - NumberClassifier::NumberClassifier(const std::string &model_path,
+5: + NumberClassifier::NumberClassifier(const std::string & model_path,
+5: [src/number_classifier.cpp:44:65]: Replace [\n                                   ] with [ ]
+5: - NumberClassifier::NumberClassifier(const std::string &model_path,
+5: -                                    const std::string &label_path,
+5: + NumberClassifier::NumberClassifier(const std::string &model_path, const std::string &label_path,
+5: [src/number_classifier.cpp:45:54]: Replace [] with [ ]
+5: -                                    const std::string &label_path,
+5: +                                    const std::string & label_path,
+5: [src/number_classifier.cpp:45:65]: Replace [\n                                   ] with [ ]
+5: -                                    const std::string &label_path,
+5: -                                    const double thre,
+5: +                                    const std::string &label_path, const double thre,
+5: [src/number_classifier.cpp:46:53]: Replace [\n                                   ] with [\n  ]
+5: -                                    const double thre,
+5: -                                    const std::vector<std::string> &ignore_classes)
+5: +                                    const double thre,
+5: +   const std::vector<std::string> &ignore_classes)
+5: [src/number_classifier.cpp:47:67]: Replace [] with [ ]
+5: -                                    const std::vector<std::string> &ignore_classes)
+5: +                                    const std::vector<std::string> & ignore_classes)
+5: [src/number_classifier.cpp:48:50]: Replace [ ] with [\n]
+5: - : threshold(thre), ignore_classes_(ignore_classes) {
+5: + : threshold(thre), ignore_classes_(ignore_classes)
+5: + {
+5: [src/number_classifier.cpp:57:55]: Replace [] with [ ]
+5: - cv::Mat NumberClassifier::extractNumber(const cv::Mat &src, const Armor &armor) const noexcept {
+5: + cv::Mat NumberClassifier::extractNumber(const cv::Mat & src, const Armor &armor) const noexcept {
+5: [src/number_classifier.cpp:57:73]: Replace [] with [ ]
+5: - cv::Mat NumberClassifier::extractNumber(const cv::Mat &src, const Armor &armor) const noexcept {
+5: + cv::Mat NumberClassifier::extractNumber(const cv::Mat &src, const Armor & armor) const noexcept {
+5: [src/number_classifier.cpp:57:94]: Replace [ ] with [\n]
+5: - cv::Mat NumberClassifier::extractNumber(const cv::Mat &src, const Armor &armor) const noexcept {
+5: + cv::Mat NumberClassifier::extractNumber(const cv::Mat &src, const Armor &armor) const noexcept
+5: + {
+5: [src/number_classifier.cpp:94:47]: Replace [] with [ ]
+5: - void NumberClassifier::classify(const cv::Mat &src, Armor &armor) noexcept {
+5: + void NumberClassifier::classify(const cv::Mat & src, Armor &armor) noexcept {
+5: [src/number_classifier.cpp:94:59]: Replace [] with [ ]
+5: - void NumberClassifier::classify(const cv::Mat &src, Armor &armor) noexcept {
+5: + void NumberClassifier::classify(const cv::Mat &src, Armor & armor) noexcept {
+5: [src/number_classifier.cpp:94:74]: Replace [ ] with [\n]
+5: - void NumberClassifier::classify(const cv::Mat &src, Armor &armor) noexcept {
+5: + void NumberClassifier::classify(const cv::Mat &src, Armor &armor) noexcept
+5: + {
+5: [src/number_classifier.cpp:122:62]: Replace [] with [ ]
+5: - void NumberClassifier::eraseIgnoreClasses(std::vector<Armor> &armors) noexcept {
+5: + void NumberClassifier::eraseIgnoreClasses(std::vector<Armor> & armors) noexcept {
+5: [src/number_classifier.cpp:122:78]: Replace [ ] with [\n]
+5: - void NumberClassifier::eraseIgnoreClasses(std::vector<Armor> &armors) noexcept {
+5: + void NumberClassifier::eraseIgnoreClasses(std::vector<Armor> &armors) noexcept
+5: + {
+5: [src/number_classifier.cpp:124:19]: Replace [] with [\n      ]
+5: -     std::remove_if(armors.begin(),
+5: +     std::remove_if(
+5: +       armors.begin(),
+5: [src/number_classifier.cpp:124:34]: Replace [\n                   ] with [ ]
+5: -     std::remove_if(armors.begin(),
+5: -                    armors.end(),
+5: +     std::remove_if(armors.begin(), armors.end(),
+5: [src/number_classifier.cpp:125:32]: Replace [\n                   ] with [\n      ]
+5: -                    armors.end(),
+5: -                    [this](const Armor &armor) {
+5: +                    armors.end(),
+5: +       [this](const Armor &armor) {
+5: [src/number_classifier.cpp:126:39]: Replace [] with [ ]
+5: -                    [this](const Armor &armor) {
+5: +                    [this](const Armor & armor) {
+5: [src/number_classifier.cpp:126:47]: Replace [\n                     ] with [\n        ]
+5: -                    [this](const Armor &armor) {
+5: -                      if (armor.confidence < threshold) {
+5: +                    [this](const Armor &armor) {
+5: +         if (armor.confidence < threshold) {
+5: [src/number_classifier.cpp:127:56]: Replace [\n                       ] with [\n          ]
+5: -                      if (armor.confidence < threshold) {
+5: -                        return true;
+5: +                      if (armor.confidence < threshold) {
+5: +           return true;
+5: [src/number_classifier.cpp:128:35]: Replace [\n                     ] with [\n        ]
+5: -                        return true;
+5: -                      }
+5: +                        return true;
+5: +         }
+5: [src/number_classifier.cpp:129:22]: Replace [\n\n                     ] with [\n\n        ]
+5: -                      }
+5: - 
+5: -                      for (const auto &ignore_class : ignore_classes_) {
+5: +                      }
+5: + 
+5: +         for (const auto &ignore_class : ignore_classes_) {
+5: [src/number_classifier.cpp:131:38]: Replace [] with [ ]
+5: -                      for (const auto &ignore_class : ignore_classes_) {
+5: +                      for (const auto & ignore_class : ignore_classes_) {
+5: [src/number_classifier.cpp:131:71]: Replace [\n                       ] with [\n          ]
+5: -                      for (const auto &ignore_class : ignore_classes_) {
+5: -                        if (armor.number == ignore_class) {
+5: +                      for (const auto &ignore_class : ignore_classes_) {
+5: +           if (armor.number == ignore_class) {
+5: [src/number_classifier.cpp:132:58]: Replace [\n                         ] with [\n            ]
+5: -                        if (armor.number == ignore_class) {
+5: -                          return true;
+5: +                        if (armor.number == ignore_class) {
+5: +             return true;
+5: [src/number_classifier.cpp:133:37]: Replace [\n                       ] with [\n          ]
+5: -                          return true;
+5: -                        }
+5: +                          return true;
+5: +           }
+5: [src/number_classifier.cpp:134:24]: Replace [\n                     ] with [\n        ]
+5: -                        }
+5: -                      }
+5: +                        }
+5: +         }
+5: [src/number_classifier.cpp:135:22]: Replace [\n\n                     ] with [\n\n        ]
+5: -                      }
+5: - 
+5: -                      return armor.type != ArmorType::SMALL || armor.number == "base";
+5: +                      }
+5: + 
+5: +         return armor.type != ArmorType::SMALL || armor.number == "base";
+5: [src/number_classifier.cpp:137:85]: Replace [\n                   ] with [\n      ]
+5: -                      return armor.type != ArmorType::SMALL || armor.number == "base";
+5: -                    }),
+5: +                      return armor.type != ArmorType::SMALL || armor.number == "base";
+5: +       }),
+5: 
+5: Code style divergence in file 'test/test_detector.cpp':
+5: 
+5: [test/test_detector.cpp:35:44]: Replace [ ] with [\n]
+5: - TEST(ArmorDetectorNodeTest, NodeStartupTest) {
+5: + TEST(ArmorDetectorNodeTest, NodeStartupTest)
+5: + {
+5: [test/test_detector.cpp:40:36]: Replace [] with [\n    ]
+5: -   Detector::ArmorParams a_params = {.min_light_ratio = 0.6,
+5: +   Detector::ArmorParams a_params = {
+5: +     .min_light_ratio = 0.6,
+5: [test/test_detector.cpp:40:59]: Replace [\n                                    ] with [\n    ]
+5: -   Detector::ArmorParams a_params = {.min_light_ratio = 0.6,
+5: -                                     .min_small_center_distance = 0.8,
+5: +   Detector::ArmorParams a_params = {.min_light_ratio = 0.6,
+5: +     .min_small_center_distance = 0.8,
+5: [test/test_detector.cpp:41:69]: Replace [\n                                    ] with [\n    ]
+5: -                                     .min_small_center_distance = 0.8,
+5: -                                     .max_small_center_distance = 3.2,
+5: +                                     .min_small_center_distance = 0.8,
+5: +     .max_small_center_distance = 3.2,
+5: [test/test_detector.cpp:42:69]: Replace [\n                                    ] with [\n    ]
+5: -                                     .max_small_center_distance = 3.2,
+5: -                                     .max_angle = 35.0};
+5: +                                     .max_small_center_distance = 3.2,
+5: +     .max_angle = 35.0};
+5: [test/test_detector.cpp:65:58]: Replace [] with [ ]
+5: -   std::sort(armors.begin(), armors.end(), [](const Armor &a, const Armor &b) {
+5: +   std::sort(armors.begin(), armors.end(), [](const Armor & a, const Armor &b) {
+5: [test/test_detector.cpp:65:74]: Replace [] with [ ]
+5: -   std::sort(armors.begin(), armors.end(), [](const Armor &a, const Armor &b) {
+5: +   std::sort(armors.begin(), armors.end(), [](const Armor &a, const Armor & b) {
+5: [test/test_detector.cpp:70:19]: Replace [] with [ ]
+5: -   for (const auto &armor : armors) EXPECT_EQ(armor.type, ArmorType::SMALL);
+5: +   for (const auto & armor : armors) EXPECT_EQ(armor.type, ArmorType::SMALL);
+5: [test/test_detector.cpp:79:9]: Replace [ ] with [\n]
+5: - namespace {
+5: + namespace
+5: + {
+5: [test/test_detector.cpp:80:50]: Replace [ ] with [\n]
+5: - Detector makeGeometryDetector(double max_distance) {
+5: + Detector makeGeometryDetector(double max_distance)
+5: + {
+5: [test/test_detector.cpp:81:39]: Replace [\n                  ] with [ ]
+5: -   return Detector(160, EnemyColor::RED,
+5: -                   {0.08, 0.4, 40.0, 25}, {0.6, 0.8, max_distance, 35.0});
+5: +   return Detector(160, EnemyColor::RED, {0.08, 0.4, 40.0, 25}, {0.6, 0.8, max_distance, 35.0});
+5: [test/test_detector.cpp:85:38]: Replace [ ] with [\n]
+5: - Light makeLight(float x, float length) {
+5: + Light makeLight(float x, float length)
+5: + {
+5: [test/test_detector.cpp:96:41]: Replace [] with [ ]
+5: - Armor classifiedArmor(const std::string &number, float confidence) {
+5: + Armor classifiedArmor(const std::string & number, float confidence) {
+5: [test/test_detector.cpp:96:66]: Replace [ ] with [\n]
+5: - Armor classifiedArmor(const std::string &number, float confidence) {
+5: + Armor classifiedArmor(const std::string &number, float confidence)
+5: + {
+5: [test/test_detector.cpp:105:34]: Replace [] with [ ]
+5: -   const std::vector<std::string> &ignored = {"negative"}) {
+5: +   const std::vector<std::string> & ignored = {"negative"}) {
+5: [test/test_detector.cpp:105:57]: Replace [ ] with [\n]
+5: -   const std::vector<std::string> &ignored = {"negative"}) {
+5: +   const std::vector<std::string> &ignored = {"negative"})
+5: + {
+5: [test/test_detector.cpp:108:93]: Replace [\n    ] with [ ]
+5: -     utils::URLResolver::getResolvedPath("package://armor_detector/model/label.txt").string(),
+5: -     0.7, ignored);
+5: +     utils::URLResolver::getResolvedPath("package://armor_detector/model/label.txt").string(), 0.7, ignored);
+5: [test/test_detector.cpp:109:8]: Replace [ ] with [\n    ]
+5: -     0.7, ignored);
+5: +     0.7,
+5: +     ignored);
+5: [test/test_detector.cpp:113:65]: Replace [ ] with [\n]
+5: - TEST(SmallArmorGeometry, RejectsUpperBoundaryAndFormerLargeRange) {
+5: + TEST(SmallArmorGeometry, RejectsUpperBoundaryAndFormerLargeRange)
+5: + {
+5: [test/test_detector.cpp:118:18]: Replace [] with [\n        ]
+5: -       EXPECT_TRUE(detector.matchLights({makeLight(0, 100), makeLight(distance * 100, 100)}).empty());
+5: +       EXPECT_TRUE(
+5: +         detector.matchLights({makeLight(0, 100), makeLight(distance * 100, 100)}).empty());
+5: [test/test_detector.cpp:128:65]: Replace [ ] with [\n]
+5: - TEST(SmallArmorGeometry, PreservesUnequalLightPairsInEitherOrder) {
+5: + TEST(SmallArmorGeometry, PreservesUnequalLightPairsInEitherOrder)
+5: + {
+5: [test/test_detector.cpp:131:19]: Replace [] with [ ]
+5: -   for (const auto &lengths : {std::pair<float, float>{100, 150}, {150, 100}}) {
+5: +   for (const auto & lengths : {std::pair<float, float>{100, 150}, {150, 100}}) {
+5: [test/test_detector.cpp:132:23]: Replace [ ] with [\n      ]
+5: -     const auto armors = detector.matchLights(
+5: +     const auto armors =
+5: +       detector.matchLights(
+5: [test/test_detector.cpp:132:45]: Replace [\n      ] with []
+5: -     const auto armors = detector.matchLights(
+5: -       {makeLight(0, lengths.first), makeLight(400, lengths.second)});
+5: +     const auto armors = detector.matchLights({makeLight(0, lengths.first), makeLight(400, lengths.second)});
+5: [test/test_detector.cpp:139:78]: Replace [ ] with [\n]
+5: - TEST(SmallArmorGeometry, KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry) {
+5: + TEST(SmallArmorGeometry, KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry)
+5: + {
+5: [test/test_detector.cpp:141:21]: Replace [ ] with [\n    ]
+5: -   const auto armors = detector.matchLights(
+5: +   const auto armors =
+5: +     detector.matchLights(
+5: [test/test_detector.cpp:141:43]: Replace [\n    ] with []
+5: -   const auto armors = detector.matchLights(
+5: -     {makeLight(0, 100), makeLight(200, 100), makeLight(650, 100)});
+5: +   const auto armors = detector.matchLights({makeLight(0, 100), makeLight(200, 100), makeLight(650, 100)});
+5: [test/test_detector.cpp:154:70]: Replace [ ] with [\n]
+5: - TEST(SmallArmorClassification, AllowsOneAndPreservesOtherSmallClasses) {
+5: + TEST(SmallArmorClassification, AllowsOneAndPreservesOtherSmallClasses)
+5: + {
+5: [test/test_detector.cpp:157:19]: Replace [] with [ ]
+5: -   for (const auto &number : {"1", "2", "3", "4", "5", "outpost", "sentry"}) {
+5: +   for (const auto & number : {"1", "2", "3", "4", "5", "outpost", "sentry"}) {
+5: [test/test_detector.cpp:165:70]: Replace [ ] with [\n]
+5: - TEST(SmallArmorClassification, PreservesThresholdIgnoreAndBaseFilters) {
+5: + TEST(SmallArmorClassification, PreservesThresholdIgnoreAndBaseFilters)
+5: + {
+5: [test/test_detector.cpp:172:31]: Replace [] with [\n    ]
+5: -   std::vector<Armor> armors = {classifiedArmor("1", below), classifiedArmor("1", above),
+5: +   std::vector<Armor> armors = {
+5: +     classifiedArmor("1", below), classifiedArmor("1", above),
+5: [test/test_detector.cpp:172:88]: Replace [\n                              ] with [ ]
+5: -   std::vector<Armor> armors = {classifiedArmor("1", below), classifiedArmor("1", above),
+5: -                               classifiedArmor("base", 0.99f), classifiedArmor("negative", 0.99f)};
+5: +   std::vector<Armor> armors = {classifiedArmor("1", below), classifiedArmor("1", above), classifiedArmor("base", 0.99f), classifiedArmor("negative", 0.99f)};
+5: [test/test_detector.cpp:173:61]: Replace [ ] with [\n    ]
+5: -                               classifiedArmor("base", 0.99f), classifiedArmor("negative", 0.99f)};
+5: +                               classifiedArmor("base", 0.99f),
+5: +     classifiedArmor("negative", 0.99f)};
+5: 
+5: Code style divergence in file 'test/test_pose_estimator.cpp':
+5: 
+5: [test/test_pose_estimator.cpp:20:23]: Replace [ ] with [\n]
+5: - namespace fyt::auto_aim {
+5: + namespace fyt::auto_aim
+5: + {
+5: [test/test_pose_estimator.cpp:21:9]: Replace [ ] with [\n]
+5: - namespace {
+5: + namespace
+5: + {
+5: [test/test_pose_estimator.cpp:25:32]: Replace [ ] with [\n]
+5: - Eigen::Matrix3d opticalToLevel() {
+5: + Eigen::Matrix3d opticalToLevel()
+5: + {
+5: [test/test_pose_estimator.cpp:31:93]: Replace [ ] with [\n]
+5: - Eigen::Matrix3d cameraRotation(double yaw_deg = 0, double pitch_deg = 0, double roll_deg = 0) {
+5: + Eigen::Matrix3d cameraRotation(double yaw_deg = 0, double pitch_deg = 0, double roll_deg = 0)
+5: + {
+5: [test/test_pose_estimator.cpp:39:52]: Replace [ ] with [\n]
+5: - sensor_msgs::msg::CameraInfo::SharedPtr makeCamera() {
+5: + sensor_msgs::msg::CameraInfo::SharedPtr makeCamera()
+5: + {
+5: [test/test_pose_estimator.cpp:50:36]: Replace [] with [ ]
+5: - cv::Mat toCv(const Eigen::Matrix3d &matrix) {
+5: + cv::Mat toCv(const Eigen::Matrix3d & matrix) {
+5: [test/test_pose_estimator.cpp:50:43]: Replace [ ] with [\n]
+5: - cv::Mat toCv(const Eigen::Matrix3d &matrix) {
+5: + cv::Mat toCv(const Eigen::Matrix3d &matrix)
+5: + {
+5: [test/test_pose_estimator.cpp:60:14]: Replace [] with [\n  ]
+5: - void setLight(Light &light,
+5: + void setLight(
+5: +   Light &light,
+5: [test/test_pose_estimator.cpp:60:21]: Replace [] with [ ]
+5: - void setLight(Light &light,
+5: + void setLight(Light & light,
+5: [test/test_pose_estimator.cpp:60:27]: Replace [\n              ] with [ ]
+5: - void setLight(Light &light,
+5: -               const cv::Point2f &bottom,
+5: + void setLight(Light &light, const cv::Point2f &bottom,
+5: [test/test_pose_estimator.cpp:61:33]: Replace [] with [ ]
+5: -               const cv::Point2f &bottom,
+5: +               const cv::Point2f & bottom,
+5: [test/test_pose_estimator.cpp:61:40]: Replace [\n              ] with [ ]
+5: -               const cv::Point2f &bottom,
+5: -               const cv::Point2f &center,
+5: +               const cv::Point2f &bottom, const cv::Point2f &center,
+5: [test/test_pose_estimator.cpp:62:33]: Replace [] with [ ]
+5: -               const cv::Point2f &center,
+5: +               const cv::Point2f & center,
+5: [test/test_pose_estimator.cpp:62:40]: Replace [\n              ] with [ ]
+5: -               const cv::Point2f &center,
+5: -               const cv::Point2f &top) {
+5: +               const cv::Point2f &center, const cv::Point2f &top) {
+5: [test/test_pose_estimator.cpp:63:33]: Replace [] with [ ]
+5: -               const cv::Point2f &top) {
+5: +               const cv::Point2f & top) {
+5: [test/test_pose_estimator.cpp:63:37]: Replace [ ] with [\n]
+5: -               const cv::Point2f &top) {
+5: +               const cv::Point2f &top)
+5: + {
+5: [test/test_pose_estimator.cpp:78:18]: Replace [] with [\n  ]
+5: - Armor renderArmor(const sensor_msgs::msg::CameraInfo &camera,
+5: + Armor renderArmor(
+5: +   const sensor_msgs::msg::CameraInfo &camera,
+5: [test/test_pose_estimator.cpp:78:54]: Replace [] with [ ]
+5: - Armor renderArmor(const sensor_msgs::msg::CameraInfo &camera,
+5: + Armor renderArmor(const sensor_msgs::msg::CameraInfo & camera,
+5: [test/test_pose_estimator.cpp:78:61]: Replace [\n                  ] with [ ]
+5: - Armor renderArmor(const sensor_msgs::msg::CameraInfo &camera,
+5: -                   const Eigen::Matrix3d &R_world_camera,
+5: + Armor renderArmor(const sensor_msgs::msg::CameraInfo &camera, const Eigen::Matrix3d &R_world_camera,
+5: [test/test_pose_estimator.cpp:79:41]: Replace [] with [ ]
+5: -                   const Eigen::Matrix3d &R_world_camera,
+5: +                   const Eigen::Matrix3d & R_world_camera,
+5: [test/test_pose_estimator.cpp:79:56]: Replace [\n                  ] with [\n  ]
+5: -                   const Eigen::Matrix3d &R_world_camera,
+5: -                   const Eigen::Vector3d &t_camera_armor,
+5: +                   const Eigen::Matrix3d &R_world_camera,
+5: +   const Eigen::Vector3d &t_camera_armor,
+5: [test/test_pose_estimator.cpp:80:41]: Replace [] with [ ]
+5: -                   const Eigen::Vector3d &t_camera_armor,
+5: +                   const Eigen::Vector3d & t_camera_armor,
+5: [test/test_pose_estimator.cpp:80:56]: Replace [\n                  ] with [ ]
+5: -                   const Eigen::Vector3d &t_camera_armor,
+5: -                   double relative_yaw_deg,
+5: +                   const Eigen::Vector3d &t_camera_armor, double relative_yaw_deg,
+5: [test/test_pose_estimator.cpp:81:42]: Replace [\n                  ] with [ ]
+5: -                   double relative_yaw_deg,
+5: -                   double pitch_deg = 15,
+5: +                   double relative_yaw_deg, double pitch_deg = 15,
+5: [test/test_pose_estimator.cpp:82:40]: Replace [\n                  ] with [\n  ]
+5: -                   double pitch_deg = 15,
+5: -                   const std::string &number = "3") {
+5: +                   double pitch_deg = 15,
+5: +   const std::string &number = "3") {
+5: [test/test_pose_estimator.cpp:83:37]: Replace [] with [ ]
+5: -                   const std::string &number = "3") {
+5: +                   const std::string & number = "3") {
+5: [test/test_pose_estimator.cpp:83:50]: Replace [ ] with [\n]
+5: -                   const std::string &number = "3") {
+5: +                   const std::string &number = "3")
+5: + {
+5: [test/test_pose_estimator.cpp:98:60]: Replace [\n    ] with []
+5: -   const auto points = Armor::buildObjectPoints<cv::Point3f>(
+5: -     SMALL_ARMOR_WIDTH,
+5: +   const auto points = Armor::buildObjectPoints<cv::Point3f>(SMALL_ARMOR_WIDTH,
+5: [test/test_pose_estimator.cpp:99:22]: Replace [\n    ] with [ ]
+5: -     SMALL_ARMOR_WIDTH,
+5: -     SMALL_ARMOR_HEIGHT);
+5: +     SMALL_ARMOR_WIDTH, SMALL_ARMOR_HEIGHT);
+5: [test/test_pose_estimator.cpp:114:55]: Replace [] with [ ]
+5: - void expectFinitePose(const rm_interfaces::msg::Armor &armor) {
+5: + void expectFinitePose(const rm_interfaces::msg::Armor & armor) {
+5: [test/test_pose_estimator.cpp:114:61]: Replace [ ] with [\n]
+5: - void expectFinitePose(const rm_interfaces::msg::Armor &armor) {
+5: + void expectFinitePose(const rm_interfaces::msg::Armor &armor)
+5: + {
+5: [test/test_pose_estimator.cpp:115:14]: Replace [] with [ ]
+5: -   const auto &p = armor.pose.position;
+5: +   const auto & p = armor.pose.position;
+5: [test/test_pose_estimator.cpp:116:14]: Replace [] with [ ]
+5: -   const auto &q = armor.pose.orientation;
+5: +   const auto & q = armor.pose.orientation;
+5: [test/test_pose_estimator.cpp:123:36]: Replace [] with [ ]
+5: - Armor perturbLandmarks(const Armor &armor, std::mt19937 &generator, double sigma) {
+5: + Armor perturbLandmarks(const Armor & armor, std::mt19937 &generator, double sigma) {
+5: [test/test_pose_estimator.cpp:123:57]: Replace [] with [ ]
+5: - Armor perturbLandmarks(const Armor &armor, std::mt19937 &generator, double sigma) {
+5: + Armor perturbLandmarks(const Armor &armor, std::mt19937 & generator, double sigma) {
+5: [test/test_pose_estimator.cpp:123:81]: Replace [ ] with [\n]
+5: - Armor perturbLandmarks(const Armor &armor, std::mt19937 &generator, double sigma) {
+5: + Armor perturbLandmarks(const Armor &armor, std::mt19937 &generator, double sigma)
+5: + {
+5: [test/test_pose_estimator.cpp:125:38]: Replace [] with [ ]
+5: -   auto point = [&](const cv::Point2f &p) {
+5: +   auto point = [&](const cv::Point2f & p) {
+5: [test/test_pose_estimator.cpp:140:83]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, DistortedSmallArmorDistinguishesBothThirtyDegreeSigns) {
+5: + TEST(ArmorPoseEstimatorTest, DistortedSmallArmorDistinguishesBothThirtyDegreeSigns)
+5: + {
+5: [test/test_pose_estimator.cpp:152:16]: Replace [] with [ ]
+5: -     const auto &orientation = estimator.orientations().front();
+5: +     const auto & orientation = estimator.orientations().front();
+5: [test/test_pose_estimator.cpp:167:84]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, CameraRollYawAndOffAxisTargetPreserveRelativeDirection) {
+5: + TEST(ArmorPoseEstimatorTest, CameraRollYawAndOffAxisTargetPreserveRelativeDirection)
+5: + {
+5: [test/test_pose_estimator.cpp:178:16]: Replace [] with [ ]
+5: -     const auto &orientation = estimator.orientations().front();
+5: +     const auto & orientation = estimator.orientations().front();
+5: [test/test_pose_estimator.cpp:185:65]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, OutpostUsesItsOppositeMountingPitch) {
+5: + TEST(ArmorPoseEstimatorTest, OutpostUsesItsOppositeMountingPitch)
+5: + {
+5: [test/test_pose_estimator.cpp:191:22]: Replace [ ] with [\n      ]
+5: -     const auto armor = renderArmor(
+5: +     const auto armor =
+5: +       renderArmor(
+5: [test/test_pose_estimator.cpp:191:35]: Replace [\n      ] with []
+5: -     const auto armor = renderArmor(
+5: -       *camera, R, Eigen::Vector3d(0.25, 0.1, 2.5), yaw, -15, "outpost");
+5: +     const auto armor = renderArmor(*camera, R, Eigen::Vector3d(0.25, 0.1, 2.5), yaw, -15, "outpost");
+5: [test/test_pose_estimator.cpp:197:14]: Replace [] with [\n      ]
+5: -     EXPECT_EQ(estimator.orientations()[0].direction,
+5: +     EXPECT_EQ(
+5: +       estimator.orientations()[0].direction,
+5: [test/test_pose_estimator.cpp:197:52]: Replace [\n              ] with [\n      ]
+5: -     EXPECT_EQ(estimator.orientations()[0].direction,
+5: -               yaw > 0 ? ArmorDirection::LEFT : ArmorDirection::RIGHT);
+5: +     EXPECT_EQ(estimator.orientations()[0].direction,
+5: +       yaw > 0 ? ArmorDirection::LEFT : ArmorDirection::RIGHT);
+5: [test/test_pose_estimator.cpp:202:75]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, FaceOnArmorIsFrontRatherThanForcedLeftOrRight) {
+5: + TEST(ArmorPoseEstimatorTest, FaceOnArmorIsFrontRatherThanForcedLeftOrRight)
+5: + {
+5: [test/test_pose_estimator.cpp:215:84]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, DisplaySignCanBeCalibratedWithoutChangingPublishedPose) {
+5: + TEST(ArmorPoseEstimatorTest, DisplaySignCanBeCalibratedWithoutChangingPublishedPose)
+5: + {
+5: [test/test_pose_estimator.cpp:236:14]: Replace [] with [ ]
+5: -   const auto &a = normal_pose[0].pose.orientation;
+5: +   const auto & a = normal_pose[0].pose.orientation;
+5: [test/test_pose_estimator.cpp:237:14]: Replace [] with [ ]
+5: -   const auto &b = reversed_pose[0].pose.orientation;
+5: +   const auto & b = reversed_pose[0].pose.orientation;
+5: [test/test_pose_estimator.cpp:241:61]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, SmallDistantPlateReportsUnknown) {
+5: + TEST(ArmorPoseEstimatorTest, SmallDistantPlateReportsUnknown)
+5: + {
+5: [test/test_pose_estimator.cpp:253:82]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty) {
+5: + TEST(ArmorPoseEstimatorTest, UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty)
+5: + {
+5: [test/test_pose_estimator.cpp:269:85]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect) {
+5: + TEST(ArmorPoseEstimatorTest, InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect)
+5: + {
+5: [test/test_pose_estimator.cpp:291:81]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, SameNumberPlatesRemainSeparateWhenInputOrderChanges) {
+5: + TEST(ArmorPoseEstimatorTest, SameNumberPlatesRemainSeparateWhenInputOrderChanges)
+5: + {
+5: [test/test_pose_estimator.cpp:308:70]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, ExpiredHistoryDoesNotOverrideNewGeometry) {
+5: + TEST(ArmorPoseEstimatorTest, ExpiredHistoryDoesNotOverrideNewGeometry)
+5: + {
+5: [test/test_pose_estimator.cpp:322:71]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, InvalidIntrinsicsAndDistortionAreRejected) {
+5: + TEST(ArmorPoseEstimatorTest, InvalidIntrinsicsAndDistortionAreRejected)
+5: + {
+5: [test/test_pose_estimator.cpp:341:69]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, EmptyDistortionCoefficientsAreSupported) {
+5: + TEST(ArmorPoseEstimatorTest, EmptyDistortionCoefficientsAreSupported)
+5: + {
+5: [test/test_pose_estimator.cpp:356:71]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, InvalidOptionsAreRejectedBeforeEstimation) {
+5: + TEST(ArmorPoseEstimatorTest, InvalidOptionsAreRejectedBeforeEstimation)
+5: + {
+5: [test/test_pose_estimator.cpp:378:86]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, DisablingRefinementPreservesPoseWithoutClaimingDirection) {
+5: + TEST(ArmorPoseEstimatorTest, DisablingRefinementPreservesPoseWithoutClaimingDirection)
+5: + {
+5: [test/test_pose_estimator.cpp:394:78]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, OneRefinedCandidateDoesNotImplyResolvedDirection) {
+5: + TEST(ArmorPoseEstimatorTest, OneRefinedCandidateDoesNotImplyResolvedDirection)
+5: + {
+5: [test/test_pose_estimator.cpp:415:87]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, MildEndpointNoiseDoesNotProduceOppositeConfidentDirection) {
+5: + TEST(ArmorPoseEstimatorTest, MildEndpointNoiseDoesNotProduceOppositeConfidentDirection)
+5: + {
+5: [test/test_pose_estimator.cpp:430:18]: Replace [] with [ ]
+5: -       const auto &orientation = estimator.orientations()[0];
+5: +       const auto & orientation = estimator.orientations()[0];
+5: [test/test_pose_estimator.cpp:443:81]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal) {
+5: + TEST(ArmorPoseEstimatorTest, AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal)
+5: + {
+5: [test/test_pose_estimator.cpp:451:40]: Replace [] with [ ]
+5: -   auto midpoint = [](const cv::Point2f &a, const cv::Point2f &b) { return (a + b) * 0.5f; };
+5: +   auto midpoint = [](const cv::Point2f & a, const cv::Point2f &b) { return (a + b) * 0.5f; };
+5: [test/test_pose_estimator.cpp:451:62]: Replace [] with [ ]
+5: -   auto midpoint = [](const cv::Point2f &a, const cv::Point2f &b) { return (a + b) * 0.5f; };
+5: +   auto midpoint = [](const cv::Point2f &a, const cv::Point2f & b) { return (a + b) * 0.5f; };
+5: [test/test_pose_estimator.cpp:452:11]: Replace [] with [\n    ]
+5: -   setLight(ambiguous.left_light,
+5: +   setLight(
+5: +     ambiguous.left_light,
+5: [test/test_pose_estimator.cpp:452:32]: Replace [\n           ] with [ ]
+5: -   setLight(ambiguous.left_light,
+5: -            midpoint(left.left_light.bottom, right.left_light.bottom),
+5: +   setLight(ambiguous.left_light, midpoint(left.left_light.bottom, right.left_light.bottom),
+5: [test/test_pose_estimator.cpp:453:69]: Replace [\n           ] with [\n    ]
+5: -            midpoint(left.left_light.bottom, right.left_light.bottom),
+5: -            midpoint(left.left_light.center, right.left_light.center),
+5: +            midpoint(left.left_light.bottom, right.left_light.bottom),
+5: +     midpoint(left.left_light.center, right.left_light.center),
+5: [test/test_pose_estimator.cpp:454:69]: Replace [\n           ] with [\n    ]
+5: -            midpoint(left.left_light.center, right.left_light.center),
+5: -            midpoint(left.left_light.top, right.left_light.top));
+5: +            midpoint(left.left_light.center, right.left_light.center),
+5: +     midpoint(left.left_light.top, right.left_light.top));
+5: [test/test_pose_estimator.cpp:456:11]: Replace [] with [\n    ]
+5: -   setLight(ambiguous.right_light,
+5: +   setLight(
+5: +     ambiguous.right_light,
+5: [test/test_pose_estimator.cpp:456:33]: Replace [\n           ] with [ ]
+5: -   setLight(ambiguous.right_light,
+5: -            midpoint(left.right_light.bottom, right.right_light.bottom),
+5: +   setLight(ambiguous.right_light, midpoint(left.right_light.bottom, right.right_light.bottom),
+5: [test/test_pose_estimator.cpp:457:71]: Replace [\n           ] with [\n    ]
+5: -            midpoint(left.right_light.bottom, right.right_light.bottom),
+5: -            midpoint(left.right_light.center, right.right_light.center),
+5: +            midpoint(left.right_light.bottom, right.right_light.bottom),
+5: +     midpoint(left.right_light.center, right.right_light.center),
+5: [test/test_pose_estimator.cpp:458:71]: Replace [\n           ] with [\n    ]
+5: -            midpoint(left.right_light.center, right.right_light.center),
+5: -            midpoint(left.right_light.top, right.right_light.top));
+5: +            midpoint(left.right_light.center, right.right_light.center),
+5: +     midpoint(left.right_light.top, right.right_light.top));
+5: [test/test_pose_estimator.cpp:481:14]: Replace [] with [\n      ]
+5: -     ASSERT_EQ(estimator.extractArmorPoses({ambiguous}, R, Eigen::Vector3d::Zero(), stamp).size(),
+5: +     ASSERT_EQ(
+5: +       estimator.extractArmorPoses({ambiguous}, R, Eigen::Vector3d::Zero(), stamp).size(),
+5: [test/test_pose_estimator.cpp:481:97]: Replace [\n              ] with [ ]
+5: -     ASSERT_EQ(estimator.extractArmorPoses({ambiguous}, R, Eigen::Vector3d::Zero(), stamp).size(),
+5: -               1U);
+5: +     ASSERT_EQ(estimator.extractArmorPoses({ambiguous}, R, Eigen::Vector3d::Zero(), stamp).size(), 1U);
+5: [test/test_pose_estimator.cpp:493:74]: Replace [ ] with [\n]
+5: - TEST(ArmorPoseEstimatorTest, SmallOneRetainsNumberAndPoseWithAndWithoutBA) {
+5: + TEST(ArmorPoseEstimatorTest, SmallOneRetainsNumberAndPoseWithAndWithoutBA)
+5: + {
+5: 
+5: 17 files with 719 code style divergences
+5: -- run_test.py: return code 1
+5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml'
+5/5 Test #5: clang_format .....................***Failed    0.26 sec
+
+80% tests passed, 1 tests failed out of 5
+
+Label Time Summary:
+clang_format    =   0.26 sec*proc (1 test)
+cppcheck        =   0.13 sec*proc (1 test)
+gtest           =   0.37 sec*proc (2 tests)
+linter          =   2.31 sec*proc (3 tests)
+xmllint         =   1.92 sec*proc (1 test)
+
+Total Test time (real) =   2.68 sec
+
+The following tests FAILED:
+	  5 - clang_format (Failed)

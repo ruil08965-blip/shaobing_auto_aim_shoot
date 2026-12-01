@@ -1,0 +1,434 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Compiling on Unix
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found AMD headers in: /usr/include/suitesparse
+-- Found AMD library: /usr/lib/x86_64-linux-gnu/libamd.so
+-- Found CAMD headers in: /usr/include/suitesparse
+-- Found CAMD library: /usr/lib/x86_64-linux-gnu/libcamd.so
+-- Found CCOLAMD headers in: /usr/include/suitesparse
+-- Found CCOLAMD library: /usr/lib/x86_64-linux-gnu/libccolamd.so
+-- Found CHOLMOD headers in: /usr/include/suitesparse
+-- Found CHOLMOD library: /usr/lib/x86_64-linux-gnu/libcholmod.so
+-- Found COLAMD headers in: /usr/include/suitesparse
+-- Found COLAMD library: /usr/lib/x86_64-linux-gnu/libcolamd.so
+-- Found SPQR headers in: /usr/include/suitesparse
+-- Found SPQR library: /usr/lib/x86_64-linux-gnu/libspqr.so
+-- Found Config headers in: /usr/include/suitesparse
+-- Found Config library: /usr/lib/x86_64-linux-gnu/libsuitesparseconfig.so
+-- Found Intel Thread Building Blocks (TBB) library (2021.5 / ) include location: . Assuming SuiteSparseQR was compiled with TBB.
+-- Looking for shm_open in rt
+-- Looking for shm_open in rt - found
+-- Adding librt to SuiteSparse_config libraries (required on Linux & Unix [not OSX] if SuiteSparse is compiled with timing).
+-- Could NOT find METIS (missing: METIS_INCLUDE_DIR METIS_LIBRARY) 
+-- Found SuiteSparse: /usr/include/suitesparse (found version "5.10.1") found components: AMD CAMD CCOLAMD CHOLMOD COLAMD SPQR Config 
+-- Disable support for Cholmod
+-- Building LGPL code as a shared library
+-- Found CSparse: /usr/include/suitesparse  
+-- Enable support for CSparse
+-- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so   
+-- Could NOT find QGLViewer (missing: QGLVIEWER_INCLUDE_DIR QGLVIEWER_LIBRARY) 
+-- Compiling SLAM 3D types
+-- Compiling built in types slam3d sba
+-- Performing Test SSE2_AVAILABLE
+-- Performing Test SSE2_AVAILABLE - Success
+-- Performing Test SSE3_AVAILABLE
+-- Performing Test SSE3_AVAILABLE - Success
+-- Performing Test SSSE3_AVAILABLE
+-- Performing Test SSSE3_AVAILABLE - Success
+-- Performing Test SSE41_AVAILABLE
+-- Performing Test SSE41_AVAILABLE - Success
+-- Performing Test SSE42_AVAILABLE
+-- Performing Test SSE42_AVAILABLE - Success
+-- Compiling with GCC
+-- Found Eigen3: /usr/include/eigen3 (Required is at least version "3.3") 
+-- Configuring done
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    CMAKE_EXPORT_PACKAGE_REGISTRY
+
+
+-- Build files have been written to: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/build/g2o
+[  1%] Building CXX object g2o/stuff/CMakeFiles/stuff.dir/command_args.cpp.o
+[  2%] Building CXX object g2o/stuff/CMakeFiles/stuff.dir/timeutil.cpp.o
+[  3%] Building CXX object g2o/stuff/CMakeFiles/stuff.dir/sparse_helper.cpp.o
+[  4%] Building C object g2o/stuff/CMakeFiles/stuff.dir/os_specific.c.o
+[  5%] Building CXX object g2o/stuff/CMakeFiles/stuff.dir/filesys_tools.cpp.o
+[  6%] Building CXX object g2o/stuff/CMakeFiles/stuff.dir/string_tools.cpp.o
+[  7%] Building CXX object g2o/stuff/CMakeFiles/stuff.dir/property.cpp.o
+[  8%] Building CXX object g2o/stuff/CMakeFiles/stuff.dir/sampler.cpp.o
+[  9%] Building CXX object g2o/stuff/CMakeFiles/stuff.dir/tictoc.cpp.o
+[ 10%] Building CXX object g2o/stuff/CMakeFiles/stuff.dir/logger.cpp.o
+[ 12%] Linking CXX shared library ../../lib/libg2o_stuff.so
+[ 12%] Built target stuff
+[ 13%] Building CXX object g2o/solvers/csparse/CMakeFiles/csparse_extension.dir/csparse_helper.cpp.o
+[ 14%] Building CXX object g2o/core/CMakeFiles/core.dir/hyper_graph_action.cpp.o
+[ 15%] Building CXX object g2o/solvers/csparse/CMakeFiles/csparse_extension.dir/csparse_extension.cpp.o
+[ 16%] Linking CXX shared library ../../../lib/libg2o_csparse_extension.so
+[ 16%] Built target csparse_extension
+[ 17%] Building CXX object g2o/core/CMakeFiles/core.dir/hyper_graph.cpp.o
+[ 18%] Building CXX object g2o/core/CMakeFiles/core.dir/marginal_covariance_cholesky.cpp.o
+[ 19%] Building CXX object g2o/core/CMakeFiles/core.dir/matrix_structure.cpp.o
+[ 20%] Building CXX object g2o/core/CMakeFiles/core.dir/batch_stats.cpp.o
+[ 21%] Building CXX object g2o/core/CMakeFiles/core.dir/parameter.cpp.o
+[ 23%] Building CXX object g2o/core/CMakeFiles/core.dir/cache.cpp.o
+[ 24%] Building CXX object g2o/core/CMakeFiles/core.dir/optimizable_graph.cpp.o
+[ 25%] Building CXX object g2o/core/CMakeFiles/core.dir/solver.cpp.o
+/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/src/g2o/g2o/core/optimizable_graph.cpp: In member function ‘virtual bool g2o::OptimizableGraph::load(std::istream&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/src/g2o/g2o/core/optimizable_graph.cpp:443:62: warning: suggest braces around empty body in an ‘if’ statement [-Wempty-body]
+  443 |                   __PRETTY_FUNCTION__, token, id, lineNumber);
+      |                                                              ^
+/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/src/g2o/g2o/core/optimizable_graph.cpp: In member function ‘bool g2o::OptimizableGraph::verifyInformationMatrices(bool) const’:
+/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/src/g2o/g2o/core/optimizable_graph.cpp:826:40: warning: suggest braces around empty body in an ‘else’ statement [-Wempty-body]
+  826 |                    fmt::join(ids, " "));
+      |                                        ^
+/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/src/g2o/g2o/core/optimizable_graph.cpp:828:77: warning: suggest braces around empty body in an ‘if’ statement [-Wempty-body]
+  828 |           G2O_WARN("eigenvalues: {}", eigenSolver.eigenvalues().transpose());
+      |                                                                             ^
+[ 26%] Building CXX object g2o/core/CMakeFiles/core.dir/optimization_algorithm_factory.cpp.o
+[ 27%] Building CXX object g2o/core/CMakeFiles/core.dir/estimate_propagator.cpp.o
+[ 28%] Building CXX object g2o/core/CMakeFiles/core.dir/factory.cpp.o
+[ 29%] Building CXX object g2o/core/CMakeFiles/core.dir/sparse_optimizer.cpp.o
+[ 30%] Building CXX object g2o/core/CMakeFiles/core.dir/hyper_dijkstra.cpp.o
+[ 31%] Building CXX object g2o/core/CMakeFiles/core.dir/parameter_container.cpp.o
+[ 32%] Building CXX object g2o/core/CMakeFiles/core.dir/optimization_algorithm.cpp.o
+[ 34%] Building CXX object g2o/core/CMakeFiles/core.dir/optimization_algorithm_with_hessian.cpp.o
+[ 35%] Building CXX object g2o/core/CMakeFiles/core.dir/optimization_algorithm_gauss_newton.cpp.o
+[ 36%] Building CXX object g2o/core/CMakeFiles/core.dir/optimization_algorithm_levenberg.cpp.o
+[ 37%] Building CXX object g2o/core/CMakeFiles/core.dir/optimization_algorithm_dogleg.cpp.o
+[ 38%] Building CXX object g2o/core/CMakeFiles/core.dir/sparse_optimizer_terminate_action.cpp.o
+[ 39%] Building CXX object g2o/core/CMakeFiles/core.dir/jacobian_workspace.cpp.o
+[ 40%] Building CXX object g2o/core/CMakeFiles/core.dir/robust_kernel.cpp.o
+[ 41%] Building CXX object g2o/core/CMakeFiles/core.dir/robust_kernel_impl.cpp.o
+[ 42%] Building CXX object g2o/core/CMakeFiles/core.dir/robust_kernel_factory.cpp.o
+[ 43%] Linking CXX shared library ../../lib/libg2o_core.so
+[ 43%] Built target core
+[ 46%] Building CXX object g2o/solvers/pcg/CMakeFiles/solver_pcg.dir/solver_pcg.cpp.o
+[ 46%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/dquat2mat.cpp.o
+[ 47%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/isometry3d_mappings.cpp.o
+[ 48%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/isometry3d_gradients.cpp.o
+[ 49%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/vertex_se3.cpp.o
+[ 50%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/parameter_se3_offset.cpp.o
+[ 51%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/edge_se3.cpp.o
+[ 52%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/edge_se3_offset.cpp.o
+[ 53%] Linking CXX shared library ../../../lib/libg2o_solver_pcg.so
+[ 53%] Built target solver_pcg
+[ 54%] Building CXX object g2o/solvers/dense/CMakeFiles/solver_dense.dir/solver_dense.cpp.o
+[ 56%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/vertex_pointxyz.cpp.o
+[ 57%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/parameter_camera.cpp.o
+[ 58%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/parameter_stereo_camera.cpp.o
+[ 59%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/edge_se3_pointxyz.cpp.o
+[ 60%] Linking CXX shared library ../../../lib/libg2o_solver_dense.so
+[ 60%] Built target solver_dense
+[ 61%] Building CXX object g2o/solvers/structure_only/CMakeFiles/solver_structure_only.dir/structure_only.cpp.o
+[ 62%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/edge_se3_pointxyz_disparity.cpp.o
+[ 63%] Linking CXX shared library ../../../lib/libg2o_solver_structure_only.so
+[ 63%] Built target solver_structure_only
+[ 64%] Building CXX object g2o/solvers/csparse/CMakeFiles/solver_csparse.dir/solver_csparse.cpp.o
+[ 65%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/edge_se3_pointxyz_depth.cpp.o
+[ 67%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/edge_se3_prior.cpp.o
+[ 68%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/edge_se3_xyzprior.cpp.o
+[ 69%] Building CXX object g2o/solvers/csparse/CMakeFiles/solver_csparse.dir/csparse_wrapper.cpp.o
+[ 70%] Linking CXX shared library ../../../lib/libg2o_solver_csparse.so
+[ 70%] Built target solver_csparse
+[ 71%] Building CXX object g2o/solvers/eigen/CMakeFiles/solver_eigen.dir/solver_eigen.cpp.o
+[ 72%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/edge_se3_lotsofxyz.cpp.o
+[ 73%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/edge_xyz_prior.cpp.o
+[ 74%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/edge_pointxyz.cpp.o
+[ 75%] Building CXX object g2o/types/slam3d/CMakeFiles/types_slam3d.dir/types_slam3d.cpp.o
+[ 76%] Linking CXX shared library ../../../lib/libg2o_solver_eigen.so
+[ 76%] Built target solver_eigen
+[ 78%] Linking CXX shared library ../../../lib/libg2o_types_slam3d.so
+[ 78%] Built target types_slam3d
+[ 79%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/types_sba.cpp.o
+[ 80%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/types_six_dof_expmap.cpp.o
+[ 81%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/vertex_intrinsics.cpp.o
+[ 82%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/vertex_cam.cpp.o
+[ 83%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_sba_cam.cpp.o
+[ 84%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_sba_scale.cpp.o
+[ 85%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_project_p2mc.cpp.o
+[ 86%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_project_p2sc.cpp.o
+[ 87%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/sbacam.cpp.o
+[ 89%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/parameter_cameraparameters.cpp.o
+[ 90%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/vertex_se3_expmap.cpp.o
+[ 91%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_project_xyz2uv.cpp.o
+[ 92%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_project_xyz2uvu.cpp.o
+[ 93%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_project_xyz.cpp.o
+[ 94%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_project_psi2uv.cpp.o
+[ 95%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_se3_expmap.cpp.o
+[ 96%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_project_stereo_xyz.cpp.o
+[ 97%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_project_xyz_onlypose.cpp.o
+[ 98%] Building CXX object g2o/types/sba/CMakeFiles/types_sba.dir/edge_project_stereo_xyz_onlypose.cpp.o
+[100%] Linking CXX shared library ../../../lib/libg2o_types_sba.so
+[100%] Built target types_sba
+-- Install configuration: "Release"
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/config.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/cmake/g2o/g2oConfig.cmake
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/cmake/g2o/g2oConfigVersion.cmake
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/cmake/g2o/g2oTargets.cmake
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/cmake/g2o/g2oTargets-release.cmake
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/array_selector.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/autodiff.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/disable_warnings.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/eigen.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/fixed_array.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/integer_sequence_algorithm.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/jet.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/memory.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/parameter_dims.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/reenable_warnings.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/types.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/variadic_evaluate.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/autodiff/LICENSE
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_stuff.so.0.1.0
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_stuff.so.0.1
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_stuff.so
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/color_macros.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/command_args.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/filesys_tools.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/g2o_stuff_api.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/logger.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/logger_format.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/macros.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/misc.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/opengl_primitives.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/opengl_wrapper.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/os_specific.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/property.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/sampler.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/sparse_helper.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/string_tools.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/tictoc.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/timeutil.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/tuple_tools.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/stuff/unscented.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_core.so.0.1.0
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_core.so.0.1
+-- Set runtime path of "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_core.so.0.1.0" to ""
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_core.so
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/auto_differentiation.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_binary_edge.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_dynamic_vertex.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_edge.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_fixed_sized_edge.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_fixed_sized_edge.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_multi_edge.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_unary_edge.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_variable_sized_edge.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_variable_sized_edge.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_vertex.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/base_vertex.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/batch_stats.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/block_solver.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/block_solver.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/cache.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/creators.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/dynamic_aligned_buffer.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/eigen_types.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/estimate_propagator.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/factory.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/g2o_core_api.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/hyper_dijkstra.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/hyper_graph.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/hyper_graph_action.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/io_helper.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/jacobian_workspace.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/linear_solver.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/marginal_covariance_cholesky.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/matrix_operations.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/matrix_structure.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/openmp_mutex.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/optimizable_graph.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/optimization_algorithm.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/optimization_algorithm_dogleg.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/optimization_algorithm_factory.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/optimization_algorithm_gauss_newton.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/optimization_algorithm_levenberg.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/optimization_algorithm_property.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/optimization_algorithm_with_hessian.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/ownership.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/parameter.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/parameter_container.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/robust_kernel.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/robust_kernel_factory.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/robust_kernel_impl.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/solver.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/sparse_block_matrix.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/sparse_block_matrix.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/sparse_block_matrix_ccs.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/sparse_block_matrix_diagonal.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/sparse_optimizer.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/core/sparse_optimizer_terminate_action.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_types_slam3d.so.0.1.0
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_types_slam3d.so.0.1
+-- Set runtime path of "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_types_slam3d.so.0.1.0" to ""
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_types_slam3d.so
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/dquat2mat.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/edge_pointxyz.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/edge_se3.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/edge_se3_lotsofxyz.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/edge_se3_offset.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/edge_se3_pointxyz.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/edge_se3_pointxyz_depth.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/edge_se3_pointxyz_disparity.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/edge_se3_prior.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/edge_se3_xyzprior.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/edge_xyz_prior.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/g2o_types_slam3d_api.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/isometry3d_gradients.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/isometry3d_mappings.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/parameter_camera.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/parameter_se3_offset.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/parameter_stereo_camera.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/se3_ops.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/se3_ops.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/se3quat.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/types_slam3d.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/vertex_pointxyz.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/slam3d/vertex_se3.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_types_sba.so.0.1.0
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_types_sba.so.0.1
+-- Set runtime path of "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_types_sba.so.0.1.0" to ""
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_types_sba.so
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_project_p2mc.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_project_p2sc.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_project_psi2uv.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_project_stereo_xyz.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_project_stereo_xyz_onlypose.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_project_xyz.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_project_xyz2uv.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_project_xyz2uvu.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_project_xyz_onlypose.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_sba_cam.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_sba_scale.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/edge_se3_expmap.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/g2o_types_sba_api.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/parameter_cameraparameters.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/sba_utils.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/sbacam.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/types_sba.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/types_six_dof_expmap.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/vertex_cam.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/vertex_intrinsics.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/types/sba/vertex_se3_expmap.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_pcg.so.0.1.0
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_pcg.so.0.1
+-- Set runtime path of "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_pcg.so.0.1.0" to ""
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_pcg.so
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/pcg/linear_solver_pcg.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/pcg/linear_solver_pcg.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_dense.so.0.1.0
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_dense.so.0.1
+-- Set runtime path of "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_dense.so.0.1.0" to ""
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_dense.so
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/dense/linear_solver_dense.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_structure_only.so.0.1.0
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_structure_only.so.0.1
+-- Set runtime path of "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_structure_only.so.0.1.0" to ""
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_structure_only.so
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/structure_only/structure_only_solver.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_csparse.so.0.1.0
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_csparse.so.0.1
+-- Set runtime path of "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_csparse.so.0.1.0" to ""
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_csparse.so
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_csparse_extension.so.0.1.0
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_csparse_extension.so.0.1
+-- Set runtime path of "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_csparse_extension.so.0.1.0" to ""
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_csparse_extension.so
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/csparse/csparse_extension.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/csparse/csparse_helper.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/csparse/csparse_wrapper.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/csparse/g2o_csparse_api.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/csparse/g2o_csparse_extension_api.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/csparse/linear_solver_csparse.h
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_eigen.so.0.1.0
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_eigen.so.0.1
+-- Set runtime path of "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_eigen.so.0.1.0" to ""
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/libg2o_solver_eigen.so
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/g2o/solvers/eigen/linear_solver_eigen.h
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- CMake version: 3.22.1
+-- Found Eigen3: /usr/include/eigen3 (Required is at least version "3.3.0") 
+-- Turning basic logging OFF
+-- Configuring done
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_EXPORT_PACKAGE_REGISTRY
+
+
+-- Build files have been written to: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/build/Sophus
+-- Install configuration: "Release"
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/share/sophus/cmake/SophusTargets.cmake
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/share/sophus/cmake/SophusConfig.cmake
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/share/sophus/cmake/SophusConfigVersion.cmake
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/average.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/cartesian.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/ceres_local_parameterization.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/ceres_manifold.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/ceres_typetraits.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/common.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/geometry.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/interpolate.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/interpolate_details.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/num_diff.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/rotation_matrix.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/rxso2.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/rxso3.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/se2.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/se3.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/sim2.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/sim3.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/sim_details.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/so2.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/so3.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/spline.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/types.hpp
+-- Installing: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/include/sophus/velocities.hpp
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so   
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/build/smoke
+[ 50%] Building CXX object CMakeFiles/auto_aim_deps_smoke.dir/main.cpp.o
+[100%] Linking CXX executable auto_aim_deps_smoke
+[100%] Built target auto_aim_deps_smoke
+Installed g2o/Sophus smoke check passed (including lm_dense).
+
+Dependencies installed and checked: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install
+CMAKE_PREFIX_PATH: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install
+LD_LIBRARY_PATH: /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib

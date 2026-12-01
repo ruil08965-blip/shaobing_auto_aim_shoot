@@ -1,0 +1,241 @@
+In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_detector` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:116:7:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[0].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:16:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:116:39: note: ‘<anonymous>’ declared here
+  116 |       EXPECT_TRUE(detector.matchLights({makeLight(0, 100), makeLight(distance * 100, 100)}).empty());
+      |                   ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:116:7:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[1].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:16:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:116:39: note: ‘<anonymous>’ declared here
+  116 |       EXPECT_TRUE(detector.matchLights({makeLight(0, 100), makeLight(distance * 100, 100)}).empty());
+      |                   ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:119:99:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[0].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:119:47: note: ‘<anonymous>’ declared here
+  119 |       const auto armors = detector.matchLights({makeLight(0, 100), makeLight(distance * 100, 100)});
+      |                           ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:119:99:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[1].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:119:47: note: ‘<anonymous>’ declared here
+  119 |       const auto armors = detector.matchLights({makeLight(0, 100), makeLight(distance * 100, 100)});
+      |                           ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_PreservesUnequalLightPairsInEitherOrder_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:131:68:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[0].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_PreservesUnequalLightPairsInEitherOrder_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:130:45: note: ‘<anonymous>’ declared here
+  130 |     const auto armors = detector.matchLights(
+      |                         ~~~~~~~~~~~~~~~~~~~~^
+  131 |       {makeLight(0, lengths.first), makeLight(400, lengths.second)});
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_PreservesUnequalLightPairsInEitherOrder_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:131:68:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[1].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_PreservesUnequalLightPairsInEitherOrder_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:130:45: note: ‘<anonymous>’ declared here
+  130 |     const auto armors = detector.matchLights(
+      |                         ~~~~~~~~~~~~~~~~~~~~^
+  131 |       {makeLight(0, lengths.first), makeLight(400, lengths.second)});
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:140:66:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[0].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:139:43: note: ‘<anonymous>’ declared here
+  139 |   const auto armors = detector.matchLights(
+      |                       ~~~~~~~~~~~~~~~~~~~~^
+  140 |     {makeLight(0, 100), makeLight(200, 100), makeLight(650, 100)});
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:140:66:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[1].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:139:43: note: ‘<anonymous>’ declared here
+  139 |   const auto armors = detector.matchLights(
+      |                       ~~~~~~~~~~~~~~~~~~~~^
+  140 |     {makeLight(0, 100), makeLight(200, 100), makeLight(650, 100)});
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:140:66:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[2].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:139:43: note: ‘<anonymous>’ declared here
+  139 |   const auto armors = detector.matchLights(
+      |                       ~~~~~~~~~~~~~~~~~~~~^
+  140 |     {makeLight(0, 100), makeLight(200, 100), makeLight(650, 100)});
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:143:3:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[0].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:16:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:143:35: note: ‘<anonymous>’ declared here
+  143 |   EXPECT_TRUE(detector.matchLights({makeLight(0, 50), makeLight(200, 100)}).empty());
+      |               ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:143:3:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[1].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:16:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:143:35: note: ‘<anonymous>’ declared here
+  143 |   EXPECT_TRUE(detector.matchLights({makeLight(0, 50), makeLight(200, 100)}).empty());
+      |               ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:
+In copy constructor ‘fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)’,
+    inlined from ‘void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]’ at /usr/include/c++/11/bits/stl_construct.h:119:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]’ at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]’ at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]’ at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:1585:33,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]’ at /usr/include/c++/11/bits/stl_vector.h:629:21,
+    inlined from ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’ at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:148:3:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: ‘<unnamed>[0].fyt::auto_aim::Light::tilt_angle’ may be used uninitialized [-Werror=maybe-uninitialized]
+   55 | struct Light : public cv::RotatedRect {
+      |        ^~~~~
+In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,
+                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:16:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()’:
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:148:35: note: ‘<anonymous>’ declared here
+  148 |   EXPECT_TRUE(detector.matchLights({makeLight(0, 100), tilted}).empty());
+      |               ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [CMakeFiles/test_detector.dir/build.make:76：CMakeFiles/test_detector.dir/test/test_detector.cpp.o] 错误 1
+gmake[1]: *** [CMakeFiles/Makefile2:215：CMakeFiles/test_detector.dir/all] 错误 2
+gmake: *** [Makefile:146：all] 错误 2

@@ -1,0 +1,226 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake_auto: 1.3.14 (/opt/ros/humble/share/ament_cmake_auto/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found roborts_msgs: 2.0.0 (/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/share/roborts_msgs/cmake)
+-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+-- Found FastRTPS: /opt/ros/humble/include  
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+-- Found Eigen3: TRUE (found version "3.4.0") 
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/rm_behavior_tree` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.
+-- Configuring done
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    OpenCV_DIR
+
+
+-- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_behavior_tree
+[  1%] Building CXX object CMakeFiles/rm_behavior_tree.dir/src/rm_behavior_tree.cpp.o
+[  3%] Building CXX object CMakeFiles/decision_switch.dir/plugins/control/decision_switch.cpp.o
+[  5%] Linking CXX shared library libdecision_switch.so
+[  5%] Built target decision_switch
+[  7%] Linking CXX executable rm_behavior_tree
+[  9%] Building CXX object CMakeFiles/rate_controller.dir/plugins/decorator/rate_controller.cpp.o
+[  9%] Built target rm_behavior_tree
+[ 11%] Linking CXX shared library librate_controller.so
+[ 11%] Built target rate_controller
+[ 13%] Building CXX object CMakeFiles/is_game_time.dir/plugins/condition/is_game_time.cpp.o
+[ 15%] Linking CXX shared library libis_game_time.so
+[ 15%] Built target is_game_time
+[ 17%] Building CXX object CMakeFiles/is_status_ok.dir/plugins/condition/is_status_ok.cpp.o
+[ 19%] Linking CXX shared library libis_status_ok.so
+[ 19%] Built target is_status_ok
+[ 21%] Building CXX object CMakeFiles/is_attacked.dir/plugins/condition/is_attacked.cpp.o
+[ 23%] Linking CXX shared library libis_attacked.so
+[ 23%] Built target is_attacked
+[ 25%] Building CXX object CMakeFiles/is_friend_ok.dir/plugins/condition/is_friend_ok.cpp.o
+[ 26%] Linking CXX shared library libis_friend_ok.so
+[ 26%] Built target is_friend_ok
+[ 28%] Building CXX object CMakeFiles/is_outpost_ok.dir/plugins/condition/is_outpost_ok.cpp.o
+[ 30%] Linking CXX shared library libis_outpost_ok.so
+[ 30%] Built target is_outpost_ok
+[ 32%] Building CXX object CMakeFiles/is_detect_enemy.dir/plugins/condition/is_detect_enemy.cpp.o
+[ 34%] Linking CXX shared library libis_detect_enemy.so
+[ 34%] Built target is_detect_enemy
+[ 36%] Building CXX object CMakeFiles/is_target.dir/plugins/condition/is_target.cpp.o
+[ 38%] Linking CXX shared library libis_target.so
+[ 38%] Built target is_target
+[ 40%] Building CXX object CMakeFiles/send_goal.dir/plugins/action/send_goal.cpp.o
+[ 42%] Linking CXX shared library libsend_goal.so
+[ 42%] Built target send_goal
+[ 44%] Building CXX object CMakeFiles/sub_all_robot_hp.dir/plugins/action/sub_all_robot_hp.cpp.o
+[ 46%] Linking CXX shared library libsub_all_robot_hp.so
+[ 46%] Built target sub_all_robot_hp
+[ 48%] Building CXX object CMakeFiles/sub_robot_status.dir/plugins/action/sub_robot_status.cpp.o
+[ 50%] Linking CXX shared library libsub_robot_status.so
+[ 50%] Built target sub_robot_status
+[ 51%] Building CXX object CMakeFiles/sub_game_status.dir/plugins/action/sub_game_status.cpp.o
+[ 53%] Linking CXX shared library libsub_game_status.so
+[ 53%] Built target sub_game_status
+[ 55%] Building CXX object CMakeFiles/sub_armors.dir/plugins/action/sub_armors.cpp.o
+[ 57%] Linking CXX shared library libsub_armors.so
+[ 57%] Built target sub_armors
+[ 59%] Building CXX object CMakeFiles/sub_decision_num.dir/plugins/action/sub_decision_num.cpp.o
+[ 61%] Linking CXX shared library libsub_decision_num.so
+[ 61%] Built target sub_decision_num
+[ 63%] Building CXX object CMakeFiles/get_current_location.dir/plugins/action/get_current_location.cpp.o
+[ 65%] Linking CXX shared library libget_current_location.so
+[ 65%] Built target get_current_location
+[ 67%] Building CXX object CMakeFiles/move_around.dir/plugins/action/move_around.cpp.o
+[ 69%] Linking CXX shared library libmove_around.so
+[ 69%] Built target move_around
+[ 71%] Building CXX object CMakeFiles/robot_control.dir/plugins/action/robot_control.cpp.o
+[ 73%] Linking CXX shared library librobot_control.so
+[ 73%] Built target robot_control
+[ 75%] Building CXX object CMakeFiles/sub_robot_heat.dir/plugins/action/sub_robot_heat.cpp.o
+[ 76%] Linking CXX shared library libsub_robot_heat.so
+[ 76%] Built target sub_robot_heat
+[ 78%] Building CXX object CMakeFiles/sub_target.dir/plugins/action/sub_target.cpp.o
+[ 80%] Linking CXX shared library libsub_target.so
+[ 80%] Built target sub_target
+[ 82%] Building CXX object CMakeFiles/sub_robot_hurt.dir/plugins/action/sub_robot_hurt.cpp.o
+[ 84%] Linking CXX shared library libsub_robot_hurt.so
+[ 84%] Built target sub_robot_hurt
+[ 86%] Building CXX object CMakeFiles/pub_nav2_goal.dir/plugins/action/pub_nav2_goal.cpp.o
+[ 88%] Linking CXX shared library libpub_nav2_goal.so
+[ 88%] Built target pub_nav2_goal
+[ 90%] Building CXX object CMakeFiles/set_area.dir/plugins/action/set_area.cpp.o
+[ 92%] Linking CXX shared library libset_area.so
+[ 92%] Built target set_area
+[ 94%] Building CXX object CMakeFiles/is_area.dir/plugins/condition/is_area.cpp.o
+[ 96%] Linking CXX shared library libis_area.so
+[ 96%] Built target is_area
+[ 98%] Building CXX object CMakeFiles/print_message.dir/plugins/action/print_message.cpp.o
+[100%] Linking CXX shared library libprint_message.so
+[100%] Built target print_message
+-- Install configuration: "Release"
+-- Execute custom install script
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/bt_conversions.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/custom_types.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/get_current_location.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/move_around.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/print_message.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/pub_nav2_goal.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/robot_chasses_spin.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/robot_control.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/robot_gimbal_scan.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/send_goal.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/set_area.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/sub_all_robot_hp.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/sub_armors.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/sub_decision_num.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/sub_game_status.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/sub_robot_heat.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/sub_robot_hurt.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/sub_robot_status.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/action/sub_target.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/condition/is_area.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/condition/is_attacked.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/condition/is_detect_enemy.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/condition/is_friend_ok.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/condition/is_game_time.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/condition/is_outpost_ok.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/condition/is_status_ok.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/condition/is_target.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/control/decision_switch.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/plugins/decorator/rate_controller.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/include/rm_behavior_tree/rm_behavior_tree.h
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/environment/library_path.sh
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/environment/library_path.dsv
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libdecision_switch.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/librate_controller.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libis_game_time.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libis_status_ok.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libis_attacked.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libis_friend_ok.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libis_outpost_ok.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libis_detect_enemy.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libis_target.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libsend_goal.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libsub_all_robot_hp.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libsub_robot_status.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libsub_game_status.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libsub_armors.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libsub_decision_num.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libget_current_location.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libmove_around.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/librobot_control.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libsub_robot_heat.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libsub_target.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libsub_robot_hurt.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libpub_nav2_goal.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libset_area.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libis_area.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/libprint_message.so
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib/rm_behavior_tree/rm_behavior_tree
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/launch/rm_behavior_tree.launch.py
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/A.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/B.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/D.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/E.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/Project.btproj
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/RMUL2026.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/RMUL_2026.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/attack_left.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/decision_switch_test.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/protect_supply.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/retreat_attack_left.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmuc_01.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmul_ez.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmul_map.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmul_nm.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmul_nm1.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmul_nm2.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmul_nm3.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmul_test.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmul_test2.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmul_test3.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/rmul_test4.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/show.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/test.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/config/test1.xml
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/ament_index/resource_index/package_run_dependencies/rm_behavior_tree
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/ament_index/resource_index/parent_prefix_path/rm_behavior_tree
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/environment/ament_prefix_path.sh
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/environment/ament_prefix_path.dsv
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/environment/path.sh
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/environment/path.dsv
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/local_setup.bash
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/local_setup.sh
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/local_setup.zsh
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/local_setup.dsv
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/package.dsv
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/ament_index/resource_index/packages/rm_behavior_tree
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/cmake/ament_cmake_export_libraries-extras.cmake
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/cmake/rm_behavior_treeConfig.cmake
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/cmake/rm_behavior_treeConfig-version.cmake
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/share/rm_behavior_tree/package.xml

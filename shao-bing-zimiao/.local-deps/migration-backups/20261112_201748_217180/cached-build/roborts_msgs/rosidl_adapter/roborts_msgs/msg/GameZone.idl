@@ -1,0 +1,24 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from roborts_msgs/msg/referee_system/GameZone.msg
+// generated code does not contain a copyright notice
+
+
+module roborts_msgs {
+  module msg {
+    module GameZone_Constants {
+      const uint8 RED_HP_RECOVERY = 1;
+      const uint8 RED_BULLET_SUPPLY = 2;
+      const uint8 BLUE_HP_RECOVERY = 3;
+      const uint8 BLUE_BULLET_SUPPLY = 4;
+      const uint8 DISABLE_SHOOTING = 5;
+      const uint8 DISABLE_MOVEMENT = 6;
+    };
+    @verbatim (language="comment", text=
+      "game zone")
+    struct GameZone {
+      uint8 type;
+
+      boolean active;
+    };
+  };
+};

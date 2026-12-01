@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/ament_cmake_core/armor_detectorConfig.cmake

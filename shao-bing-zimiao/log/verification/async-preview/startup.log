@@ -1,0 +1,43 @@
+[INFO] [launch]: All log files can be found below /home/z/桌面/shaobing/shao-bing-zimiao/log/verification/async-preview/ros/2026-11-15-20-51-51-814111-Ubuntu2-31853
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [31900]
+[INFO] [virtual_serial_node-2]: process started with pid [31902]
+[INFO] [component_container_mt-3]: process started with pid [31904]
+[INFO] [armor_solver_node-4]: process started with pid [31906]
+[robot_state_publisher-1] [INFO] [1794747112.004815485] [robot_state_publisher]: got segment aim_link
+[robot_state_publisher-1] [INFO] [1794747112.004869405] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1794747112.004873556] [robot_state_publisher]: got segment camera_optical_frame
+[component_container_mt-3] [INFO] [1794747112.238281099] [armor_detector_container]: Load Library: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/libarmor_detector.so
+[component_container_mt-3] [INFO] [1794747112.283285835] [armor_detector_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [INFO] [1794747112.283343533] [armor_detector_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/armor_detector' in container '/armor_detector_container'
+[component_container_mt-3] [WARN] [1794747112.827571103] [armor_detector]: PnP unavailable: check CameraInfo and original image dimensions
+[component_container_mt-3] [WARN] [1794747114.875447083] [armor_detector]: PnP unavailable: check CameraInfo and original image dimensions
+[component_container_mt-3] [INFO] [1794747114.875621869] [armor_detector]: detector timing n=34 mean/p95: tf_ms=0.03/0.05ms detect_ms=3.17/4.25ms pnp_ms=0.01/0.05ms armors_publish_ms=0.04/0.08ms callback_to_result_ms=3.25/4.37ms result_frame_age_ms=6.36/8.87ms (replaced=0)
+[component_container_mt-3] [INFO] [1794747114.880875402] [armor_detector]: preview timing n=34 mean/p95: queue_wait_ms=0.03/0.13ms render_ms=2.33/3.18ms image_publish_ms=2.64/4.65ms preview_frame_age_ms=11.38/15.41ms (replaced=0)
+[component_container_mt-3] [WARN] [1794747116.893776451] [armor_detector]: PnP unavailable: check CameraInfo and original image dimensions
+[component_container_mt-3] [INFO] [1794747116.893896320] [armor_detector]: detector timing n=29 mean/p95: tf_ms=0.03/0.05ms detect_ms=2.79/4.06ms pnp_ms=0.01/0.01ms armors_publish_ms=0.04/0.10ms callback_to_result_ms=2.87/4.17ms result_frame_age_ms=5.44/7.72ms (replaced=0)
+[armor_solver_node-4] [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-15 20:51:52] : Starting ArmorSolverNode!
+[armor_solver_node-4] [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-15 20:51:52] : Set Mode to AUTO_AIM_BLUE
+[virtual_serial_node-2] [38;2;255;255;255m[INFO]  [serial_driver]  [2026-11-15 20:51:52] : Starting VirtualSerialNode!
+[component_container_mt-3] [38;2;255;255;255m[INFO]  [armor_detector]  [2026-11-15 20:51:52] : Starting ArmorDetectorNode!
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-15 20:51:52] : Experimental digit envelope PnP; verify physical accuracy, 2D temporal tracking disabled
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-15 20:51:52] : Set mode to AUTO_AIM_BLUE
+[component_container_mt-3] [INFO] [1794747117.853890675] [armor_detector]: preview timing n=29 mean/p95: queue_wait_ms=0.09/0.59ms render_ms=2.35/2.78ms image_publish_ms=2.76/4.63ms preview_frame_age_ms=10.92/12.96ms (replaced=0)
+[component_container_mt-3] [WARN] [1794747118.918936129] [armor_detector]: PnP unavailable: check CameraInfo and original image dimensions
+[component_container_mt-3] [INFO] [1794747118.919064455] [armor_detector]: detector timing n=31 mean/p95: tf_ms=0.03/0.04ms detect_ms=3.24/4.78ms pnp_ms=0.01/0.01ms armors_publish_ms=0.04/0.08ms callback_to_result_ms=3.32/4.89ms result_frame_age_ms=6.08/8.99ms (replaced=0)
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [armor_solver_node-4]: sending signal 'SIGINT' to process[armor_solver_node-4]
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 31900]
+[INFO] [armor_solver_node-4]: process has finished cleanly [pid 31906]
+[INFO] [virtual_serial_node-2]: process has finished cleanly [pid 31902]
+[INFO] [component_container_mt-3]: sending signal 'SIGINT' to process[component_container_mt-3]
+[robot_state_publisher-1] [INFO] [1794747119.779046784] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_mt-3] [INFO] [1794747119.779042878] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[armor_solver_node-4] [INFO] [1794747119.779049720] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[virtual_serial_node-2] [INFO] [1794747119.779043077] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[armor_solver_node-4] [0m
+[virtual_serial_node-2] [0m
+[component_container_mt-3] [INFO] [1794747120.308747659] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [component_container_mt-3]: process has finished cleanly [pid 31904]
+[component_container_mt-3] [0m

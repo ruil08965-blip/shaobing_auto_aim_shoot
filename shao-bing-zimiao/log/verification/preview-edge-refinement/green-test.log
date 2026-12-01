@@ -1,0 +1,35 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 10 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from PreviewImage
+[ RUN      ] PreviewImage.PreservesWholeNativeFrameIn720pCanvas
+[       OK ] PreviewImage.PreservesWholeNativeFrameIn720pCanvas (10 ms)
+[ RUN      ] PreviewImage.PreservesPortraitAspectAndRejectsInvalidOutput
+[       OK ] PreviewImage.PreservesPortraitAspectAndRejectsInvalidOutput (4 ms)
+[----------] 2 tests from PreviewImage (14 ms total)
+
+[----------] 6 tests from PreviewOverlay
+[ RUN      ] PreviewOverlay.MapsPixelCentersAndUsesRoundedContentDimensions
+[       OK ] PreviewOverlay.MapsPixelCentersAndUsesRoundedContentDimensions (0 ms)
+[ RUN      ] PreviewOverlay.FractionalMotionChangesPixelsWithoutMutatingMeasurements
+[       OK ] PreviewOverlay.FractionalMotionChangesPixelsWithoutMutatingMeasurements (4 ms)
+[ RUN      ] PreviewOverlay.NewFrameHasNoOldBoxOrHistoryAndPreservesSemanticOrder
+[       OK ] PreviewOverlay.NewFrameHasNoOldBoxOrHistoryAndPreservesSemanticOrder (1 ms)
+[ RUN      ] PreviewOverlay.StableVisibleEdgesReduceWidthJitter
+[       OK ] PreviewOverlay.StableVisibleEdgesReduceWidthJitter (1 ms)
+[ RUN      ] PreviewOverlay.BlurryEdgesKeepTheCurrentMeasuredBox
+[       OK ] PreviewOverlay.BlurryEdgesKeepTheCurrentMeasuredBox (1 ms)
+[ RUN      ] PreviewOverlay.RejectsMismatchedFrameIdentityWithoutWaiting
+[       OK ] PreviewOverlay.RejectsMismatchedFrameIdentityWithoutWaiting (0 ms)
+[----------] 6 tests from PreviewOverlay (7 ms total)
+
+[----------] 2 tests from PreviewRate
+[ RUN      ] PreviewRate.LimitsSixtyHzSourceToThirtyWithoutDrift
+[       OK ] PreviewRate.LimitsSixtyHzSourceToThirtyWithoutDrift (0 ms)
+[ RUN      ] PreviewRate.HandlesClockResetAndInvalidTimes
+[       OK ] PreviewRate.HandlesClockResetAndInvalidTimes (0 ms)
+[----------] 2 tests from PreviewRate (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 3 test suites ran. (22 ms total)
+[  PASSED  ] 10 tests.

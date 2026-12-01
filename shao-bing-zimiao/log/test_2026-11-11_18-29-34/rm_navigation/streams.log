@@ -1,0 +1,144 @@
+[0.029s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_navigation:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_navigation:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/bin:${PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.036s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/CTestConfiguration.ini
+[0.036s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/CTestConfiguration.ini
+[0.036s]    Site: Ubuntu2
+[0.036s]    Build name: (empty)
+[0.036s]  Add coverage exclude regular expressions.
+[0.037s] Create new tag: 20261111-1029 - Experimental
+[0.037s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/CTestConfiguration.ini
+[0.037s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/CTestConfiguration.ini
+[0.037s] Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation
+[0.037s] Constructing a list of tests
+[0.037s] Done constructing a list of tests
+[0.037s] Updating test list for fixtures
+[0.037s] Added 0 tests to meet fixture requirements
+[0.037s] Checking test dependency graph...
+[0.037s] Checking test dependency graph end
+[0.037s] test 1
+[0.037s]     Start 1: flake8
+[0.037s] 
+[0.037s] 1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/flake8.xunit.xml" "--package-name" "rm_navigation" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/ament_flake8/flake8.txt" "--command" "/opt/ros/humble/bin/ament_flake8" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/flake8.xunit.xml"
+[0.037s] 1: Test timeout computed to be: 60
+[0.112s] 1: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/rm_navigation':
+[0.112s] 1:  - /opt/ros/humble/bin/ament_flake8 --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/flake8.xunit.xml
+[0.348s] 1: from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, SetEnvironmentVariable
+[0.348s] 1: ^
+[0.348s] 1: from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, SetEnvironmentVariable
+[0.348s] 1:                                                                                                    ^
+[0.348s] 1: from launch.launch_description_sources import PythonLaunchDescriptionSource
+[0.348s] 1: ^
+[0.348s] 1:     declare_mask_yaml_file_cmd = DeclareLaunchArgument(
+[0.348s] 1:     ^
+[0.348s] 1:         'yaml_filename': mask_yaml_file}
+[0.348s] 1:                          ^
+[0.348s] 1:     return ld             ^
+[0.349s] 1:     declare_autostart_cmd = DeclareLaunchArgument(
+[0.349s] 1:     ^
+[0.349s] 1:     
+[0.349s] 1: ^
+[0.349s] 1: 1     E303 too many blank lines (2)
+[0.349s] 1: 1     E501 line too long (111 > 99 characters)
+[0.349s] 1: 2     F401 'launch.actions.IncludeLaunchDescription' imported but unused
+[0.349s] 1: 1     F821 undefined name 'mask_yaml_file'
+[0.349s] 1: 1     F841 local variable 'declare_mask_yaml_file_cmd' is assigned to but never used
+[0.349s] 1: 1     W292 no newline at end of file
+[0.349s] 1: 1     W293 blank line contains whitespace
+[0.349s] 1: 
+[0.349s] 1: ./launch/localization_amcl_launch.py:6:1: F401 'launch.actions.IncludeLaunchDescription' imported but unused
+[0.349s] 1: 
+[0.349s] 1: ./launch/localization_amcl_launch.py:6:100: E501 line too long (111 > 99 characters)
+[0.349s] 1: 
+[0.349s] 1: ./launch/localization_amcl_launch.py:9:1: F401 'launch.launch_description_sources.PythonLaunchDescriptionSource' imported but unused
+[0.349s] 1: 
+[0.349s] 1: ./launch/map_server_launch_bak.py:90:5: F841 local variable 'declare_mask_yaml_file_cmd' is assigned to but never used
+[0.349s] 1: 
+[0.349s] 1: ./launch/map_server_launch_bak.py:95:26: F821 undefined name 'mask_yaml_file'
+[0.349s] 1: 
+[0.349s] 1: ./launch/map_server_launch_bak.py:175:14: W292 no newline at end of file
+[0.349s] 1: 
+[0.349s] 1: ./launch/bringup_rm_navigation.py:80:5: E303 too many blank lines (2)
+[0.349s] 1: 
+[0.349s] 1: ./launch/bringup_rm_navigation.py:95:1: W293 blank line contains whitespace
+[0.349s] 1: 
+[0.349s] 1: 
+[0.349s] 1: 6 files checked
+[0.349s] 1: 8 errors
+[0.349s] 1: 
+[0.349s] 1: 'E'-type errors: 2
+[0.349s] 1: 'F'-type errors: 4
+[0.349s] 1: 'W'-type errors: 2
+[0.349s] 1: 
+[0.349s] 1: Checked files:
+[0.349s] 1: 
+[0.349s] 1: * ./launch/rviz_launch.py
+[0.349s] 1: * ./launch/localization_amcl_launch.py
+[0.349s] 1: * ./launch/map_server_launch.py
+[0.349s] 1: * ./launch/map_server_launch_bak.py
+[0.349s] 1: * ./launch/bringup_rm_navigation.py
+[0.349s] 1: * ./launch/navigation_launch.py
+[0.369s] 1: -- run_test.py: return code 1
+[0.369s] 1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/flake8.xunit.xml'
+[0.375s] 1/4 Test #1: flake8 ...........................***Failed    0.34 sec
+[0.375s] test 2
+[0.375s]     Start 2: lint_cmake
+[0.375s] 
+[0.375s] 2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/lint_cmake.xunit.xml" "--package-name" "rm_navigation" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/ament_lint_cmake/lint_cmake.txt" "--command" "/opt/ros/humble/bin/ament_lint_cmake" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/lint_cmake.xunit.xml"
+[0.375s] 2: Test timeout computed to be: 60
+[0.437s] 2: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/rm_navigation':
+[0.437s] 2:  - /opt/ros/humble/bin/ament_lint_cmake --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/lint_cmake.xunit.xml
+[0.484s] 2: CMakeLists.txt:30: Mismatching spaces inside () after command [whitespace/mismatch]
+[0.484s] 2: 
+[0.484s] 2: 
+[0.484s] 2: 1 errors
+[0.490s] 2: -- run_test.py: return code 1
+[0.490s] 2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/lint_cmake.xunit.xml'
+[0.499s] 2/4 Test #2: lint_cmake .......................***Failed    0.12 sec
+[0.499s] test 3
+[0.499s]     Start 3: pep257
+[0.499s] 
+[0.499s] 3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/pep257.xunit.xml" "--package-name" "rm_navigation" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/ament_pep257/pep257.txt" "--command" "/opt/ros/humble/bin/ament_pep257" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/pep257.xunit.xml"
+[0.499s] 3: Test timeout computed to be: 60
+[0.552s] 3: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/rm_navigation':
+[0.552s] 3:  - /opt/ros/humble/bin/ament_pep257 --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/pep257.xunit.xml
+[0.647s] 3: checking ./launch/bringup_rm_navigation.py
+[0.647s] 3: checking ./launch/localization_amcl_launch.py
+[0.647s] 3: checking ./launch/map_server_launch.py
+[0.647s] 3: checking ./launch/map_server_launch_bak.py
+[0.647s] 3: checking ./launch/navigation_launch.py
+[0.647s] 3: checking ./launch/rviz_launch.py
+[0.647s] 3: No problems found
+[0.657s] 3: -- run_test.py: return code 0
+[0.657s] 3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/pep257.xunit.xml'
+[0.664s] 3/4 Test #3: pep257 ...........................   Passed    0.16 sec
+[0.664s] test 4
+[0.664s]     Start 4: xmllint
+[0.664s] 
+[0.664s] 4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/xmllint.xunit.xml" "--package-name" "rm_navigation" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/xmllint.xunit.xml"
+[0.664s] 4: Test timeout computed to be: 60
+[0.709s] 4: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/rm_navigation':
+[0.709s] 4:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/xmllint.xunit.xml
+[2.153s] 4: File 'package.xml' is valid
+[2.153s] 4: 
+[2.153s] 4: No problems found
+[2.165s] 4: -- run_test.py: return code 0
+[2.165s] 4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/test_results/rm_navigation/xmllint.xunit.xml'
+[2.176s] 4/4 Test #4: xmllint ..........................   Passed    1.51 sec
+[2.177s] 
+[2.177s] 50% tests passed, 2 tests failed out of 4
+[2.177s] 
+[2.177s] Label Time Summary:
+[2.177s] flake8        =   0.34 sec*proc (1 test)
+[2.177s] lint_cmake    =   0.12 sec*proc (1 test)
+[2.177s] linter        =   2.14 sec*proc (4 tests)
+[2.177s] pep257        =   0.16 sec*proc (1 test)
+[2.177s] xmllint       =   1.51 sec*proc (1 test)
+[2.177s] 
+[2.177s] Total Test time (real) =   2.14 sec
+[2.177s] 
+[2.177s] The following tests FAILED:
+[2.177s] 	  1 - flake8 (Failed)
+[2.177s] 	  2 - lint_cmake (Failed)
+[2.180s] Errors while running CTest
+[2.180s] Output from these tests are in: /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation/Testing/Temporary/LastTest.log
+[2.180s] Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+[2.182s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_navigation' returned '8': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_navigation:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_navigation:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/bin:${PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

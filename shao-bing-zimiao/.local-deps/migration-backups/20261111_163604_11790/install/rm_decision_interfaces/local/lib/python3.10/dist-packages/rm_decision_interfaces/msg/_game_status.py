@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_decision_interfaces/rosidl_generator_py/rm_decision_interfaces/msg/_game_status.py

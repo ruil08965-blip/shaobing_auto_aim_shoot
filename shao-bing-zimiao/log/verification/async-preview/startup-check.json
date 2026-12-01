@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "camera": false,
+  "virtual_serial": true,
+  "domain": 192,
+  "parameters": {
+    "selection.max_targets": 3,
+    "timing.enabled": true,
+    "timing.interval": 2.0,
+    "selection.recovery_timeout": 0.2,
+    "classifier_deskew": true,
+    "digit.max_number_aspect_ratio": 1.88,
+    "preview.width": 1280,
+    "preview.height": 720
+  },
+  "detector_frames": 97,
+  "armors_frames": 103,
+  "jpeg_frames": 97,
+  "same_frame_pairs": 97,
+  "debug_restart_passed": true,
+  "jpeg_shape": [
+    720,
+    1280,
+    3
+  ],
+  "timings": {
+    "/armor_detector/timing": {
+      "samples": 31,
+      "labels": [
+        "tf_ms",
+        "detect_ms",
+        "pnp_ms",
+        "armors_publish_ms",
+        "callback_to_result_ms",
+        "result_frame_age_ms"
+      ],
+      "mean_ms": [
+        0.0318246129032258,
+        3.241665451612904,
+        0.00516383870967742,
+        0.04426419354838709,
+        3.3229180967741927,
+        6.083287387096773
+      ],
+      "p95_ms": [
+        0.043932,
+        4.778302,
+        0.00855,
+        0.079669,
+        4.888659,
+        8.989475
+      ],
+      "replaced_frames": 0
+    },
+    "/armor_detector/preview_timing": {
+      "samples": 29,
+      "labels": [
+        "queue_wait_ms",
+        "render_ms",
+        "image_publish_ms",
+        "preview_frame_age_ms"
+      ],
+      "mean_ms": [
+        0.09386165502605606,
+        2.348030310344828,
+        2.7567682413793104,
+        10.916080999999998
+      ],
+      "p95_ms": [
+        0.5937269997957628,
+        2.775499,
+        4.634803,
+        12.963575
+      ],
+      "replaced_frames": 0
+    }
+  },
+  "launch_returncode": 0
+}

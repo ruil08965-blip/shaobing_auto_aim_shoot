@@ -1,0 +1,46 @@
+{
+  "round": "aim-stabilization-stage3b",
+  "date": "2026-11-26",
+  "trigger": "上机反馈『仍然很抖』；核对 18:49 运行日志确认 corner filter 已开启、filter_ms≈0.00ms，属于强度/显示层问题而非未生效",
+  "goal": [
+    "激进静态平滑",
+    "旋转/缩放自适应快速跟随",
+    "预览绿框去重拟合",
+    "逐帧 raw/used 数据记录"
+  ],
+  "changes": {
+    "filter": "tau_static 35→120ms；speed_low/high 0.25/3.0→0.12/2.0；新增旋转/缩放触发（rot_ref 1.5 rad/s、scale_ref 1.0 /s、motion_filter_tau 100ms），原地自转/快速逼近自动回落到 tau_fast=6ms",
+    "preview": "新增 preview_refine_used_corners（默认 false）：不对绿框做预览端重新找边，绿框=实际送 PnP 四角；灰框=同帧原始检测；预览线程/队列/限速未改，无插值/滞回/旧框保持",
+    "diagnostics": "StabilizationTarget 追加 used_corners[8]；新增 scripts/aim_record_stabilization.py 记录逐帧 raw/used/alpha/lag 到 CSV",
+    "tests": "新增激进静态平滑（>50% 降幅）、120°/s 自转快速跟随（角度滞后<10°）；滞后回退测试隔离速度/旋转触发"
+  },
+  "build": {
+    "packages": [
+      "rm_interfaces",
+      "armor_detector",
+      "armor_solver"
+    ],
+    "result": "pass"
+  },
+  "ctest": {
+    "armor_detector": "100% tests passed, 0 tests failed out of 19",
+    "armor_solver": "100% tests passed, 0 tests failed out of 7"
+  },
+  "launch_smoke": {
+    "params_readback": {
+      "filter_tau_static_ms": 120.0,
+      "filter_rot_ref_rad_s": 1.5,
+      "preview_refine_used_corners": false
+    },
+    "log": "Stabilization: corner gate on, corner filter on, PnP continuity on; suspect policy skip; raw corner overlay on; preview refine off"
+  },
+  "protected_hashes": {
+    "files": 29,
+    "verification": "pass"
+  },
+  "limitations": [
+    "尚无静态实机数据；降噪幅度需用 CSV 实测确认",
+    "预览端重拟合取消后，若仍抖则说明抖动来自原始检测几何（minAreaRect），下一步需用户决定是否做死区保持或参数化滤波"
+  ],
+  "next": "用户实机运行 aim_record_stabilization.py 采集静止/慢转/快转 CSV，按 raw vs used 标准差与滞后决定是否继续加激进（死区/更强 tau）"
+}

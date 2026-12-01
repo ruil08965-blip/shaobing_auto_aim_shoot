@@ -1,0 +1,482 @@
+[0.000000] (-) TimerEvent: {}
+[0.000298] (-) JobUnselected: {'identifier': 'armor_solver'}
+[0.000327] (-) JobUnselected: {'identifier': 'hik_camera'}
+[0.000345] (-) JobUnselected: {'identifier': 'rm_auto_aim'}
+[0.000369] (-) JobUnselected: {'identifier': 'rm_decision_interfaces'}
+[0.000503] (-) JobUnselected: {'identifier': 'rm_interfaces'}
+[0.000527] (-) JobUnselected: {'identifier': 'rm_robot_description'}
+[0.000534] (-) JobUnselected: {'identifier': 'rm_serial_driver'}
+[0.000541] (-) JobUnselected: {'identifier': 'rm_utils'}
+[0.000547] (-) JobUnselected: {'identifier': 'roborts_base'}
+[0.000552] (-) JobUnselected: {'identifier': 'roborts_msgs'}
+[0.000560] (armor_detector) JobQueued: {'identifier': 'armor_detector', 'dependencies': OrderedDict([('rm_interfaces', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces'), ('rm_utils', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils')])}
+[0.000572] (rm_bringup) JobQueued: {'identifier': 'rm_bringup', 'dependencies': OrderedDict([('rm_decision_interfaces', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces'), ('rm_interfaces', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces'), ('rm_robot_description', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description'), ('rm_utils', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils'), ('roborts_msgs', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs'), ('armor_detector', '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector'), ('armor_solver', '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver'), ('hik_camera', '/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera'), ('rm_serial_driver', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver'), ('roborts_base', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base'), ('rm_auto_aim', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim')])}
+[0.000590] (armor_detector) JobStarted: {'identifier': 'armor_detector'}
+[0.012045] (armor_detector) JobProgress: {'identifier': 'armor_detector', 'progress': 'cmake'}
+[0.014232] (armor_detector) JobProgress: {'identifier': 'armor_detector', 'progress': 'build'}
+[0.014296] (armor_detector) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CMAKE_BUILD_PARALLEL_LEVEL', '2'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'wayland'), ('LOG_FORMAT', 'json'), ('SHLVL', '3'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('MANAGERPID', '1048'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/69603dec-c420-4861-82bd-d254c71cecb9.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '1246'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j2'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '5878'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-4cadfc66-8ba9-42d2-baa0-cb00462c6320'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'z'), ('JOURNAL_STREAM', '8:19678'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.codex/tmp/arg0-linux/codex-arg0kjJYBw:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1203,unix/Ubuntu2:/tmp/.ICE-unix/1203'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('INVOCATION_ID', '353a55258740449fa639afe60f06d697'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.36IWY3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEA+isLHpNJA1HqdcIrrX3upPEvzoZpuUo3ZHt7LgjvC1I='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEA+isLHpNJA1HqdcIrrX3upPEvzoZpuUo3ZHt7LgjvC1I='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[0.077596] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target armor_detector\n'}
+[0.080932] (armor_detector) StdoutLine: {'line': b'[  5%] Built target armor_detector_node\n'}
+[0.098952] (-) TimerEvent: {}
+[0.102374] (armor_detector) StdoutLine: {'line': b'[  8%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o\n'}
+[0.110621] (armor_detector) StdoutLine: {'line': b'[ 13%] Built target gtest_main\n'}
+[0.136985] (armor_detector) StdoutLine: {'line': b'[ 18%] Built target gtest\n'}
+[0.199049] (-) TimerEvent: {}
+[0.299376] (-) TimerEvent: {}
+[0.399696] (-) TimerEvent: {}
+[0.500018] (-) TimerEvent: {}
+[0.600347] (-) TimerEvent: {}
+[0.701248] (-) TimerEvent: {}
+[0.801678] (-) TimerEvent: {}
+[0.901955] (-) TimerEvent: {}
+[1.002191] (-) TimerEvent: {}
+[1.102433] (-) TimerEvent: {}
+[1.202733] (-) TimerEvent: {}
+[1.303271] (-) TimerEvent: {}
+[1.403497] (-) TimerEvent: {}
+[1.503698] (-) TimerEvent: {}
+[1.603959] (-) TimerEvent: {}
+[1.704167] (-) TimerEvent: {}
+[1.804350] (-) TimerEvent: {}
+[1.904607] (-) TimerEvent: {}
+[2.005013] (-) TimerEvent: {}
+[2.105275] (-) TimerEvent: {}
+[2.205522] (-) TimerEvent: {}
+[2.305978] (-) TimerEvent: {}
+[2.406706] (-) TimerEvent: {}
+[2.506990] (-) TimerEvent: {}
+[2.607227] (-) TimerEvent: {}
+[2.707439] (-) TimerEvent: {}
+[2.807719] (-) TimerEvent: {}
+[2.907934] (-) TimerEvent: {}
+[3.008152] (-) TimerEvent: {}
+[3.108381] (-) TimerEvent: {}
+[3.208625] (-) TimerEvent: {}
+[3.308877] (-) TimerEvent: {}
+[3.409113] (-) TimerEvent: {}
+[3.509379] (-) TimerEvent: {}
+[3.609683] (-) TimerEvent: {}
+[3.709938] (-) TimerEvent: {}
+[3.810212] (-) TimerEvent: {}
+[3.910520] (-) TimerEvent: {}
+[4.010727] (-) TimerEvent: {}
+[4.110907] (-) TimerEvent: {}
+[4.211114] (-) TimerEvent: {}
+[4.311338] (-) TimerEvent: {}
+[4.411628] (-) TimerEvent: {}
+[4.511935] (-) TimerEvent: {}
+[4.612227] (-) TimerEvent: {}
+[4.712439] (-) TimerEvent: {}
+[4.812679] (-) TimerEvent: {}
+[4.912968] (-) TimerEvent: {}
+[5.013225] (-) TimerEvent: {}
+[5.113456] (-) TimerEvent: {}
+[5.213680] (-) TimerEvent: {}
+[5.313992] (-) TimerEvent: {}
+[5.414332] (-) TimerEvent: {}
+[5.514642] (-) TimerEvent: {}
+[5.614894] (-) TimerEvent: {}
+[5.715155] (-) TimerEvent: {}
+[5.815480] (-) TimerEvent: {}
+[5.915754] (-) TimerEvent: {}
+[6.016034] (-) TimerEvent: {}
+[6.116297] (-) TimerEvent: {}
+[6.216634] (-) TimerEvent: {}
+[6.316919] (-) TimerEvent: {}
+[6.417150] (-) TimerEvent: {}
+[6.517351] (-) TimerEvent: {}
+[6.617764] (-) TimerEvent: {}
+[6.718011] (-) TimerEvent: {}
+[6.818267] (-) TimerEvent: {}
+[6.918490] (-) TimerEvent: {}
+[7.018754] (-) TimerEvent: {}
+[7.119153] (-) TimerEvent: {}
+[7.219532] (-) TimerEvent: {}
+[7.319771] (-) TimerEvent: {}
+[7.420378] (-) TimerEvent: {}
+[7.520776] (-) TimerEvent: {}
+[7.621061] (-) TimerEvent: {}
+[7.721306] (-) TimerEvent: {}
+[7.821577] (-) TimerEvent: {}
+[7.921854] (-) TimerEvent: {}
+[8.022165] (-) TimerEvent: {}
+[8.122437] (-) TimerEvent: {}
+[8.222635] (-) TimerEvent: {}
+[8.322882] (-) TimerEvent: {}
+[8.423275] (-) TimerEvent: {}
+[8.523898] (-) TimerEvent: {}
+[8.624192] (-) TimerEvent: {}
+[8.724514] (-) TimerEvent: {}
+[8.824766] (-) TimerEvent: {}
+[8.924972] (-) TimerEvent: {}
+[9.025513] (-) TimerEvent: {}
+[9.125811] (-) TimerEvent: {}
+[9.226123] (-) TimerEvent: {}
+[9.326471] (-) TimerEvent: {}
+[9.426752] (-) TimerEvent: {}
+[9.527059] (-) TimerEvent: {}
+[9.627294] (-) TimerEvent: {}
+[9.727525] (-) TimerEvent: {}
+[9.827857] (-) TimerEvent: {}
+[9.928048] (-) TimerEvent: {}
+[10.028561] (-) TimerEvent: {}
+[10.128782] (-) TimerEvent: {}
+[10.229037] (-) TimerEvent: {}
+[10.329240] (-) TimerEvent: {}
+[10.429504] (-) TimerEvent: {}
+[10.529726] (-) TimerEvent: {}
+[10.629983] (-) TimerEvent: {}
+[10.730223] (-) TimerEvent: {}
+[10.830442] (-) TimerEvent: {}
+[10.930727] (-) TimerEvent: {}
+[11.030956] (-) TimerEvent: {}
+[11.131236] (-) TimerEvent: {}
+[11.231507] (-) TimerEvent: {}
+[11.331742] (-) TimerEvent: {}
+[11.431994] (-) TimerEvent: {}
+[11.532203] (-) TimerEvent: {}
+[11.632461] (-) TimerEvent: {}
+[11.732634] (-) TimerEvent: {}
+[11.832841] (-) TimerEvent: {}
+[11.933056] (-) TimerEvent: {}
+[12.033265] (-) TimerEvent: {}
+[12.133508] (-) TimerEvent: {}
+[12.233755] (-) TimerEvent: {}
+[12.334003] (-) TimerEvent: {}
+[12.434217] (-) TimerEvent: {}
+[12.534454] (-) TimerEvent: {}
+[12.634638] (-) TimerEvent: {}
+[12.734847] (-) TimerEvent: {}
+[12.835098] (-) TimerEvent: {}
+[12.935415] (-) TimerEvent: {}
+[13.035784] (-) TimerEvent: {}
+[13.136146] (-) TimerEvent: {}
+[13.236461] (-) TimerEvent: {}
+[13.336749] (-) TimerEvent: {}
+[13.437076] (-) TimerEvent: {}
+[13.537484] (-) TimerEvent: {}
+[13.637782] (-) TimerEvent: {}
+[13.738113] (-) TimerEvent: {}
+[13.838321] (-) TimerEvent: {}
+[13.938564] (-) TimerEvent: {}
+[14.038817] (-) TimerEvent: {}
+[14.139017] (-) TimerEvent: {}
+[14.239195] (-) TimerEvent: {}
+[14.339431] (-) TimerEvent: {}
+[14.439727] (-) TimerEvent: {}
+[14.540015] (-) TimerEvent: {}
+[14.640291] (-) TimerEvent: {}
+[14.740534] (-) TimerEvent: {}
+[14.840724] (-) TimerEvent: {}
+[14.940933] (-) TimerEvent: {}
+[15.041136] (-) TimerEvent: {}
+[15.141354] (-) TimerEvent: {}
+[15.241576] (-) TimerEvent: {}
+[15.341789] (-) TimerEvent: {}
+[15.442016] (-) TimerEvent: {}
+[15.542260] (-) TimerEvent: {}
+[15.642582] (-) TimerEvent: {}
+[15.742864] (-) TimerEvent: {}
+[15.843113] (-) TimerEvent: {}
+[15.943389] (-) TimerEvent: {}
+[16.043638] (-) TimerEvent: {}
+[16.143893] (-) TimerEvent: {}
+[16.244168] (-) TimerEvent: {}
+[16.344568] (-) TimerEvent: {}
+[16.444837] (-) TimerEvent: {}
+[16.545035] (-) TimerEvent: {}
+[16.645228] (-) TimerEvent: {}
+[16.745415] (-) TimerEvent: {}
+[16.845618] (-) TimerEvent: {}
+[16.945874] (-) TimerEvent: {}
+[17.046163] (-) TimerEvent: {}
+[17.146437] (-) TimerEvent: {}
+[17.246687] (-) TimerEvent: {}
+[17.346999] (-) TimerEvent: {}
+[17.447373] (-) TimerEvent: {}
+[17.547581] (-) TimerEvent: {}
+[17.647809] (-) TimerEvent: {}
+[17.748133] (-) TimerEvent: {}
+[17.848434] (-) TimerEvent: {}
+[17.948812] (-) TimerEvent: {}
+[18.049089] (-) TimerEvent: {}
+[18.149445] (-) TimerEvent: {}
+[18.249747] (-) TimerEvent: {}
+[18.349967] (-) TimerEvent: {}
+[18.450231] (-) TimerEvent: {}
+[18.550528] (-) TimerEvent: {}
+[18.650846] (-) TimerEvent: {}
+[18.751055] (-) TimerEvent: {}
+[18.851300] (-) TimerEvent: {}
+[18.951616] (-) TimerEvent: {}
+[19.051830] (-) TimerEvent: {}
+[19.152137] (-) TimerEvent: {}
+[19.252444] (-) TimerEvent: {}
+[19.352661] (-) TimerEvent: {}
+[19.452915] (-) TimerEvent: {}
+[19.553195] (-) TimerEvent: {}
+[19.653508] (-) TimerEvent: {}
+[19.753749] (-) TimerEvent: {}
+[19.854088] (-) TimerEvent: {}
+[19.954485] (-) TimerEvent: {}
+[20.054794] (-) TimerEvent: {}
+[20.155060] (-) TimerEvent: {}
+[20.255340] (-) TimerEvent: {}
+[20.355596] (-) TimerEvent: {}
+[20.455815] (-) TimerEvent: {}
+[20.556037] (-) TimerEvent: {}
+[20.656332] (-) TimerEvent: {}
+[20.756687] (-) TimerEvent: {}
+[20.857018] (-) TimerEvent: {}
+[20.957509] (-) TimerEvent: {}
+[21.057752] (-) TimerEvent: {}
+[21.157993] (-) TimerEvent: {}
+[21.258339] (-) TimerEvent: {}
+[21.358772] (-) TimerEvent: {}
+[21.459105] (-) TimerEvent: {}
+[21.559433] (-) TimerEvent: {}
+[21.659636] (-) TimerEvent: {}
+[21.759819] (-) TimerEvent: {}
+[21.860399] (-) TimerEvent: {}
+[21.960594] (-) TimerEvent: {}
+[22.060845] (-) TimerEvent: {}
+[22.161049] (-) TimerEvent: {}
+[22.261253] (-) TimerEvent: {}
+[22.361496] (-) TimerEvent: {}
+[22.461699] (-) TimerEvent: {}
+[22.561913] (-) TimerEvent: {}
+[22.662117] (-) TimerEvent: {}
+[22.762479] (-) TimerEvent: {}
+[22.862682] (-) TimerEvent: {}
+[22.962932] (-) TimerEvent: {}
+[23.063283] (-) TimerEvent: {}
+[23.163605] (-) TimerEvent: {}
+[23.263946] (-) TimerEvent: {}
+[23.364336] (-) TimerEvent: {}
+[23.464715] (-) TimerEvent: {}
+[23.565029] (-) TimerEvent: {}
+[23.665253] (-) TimerEvent: {}
+[23.765474] (-) TimerEvent: {}
+[23.865907] (-) TimerEvent: {}
+[23.966101] (-) TimerEvent: {}
+[24.066327] (-) TimerEvent: {}
+[24.166723] (-) TimerEvent: {}
+[24.266999] (-) TimerEvent: {}
+[24.367254] (-) TimerEvent: {}
+[24.467433] (-) TimerEvent: {}
+[24.567653] (-) TimerEvent: {}
+[24.667881] (-) TimerEvent: {}
+[24.768082] (-) TimerEvent: {}
+[24.868304] (-) TimerEvent: {}
+[24.968520] (-) TimerEvent: {}
+[25.068746] (-) TimerEvent: {}
+[25.169143] (-) TimerEvent: {}
+[25.269417] (-) TimerEvent: {}
+[25.369669] (-) TimerEvent: {}
+[25.469976] (-) TimerEvent: {}
+[25.570433] (-) TimerEvent: {}
+[25.670736] (-) TimerEvent: {}
+[25.771033] (-) TimerEvent: {}
+[25.871631] (-) TimerEvent: {}
+[25.971968] (-) TimerEvent: {}
+[26.072375] (-) TimerEvent: {}
+[26.172629] (-) TimerEvent: {}
+[26.272998] (-) TimerEvent: {}
+[26.373178] (-) TimerEvent: {}
+[26.473455] (-) TimerEvent: {}
+[26.573656] (-) TimerEvent: {}
+[26.673900] (-) TimerEvent: {}
+[26.774232] (-) TimerEvent: {}
+[26.874610] (-) TimerEvent: {}
+[26.974789] (-) TimerEvent: {}
+[27.074982] (-) TimerEvent: {}
+[27.175244] (-) TimerEvent: {}
+[27.275455] (-) TimerEvent: {}
+[27.375669] (-) TimerEvent: {}
+[27.475959] (-) TimerEvent: {}
+[27.576205] (-) TimerEvent: {}
+[27.676499] (-) TimerEvent: {}
+[27.766519] (armor_detector) StdoutLine: {'line': b'[ 21%] Linking CXX shared library libarmor_detector.so\n'}
+[27.776557] (-) TimerEvent: {}
+[27.876860] (-) TimerEvent: {}
+[27.977102] (-) TimerEvent: {}
+[28.075714] (armor_detector) StdoutLine: {'line': b'[ 45%] Built target armor_detector\n'}
+[28.077195] (-) TimerEvent: {}
+[28.105958] (armor_detector) StdoutLine: {'line': b'[ 48%] Linking CXX executable test_pose_estimator\n'}
+[28.106154] (armor_detector) StdoutLine: {'line': b'[ 51%] Linking CXX executable test_detector\n'}
+[28.177336] (-) TimerEvent: {}
+[28.277634] (-) TimerEvent: {}
+[28.378412] (-) TimerEvent: {}
+[28.478701] (-) TimerEvent: {}
+[28.579002] (-) TimerEvent: {}
+[28.616535] (armor_detector) StdoutLine: {'line': b'[ 54%] Built target test_pose_estimator\n'}
+[28.640460] (armor_detector) StdoutLine: {'line': b'[ 56%] Built target test_detector\n'}
+[28.644769] (armor_detector) StdoutLine: {'line': b'[ 59%] Linking CXX executable test_digit_geometry\n'}
+[28.665836] (armor_detector) StdoutLine: {'line': b'[ 62%] Linking CXX executable test_template_matcher\n'}
+[28.679096] (-) TimerEvent: {}
+[28.779288] (-) TimerEvent: {}
+[28.879509] (-) TimerEvent: {}
+[28.913907] (armor_detector) StdoutLine: {'line': b'[ 64%] Built target test_digit_geometry\n'}
+[28.945163] (armor_detector) StdoutLine: {'line': b'[ 67%] Linking CXX executable test_digit_tracker\n'}
+[28.979627] (-) TimerEvent: {}
+[29.079826] (-) TimerEvent: {}
+[29.120662] (armor_detector) StdoutLine: {'line': b'[ 70%] Built target test_template_matcher\n'}
+[29.149181] (armor_detector) StdoutLine: {'line': b'[ 72%] Linking CXX executable test_preview_image\n'}
+[29.179932] (-) TimerEvent: {}
+[29.280228] (-) TimerEvent: {}
+[29.380434] (-) TimerEvent: {}
+[29.430768] (armor_detector) StdoutLine: {'line': b'[ 75%] Built target test_digit_tracker\n'}
+[29.463334] (armor_detector) StdoutLine: {'line': b'[ 78%] Linking CXX executable test_single_target_selector\n'}
+[29.480554] (-) TimerEvent: {}
+[29.494834] (armor_detector) StdoutLine: {'line': b'[ 81%] Built target test_preview_image\n'}
+[29.518960] (armor_detector) StdoutLine: {'line': b'[ 83%] Linking CXX executable test_multi_target_selector\n'}
+[29.580647] (-) TimerEvent: {}
+[29.680889] (-) TimerEvent: {}
+[29.781160] (-) TimerEvent: {}
+[29.881422] (-) TimerEvent: {}
+[29.962619] (armor_detector) StdoutLine: {'line': b'[ 86%] Built target test_single_target_selector\n'}
+[29.976751] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target test_latest_frame_worker\n'}
+[29.981552] (-) TimerEvent: {}
+[29.992931] (armor_detector) StdoutLine: {'line': b'[ 89%] Building CXX object CMakeFiles/test_latest_frame_worker.dir/test/test_latest_frame_worker.cpp.o\n'}
+[30.032900] (armor_detector) StdoutLine: {'line': b'[ 91%] Built target test_multi_target_selector\n'}
+[30.059413] (armor_detector) StdoutLine: {'line': b'[ 94%] Linking CXX executable test_stage_timings\n'}
+[30.081700] (-) TimerEvent: {}
+[30.181929] (-) TimerEvent: {}
+[30.282232] (-) TimerEvent: {}
+[30.335695] (armor_detector) StdoutLine: {'line': b'[ 97%] Built target test_stage_timings\n'}
+[30.382416] (-) TimerEvent: {}
+[30.482636] (-) TimerEvent: {}
+[30.582873] (-) TimerEvent: {}
+[30.683164] (-) TimerEvent: {}
+[30.783401] (-) TimerEvent: {}
+[30.883672] (-) TimerEvent: {}
+[30.984098] (-) TimerEvent: {}
+[31.084319] (-) TimerEvent: {}
+[31.184533] (-) TimerEvent: {}
+[31.284729] (-) TimerEvent: {}
+[31.384989] (-) TimerEvent: {}
+[31.485237] (-) TimerEvent: {}
+[31.585523] (-) TimerEvent: {}
+[31.685838] (-) TimerEvent: {}
+[31.786154] (-) TimerEvent: {}
+[31.886545] (-) TimerEvent: {}
+[31.986896] (-) TimerEvent: {}
+[32.087137] (-) TimerEvent: {}
+[32.187448] (-) TimerEvent: {}
+[32.287727] (-) TimerEvent: {}
+[32.388046] (-) TimerEvent: {}
+[32.488336] (-) TimerEvent: {}
+[32.588638] (-) TimerEvent: {}
+[32.688887] (-) TimerEvent: {}
+[32.789131] (-) TimerEvent: {}
+[32.792868] (armor_detector) StdoutLine: {'line': b'[100%] Linking CXX executable test_latest_frame_worker\n'}
+[32.889257] (-) TimerEvent: {}
+[32.989466] (-) TimerEvent: {}
+[33.052901] (armor_detector) StdoutLine: {'line': b'[100%] Built target test_latest_frame_worker\n'}
+[33.064242] (armor_detector) CommandEnded: {'returncode': 0}
+[33.064955] (armor_detector) JobProgress: {'identifier': 'armor_detector', 'progress': 'install'}
+[33.075014] (armor_detector) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CMAKE_BUILD_PARALLEL_LEVEL', '2'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'wayland'), ('LOG_FORMAT', 'json'), ('SHLVL', '3'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('MANAGERPID', '1048'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/69603dec-c420-4861-82bd-d254c71cecb9.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '1246'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j2'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '5878'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-4cadfc66-8ba9-42d2-baa0-cb00462c6320'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'z'), ('JOURNAL_STREAM', '8:19678'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.codex/tmp/arg0-linux/codex-arg0kjJYBw:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1203,unix/Ubuntu2:/tmp/.ICE-unix/1203'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('INVOCATION_ID', '353a55258740449fa639afe60f06d697'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.36IWY3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEA+isLHpNJA1HqdcIrrX3upPEvzoZpuUo3ZHt7LgjvC1I='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEA+isLHpNJA1HqdcIrrX3upPEvzoZpuUo3ZHt7LgjvC1I='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[33.084090] (armor_detector) StdoutLine: {'line': b'-- Install configuration: "Release"\n'}
+[33.084431] (armor_detector) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[33.084600] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/armor_detector/armor_detector_node\n'}
+[33.084750] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/armor_detector.hpp\n'}
+[33.084874] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/armor_detector_node.hpp\n'}
+[33.084965] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/armor_pose_estimator.hpp\n'}
+[33.085123] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/ba_solver.hpp\n'}
+[33.085237] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/digit_template_matcher.hpp\n'}
+[33.085299] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/digit_tracker.hpp\n'}
+[33.085465] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/graph_optimizer.hpp\n'}
+[33.085540] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/latest_frame_worker.hpp\n'}
+[33.085666] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/multi_target_selector.hpp\n'}
+[33.085721] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/number_classifier.hpp\n'}
+[33.085751] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/preview_image.hpp\n'}
+[33.085777] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/single_target_selector.hpp\n'}
+[33.085805] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/target_geometry.hpp\n'}
+[33.085848] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/types.hpp\n'}
+[33.085873] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/library_path.sh\n'}
+[33.085897] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/library_path.dsv\n'}
+[33.085922] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/libarmor_detector.so\n'}
+[33.085947] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/BA.png\n'}
+[33.086409] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/blue.png\n'}
+[33.086455] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/classify.png\n'}
+[33.086483] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/digit_3.png\n'}
+[33.086508] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/gray_bin.png\n'}
+[33.086537] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/hsv_bin.png\n'}
+[33.086566] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/model.svg\n'}
+[33.086593] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/num_bin.png\n'}
+[33.086622] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/num_raw.png\n'}
+[33.086651] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/num_roi.png\n'}
+[33.086705] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/num_warp.png\n'}
+[33.086910] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/origin1.png\n'}
+[33.087017] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/origin2.png\n'}
+[33.087074] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/pca1.png\n'}
+[33.087117] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/pca2.png\n'}
+[33.087159] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/raw.png\n'}
+[33.087266] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/red.png\n'}
+[33.087337] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/test.png\n'}
+[33.087476] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/model/label.txt\n'}
+[33.087579] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/model/lenet.onnx\n'}
+[33.087679] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/model/mlp.onnx\n'}
+[33.087754] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/ament_index/resource_index/package_run_dependencies/armor_detector\n'}
+[33.087831] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/ament_index/resource_index/parent_prefix_path/armor_detector\n'}
+[33.087905] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/ament_prefix_path.sh\n'}
+[33.087974] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/ament_prefix_path.dsv\n'}
+[33.088041] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/path.sh\n'}
+[33.088117] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/path.dsv\n'}
+[33.088189] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/local_setup.bash\n'}
+[33.088264] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/local_setup.sh\n'}
+[33.088335] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/local_setup.zsh\n'}
+[33.088430] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/local_setup.dsv\n'}
+[33.088528] (armor_detector) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.dsv\n'}
+[33.089631] (-) TimerEvent: {}
+[33.097559] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/ament_index/resource_index/packages/armor_detector\n'}
+[33.097754] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/ament_index/resource_index/rclcpp_components/armor_detector\n'}
+[33.097804] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[33.097831] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[33.097855] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[33.097877] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/cmake/armor_detectorConfig.cmake\n'}
+[33.097899] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/cmake/armor_detectorConfig-version.cmake\n'}
+[33.097923] (armor_detector) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.xml\n'}
+[33.098996] (armor_detector) CommandEnded: {'returncode': 0}
+[33.123324] (armor_detector) JobEnded: {'identifier': 'armor_detector', 'rc': 0}
+[33.124718] (rm_bringup) JobStarted: {'identifier': 'rm_bringup'}
+[33.152858] (rm_bringup) JobProgress: {'identifier': 'rm_bringup', 'progress': 'cmake'}
+[33.153242] (rm_bringup) JobProgress: {'identifier': 'rm_bringup', 'progress': 'build'}
+[33.153469] (rm_bringup) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_bringup'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_bringup', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CMAKE_BUILD_PARALLEL_LEVEL', '2'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'wayland'), ('LOG_FORMAT', 'json'), ('SHLVL', '3'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('MANAGERPID', '1048'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/69603dec-c420-4861-82bd-d254c71cecb9.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '1246'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j2'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '5878'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-4cadfc66-8ba9-42d2-baa0-cb00462c6320'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'z'), ('JOURNAL_STREAM', '8:19678'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.codex/tmp/arg0-linux/codex-arg0kjJYBw:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1203,unix/Ubuntu2:/tmp/.ICE-unix/1203'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('INVOCATION_ID', '353a55258740449fa639afe60f06d697'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.36IWY3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEA+isLHpNJA1HqdcIrrX3upPEvzoZpuUo3ZHt7LgjvC1I='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEA+isLHpNJA1HqdcIrrX3upPEvzoZpuUo3ZHt7LgjvC1I='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_bringup'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[33.189678] (-) TimerEvent: {}
+[33.196894] (rm_bringup) CommandEnded: {'returncode': 0}
+[33.197887] (rm_bringup) JobProgress: {'identifier': 'rm_bringup', 'progress': 'install'}
+[33.197924] (rm_bringup) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_bringup'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_bringup', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CMAKE_BUILD_PARALLEL_LEVEL', '2'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'wayland'), ('LOG_FORMAT', 'json'), ('SHLVL', '3'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('MANAGERPID', '1048'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/69603dec-c420-4861-82bd-d254c71cecb9.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '1246'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j2'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '5878'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-4cadfc66-8ba9-42d2-baa0-cb00462c6320'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'z'), ('JOURNAL_STREAM', '8:19678'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.codex/tmp/arg0-linux/codex-arg0kjJYBw:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1203,unix/Ubuntu2:/tmp/.ICE-unix/1203'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('INVOCATION_ID', '353a55258740449fa639afe60f06d697'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.36IWY3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEA+isLHpNJA1HqdcIrrX3upPEvzoZpuUo3ZHt7LgjvC1I='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEA+isLHpNJA1HqdcIrrX3upPEvzoZpuUo3ZHt7LgjvC1I='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_bringup'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble')]), 'shell': False}
+[33.206666] (rm_bringup) StdoutLine: {'line': b'-- Install configuration: "Release"\n'}
+[33.207046] (rm_bringup) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[33.207931] (rm_bringup) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/launch/__pycache__/auto_aim.launch.cpython-310.pyc\n'}
+[33.217333] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/launch/auto_aim.launch.py\n'}
+[33.217930] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/launch/bringup.launch.py\n'}
+[33.218110] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/launch/bringup_navigation.launch.py\n'}
+[33.218179] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/config/camera_info.yaml\n'}
+[33.218240] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/config/launch_params.yaml\n'}
+[33.218298] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/config/node_params/armor_detector_params.yaml\n'}
+[33.218355] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/config/node_params/armor_solver_params.yaml\n'}
+[33.218548] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/config/node_params/camera_driver_params.yaml\n'}
+[33.218605] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/config/node_params/rune_detector_params.yaml\n'}
+[33.218664] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/config/node_params/rune_solver_params.yaml\n'}
+[33.218717] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/config/node_params/video_player_params.yaml\n'}
+[33.218770] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/config/node_params/virtual_serial_params.yaml\n'}
+[33.218822] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/ament_index/resource_index/package_run_dependencies/rm_bringup\n'}
+[33.218874] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/ament_index/resource_index/parent_prefix_path/rm_bringup\n'}
+[33.218926] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/environment/ament_prefix_path.sh\n'}
+[33.218978] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/environment/ament_prefix_path.dsv\n'}
+[33.219030] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/environment/path.sh\n'}
+[33.219082] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/environment/path.dsv\n'}
+[33.219135] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/local_setup.bash\n'}
+[33.219190] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/local_setup.sh\n'}
+[33.219241] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/local_setup.zsh\n'}
+[33.219293] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/local_setup.dsv\n'}
+[33.219348] (rm_bringup) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/package.dsv\n'}
+[33.227208] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/ament_index/resource_index/packages/rm_bringup\n'}
+[33.227351] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/cmake/rm_bringupConfig.cmake\n'}
+[33.227412] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/cmake/rm_bringupConfig-version.cmake\n'}
+[33.227464] (rm_bringup) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup/share/rm_bringup/package.xml\n'}
+[33.228441] (rm_bringup) CommandEnded: {'returncode': 0}
+[33.238773] (rm_bringup) JobEnded: {'identifier': 'rm_bringup', 'rc': 0}
+[33.239194] (-) EventReactorShutdown: {}

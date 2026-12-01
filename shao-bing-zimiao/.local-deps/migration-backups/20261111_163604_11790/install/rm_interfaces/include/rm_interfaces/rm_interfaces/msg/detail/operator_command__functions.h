@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_interfaces/rosidl_generator_c/rm_interfaces/msg/detail/operator_command__functions.h

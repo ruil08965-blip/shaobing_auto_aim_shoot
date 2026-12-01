@@ -1,0 +1,123 @@
+[0.000000] (-) TimerEvent: {}
+[0.000146] (armor_detector) JobQueued: {'identifier': 'armor_detector', 'dependencies': OrderedDict([('rm_interfaces', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils'), ('armor_detector', '/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector')])}
+[0.000459] (armor_detector) JobStarted: {'identifier': 'armor_detector'}
+[0.060936] (armor_detector) Command: {'cmd': ['/usr/local/cmake-4.3.1/bin/ctest', '-C', 'Release', '-D', 'ExperimentalTest', '--no-compress-output', '-V', '--force-new-ctest-process', '-R', '^(test_detector|test_pose_estimator)$', '--output-on-failure'], 'cwd': '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7897'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'wxa'), ('LC_TIME', 'en_US.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'http://127.0.0.1:7897'), ('XDG_SESSION_TYPE', 'wayland'), ('ALLUSERSPROFILE', '/opt/MVS/MVFG'), ('LOG_FORMAT', 'json'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/g2o-new/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib'), ('HOME', '/home/wxa'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('NVM_BIN', '/home/wxa/.nvm/versions/node/v22.23.4/bin'), ('NVM_INC', '/home/wxa/.nvm/versions/node/v22.23.4/include/node'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/wxa/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'en_US.UTF-8'), ('MANAGERPID', '2650'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/d5ef285f-3524-4e38-9756-91c5e3f4b4c4.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2831'), ('IM_CONFIG_CHECK_ENV', '1'), ('ROS_LOG_DIR', '/home/wxa/shaobing/shao-bing-zimiao/log/ros'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '6553'), ('NVM_DIR', '/home/wxa/.nvm'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897'), ('COLCON_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-4b0c2373-91c2-4329-b043-572d85660ec5'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'wxa'), ('ALL_PROXY', 'http://127.0.0.1:7897'), ('http_proxy', 'http://127.0.0.1:7897'), ('JOURNAL_STREAM', '8:12809'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('PKG_CONFIG_PATH', '/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'wxa'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('MVCAM_SDK_PATH', '/opt/MVS'), ('PATH', '/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/home/wxa/.codex/tmp/arg0-linux/codex-arg0MHliLE:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/wxa/.nvm/versions/node/v22.23.4/bin:/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/wxa:@/tmp/.ICE-unix/2794,unix/wxa:/tmp/.ICE-unix/2794'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a19120-9018-70d3-baa6-ff2116bc6cfa'), ('INVOCATION_ID', 'd5c1afba5c534b449cb2d6d06d700221'), ('MVCAM_GENICAM_CLPROTOCOL', '/opt/MVS/lib/CLProtocol'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.BUOXX3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAiAk4ppR1RM3YZa3jRmBkas5cE+6de8MJ9rtL7i/1whE='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a19120-9018-70d3-baa6-ff2116bc6cfa'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAiAk4ppR1RM3YZa3jRmBkas5cE+6de8MJ9rtL7i/1whE='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/.local-deps/xacro/opt/ros/humble/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897'), ('LC_NUMERIC', 'en_US.UTF-8'), ('MVCAM_SDK_VERSION', ''), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera'), ('MVCAM_COMMON_RUNENV', '/opt/MVS/lib')]), 'shell': False}
+[0.064400] (armor_detector) StdoutLine: {'line': b'SetCTestConfiguration:BuildDirectory:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector\n'}
+[0.064573] (armor_detector) StdoutLine: {'line': b'UpdateCTestConfiguration  from :/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/CTestConfiguration.ini\n'}
+[0.064630] (armor_detector) StdoutLine: {'line': b'Parse Config file:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/CTestConfiguration.ini\n'}
+[0.064896] (armor_detector) StdoutLine: {'line': b'SetCMakeVariable:CTEST_SITE:wxa\n'}
+[0.064977] (armor_detector) StdoutLine: {'line': b'SetCMakeVariable:CTEST_SOURCE_DIRECTORY:/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector\n'}
+[0.065055] (armor_detector) StdoutLine: {'line': b'SetCMakeVariable:CTEST_BINARY_DIRECTORY:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector\n'}
+[0.065176] (armor_detector) StdoutLine: {'line': b'SetCMakeVariable:CTEST_CONFIGURE_COMMAND:"/usr/bin/cmake" "/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector"\n'}
+[0.065251] (armor_detector) StdoutLine: {'line': b'SetCMakeVariable:CTEST_TEST_TIMEOUT:10000000\n'}
+[0.065500] (armor_detector) StdoutLine: {'line': b'UpdateCTestConfiguration  from :/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/CTestConfiguration.ini\n'}
+[0.065667] (armor_detector) StdoutLine: {'line': b'Parse Config file:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/CTestConfiguration.ini\n'}
+[0.065804] (armor_detector) StdoutLine: {'line': b'SetCMakeVariable:CTEST_SITE:wxa\n'}
+[0.065893] (armor_detector) StdoutLine: {'line': b'SetCMakeVariable:CTEST_SOURCE_DIRECTORY:/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector\n'}
+[0.066135] (armor_detector) StdoutLine: {'line': b'SetCMakeVariable:CTEST_BINARY_DIRECTORY:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector\n'}
+[0.066818] (armor_detector) StdoutLine: {'line': b'SetCMakeVariable:CTEST_CONFIGURE_COMMAND:"/usr/bin/cmake" "/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector"\n'}
+[0.067247] (armor_detector) StdoutLine: {'line': b'SetCTestConfiguration:BuildDirectory:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector\n'}
+[0.067321] (armor_detector) StdoutLine: {'line': b'SetCTestConfiguration:SourceDirectory:/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector\n'}
+[0.067390] (armor_detector) StdoutLine: {'line': b'Test project /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector\n'}
+[0.067454] (armor_detector) StdoutLine: {'line': b'Constructing a list of tests\n'}
+[0.067513] (armor_detector) StdoutLine: {'line': b'Done constructing a list of tests\n'}
+[0.067588] (armor_detector) StdoutLine: {'line': b'Updating test list for fixtures\n'}
+[0.067677] (armor_detector) StdoutLine: {'line': b'Added 0 tests to meet fixture requirements\n'}
+[0.067910] (armor_detector) StdoutLine: {'line': b'Checking test dependency graph...\n'}
+[0.068007] (armor_detector) StdoutLine: {'line': b'Checking test dependency graph end\n'}
+[0.068083] (armor_detector) StdoutLine: {'line': b'test 1\n'}
+[0.068150] (armor_detector) StdoutLine: {'line': b'    Start 1: test_detector\n'}
+[0.068423] (armor_detector) StdoutLine: {'line': b'\n'}
+[0.068540] (armor_detector) StdoutLine: {'line': b'1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/ament_cmake_gtest/test_detector.txt" "--command" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_detector" "--gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml"\n'}
+[0.068692] (armor_detector) StdoutLine: {'line': b'1: Working Directory: /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector\n'}
+[0.069053] (armor_detector) StdoutLine: {'line': b'1: Test timeout computed to be: 60\n'}
+[0.099930] (-) TimerEvent: {}
+[0.128547] (armor_detector) StdoutLine: {'line': b"1: -- run_test.py: invoking following command in '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector':\n"}
+[0.128728] (armor_detector) StdoutLine: {'line': b'1:  - /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_detector --gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml\n'}
+[0.200522] (-) TimerEvent: {}
+[0.256860] (armor_detector) StdoutLine: {'line': b'1: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[0.257072] (armor_detector) StdoutLine: {'line': b'1: [==========] Running 1 test from 1 test suite.\n'}
+[0.257129] (armor_detector) StdoutLine: {'line': b'1: [----------] Global test environment set-up.\n'}
+[0.257171] (armor_detector) StdoutLine: {'line': b'1: [----------] 1 test from ArmorDetectorNodeTest\n'}
+[0.257226] (armor_detector) StdoutLine: {'line': b'1: [ RUN      ] ArmorDetectorNodeTest.NodeStartupTest\n'}
+[0.297505] (armor_detector) StdoutLine: {'line': b'1: [       OK ] ArmorDetectorNodeTest.NodeStartupTest (40 ms)\n'}
+[0.298095] (armor_detector) StdoutLine: {'line': b'1: [----------] 1 test from ArmorDetectorNodeTest (40 ms total)\n'}
+[0.298380] (armor_detector) StdoutLine: {'line': b'1: \n'}
+[0.298473] (armor_detector) StdoutLine: {'line': b'1: [----------] Global test environment tear-down\n'}
+[0.298543] (armor_detector) StdoutLine: {'line': b'1: [==========] 1 test from 1 test suite ran. (40 ms total)\n'}
+[0.298618] (armor_detector) StdoutLine: {'line': b'1: [  PASSED  ] 1 test.\n'}
+[0.300526] (-) TimerEvent: {}
+[0.327388] (armor_detector) StdoutLine: {'line': b'1: -- run_test.py: return code 0\n'}
+[0.327754] (armor_detector) StdoutLine: {'line': b"1: -- run_test.py: inject classname prefix into gtest result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'\n"}
+[0.327926] (armor_detector) StdoutLine: {'line': b"1: -- run_test.py: verify result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'\n"}
+[0.344956] (armor_detector) StdoutLine: {'line': b'1/2 Test #1: test_detector ....................   Passed    0.28 sec\n'}
+[0.345286] (armor_detector) StdoutLine: {'line': b'test 2\n'}
+[0.345403] (armor_detector) StdoutLine: {'line': b'    Start 2: test_pose_estimator\n'}
+[0.345471] (armor_detector) StdoutLine: {'line': b'\n'}
+[0.345529] (armor_detector) StdoutLine: {'line': b'2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/ament_cmake_gtest/test_pose_estimator.txt" "--command" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_pose_estimator" "--gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml"\n'}
+[0.345628] (armor_detector) StdoutLine: {'line': b'2: Working Directory: /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector\n'}
+[0.345713] (armor_detector) StdoutLine: {'line': b'2: Test timeout computed to be: 60\n'}
+[0.400790] (-) TimerEvent: {}
+[0.417115] (armor_detector) StdoutLine: {'line': b"2: -- run_test.py: invoking following command in '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector':\n"}
+[0.417343] (armor_detector) StdoutLine: {'line': b'2:  - /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_pose_estimator --gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml\n'}
+[0.495558] (armor_detector) StdoutLine: {'line': b'2: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[0.495759] (armor_detector) StdoutLine: {'line': b'2: [==========] Running 16 tests from 1 test suite.\n'}
+[0.495844] (armor_detector) StdoutLine: {'line': b'2: [----------] Global test environment set-up.\n'}
+[0.495917] (armor_detector) StdoutLine: {'line': b'2: [----------] 16 tests from ArmorPoseEstimatorTest\n'}
+[0.495990] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.DistortedSmallAndLargeArmorDistinguishBothThirtyDegreeSigns\n'}
+[0.500833] (-) TimerEvent: {}
+[0.504961] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.DistortedSmallAndLargeArmorDistinguishBothThirtyDegreeSigns (9 ms)\n'}
+[0.505138] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection\n'}
+[0.507869] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection (3 ms)\n'}
+[0.508086] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch\n'}
+[0.513160] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch (4 ms)\n'}
+[0.513361] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight\n'}
+[0.513687] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight (2 ms)\n'}
+[0.513818] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose\n'}
+[0.518252] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose (4 ms)\n'}
+[0.518758] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown\n'}
+[0.521481] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown (3 ms)\n'}
+[0.521801] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty\n'}
+[0.524183] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty (2 ms)\n'}
+[0.524631] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect\n'}
+[0.526582] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect (4 ms)\n'}
+[0.526777] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges\n'}
+[0.535877] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges (9 ms)\n'}
+[0.536073] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry\n'}
+[0.541097] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry (4 ms)\n'}
+[0.541388] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected\n'}
+[0.541527] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected (1 ms)\n'}
+[0.541605] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported\n'}
+[0.543899] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported (3 ms)\n'}
+[0.544093] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation\n'}
+[0.544170] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation (0 ms)\n'}
+[0.544242] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection\n'}
+[0.544318] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection (0 ms)\n'}
+[0.544394] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection\n'}
+[0.601142] (-) TimerEvent: {}
+[0.611669] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection (68 ms)\n'}
+[0.611828] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal\n'}
+[0.624044] (armor_detector) StdoutLine: {'line': b'2: [       OK ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal (12 ms)\n'}
+[0.624396] (armor_detector) StdoutLine: {'line': b'2: [----------] 16 tests from ArmorPoseEstimatorTest (128 ms total)\n'}
+[0.624453] (armor_detector) StdoutLine: {'line': b'2: \n'}
+[0.624505] (armor_detector) StdoutLine: {'line': b'2: [----------] Global test environment tear-down\n'}
+[0.624571] (armor_detector) StdoutLine: {'line': b'2: [==========] 16 tests from 1 test suite ran. (129 ms total)\n'}
+[0.624657] (armor_detector) StdoutLine: {'line': b'2: [  PASSED  ] 16 tests.\n'}
+[0.635138] (armor_detector) StdoutLine: {'line': b'2: -- run_test.py: return code 0\n'}
+[0.635467] (armor_detector) StdoutLine: {'line': b"2: -- run_test.py: inject classname prefix into gtest result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'\n"}
+[0.635560] (armor_detector) StdoutLine: {'line': b"2: -- run_test.py: verify result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'\n"}
+[0.648932] (armor_detector) StdoutLine: {'line': b'2/2 Test #2: test_pose_estimator ..............   Passed    0.30 sec\n'}
+[0.649274] (armor_detector) StdoutLine: {'line': b'\n'}
+[0.649343] (armor_detector) StdoutLine: {'line': b'The following tests passed:\n'}
+[0.649389] (armor_detector) StdoutLine: {'line': b'\ttest_detector\n'}
+[0.649446] (armor_detector) StdoutLine: {'line': b'\ttest_pose_estimator\n'}
+[0.649508] (armor_detector) StdoutLine: {'line': b'\n'}
+[0.649597] (armor_detector) StdoutLine: {'line': b'100% tests passed, 0 tests failed out of 2\n'}
+[0.649719] (armor_detector) StdoutLine: {'line': b'\n'}
+[0.649782] (armor_detector) StdoutLine: {'line': b'Label Time Summary:\n'}
+[0.649946] (armor_detector) StdoutLine: {'line': b'gtest    =   0.58 sec*proc (2 tests)\n'}
+[0.650025] (armor_detector) StdoutLine: {'line': b'\n'}
+[0.650107] (armor_detector) StdoutLine: {'line': b'Total Test time (real) =   0.58 sec\n'}
+[0.652892] (armor_detector) CommandEnded: {'returncode': 0}
+[0.653468] (armor_detector) JobEnded: {'identifier': 'armor_detector', 'rc': 0}
+[0.653875] (-) EventReactorShutdown: {}

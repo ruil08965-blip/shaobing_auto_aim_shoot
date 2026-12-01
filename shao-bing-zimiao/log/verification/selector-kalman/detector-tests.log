@@ -1,0 +1,45 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 15 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 9 tests from DigitDetector
+[ RUN      ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights
+[       OK ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights (17 ms)
+[ RUN      ] DigitDetector.ReportsClassificationAndAspectRejectionSeparatelyAndResetsCounters
+[       OK ] DigitDetector.ReportsClassificationAndAspectRejectionSeparatelyAndResetsCounters (13 ms)
+[ RUN      ] DigitDetector.CountsCoarseRejectionsWithoutCreatingNoiseCandidateRecords
+[       OK ] DigitDetector.CountsCoarseRejectionsWithoutCreatingNoiseCandidateRecords (2 ms)
+[ RUN      ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds
+[       OK ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds (14 ms)
+[ RUN      ] DigitDetector.DeskewRecognizesTiltAndKeepsSemanticCornersAcrossRoiAndQuarterBoundaries
+[       OK ] DigitDetector.DeskewRecognizesTiltAndKeepsSemanticCornersAcrossRoiAndQuarterBoundaries (50 ms)
+[ RUN      ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners
+[       OK ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners (7 ms)
+[ RUN      ] DigitDetector.TemplateCornersRetainPerspectiveAndOriginalRoiCoordinates
+[       OK ] DigitDetector.TemplateCornersRetainPerspectiveAndOriginalRoiCoordinates (35 ms)
+[ RUN      ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState
+[       OK ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState (6 ms)
+[ RUN      ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters
+[       OK ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters (1 ms)
+[----------] 9 tests from DigitDetector (145 ms total)
+
+[----------] 3 tests from DigitCandidateFilter
+[ RUN      ] DigitCandidateFilter.RejectsUnlistedLabelsSolidBlobsAndThinReflections
+[       OK ] DigitCandidateFilter.RejectsUnlistedLabelsSolidBlobsAndThinReflections (0 ms)
+[ RUN      ] DigitCandidateFilter.UsesUprightAspectAndRejectsInvalidThresholds
+[       OK ] DigitCandidateFilter.UsesUprightAspectAndRejectsInvalidThresholds (0 ms)
+[ RUN      ] DigitCandidateFilter.AllowsPitchCompressionWhileRetainingAspectLimits
+[       OK ] DigitCandidateFilter.AllowsPitchCompressionWhileRetainingAspectLimits (0 ms)
+[----------] 3 tests from DigitCandidateFilter (0 ms total)
+
+[----------] 3 tests from DigitClassification
+[ RUN      ] DigitClassification.BatchedCompatibilityModeMatchesSerialNetworkScores
+[       OK ] DigitClassification.BatchedCompatibilityModeMatchesSerialNetworkScores (5 ms)
+[ RUN      ] DigitClassification.InvalidDeskewInputClearsPreviousClassification
+[       OK ] DigitClassification.InvalidDeskewInputClearsPreviousClassification (0 ms)
+[ RUN      ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters
+[       OK ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters (1 ms)
+[----------] 3 tests from DigitClassification (6 ms total)
+
+[----------] Global test environment tear-down
+[==========] 15 tests from 3 test suites ran. (151 ms total)
+[  PASSED  ] 15 tests.

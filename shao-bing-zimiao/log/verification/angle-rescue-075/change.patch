@@ -1,0 +1,827 @@
+--- before/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp
++++ JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp
+@@ -66,10 +66,15 @@
+   std::unique_ptr<DigitTemplateMatcher> template_matcher;
+   std::string template_number = "3";
+   int registration_max_candidates = 8;
++  bool angle_rescue_enabled = false;
+   cv::Mat binary_img;
+   rm_interfaces::msg::DebugArmors debug_armors;
+ 
+ private:
++  void rescueAngleCandidates(
++    const cv::Mat & labels, const cv::Mat & stats, cv::Point image_offset,
++    const std::vector<Armor> & prepared, const std::vector<cv::Point> & origins,
++    const std::vector<int> & areas);
+   std::vector<Armor> armors_;
+ };
+ }  // namespace fyt::auto_aim
+--- before/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/number_classifier.hpp
++++ JF_vision/rm_auto_aim/armor_detector/include/armor_detector/number_classifier.hpp
+@@ -48,6 +48,11 @@
+   // no candidate or image is retained for a later frame.
+   void classifyBatch(std::vector<Armor> & armors, const std::vector<cv::Point> & component_origins);
+ 
++  // Bounded fallback for at most two current-frame candidates. Original crops
++  // and one moment-based de-shear per orientation share one inference batch.
++  void classifyRescueBatch(
++    std::vector<Armor> & armors, const std::vector<cv::Point> & component_origins);
++
+   // Erase the ignore classes
+   void eraseIgnoreClasses(std::vector<Armor> & armors) noexcept;
+ 
+--- before/JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp
++++ JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp
+@@ -297,6 +297,8 @@
+     }
+     debug_armors.data.push_back(std::move(debug));
+   }
++  if (angle_rescue_enabled && armors_.empty() && classifier && !template_matcher)
++    rescueAngleCandidates(labels, stats, region.tl(), prepared, origins, areas);
+   return armors_;
+ }
+ cv::Mat Detector::getAllNumbersImage() const
+--- before/JF_vision/rm_auto_aim/armor_detector/src/number_classifier.cpp
++++ JF_vision/rm_auto_aim/armor_detector/src/number_classifier.cpp
+@@ -69,6 +69,48 @@
+   cv::copyMakeBorder(patch, normalized, 0, 0, 4, 4, cv::BORDER_CONSTANT, 0);
+   return normalized;
+ }
++
++// Correct only a modest, measurable horizontal shear on the small network crop.
++// Quarter-turn sampling makes this useful for either shear axis in the frame.
++cv::Mat momentRescueInput(const cv::Mat & normalized)
++{
++  const cv::Mat patch = normalized(cv::Rect(4, 0, 20, 28));
++  const auto moments = cv::moments(patch);
++  if (
++    !std::isfinite(moments.m00) || moments.m00 < 8 * 255.0 || !std::isfinite(moments.mu02) ||
++    !std::isfinite(moments.mu20) || !std::isfinite(moments.mu11) ||
++    moments.mu02 / moments.m00 < 4.0 || moments.mu20 / moments.m00 < 0.75)
++    return {};
++  const double skew = moments.mu11 / moments.mu02;
++  const double center_y = moments.m01 / moments.m00;
++  if (
++    !std::isfinite(skew) || !std::isfinite(center_y) || std::abs(skew) < 0.04 ||
++    std::abs(skew) > 0.65 || center_y < 0 || center_y > 27)
++    return {};
++
++  // Fit the entire transformed nonzero support, including interpolation fringes.
++  // A centered shear alone could cut off the tightly sampled digit at an edge.
++  double left = 100.0, right = -100.0;
++  const double half_width = 0.5 * (1.0 + std::abs(skew));
++  for (int y = 0; y < patch.rows; ++y) {
++    const auto * row = patch.ptr<unsigned char>(y);
++    for (int x = 0; x < patch.cols; ++x) {
++      if (row[x] == 0) continue;
++      const double transformed_x = x - skew * (y - center_y);
++      left = std::min(left, transformed_x - half_width);
++      right = std::max(right, transformed_x + half_width);
++    }
++  }
++  const double scale_x = (right - left) / 20.0;
++  if (!std::isfinite(scale_x) || scale_x < 0.5 || scale_x > 1.5) return {};
++  const cv::Matx23d inverse(scale_x, skew, left + scale_x * 0.5 - skew * center_y, 0, 1, 0);
++  cv::Mat corrected, input;
++  cv::warpAffine(
++    patch, corrected, inverse, {20, 28}, cv::INTER_LINEAR | cv::WARP_INVERSE_MAP,
++    cv::BORDER_CONSTANT, 0);
++  cv::copyMakeBorder(corrected, input, 0, 0, 4, 4, cv::BORDER_CONSTANT, 0);
++  return input;
++}
+ }  // namespace
+ 
+ NumberClassifier::NumberClassifier(
+@@ -99,6 +141,95 @@
+   for (size_t begin = 0; begin < armors.size(); begin += candidate_batch_size_) {
+     const auto count = std::min(candidate_batch_size_, armors.size() - begin);
+     classifyRange(armors.data() + begin, component_origins.data() + begin, count);
++  }
++}
++
++void NumberClassifier::classifyRescueBatch(
++  std::vector<Armor> & armors, const std::vector<cv::Point> & component_origins)
++{
++  if (armors.size() != component_origins.size())
++    throw std::invalid_argument("Each rescue candidate requires its original ROI origin");
++  if (armors.size() > 2)
++    throw std::invalid_argument("Classifier rescue is limited to two current-frame candidates");
++  for (auto & armor : armors) {
++    armor.number = "negative";
++    armor.confidence = 0;
++    armor.quarter_turns_ccw = 0;
++    armor.pose_points_valid = false;
++    armor.number_img.release();
++    armor.classfication_result = "negative:0.0%";
++  }
++
++  struct RescueInput
++  {
++    size_t candidate;
++    int turns;
++  };
++  std::array<std::array<cv::Point2f, 4>, 2> bases;
++  std::vector<cv::Mat> inputs;
++  std::vector<RescueInput> sources;
++  inputs.reserve(16);
++  sources.reserve(16);
++  for (size_t index = 0; index < armors.size(); ++index) {
++    const auto & armor = armors[index];
++    if (armor.component_mask.empty() || armor.component_mask.type() != CV_8UC1) continue;
++    const auto & base = bases[index] = armor.corners;
++    const auto points = armor.landmarks();
++    if (
++      !std::all_of(
++        base.begin(), base.end(),
++        [](const cv::Point2f & p) { return std::isfinite(p.x) && std::isfinite(p.y); }) ||
++      !cv::isContourConvex(points) || cv::contourArea(points, true) <= 1.0)
++      continue;
++    bool invalid_edge = false;
++    for (int i = 0; i < 4; ++i) {
++      const auto length = cv::norm(base[i] - base[(i + 1) % 4]);
++      invalid_edge = invalid_edge || !std::isfinite(length) || length < 1;
++    }
++    if (invalid_edge) continue;
++    for (int turns = 0; turns < 4; ++turns) {
++      auto normalized = deskewInput(armor, component_origins[index], base, turns);
++      auto corrected = momentRescueInput(normalized);
++      inputs.push_back(std::move(normalized));
++      sources.push_back({index, turns});
++      if (!corrected.empty()) {
++        inputs.push_back(std::move(corrected));
++        sources.push_back({index, turns});
++      }
++    }
++  }
++  if (inputs.empty()) return;
++  const auto blob = cv::dnn::blobFromImages(inputs, 1.0 / 255.0);
++  cv::Mat output;
++  {
++    const std::lock_guard<std::mutex> lock(mutex_);
++    net_.setInput(blob);
++    output = net_.forward().clone();
++  }
++  if (output.total() != inputs.size() * class_names_.size()) return;
++  output = output.reshape(1, static_cast<int>(inputs.size()));
++  for (size_t row = 0; row < inputs.size(); ++row) {
++    double score;
++    cv::Point id;
++    cv::minMaxLoc(output.row(static_cast<int>(row)), nullptr, &score, nullptr, &id);
++    const auto & label = class_names_[id.x];
++    if (
++      !std::isfinite(score) || label == "negative" || label == "base" ||
++      std::find(ignore_classes_.begin(), ignore_classes_.end(), label) != ignore_classes_.end())
++      continue;
++    const auto source = sources[row];
++    auto & armor = armors[source.candidate];
++    if (score <= armor.confidence) continue;
++    armor.confidence = static_cast<float>(score);
++    armor.number = label;
++    armor.number_img = inputs[row];
++    // Rescue affects recognition only. Keep measured coordinates and their cyclic identities.
++    for (int i = 0; i < 4; ++i) armor.corners[i] = bases[source.candidate][(i + source.turns) % 4];
++    const auto up = armor.corners[1] - armor.corners[0];
++    const int quarter =
++      static_cast<int>(std::lround((std::atan2(up.y, up.x) + CV_PI / 2) / (CV_PI / 2)));
++    armor.quarter_turns_ccw = (quarter % 4 + 4) % 4;
++    armor.classfication_result = fmt::format("{}:{:.1f}%", armor.number, armor.confidence * 100.0);
+   }
+ }
+ 
+--- before/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
++++ JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
+@@ -520,7 +520,7 @@
+   FYT_ASSERT_MSG(
+     fs::exists(model_path) && fs::exists(label_path), model_path.string() + " Not Found!");
+ 
+-  double threshold = this->declare_parameter("classifier_threshold", 0.85);
++  double threshold = this->declare_parameter("classifier_threshold", 0.75);
+   if (!std::isfinite(threshold) || threshold < 0 || threshold > 1)
+     throw std::invalid_argument("Classifier threshold must be in [0,1]");
+   std::vector<std::string> ignore_classes =
+@@ -535,6 +535,8 @@
+     model_path, label_path, threshold, ignore_classes, static_cast<size_t>(candidate_batch_size));
+   detector->classifier->deskew_enabled =
+     declare_parameter("classifier_deskew", true, classifier_descriptor);
++  detector->angle_rescue_enabled =
++    declare_parameter("angle_rescue.enabled", true, classifier_descriptor);
+ 
+   // Set dynamic parameter callback
+   on_set_parameters_callback_handle_ = this->add_on_set_parameters_callback(
+--- before/JF_vision/rm_auto_aim/armor_detector/CMakeLists.txt
++++ JF_vision/rm_auto_aim/armor_detector/CMakeLists.txt
+@@ -92,6 +92,8 @@
+   find_package(ament_cmake_gtest)
+   ament_add_gtest(test_detector test/test_detector.cpp)
+   target_link_libraries(test_detector ${PROJECT_NAME})
++  ament_add_gtest(test_angle_rescue test/test_angle_rescue.cpp)
++  target_link_libraries(test_angle_rescue ${PROJECT_NAME})
+   ament_add_gtest(test_pose_estimator test/test_pose_estimator.cpp)
+   target_link_libraries(test_pose_estimator ${PROJECT_NAME})
+   ament_add_gtest(test_digit_geometry test/test_digit_geometry.cpp)
+--- before/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
++++ JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
+@@ -85,9 +85,11 @@
+       margin_top: 0.0133
+       margin_bottom: 0.008
+ 
+-    classifier_threshold: 0.85
++    classifier_threshold: 0.75
+     classifier_deskew: true # Direct small-patch deskew, four orientations in one batched inference.
+     classifier_batch_size: 3 # Candidates from ONE image; flush remainders now, never wait for frames.
++    angle_rescue:
++      enabled: true # Only after no primary detections; <=2 candidates, one same-frame batch.
+     ignore_classes: ["negative"]
+ 
+     # Orientation options are read at startup. Angles are degrees, time is seconds.
+--- before/README.md
++++ README.md
+@@ -118,6 +118,7 @@
+ | 可选二维关联 | [digit_tracker.cpp](JF_vision/rm_auto_aim/armor_detector/src/digit_tracker.cpp) | 默认关闭；每目标独立ID、连续确认、歧义拒绝与搜索预测 |
+ | 三目标容器 | [multi_target_selector.cpp](JF_vision/rm_auto_aim/armor_detector/src/multi_target_selector.cpp) | 默认最多3条独立轨迹；候选一对一分配、歧义拒绝，输出0～3个当前测量 |
+ | 每轨选择器 | [single_target_selector.cpp](JF_vision/rm_auto_aim/armor_detector/src/single_target_selector.cpp) | 首帧有效测量直接输出，保留图像位置/速度卡尔曼预测及受限恢复 |
++| 大角度补救 | [angle_rescue.cpp](JF_vision/rm_auto_aim/armor_detector/src/angle_rescue.cpp) | 原流程整帧零有效候选时，受限合并邻近断笔并运行小图去剪切，最多两个补救候选 |
+ | 手测物理模型 | [target_geometry.hpp](JF_vision/rm_auto_aim/armor_detector/include/armor_detector/target_geometry.hpp) | 米制尺寸、左上留白定位、板中心原点、四物点 |
+ | 位姿估计 | [armor_pose_estimator.cpp](JF_vision/rm_auto_aim/armor_detector/src/armor_pose_estimator.cpp) | IPPE 候选、统一误差比较、方向质量与弱历史辅助 |
+ | 约束细化 | [ba_solver.cpp](JF_vision/rm_auto_aim/armor_detector/src/ba_solver.cpp)、[graph_optimizer.cpp](JF_vision/rm_auto_aim/armor_detector/src/graph_optimizer.cpp) | 用 g2o 优化 yaw 和平移，重投影包含畸变 |
+@@ -127,13 +128,17 @@
+ | 解算 | [armor_solver.cpp](JF_vision/rm_auto_aim/armor_solver/src/armor_solver.cpp) | 目标外推、选板、角度与轨迹补偿、输出滤波 |
+ | 公共数学 | [rm_utils/math](JF_vision/rm_utils/include/rm_utils/math) | 自动微分 EKF、PnP、轨迹与手动补偿；粒子滤波为备用工具 |
+ 
+-检测默认调用链为 `imageCallback → 数字前景分割 → 多候选裁切 → 小图旋正/同帧候选批量LeNet/0.85阈值 → 类别白名单及轮廓过滤 → 最多三轨独立关联/首帧准入 → 轮廓四点PnP → 立即发布Armors/诊断 → 提交最新预览快照`。保留数字轮廓路线，`registration.enabled=false`、`tracking.enabled=false`；`selection.enabled=true`、`selection.motion_enabled=true`、`selection.max_targets=3`。三目标容器为每条轨迹保留独立的身份和二维运动状态，候选一对一分配，同一个候选不会重复占用多个框；最终画/发布0～3个本帧有效目标。下游 `armor_solver` 仍选择一个目标跟踪与瞄准，同时显示三个框不等于同时控制三个目标。
++检测默认调用链为 `imageCallback → 数字前景分割 → 多候选裁切 → 小图旋正/同帧候选批量LeNet/0.75阈值 → 类别白名单及轮廓过滤 → 零输出时同帧受限角度补救 → 最多三轨独立关联/首帧准入 → 轮廓四点PnP → 立即发布Armors/诊断 → 提交最新预览快照`。保留数字轮廓路线，`registration.enabled=false`、`tracking.enabled=false`；`selection.enabled=true`、`selection.motion_enabled=true`、`selection.max_targets=3`。三目标容器为每条轨迹保留独立的身份和二维运动状态，候选一对一分配，同一个候选不会重复占用多个框；最终画/发布0～3个本帧有效目标。下游 `armor_solver` 仍选择一个目标跟踪与瞄准，同时显示三个框不等于同时控制三个目标。
+ 
+ 四点由当前数字前景轮廓的 `minAreaRect` 生成，再按数字自身方向固定为 **P0左下、P1左上、P2右上、P3右下**。默认 `classifier_deskew=true`，将矩形四个朝向直接仿射采样为20×28数字小图，再左右各补4像素，每个候选保留四方向分类；不旋转整帧或大ROI，不增加角度搜索。获胜朝向对应的原图四点仅循环移位，不再按屏幕位置重新排序。该框仍表示数字包围区域，未实现真实端点细化；旋正处理平面内歪斜，不等于透视角点校正。
+ 
++`angle_rescue.enabled=true` 在原流程整帧零有效检测、分类器可用且模板路线关闭时触发同帧补救。补救最多筛选64个已有连通域、检查8个锚点，在最长512像素的局部窗口合并最多4个相距2～8像素的近邻片段；联合掩膜只包含当前原始前景像素，合并后仍检查面积、短边、轴向比例及原有语义几何门限。随后从合并候选和原失败候选中选择最多2个，四方向原小图及有可靠矩支持的去剪切小图共享一次LeNet推理，最多16张28×28输入。0.75分类门限和数字白名单继续用于最终准入。普通检测已有结果时直接采用原输出；所有候选都需要补救时，本版最多补救2个，后端选择容器总上限仍为3。
++
++去剪切只改变分类小图，输出四角来自实际原图前景的旋转外接矩形，并按数字语义循环编号。速度估计继续使用真实观测；空帧清理当帧结果，补救不等待后续帧。已有有效候选的混合场景沿用主流程输出。该补救处理有限剪切与近邻断笔；一般梯形透视、严重失焦和不可见笔画仍可能漏检，真实距离/姿态精度需独立验证。当前沿用原LeNet权重，专门的大角度模型尚未训练。补救开关在启动时读取，修改后重启检测器。
++
+ 独立自瞄入口在创建节点前限制同一用户、同一`ROS_DOMAIN_ID`只能运行一套，避免重复组件争用和多个预览发布端交错。互斥不参与每帧处理；停止旧启动终端后按原命令重启，不同ROS域可并行测试。它解决重复运行问题，不能消除轮廓测量本身的几何抖动。
+ 
+-分类器通过 `classifyBatch(armors, origins)` 对当前图像的候选小图分组推理，保留候选与原图起点、朝向、置信度及语义四点的对应关系。`NumberClassifier` 构造函数新增可选的第5个参数 `size_t candidate_batch_size`，默认3；节点启动只读参数 `classifier_batch_size: 3` 允许1～3。每组包含1～3个候选、每个候选4个朝向，最多12张小图；本帧不足一组的余项立即执行，完成后在同帧内继续类别/置信度/轮廓过滤，不缓存或等待后续相机帧。它减少 `setInput/forward` 调用开销，保留历史关联，未加入时域平滑或预测绿框保持；轮廓四点、0.85分类门限、64个粗筛候选上限、最多3轨与PnP保持原逻辑。批量推理本身不能消除几何抖动，也不保证端到端零延迟。设为1可对比原逐候选推理，修改YAML后需重启检测节点，启动命令保持原样。
++分类器通过 `classifyBatch(armors, origins)` 对当前图像的候选小图分组推理，保留候选与原图起点、朝向、置信度及语义四点的对应关系。`NumberClassifier` 构造函数新增可选的第5个参数 `size_t candidate_batch_size`，默认3；节点启动只读参数 `classifier_batch_size: 3` 允许1～3。每组包含1～3个候选、每个候选4个朝向，最多12张小图；本帧不足一组的余项立即执行，完成后在同帧内继续类别/置信度/轮廓过滤，不缓存或等待后续相机帧。它减少 `setInput/forward` 调用开销，保留历史关联，未加入时域平滑或预测绿框保持；轮廓四点、0.75分类门限、64个粗筛候选上限、最多3轨与PnP保持原逻辑。批量推理本身不能消除几何抖动，也不保证端到端零延迟。设为1可对比原逐候选推理，修改YAML后需重启检测节点，启动命令保持原样。
+ 
+ 相机恢复原生1440×1080全幅取流，`/image_raw`、`CameraInfo`、检测和PnP使用原始尺寸与坐标；`/armor_detector/result_img` 仅供显示，固定输出1280×720，预览上限75FPS（`preview.max_fps=75.0`），检测结果先发布且不受预览限速。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程；图像与位姿header的时间戳及`frame_id`必须一致，否则仅跳过该预览任务。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。
+ 
+@@ -143,7 +148,7 @@
+ 
+ 分段计时通过`/camera_driver/timing`、`/armor_detector/timing`及`/armor_detector/preview_timing`约每2秒汇总一次，包含样本数、均值、P95、最大值和预览累计替换帧数。相机记录SDK取帧调用等待、像素转换和发布调用；检测端记录TF、检测分类/关联、PnP、Armors发布及结果帧龄；预览记录排队、绘制缩放、图像发布及预览帧龄。均值/最大值覆盖该窗口，P95使用最近最多256个样本。SDK等待包含等待下一帧，图像header当前在像素转换后赋值，结果帧龄不包含取流等待、转换和曝光；图像发布计时包含调用中的编码与传输开销，不含查看器解码和GUI。这些指标用于定位瓶颈，不能当作曝光到屏幕的端到端延迟。检测器与相机均提供启动时读取的`timing.enabled=true`、`timing.interval=2.0`秒参数；关闭计时或修改间隔后需重启对应节点。默认运行时，相机、检测端各输出一条低频汇总日志，打开预览后另有预览汇总。图中的`Result age`在Armors发布后采样，覆盖图像header之后的排队、TF、检测、PnP和结果发布，不包括SDK取帧、像素转换、曝光或查看器显示。
+ 
+-背景过滤默认只放行 `digit.allowed_numbers: ["3"]`，分类阈值为0.85；检查前景面积占旋转包围框的比例0.15～0.90，数字转正后的宽高比0.20～1.88。上限从1.10改为1.88：以实物比例6.25/10.2和原下限0.20作弱透视近似，减小左右侧转与上下俯仰的过滤不对称；它不是实机可视角度保证，也不能修复梯形形变、分割断笔或分类失败。候选仍保留最多64个供筛选。每条轨迹首次通过现有单帧筛选后立即输出（`selection.min_observations=1`、`selection.confirm_time=0.0`），取消二次观测和40ms确认等待；速度仍需两次真实观测初始化，已有连续观测后维护图像中心横纵位置和速度，用相机时间戳预测下一帧的匹配位置，结合有上限的不确定性扩门，保留数字、尺度、语义角点及歧义检查。预测匹配优先，原位置门限作为急停/反向的保守兜底。外推最多0.10秒，预测偏移最多为上次框对角线的2倍；已锁定且确有漏帧时，距上次实测0.10～0.20秒内可在受限区域接受唯一有效候选，直接续接身份。此时匹配中心固定在最多0.10秒的预测位置，不再向远处外推；数字、尺度、语义角点检查继续生效。漏检不刷新最后观测时间，0.25秒未接回后清空旧身份，下一次有效候选当帧重新建立轨迹。`selection.max_targets` 允许1～3，设为1可对比原来的单框限制；当前类别白名单仍只有数字3。全图检测仍每帧执行一次，分类推理调用按同帧候选分组减少；最多3个测量的PnP仍有相应计算开销，实际端到端延迟需结合各段计时比较。预测只参与现有候选关联，输出四点始终来自当前帧；缺失或歧义时不画旧框或预测框，不向PnP补造位姿。实际快速运动续接、背景抑制和远处召回仍需现场比较。
++背景过滤默认只放行 `digit.allowed_numbers: ["3"]`，分类阈值为0.75；检查前景面积占旋转包围框的比例0.15～0.90，数字转正后的宽高比0.20～1.88。上限从1.10改为1.88：以实物比例6.25/10.2和原下限0.20作弱透视近似，减小左右侧转与上下俯仰的过滤不对称；它不是实机可视角度保证，也不能修复梯形形变、分割断笔或分类失败。候选仍保留最多64个供筛选。每条轨迹首次通过现有单帧筛选后立即输出（`selection.min_observations=1`、`selection.confirm_time=0.0`），取消二次观测和40ms确认等待；速度仍需两次真实观测初始化，已有连续观测后维护图像中心横纵位置和速度，用相机时间戳预测下一帧的匹配位置，结合有上限的不确定性扩门，保留数字、尺度、语义角点及歧义检查。预测匹配优先，原位置门限作为急停/反向的保守兜底。外推最多0.10秒，预测偏移最多为上次框对角线的2倍；已锁定且确有漏帧时，距上次实测0.10～0.20秒内可在受限区域接受唯一有效候选，直接续接身份。此时匹配中心固定在最多0.10秒的预测位置，不再向远处外推；数字、尺度、语义角点检查继续生效。漏检不刷新最后观测时间，0.25秒未接回后清空旧身份，下一次有效候选当帧重新建立轨迹。`selection.max_targets` 允许1～3，设为1可对比原来的单框限制；当前类别白名单仍只有数字3。全图检测仍每帧执行一次，分类推理调用按同帧候选分组减少；最多3个测量的PnP仍有相应计算开销，实际端到端延迟需结合各段计时比较。预测只参与现有候选关联，输出四点始终来自当前帧；缺失或歧义时不画旧框或预测框，不向PnP补造位姿。实际快速运动续接、背景抑制和远处召回仍需现场比较。
+ 
+ `DebugArmors` 包含原图时间戳、粗筛/分类/轮廓/二维选择/PnP计数，选择状态可区分输出、无候选、无效候选、关联拒绝、歧义和上下文异常；CONFIRMING仅在显式恢复多帧/时长确认参数时出现。三轨诊断沿用现有消息：任一轨有输出时整体状态为SELECTED；预测参与、身份保留和成功续接布尔值表示是否有任一轨满足，age表示保留轨迹中的最大观测龄；有效候选数仍按本帧候选统计，不按轨迹重复计数。`selection_association_rejections`统计轨迹与候选的拒绝配对数，同一候选可能被多条轨迹拒绝，不能解释为丢失帧数。`/armor_solver/debug_tracking` 则报告三维输入过滤、位置/角度关联拒绝、测量匹配、纯预测、续接及时间异常。`scripts/diagnose_detection.py --counters-only` 只收集轻量计数，按原图时间戳有界配对前后端，区分“已有二维但无PnP”和“PnP已有位姿但三维未接受”；不订阅图像或TF，不逐帧打印。没有调试订阅者时节点不发布对应诊断消息；主题没有数据会明确提示，不能算作全部通过。
+ 
+--- before/read.md
++++ read.md
+@@ -182,7 +182,7 @@
+ 
+ 默认开启 `classifier_deskew`：根据旋转外接矩形直接采样出转正的20×28数字小图，左右各补4像素；每个候选仍分类四个朝向，保留横放、倒置目标的分类能力。没有新增逐角度搜索、等待帧或整图旋转。它针对画面内歪斜，不能消除左右侧转/上下俯仰的透视误差。需要对比时，将YAML中的 `classifier_deskew` 改为 `false` 后重启；这会恢复水平裁切输入，四方向批量推理仍保留。
+ 
+-当前 `classifier_batch_size: 3` 将同一帧已裁出的候选分为每组最多3个，每个候选仍有4个朝向，最多12张小图一起分类；最后不足3个的候选也在本帧立即处理，不等下一帧。该参数只在启动时读取，允许1～3；需要对比时在YAML中设为1，重启检测节点后按原命令运行。它只减少分类推理调用开销，保留现有历史关联，不增加时域平滑或预测绿框保持；轮廓四点、0.85门限、64个粗筛候选上限、最多3轨和PnP规则保持原设置。几何抖动仍需按原图和四点检查，批量分类不保证端到端零延迟。
++当前 `classifier_batch_size: 3` 将同一帧已裁出的候选分为每组最多3个，每个候选仍有4个朝向，最多12张小图一起分类；最后不足3个的候选也在本帧立即处理，不等下一帧。该参数只在启动时读取，允许1～3；需要对比时在YAML中设为1，重启检测节点后按原命令运行。它只减少分类推理调用开销，保留现有历史关联，不增加时域平滑或预测绿框保持；轮廓四点、0.75门限、64个粗筛候选上限、最多3轨和PnP规则保持原设置。几何抖动仍需按原图和四点检查，批量分类不保证端到端零延迟。
+ 
+ 识别结果和查看器固定输出1280×720，预览上限75FPS（`preview.max_fps: 75.0`），相机取流与检测继续不设人为帧率上限，实际帧率取决于相机、检测、压缩传输和机器负载。查看器右上角显示 `FPS: xx.x`，统计最近1秒内成功解码并提交显示的新画面，每0.25秒刷新数字；重复刷新旧画面不计帧，断流约1秒后降至0。原图预览和识别结果预览均支持，关闭并按原命令重新打开预览窗口即可显示FPS。修改预览输出上限需重启检测节点。查看器优先使用压缩传输，启动命令保持原样。相机原图固定为1440×1080全幅；检测、四角和PnP使用原图坐标和原始内参，显示才等比缩放到720p。相机 `frame_rate: 0.0` 不设采集上限，检测不等待预览；`preview.max_fps: 75.0` 只限制结果调试图像的绘制/发布，不限制Armors检测结果。实际预览可能因负载低于75FPS；窗口FPS表示收到并提交显示的新画面，不等于相机硬件帧率。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
+ 
+@@ -229,13 +229,18 @@
+ | `selection.measurement_noise_px` | `2.0`像素：二维中心测量噪声起点 |
+ | `selection.acceleration_noise` | `3000.0`像素/秒²：二维运动模型的加速度噪声起点 |
+ | `digit.allowed_numbers` | `["3"]`，检测与画框只放行3，可在线修改；与仅限制PnP的geometry编号不同 |
+-| `classifier_threshold` | `0.85`，提高会减少部分误检，也可能增加远处漏检 |
++| `angle_rescue.enabled` | `true`：主流程整帧零有效候选时，最多2个候选在同帧完成近邻片段联合与小图去剪切补救；修改后重启 |
++| `classifier_threshold` | `0.75`，提高会减少部分误检，也可能增加远处漏检 |
+ | `classifier_deskew` | `true`，数字小图旋正，每个候选保留四方向分类；修改后重启 |
+ | `classifier_batch_size` | `3`，同帧每组候选上限，允许1～3；余项立即处理，设1可对比逐候选推理，修改后重启 |
+ | `digit.min_fill_ratio / max_fill_ratio` | `0.15 / 0.90`，前景面积占旋转包围框比例 |
+ | `digit.min_number_aspect_ratio / max_number_aspect_ratio` | `0.20 / 1.88`，上限按手测数字比例与下限作方向对称近似，减少俯仰压扁后的误过滤；不保证实机视角 |
+ | `preview.width / height / max_fps` | 尺寸固定 `1280 / 720`；`max_fps=75.0` 将预览限制至最高75FPS，不影响检测；设0可解除预览上限 |
+ | `geometry.number_ids` | `["3"]`，仅3使用本轮手测尺寸做PnP |
++
++大角度补救在本帧主流程零有效检测时执行，正常帧走原检测输出。最多2个补救候选，每个4个朝向，原小图与去剪切小图合为一次推理批次，最多16张28×28小图。局部片段联合使用现有分割标签，最大间隙8像素、最多4个片段、窗口最长512像素；联合后继续执行原面积/短边/轴向比例及语义几何筛选。四角由实际原图前景生成，分类去剪切不改写测量坐标。三块板都需要补救时，当前预算最多救回2块；已有普通检测结果时，采用原流程本帧结果。
++
++对比补救效果时，可在YAML中设置`angle_rescue.enabled=false`，保持`classifier_threshold=0.75`，重启整套自瞄后用同一场景比较。新默认取消前端二次确认，首个有效候选当帧准入。降低置信度会增加误检可能，需结合真实背景与诊断观察。补救处理有限剪切和近邻断笔，严重失焦、遮挡、强透视和未通过原几何门限的字形仍可能无框。当前使用现有LeNet权重，专门的大角度模型尚未训练。
+ 
+ 模板图片路径、`reference_corners`、配准门限及旧tracking段参数保留为可选研究分支。模板和旧多目标二维关联两个开关均关闭，其参数不用于默认画框；当前多轨首帧准入及运动预测由selection段控制，selection参数均在启动时读取，修改后重启检测器。`tracking.enabled=false` 不会关闭 `selection.motion_enabled=true` 的预测关联。后续启用研究分支时需重新验证模板/几何与时序行为。原有 `armor_solver` 三维跟踪独立于这里的二维开关，继续运行。
+ 
+@@ -529,7 +534,9 @@
+ | `replaced_frames` | 预览累计替换的待处理任务数，表示丢弃旧预览以追上最新帧，不是识别失败数 |
+ | `sample_count / P95` | 均值和最大值来自整个统计窗口，P95来自最近最多256个样本；这些窗口指标不等同于曝光到屏幕的完整延迟 |
+ 
+-计数模式依旧不订阅、解码或保存图像，也不监听TF；增加的是低频标量计时消息。图像publish计时不包含查看器解码和GUI，`detect_ms`也不是单独LeNet推理耗时。前端二次观测及40ms初次确认已取消；曝光、最多三框和0.85置信度保留现有设置，据这些阶段统计定位剩余瓶颈。
++计数模式依旧不订阅、解码或保存图像，也不监听TF；增加的是低频标量计时消息。图像publish计时不包含查看器解码和GUI，`detect_ms`也不是单独LeNet推理耗时。前端二次观测及40ms初次确认已取消；曝光、最多三框和0.75置信度保留现有设置，据这些阶段统计定位剩余瓶颈。
++
++角度补救复用同帧`DebugArmors`，补救尝试也计入分类/过滤候选及逐候选记录；`foreground_components`仍为原分割连通域数，补救联合候选可能使候选记录数超过该数，不能直接解释为识别率。
+ 
+ 三轨诊断沿用同一套字段：任一轨输出测量时整体选择状态为SELECTED，预测参与/身份保留/续接布尔值表示任一轨是否满足，age为保留轨迹中的最大观测龄；有效候选数按候选统计，不会乘以轨迹数。因此某条轨漏检时，应结合输出数量和同帧候选判断，不能仅凭整体SELECTED认定三个板都识别成功。
+ 
+--- before/CHANGELOG.md
++++ CHANGELOG.md
+@@ -1,6 +1,14 @@
+ # 本地修改与验证日志
+ 
+ 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
++
++## 2026-11-19：0.75分类阈值与同帧大角度补救
++
++- 按用户要求将节点默认值及运行配置的`classifier_threshold`设为0.75；`angle_rescue.enabled=true`只在原检测整帧无有效结果时启用，最多2个候选、最多16张小图共享一次额外推理，不缓存或等待后续帧。
++- 复用原LeNet，在20×28数字小图上做带边界/矩质量检查的去剪切。对邻近断笔，在原分割标签中联合最多4个真实片段，最大间隙8像素、局部窗口最长512像素，并重新检查原面积、短边、轴向比例、填充率和语义宽高比。
++- 原有成功输出的分类、四角、图像小图和诊断一致性有回归覆盖，普通三框、混合帧、空帧清理、补救上限、ROI原图坐标及无效输入都有检查。补救输出采用实际原图前景的minAreaRect和语义循环角点顺序，原二维卡尔曼/后端、标定、PnP和绘制文件由哈希核对。
++- 当前仍用原模型权重，尚未训练专门的大角度模型；原流程已有结果时不补其余失败候选，全部漏检时当前预算最多补救2个。无法保证每个首现、遮挡、模糊或强透视帧都识别成功。实际角度召回率、背景误检率和相机到显示延迟尚未量化。
++- 备份、回归和完整检测离线计时见`log/verification/angle-rescue-075/`。`armor_detector`与`rm_bringup`构建通过，检测包14项CTest全部通过（158个GTest用例，含9项新增补救回归）。117个受保护源码/配置/模型文件哈希一致；原分类方法逐段比对一致。1440×1080控制样本、系统OpenCV4.5.4默认16线程，30次预热和200轮随机顺序配对：两个剪切候选补救的完整detect中位数2.560→2.977ms，P95为3.177→3.625ms；单个断笔样本中位数2.527→3.295ms，P95为3.425→4.408ms。普通三框中位数2.586→2.645ms，P95为3.392→3.402ms。计时仅覆盖Detector::detect，实际相机到屏幕延迟未测。启动方法沿用原命令，退出旧实例并重新启动后加载新代码。
+ 
+ ## 2026-11-19：取消前端二次确认等待
+ 
+--- /dev/null
++++ JF_vision/rm_auto_aim/armor_detector/src/angle_rescue.cpp
+@@ -0,0 +1,174 @@
++// Copyright 2026. Licensed under the Apache License, Version 2.0.
++#include <algorithm>
++#include <cmath>
++#include <numeric>
++#include <opencv2/imgproc.hpp>
++
++#include "armor_detector/armor_detector.hpp"
++
++namespace fyt::auto_aim
++{
++namespace
++{
++constexpr size_t max_rescue_candidates = 2;
++
++cv::Rect componentBounds(const cv::Mat & stats, int label)
++{
++  return {
++    stats.at<int>(label, 0), stats.at<int>(label, 1), stats.at<int>(label, 2),
++    stats.at<int>(label, 3)};
++}
++
++bool nearby(const cv::Rect & a, const cv::Rect & b, int gap)
++{
++  return std::max({0, a.x - b.br().x, b.x - a.br().x}) <= gap &&
++         std::max({0, a.y - b.br().y, b.y - a.br().y}) <= gap;
++}
++
++bool duplicateRegion(const Armor & a, const Armor & b)
++{
++  std::vector<cv::Point2f> intersection;
++  const double overlap = cv::intersectConvexConvex(a.landmarks(), b.landmarks(), intersection);
++  const double total = cv::contourArea(a.landmarks()) + cv::contourArea(b.landmarks()) - overlap;
++  return total > 0 && overlap / total >= 0.5;
++}
++
++bool possibleGeometry(Armor armor, int area, const DigitParams & params)
++{
++  armor.number = params.allowed_numbers.front();
++  if (params.evaluateCandidate(armor, area).accepted()) return true;
++  // Classification has not established the semantic width/height yet.
++  std::rotate(armor.corners.begin(), armor.corners.begin() + 1, armor.corners.end());
++  return params.evaluateCandidate(armor, area).accepted();
++}
++}  // namespace
++
++void Detector::rescueAngleCandidates(
++  const cv::Mat & labels, const cv::Mat & stats, cv::Point image_offset,
++  const std::vector<Armor> & prepared, const std::vector<cv::Point> & origins,
++  const std::vector<int> & areas)
++{
++  std::vector<Armor> candidates;
++  std::vector<cv::Point> candidate_origins;
++  std::vector<int> candidate_areas;
++  const auto append = [&](Armor armor, cv::Point origin, int area) {
++    if (
++      candidates.size() >= max_rescue_candidates || !possibleGeometry(armor, area, digit_params) ||
++      std::any_of(candidates.begin(), candidates.end(), [&](const Armor & previous) {
++        return duplicateRegion(armor, previous);
++      }))
++      return;
++    candidates.push_back(std::move(armor));
++    candidate_origins.push_back(origin);
++    candidate_areas.push_back(area);
++  };
++
++  // Bound grouping independently of the inference budget. Reuse existing labels;
++  // a merged candidate contains only current, actually observed foreground pixels.
++  std::vector<int> seeds;
++  for (int label = 1; label < stats.rows; ++label) {
++    const auto bounds = componentBounds(stats, label);
++    const int area = stats.at<int>(label, 4);
++    if (
++      area >= std::max(1, digit_params.min_area / 8) &&
++      area <= labels.total() * digit_params.max_area_fraction && bounds.x > 0 && bounds.y > 0 &&
++      bounds.br().x < labels.cols && bounds.br().y < labels.rows &&
++      std::min(bounds.width, bounds.height) >= 2)
++      seeds.push_back(label);
++  }
++  const size_t seed_count = std::min<size_t>(64, seeds.size());
++  std::partial_sort(seeds.begin(), seeds.begin() + seed_count, seeds.end(), [&](int a, int b) {
++    return stats.at<int>(a, 4) > stats.at<int>(b, 4);
++  });
++  seeds.resize(seed_count);
++  for (size_t anchor = 0; anchor < std::min<size_t>(8, seeds.size()); ++anchor) {
++    if (candidates.size() >= max_rescue_candidates) break;
++    auto bounds = componentBounds(stats, seeds[anchor]);
++    const int gap = std::clamp(cvRound(std::max(bounds.width, bounds.height) * 0.06), 2, 8);
++    std::vector<int> group{seeds[anchor]};
++    for (int pass = 0; pass < 3 && group.size() < 4; ++pass) {
++      const auto previous_size = group.size();
++      for (const int neighbor : seeds) {
++        if (group.size() >= 4) break;
++        const auto next = componentBounds(stats, neighbor);
++        const auto combined = bounds | next;
++        if (
++          std::find(group.begin(), group.end(), neighbor) == group.end() &&
++          nearby(bounds, next, gap) && combined.width <= 512 && combined.height <= 512) {
++          group.push_back(neighbor);
++          bounds = combined;
++        }
++      }
++      if (group.size() == previous_size) break;
++    }
++    if (group.size() < 2 || bounds.width > 512 || bounds.height > 512) continue;
++    int area = 0;
++    for (const int label : group) area += stats.at<int>(label, 4);
++    if (
++      area < digit_params.min_area || area > labels.total() * digit_params.max_area_fraction ||
++      std::min(bounds.width, bounds.height) < digit_params.min_side ||
++      std::max(
++        static_cast<double>(bounds.width) / bounds.height,
++        static_cast<double>(bounds.height) / bounds.width) > digit_params.max_aspect_ratio)
++      continue;
++    Armor merged;
++    merged.component_mask = cv::Mat::zeros(bounds.size(), CV_8UC1);
++    for (const int label : group) {
++      cv::Mat part;
++      cv::compare(labels(bounds), label, part, cv::CMP_EQ);
++      cv::bitwise_or(merged.component_mask, part, merged.component_mask);
++    }
++    const auto origin = bounds.tl() + image_offset;
++    std::vector<std::vector<cv::Point>> contours;
++    cv::findContours(
++      merged.component_mask, contours, cv::RETR_EXTERNAL, cv::CHAIN_APPROX_SIMPLE, origin);
++    std::vector<cv::Point> points;
++    for (const auto & contour : contours)
++      points.insert(points.end(), contour.begin(), contour.end());
++    if (points.size() < 4) continue;
++    merged.setEnvelope(cv::minAreaRect(points), 0);
++    append(std::move(merged), origin, area);
++  }
++
++  std::vector<size_t> order(prepared.size());
++  std::iota(order.begin(), order.end(), 0);
++  std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) {
++    return prepared[a].confidence > prepared[b].confidence;
++  });
++  for (const size_t index : order) {
++    if (candidates.size() >= max_rescue_candidates) break;
++    append(prepared[index], origins[index], areas[index]);
++  }
++  if (candidates.empty()) return;
++  classifier->classifyRescueBatch(candidates, candidate_origins);
++  for (size_t index = 0; index < candidates.size(); ++index) {
++    auto & armor = candidates[index];
++    auto evaluation = digit_params.evaluateCandidate(armor, candidate_areas[index]);
++    const bool classified = std::isfinite(armor.confidence) &&
++                            armor.confidence >= classifier->threshold &&
++                            armor.number != "negative" && armor.number != "base";
++    using Reason = rm_interfaces::msg::DebugArmor;
++    if (classified)
++      ++debug_armors.classified_candidates;
++    else
++      evaluation.rejection_reason = Reason::LOW_CONFIDENCE;
++    armor.pose_points_valid = evaluation.accepted();
++    rm_interfaces::msg::DebugArmor debug;
++    debug.center_x = static_cast<int>(armor.center.x);
++    debug.type = armorTypeToString(armor.type);
++    debug.number = armor.number;
++    debug.confidence = armor.confidence;
++    debug.area = candidate_areas[index];
++    debug.quarter_turns_ccw = armor.quarter_turns_ccw;
++    debug.rejection_reason = evaluation.rejection_reason;
++    debug.aspect_ratio = evaluation.aspect_ratio;
++    debug.fill_ratio = evaluation.fill_ratio;
++    debug.accepted = armor.pose_points_valid;
++    if (debug.accepted) {
++      ++debug_armors.filtered_candidates;
++      armors_.push_back(std::move(armor));
++    }
++    debug_armors.data.push_back(std::move(debug));
++  }
++}
++}  // namespace fyt::auto_aim
+--- /dev/null
++++ JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp
+@@ -0,0 +1,313 @@
++// Copyright (C) FYT Vision Group. All rights reserved.
++// Licensed under the Apache License, Version 2.0.
++
++#include <gtest/gtest.h>
++
++#include <algorithm>
++#include <cmath>
++#include <limits>
++#include <memory>
++#include <opencv2/opencv.hpp>
++#include <stdexcept>
++#include <string>
++#include <vector>
++
++#include "armor_detector/armor_detector.hpp"
++#include "rm_utils/url_resolver.hpp"
++
++using namespace fyt;
++using namespace fyt::auto_aim;
++
++namespace
++{
++std::unique_ptr<NumberClassifier> rescueClassifier()
++{
++  return std::make_unique<NumberClassifier>(
++    utils::URLResolver::getResolvedPath("package://armor_detector/model/lenet.onnx").string(),
++    utils::URLResolver::getResolvedPath("package://armor_detector/model/label.txt").string(), 0.75,
++    std::vector<std::string>{"negative"});
++}
++
++Detector rescueDetector(bool enabled)
++{
++  Detector result;
++  result.classifier = rescueClassifier();
++  result.angle_rescue_enabled = enabled;
++  return result;
++}
++
++cv::Mat digitFixture(bool binary = false)
++{
++  auto image = cv::imread(
++    utils::URLResolver::getResolvedPath("package://armor_detector/docs/digit_3.png").string());
++  if (image.empty()) throw std::runtime_error("Missing digit-only fixture");
++  cv::cvtColor(image, image, cv::COLOR_BGR2RGB);
++  if (binary) {
++    cv::cvtColor(image, image, cv::COLOR_RGB2GRAY);
++    cv::threshold(image, image, 100, 255, cv::THRESH_BINARY);
++    cv::cvtColor(image, image, cv::COLOR_GRAY2RGB);
++  }
++  cv::copyMakeBorder(image, image, 60, 60, 60, 60, cv::BORDER_CONSTANT, 0);
++  return image;
++}
++
++cv::Mat shearedFixture()
++{
++  const auto source = digitFixture(true);
++  cv::Mat image;
++  // A real whole-glyph deformation, not a replacement shape or a score override.
++  // Remove fixture padding in the translation so this is x'=x+100,y'=y-x+250.
++  const cv::Matx23d shear(1, 0, 40, -1, 1, 250);
++  cv::warpAffine(source, image, shear, {800, 900});
++  return image;
++}
++
++void expectSameMat(const cv::Mat & actual, const cv::Mat & expected)
++{
++  ASSERT_EQ(actual.size(), expected.size());
++  ASSERT_EQ(actual.type(), expected.type());
++  if (!actual.empty()) {
++    EXPECT_EQ(cv::norm(actual, expected, cv::NORM_INF), 0);
++  }
++}
++
++void expectSameArmor(const Armor & actual, const Armor & expected)
++{
++  EXPECT_EQ(actual.number, expected.number);
++  EXPECT_EQ(actual.classfication_result, expected.classfication_result);
++  EXPECT_EQ(actual.confidence, expected.confidence);
++  EXPECT_EQ(actual.corners, expected.corners);
++  EXPECT_EQ(actual.center, expected.center);
++  EXPECT_EQ(actual.quarter_turns_ccw, expected.quarter_turns_ccw);
++  EXPECT_EQ(actual.type, expected.type);
++  EXPECT_EQ(actual.pose_points_valid, expected.pose_points_valid);
++  EXPECT_EQ(actual.registration_iou, expected.registration_iou);
++  EXPECT_EQ(actual.registration_contour_error_px, expected.registration_contour_error_px);
++  expectSameMat(actual.component_mask, expected.component_mask);
++  expectSameMat(actual.number_img, expected.number_img);
++}
++
++void expectFreshNegative(const Armor & armor)
++{
++  EXPECT_EQ(armor.number, "negative");
++  EXPECT_EQ(armor.confidence, 0);
++  EXPECT_FALSE(armor.pose_points_valid);
++  EXPECT_TRUE(armor.number_img.empty());
++}
++
++void expectOriginalEnvelope(const Armor & armor, const cv::Mat & original_mask)
++{
++  std::vector<cv::Point> pixels;
++  cv::findNonZero(original_mask, pixels);
++  ASSERT_FALSE(pixels.empty());
++  const auto envelope = cv::minAreaRect(pixels);
++  EXPECT_LT(cv::norm(armor.center - envelope.center), 0.001);
++  cv::Point2f original[4];
++  envelope.points(original);
++  // A semantic orientation may cyclically reorder the measured rectangle. Its
++  // coordinates and winding must remain those of the real original foreground.
++  double closest = std::numeric_limits<double>::infinity();
++  for (int shift = 0; shift < 4; ++shift) {
++    double error = 0;
++    for (int point = 0; point < 4; ++point)
++      error = std::max(error, cv::norm(armor.corners[point] - original[(point + shift) % 4]));
++    closest = std::min(closest, error);
++  }
++  EXPECT_LT(closest, 0.001);
++  EXPECT_TRUE(cv::isContourConvex(armor.landmarks()));
++  EXPECT_GT(cv::contourArea(armor.landmarks(), true), 0);
++  expectSameMat(armor.component_mask, original_mask(cv::boundingRect(pixels)));
++}
++}  // namespace
++
++TEST(AngleRescue, SuccessfulPrimaryResultsRemainIdenticalIncludingThreeDigitsAndEmptyFrames)
++{
++  auto baseline = rescueDetector(false);
++  auto enabled = rescueDetector(true);
++  auto digit = digitFixture();
++  cv::resize(digit, digit, {}, 0.4, 0.4);
++  for (const cv::Point & shift : {cv::Point(20, 20), cv::Point(350, 210)}) {
++    cv::Mat image = cv::Mat::zeros(720, 1440, CV_8UC3);
++    for (int index = 0; index < 3; ++index)
++      digit.copyTo(image(cv::Rect(shift + cv::Point(230 * index, 0), digit.size())));
++    const auto expected = baseline.detect(image);
++    const auto actual = enabled.detect(image);
++    ASSERT_EQ(expected.size(), 3U);
++    ASSERT_EQ(actual.size(), expected.size());
++    for (size_t index = 0; index < expected.size(); ++index)
++      expectSameArmor(actual[index], expected[index]);
++    expectSameMat(enabled.binary_img, baseline.binary_img);
++    EXPECT_EQ(enabled.debug_armors, baseline.debug_armors);
++    EXPECT_TRUE(enabled.detect(cv::Mat::zeros(image.size(), CV_8UC3)).empty());
++    EXPECT_TRUE(enabled.numberImages().empty());
++    EXPECT_EQ(enabled.debug_armors.foreground_components, 0U);
++    EXPECT_EQ(enabled.debug_armors.classified_candidates, 0U);
++    EXPECT_EQ(enabled.debug_armors.filtered_candidates, 0U);
++    EXPECT_TRUE(enabled.debug_armors.data.empty());
++    EXPECT_TRUE(enabled.detect({}).empty());
++    EXPECT_TRUE(enabled.binary_img.empty());
++  }
++}
++
++TEST(AngleRescue, RejectsOversizedBatchesAndOriginMismatchBeforeMutatingCandidates)
++{
++  auto classifier = rescueClassifier();
++  Armor sentinel;
++  sentinel.number = "unchanged";
++  sentinel.confidence = 1;
++  sentinel.pose_points_valid = true;
++  for (const size_t count : {1U, 2U, 3U}) {
++    std::vector<Armor> candidates(count, sentinel);
++    const std::vector<cv::Point> origins(count == 3U ? count : count - 1);
++    EXPECT_THROW(classifier->classifyRescueBatch(candidates, origins), std::invalid_argument);
++    for (const auto & armor : candidates) expectSameArmor(armor, sentinel);
++  }
++  std::vector<Armor> empty;
++  EXPECT_NO_THROW(classifier->classifyRescueBatch(empty, {}));
++  EXPECT_TRUE(empty.empty());
++}
++
++TEST(AngleRescue, APrimarySuccessPreventsRescueOfOtherCandidatesInTheSameFrame)
++{
++  cv::Mat image = cv::Mat::zeros(900, 1200, CV_8UC3);
++  const auto shear = shearedFixture();
++  shear.copyTo(image(cv::Rect(0, 0, shear.cols, shear.rows)));
++  const auto normal = digitFixture();
++  normal.copyTo(image(cv::Rect(820, 120, normal.cols, normal.rows)));
++  auto baseline = rescueDetector(false);
++  const auto expected = baseline.detect(image);
++  ASSERT_EQ(expected.size(), 1U);
++  EXPECT_GT(expected[0].center.x, 800);
++  auto enabled = rescueDetector(true);
++  const auto actual = enabled.detect(image);
++  ASSERT_EQ(actual.size(), expected.size());
++  expectSameArmor(actual[0], expected[0]);
++  EXPECT_EQ(enabled.debug_armors, baseline.debug_armors);
++}
++
++TEST(AngleRescue, InvalidMasksAndGeometryClearStaleResultsWithoutShiftingValidCandidate)
++{
++  auto d = rescueDetector(false);
++  const auto measured = d.detect(digitFixture());
++  ASSERT_EQ(measured.size(), 1U);
++  std::vector<cv::Point> foreground;
++  cv::findNonZero(d.binary_img, foreground);
++  const auto origin = cv::boundingRect(foreground).tl();
++  auto classifier = rescueClassifier();
++  for (int invalid_case = 0; invalid_case < 3; ++invalid_case) {
++    SCOPED_TRACE(invalid_case);
++    std::vector<Armor> candidates(2, measured[0]);
++    if (invalid_case == 0)
++      candidates[0].component_mask.release();
++    else if (invalid_case == 1)
++      candidates[0].component_mask = cv::Mat::zeros(30, 30, CV_8UC3);
++    else
++      candidates[0].corners[0].x = std::numeric_limits<float>::quiet_NaN();
++    classifier->classifyRescueBatch(candidates, {origin, origin});
++    expectFreshNegative(candidates[0]);
++    EXPECT_EQ(candidates[1].number, "3");
++    EXPECT_GE(candidates[1].confidence, 0.75);
++    EXPECT_FALSE(candidates[1].pose_points_valid);
++    EXPECT_FALSE(candidates[1].number_img.empty());
++  }
++}
++
++TEST(AngleRescue, RecoversShearedDigitInFirstFrameWithOriginalEnvelopeAndRoiCoordinates)
++{
++  const auto image = shearedFixture();
++  auto baseline = rescueDetector(false);
++  ASSERT_TRUE(baseline.detect(image).empty());
++  auto enabled = rescueDetector(true);
++  const auto original_mask = enabled.preprocessImage(image);
++  // A fresh detector must finish this rescue on its first call. The second
++  // region also checks that classification-local coordinates do not leak out.
++  for (const auto & region : {cv::Rect(), cv::Rect(50, 50, 700, 750)}) {
++    auto fresh = rescueDetector(true);
++    const auto found = fresh.detect(image, region);
++    ASSERT_EQ(found.size(), 1U);
++    EXPECT_EQ(found[0].number, "3");
++    EXPECT_GE(found[0].confidence, 0.75);
++    EXPECT_TRUE(found[0].pose_points_valid);
++    expectOriginalEnvelope(found[0], original_mask);
++    EXPECT_TRUE(fresh.detect(cv::Mat::zeros(image.size(), CV_8UC3)).empty());
++    EXPECT_TRUE(fresh.numberImages().empty());
++    EXPECT_EQ(fresh.debug_armors.filtered_candidates, 0U);
++  }
++}
++
++TEST(AngleRescue, RecoversNearbyBrokenDigitUsingOnlyOriginalForegroundPixels)
++{
++  auto image = digitFixture(true);
++  // Five absent rows split the photographed glyph into two real components;
++  // the normal 3x3 close cannot bridge them.
++  image(cv::Rect(0, 238, image.cols, 5)).setTo(0);
++  auto baseline = rescueDetector(false);
++  const auto mask = baseline.preprocessImage(image);
++  cv::Mat labels;
++  ASSERT_EQ(cv::connectedComponents(mask, labels), 3);
++  ASSERT_TRUE(baseline.detect(image).empty());
++  auto enabled = rescueDetector(true);
++  const auto found = enabled.detect(image);
++  ASSERT_EQ(found.size(), 1U);
++  EXPECT_EQ(found[0].number, "3");
++  EXPECT_GE(found[0].confidence, 0.75);
++  EXPECT_TRUE(found[0].pose_points_valid);
++  expectOriginalEnvelope(found[0], mask);
++  EXPECT_EQ(cv::countNonZero(found[0].component_mask), cv::countNonZero(mask));
++}
++
++TEST(AngleRescue, ThreeFailedCandidatesRescueAtMostTwoWithoutWaitingForAnotherFrame)
++{
++  const auto shear = shearedFixture();
++  cv::Mat image = cv::Mat::zeros(shear.rows, 3 * shear.cols, CV_8UC3);
++  for (int index = 0; index < 3; ++index)
++    shear.copyTo(image(cv::Rect(index * shear.cols, 0, shear.cols, shear.rows)));
++  auto baseline = rescueDetector(false);
++  ASSERT_TRUE(baseline.detect(image).empty());
++  auto enabled = rescueDetector(true);
++  const auto found = enabled.detect(image);
++  ASSERT_EQ(found.size(), 2U);
++  EXPECT_EQ(enabled.debug_armors.foreground_components, 3U);
++  for (const auto & armor : found) {
++    EXPECT_EQ(armor.number, "3");
++    EXPECT_GE(armor.confidence, 0.75);
++    EXPECT_TRUE(armor.pose_points_valid);
++  }
++  EXPECT_TRUE(enabled.detect(cv::Mat::zeros(image.size(), CV_8UC3)).empty());
++  EXPECT_TRUE(enabled.numberImages().empty());
++}
++
++TEST(AngleRescue, DistantBarsAndDisconnectedNoiseDoNotBecomeAnAcceptedDigit)
++{
++  auto enabled = rescueDetector(true);
++  cv::Mat image = cv::Mat::zeros(400, 600, CV_8UC3);
++  for (int x : {60, 240, 420}) cv::rectangle(image, cv::Rect(x, 100, 12, 120), {255, 255, 255}, -1);
++  for (const cv::Point & point : {cv::Point(100, 300), cv::Point(300, 300)})
++    cv::rectangle(image, cv::Rect(point, cv::Size(5, 5)), {255, 255, 255}, -1);
++  EXPECT_TRUE(enabled.detect(image).empty());
++  EXPECT_EQ(enabled.debug_armors.filtered_candidates, 0U);
++}
++
++TEST(AngleRescue, MergedFragmentsStillRespectCoarseSizeAreaAndAspectLimits)
++{
++  auto image = digitFixture(true);
++  image(cv::Rect(0, 238, image.cols, 5)).setTo(0);
++  for (int limit = 0; limit < 3; ++limit) {
++    SCOPED_TRACE(limit);
++    auto enabled = rescueDetector(true);
++    if (limit == 0) {
++      enabled.digit_params.min_side = 400;
++    } else if (limit == 1) {
++      cv::Mat labels, stats, centers;
++      const auto mask = enabled.preprocessImage(image);
++      ASSERT_EQ(cv::connectedComponentsWithStats(mask, labels, stats, centers), 3);
++      const int first = stats.at<int>(1, 4), second = stats.at<int>(2, 4);
++      enabled.digit_params.max_area_fraction =
++        (std::max(first, second) + first + second) / (2.0 * mask.total());
++    } else {
++      enabled.digit_params.max_aspect_ratio = 1.2;
++    }
++    EXPECT_TRUE(enabled.detect(image).empty());
++    EXPECT_EQ(enabled.debug_armors.filtered_candidates, 0U);
++  }
++}

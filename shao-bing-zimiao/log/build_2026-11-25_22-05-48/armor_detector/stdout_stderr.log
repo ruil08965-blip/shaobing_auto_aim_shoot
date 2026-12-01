@@ -1,0 +1,18 @@
+Consolidate compiler generated dependencies of target armor_detector
+[  4%] Built target armor_detector_node
+[  8%] Built target gtest_main
+[ 10%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o
+[ 14%] Built target gtest
+[ 16%] Building CXX object CMakeFiles/armor_detector.dir/src/corner_gate.cpp.o
+[ 18%] Building CXX object CMakeFiles/armor_detector.dir/src/pose_continuity.cpp.o
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp: In member function ‘void fyt::auto_aim::ArmorDetectorNode::imageCallback(sensor_msgs::msg::Image_<std::allocator<void> >::ConstSharedPtr)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:299:40: error: narrowing conversion of ‘(sensor_msgs::msg::Image_<std::allocator<void> >::_width_type)((const std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>*)(& img_msg))->std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>::operator->()->sensor_msgs::msg::Image_<std::allocator<void> >::width’ from ‘sensor_msgs::msg::Image_<std::allocator<void> >::_width_type’ {aka ‘unsigned int’} to ‘int’ [-Werror=narrowing]
+  299 |       armors, stamp_seconds, {img_msg->width, img_msg->height}, img_msg->header.frame_id);
+      |                               ~~~~~~~~~^~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:299:56: error: narrowing conversion of ‘(sensor_msgs::msg::Image_<std::allocator<void> >::_height_type)((const std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>*)(& img_msg))->std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>::operator->()->sensor_msgs::msg::Image_<std::allocator<void> >::height’ from ‘sensor_msgs::msg::Image_<std::allocator<void> >::_height_type’ {aka ‘unsigned int’} to ‘int’ [-Werror=narrowing]
+  299 |       armors, stamp_seconds, {img_msg->width, img_msg->height}, img_msg->header.frame_id);
+      |                                               ~~~~~~~~~^~~~~~
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [CMakeFiles/armor_detector.dir/build.make:104：CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o] 错误 1
+gmake[1]: *** [CMakeFiles/Makefile2:185：CMakeFiles/armor_detector.dir/all] 错误 2
+gmake: *** [Makefile:146：all] 错误 2

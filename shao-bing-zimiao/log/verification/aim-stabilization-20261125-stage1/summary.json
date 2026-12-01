@@ -1,0 +1,73 @@
+{
+  "round": "aim-stabilization-stage1",
+  "date": "2026-11-26",
+  "goal": [
+    "Gate-A 角点质量门（单帧+按轨时序）",
+    "PnP 位姿连续性",
+    "诊断消息与计时",
+    "回归测试与启动冒烟"
+  ],
+  "recognition_chain_changed": false,
+  "default_behavior": "开关全开时只拒绝明显异常；关闭开关回到改造前行为",
+  "decisions": {
+    "suspect_policy": "skip（跳过本帧测量，交下游短时预测；pass 仅用于 A/B）",
+    "corner_gate_enabled": true,
+    "pnp_continuity_enabled": true
+  },
+  "changes": {
+    "corner_gate.hpp/.cpp": "单帧合法性（有限/越界/凸/自交/最短边/面积/点序）+ 按轨时序（单角残差、边长/面积跳变、关联歧义）；只读评估、仅 VALID 提交历史",
+    "pose_continuity.hpp/.cpp": "PnP 后按 dt 归一化的位置步长/速度与 yaw 步长/转速上界；±180 环绕；被拒不写历史",
+    "armor_detector_node": "detectArmors 之后评估门控并生成 PnP 输入；PnP 后过滤位姿；预览绿框=实际 PnP 观测；新增 gate_ms/pnp_guard_ms 计时；模式/参数切换时重置门控状态",
+    "DebugStabilization/StabilizationTarget": "新消息与新话题 /armor_detector/debug_stabilization（有订阅者才发）",
+    "params": "stabilization.* 只读参数（启动时读取，修改后重启）"
+  },
+  "build": {
+    "packages": [
+      "rm_interfaces",
+      "armor_detector",
+      "armor_solver"
+    ],
+    "result": "pass"
+  },
+  "ctest": {
+    "armor_detector": "100% tests passed, 0 tests failed out of 17",
+    "armor_solver": "100% tests passed, 0 tests failed out of 7",
+    "new_tests": [
+      "test_corner_gate (11)",
+      "test_pose_continuity (7)"
+    ]
+  },
+  "launch_smoke": {
+    "command": "ROS_DOMAIN_ID=77 ros2 launch rm_bringup auto_aim.launch.py camera:=false",
+    "result": "pass",
+    "observed": "节点启动；参数 true/skip/true；话题 /armor_detector/debug_stabilization 存在；日志 Stabilization stage1: corner gate on, PnP continuity on; suspect policy skip"
+  },
+  "protected_hashes": {
+    "files": 29,
+    "verification": "pass"
+  },
+  "limitations": [
+    "阈值为保守初值，未做实机误拒率与输出保留率验收",
+    "被跳过目标当帧不画绿框、无位姿属预期（交下游短时预测）；需实机观察是否影响正常快速运动",
+    "新增耗时仅有计时标签，未在实机量化 P50/P95"
+  ],
+  "rollback": [
+    "stabilization.corner_gate_enabled=false 与 stabilization.pnp_continuity_enabled=false 后重启检测器即回到改造前输出路径",
+    "或恢复 before-stage1.tar.gz 并删除 8 个新增文件"
+  ],
+  "next": "按用户安排继续阶段3（角点滤波+预览双框）或阶段4（Guard-D）",
+  "addendum_20261126": {
+    "reason": "用户要求前端视觉不掉帧：增加连续拒绝安全阀与灰色原始框显示",
+    "changes": {
+      "corner_gate": "max_consecutive_rejections（默认 2；0=全部放行仅统计）+ FORCED_PASS 原因位；commit 累计连续拒绝计数，强制放行时重建历史",
+      "preview_overlay": "新增 drawSkippedCorners：被跳过检测以灰色细框+状态文字显示（仅显示，不参与 PnP）",
+      "node": "参数 gate_max_consecutive_rejections；PreviewJob 携带 skipped_armors/labels；renderPreview 叠加灰色框",
+      "tests": "test_corner_gate 新增 3 例（安全阀/0 放行/单帧非法不豁免）、test_preview_skipped 新增 2 例"
+    },
+    "tests": {
+      "armor_detector": "100% tests passed, 0 tests failed out of 18",
+      "armor_solver": "100% tests passed, 0 tests failed out of 7"
+    },
+    "launch_smoke": "rg (ROS_DOMAIN_ID=77, camera:=false) 参数 gate_max_consecutive_rejections=2，stage1 日志正常"
+  }
+}

@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/z/.cache/shaobing/f8083f5c128d7174/build/icp_registration/icp_registration_node" "TARGETS" "icp_registration_node" "DESTINATION" "lib/icp_registration")

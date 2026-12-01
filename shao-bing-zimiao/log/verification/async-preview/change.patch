@@ -1,0 +1,1483 @@
+--- before/JF_vision/rm_auto_aim/armor_detector/CMakeLists.txt
++++ after/JF_vision/rm_auto_aim/armor_detector/CMakeLists.txt
+@@ -106,6 +106,10 @@
+   target_link_libraries(test_single_target_selector ${PROJECT_NAME})
+   ament_add_gtest(test_multi_target_selector test/test_multi_target_selector.cpp)
+   target_link_libraries(test_multi_target_selector ${PROJECT_NAME})
++  ament_add_gtest(test_latest_frame_worker test/test_latest_frame_worker.cpp TIMEOUT 15)
++  target_link_libraries(test_latest_frame_worker ${PROJECT_NAME})
++  ament_add_gtest(test_stage_timings test/test_stage_timings.cpp)
++  target_link_libraries(test_stage_timings ${PROJECT_NAME})
+ 
+ endif()
+ 
+--- before/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp
++++ after/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp
+@@ -58,7 +58,8 @@
+     const std::vector<Armor> & predictions = {});
+   cv::Mat preprocessImage(const cv::Mat & input) const;
+   cv::Mat getAllNumbersImage() const;
+-  void drawResults(cv::Mat & img, const std::vector<Armor> & observations) const;
++  std::vector<cv::Mat> numberImages() const;
++  static void drawResults(cv::Mat & img, const std::vector<Armor> & observations);
+   DigitParams digit_params;
+   EnemyColor detect_color;
+   std::unique_ptr<NumberClassifier> classifier;
+--- before/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp
++++ after/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp
+@@ -44,15 +44,18 @@
+ #include "armor_detector/armor_detector.hpp"
+ #include "armor_detector/armor_pose_estimator.hpp"
+ #include "armor_detector/digit_tracker.hpp"
++#include "armor_detector/latest_frame_worker.hpp"
+ #include "armor_detector/multi_target_selector.hpp"
+ #include "armor_detector/number_classifier.hpp"
+ #include "armor_detector/preview_image.hpp"
+ #include "armor_detector/single_target_selector.hpp"
+ #include "rm_interfaces/msg/armors.hpp"
++#include "rm_interfaces/msg/pipeline_timing.hpp"
+ #include "rm_interfaces/msg/target.hpp"
+ #include "rm_interfaces/srv/set_mode.hpp"
+ #include "rm_utils/heartbeat.hpp"
+ #include "rm_utils/logger/log.hpp"
++#include "rm_utils/performance/stage_timings.hpp"
+ 
+ namespace fyt::auto_aim
+ {
+@@ -64,6 +67,7 @@
+ {
+ public:
+   ArmorDetectorNode(const rclcpp::NodeOptions & options);
++  ~ArmorDetectorNode() override;
+ 
+ private:
+   void imageCallback(const sensor_msgs::msg::Image::ConstSharedPtr img_msg);
+@@ -79,7 +83,25 @@
+   void createDebugPublishers() noexcept;
+   void destroyDebugPublishers() noexcept;
+ 
+-  void publishMarkers() noexcept;
++  struct PreviewJob
++  {
++    sensor_msgs::msg::Image::ConstSharedPtr image;
++    std::vector<Armor> armors;
++    rm_interfaces::msg::Armors poses;
++    std::vector<ArmorOrientation> orientations;
++    std::vector<TrackedDigit> measured_tracks, predicted_tracks;
++    cv::Mat binary;
++    std::vector<cv::Mat> numbers;
++    cv::Point2f camera_center;
++    double enqueued_seconds = 0;
++    double result_age_ms = 0;
++  };
++  void renderPreview(PreviewJob job);
++  void recordTiming(
++    performance::StageTimings & timings, const std::vector<double> & values,
++    const std_msgs::msg::Header & header, uint8_t stage,
++    const rclcpp::Publisher<rm_interfaces::msg::PipelineTiming>::SharedPtr & publisher,
++    uint64_t replaced_frames = 0);
+ 
+   void setModeCallback(
+     const std::shared_ptr<rm_interfaces::srv::SetMode::Request> request,
+@@ -149,14 +171,17 @@
+   bool debug_;
+   int preview_width_ = 1280, preview_height_ = 720;
+   double preview_max_fps_ = 30.0;
+-  PreviewRateLimiter preview_limiter_;
++  std::unique_ptr<LatestFrameWorker<PreviewJob>> preview_worker_;
++  bool timing_enabled_ = true;
++  double timing_interval_ = 2.0;
++  std::unique_ptr<performance::StageTimings> detector_timings_, preview_timings_;
++  rclcpp::Publisher<rm_interfaces::msg::PipelineTiming>::SharedPtr timing_pub_, preview_timing_pub_;
+   std::shared_ptr<rclcpp::ParameterEventHandler> debug_param_sub_;
+   std::shared_ptr<rclcpp::ParameterCallbackHandle> debug_cb_handle_;
+   rclcpp::Publisher<rm_interfaces::msg::DebugArmors>::SharedPtr armors_data_pub_;
+   image_transport::Publisher binary_img_pub_;
+   image_transport::Publisher number_img_pub_;
+   image_transport::Publisher result_img_pub_;
+-  cv::Mat debug_result_image_;
+ };
+ 
+ }  // namespace fyt::auto_aim
+--- before/JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp
+@@ -282,15 +282,21 @@
+ }
+ cv::Mat Detector::getAllNumbersImage() const
+ {
+-  std::vector<cv::Mat> images;
+-  for (const auto & armor : armors_)
+-    if (!armor.number_img.empty()) images.push_back(armor.number_img);
++  const auto images = numberImages();
+   if (images.empty()) return cv::Mat::zeros(28, 28, CV_8UC1);
+   cv::Mat result;
+   cv::vconcat(images, result);
+   return result;
+ }
+-void Detector::drawResults(cv::Mat & image, const std::vector<Armor> & observations) const
++std::vector<cv::Mat> Detector::numberImages() const
++{
++  std::vector<cv::Mat> images;
++  images.reserve(armors_.size());
++  for (const auto & armor : armors_)
++    if (!armor.number_img.empty()) images.push_back(armor.number_img);
++  return images;
++}
++void Detector::drawResults(cv::Mat & image, const std::vector<Armor> & observations)
+ {
+   for (const auto & armor : observations) {
+     for (int i = 0; i < 4; ++i) {
+--- before/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
+@@ -61,6 +61,15 @@
+ {
+ namespace
+ {
++using SteadyClock = std::chrono::steady_clock;
++double steadySeconds()
++{
++  return std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count();
++}
++double milliseconds(SteadyClock::time_point first, SteadyClock::time_point last)
++{
++  return std::chrono::duration<double, std::milli>(last - first).count();
++}
+ int checkedInteger(const rclcpp::Parameter & parameter)
+ {
+   const auto value = parameter.as_int();
+@@ -139,6 +148,10 @@
+   // Armors Publisher
+   armors_pub_ = this->create_publisher<rm_interfaces::msg::Armors>(
+     "armor_detector/armors", rclcpp::SensorDataQoS());
++  timing_pub_ = this->create_publisher<rm_interfaces::msg::PipelineTiming>(
++    "armor_detector/timing", rclcpp::SensorDataQoS().keep_last(1));
++  preview_timing_pub_ = this->create_publisher<rm_interfaces::msg::PipelineTiming>(
++    "armor_detector/preview_timing", rclcpp::SensorDataQoS().keep_last(1));
+ 
+   // Transform initialize
+   odom_frame_ = this->declare_parameter("target_frame", "odom");
+@@ -231,28 +244,33 @@
+   heartbeat_ = HeartBeatPublisher::create(this);
+ }
+ 
++ArmorDetectorNode::~ArmorDetectorNode()
++{
++  // Join before any image publisher, estimator or node state is destroyed.
++  destroyDebugPublishers();
++}
++
+ void ArmorDetectorNode::imageCallback(const sensor_msgs::msg::Image::ConstSharedPtr img_msg)
+ {
+-  // Get the transform from odom to gimbal
++  const auto callback_start = SteadyClock::now();
+   try {
+-    rclcpp::Time target_time = img_msg->header.stamp;
+-    auto odom_to_gimbal = tf2_buffer_->lookupTransform(
+-      odom_frame_, img_msg->header.frame_id, target_time, rclcpp::Duration::from_seconds(0.01));
+-    auto msg_q = odom_to_gimbal.transform.rotation;
+-    tf2::Quaternion tf_q;
+-    tf2::fromMsg(msg_q, tf_q);
+-    tf2::Matrix3x3 tf2_matrix = tf2::Matrix3x3(tf_q);
+-    imu_to_camera_ << tf2_matrix.getRow(0)[0], tf2_matrix.getRow(0)[1], tf2_matrix.getRow(0)[2],
+-      tf2_matrix.getRow(1)[0], tf2_matrix.getRow(1)[1], tf2_matrix.getRow(1)[2],
+-      tf2_matrix.getRow(2)[0], tf2_matrix.getRow(2)[1], tf2_matrix.getRow(2)[2];
+-    camera_position_ << odom_to_gimbal.transform.translation.x,
+-      odom_to_gimbal.transform.translation.y, odom_to_gimbal.transform.translation.z;
+-  } catch (...) {
+-    FYT_ERROR("armor_detector", "Something Wrong when lookUpTransform");
++    auto transform = tf2_buffer_->lookupTransform(
++      odom_frame_, img_msg->header.frame_id, rclcpp::Time(img_msg->header.stamp),
++      rclcpp::Duration::from_seconds(0.01));
++    tf2::Quaternion quaternion;
++    tf2::fromMsg(transform.transform.rotation, quaternion);
++    const tf2::Matrix3x3 rotation(quaternion);
++    for (int row = 0; row < 3; ++row)
++      for (int column = 0; column < 3; ++column)
++        imu_to_camera_(row, column) = rotation[row][column];
++    camera_position_ << transform.transform.translation.x, transform.transform.translation.y,
++      transform.transform.translation.z;
++  } catch (const tf2::TransformException & error) {
++    RCLCPP_WARN_THROTTLE(
++      get_logger(), *get_clock(), 2000, "Image TF unavailable: %s", error.what());
+     return;
+   }
+-
+-  // Detect armors
++  const auto tf_done = SteadyClock::now();
+   std::vector<Armor> armors;
+   try {
+     armors = detectArmors(img_msg);
+@@ -260,91 +278,197 @@
+     FYT_ERROR("armor_detector", "Invalid image: {}", error.what());
+     return;
+   }
+-
+-  // Init message
++  const auto detection_done = SteadyClock::now();
+   armors_msg_.header = img_msg->header;
+   armors_msg_.armors.clear();
+-
+-  // Extract armor poses
+   if (
+-    armor_pose_estimator_ != nullptr && cam_info_ && img_msg->width == cam_info_->width &&
++    armor_pose_estimator_ && cam_info_ && img_msg->width == cam_info_->width &&
+     img_msg->height == cam_info_->height) {
+     detector_->debug_armors.pose_available = true;
+     armors_msg_.armors = armor_pose_estimator_->extractArmorPoses(
+       armors, imu_to_camera_, camera_position_, rclcpp::Time(img_msg->header.stamp).seconds());
+-
+-    // std::string path =
+-    //   fmt::format("/home/zcf/fyt2024-log/images/{}/{}.jpg",
+-    //   armor_msg.number, now().seconds());
+-    // cv::imwrite(path, armor.number_img);
+   } else {
+     RCLCPP_WARN_THROTTLE(
+       get_logger(), *get_clock(), 2000,
+       "PnP unavailable: check CameraInfo and original image dimensions");
+   }
+-
+-  // Publishing marker
+-  if (debug_) {
+-    marker_array_.markers.clear();
+-    armor_marker_.id = 0;
+-    text_marker_.id = 0;
+-    armor_marker_.header = text_marker_.header = armors_msg_.header;
+-    // Fill the markers
+-    for (size_t i = 0; i < armors_msg_.armors.size(); ++i) {
+-      const auto & armor = armors_msg_.armors[i];
+-      armor_marker_.pose = armor.pose;
+-      armor_marker_.id++;
+-      text_marker_.pose.position = armor.pose.position;
+-      text_marker_.id++;
+-      text_marker_.pose.position.y -= 0.1;
+-      text_marker_.text = armor.number;
+-      // Display LEFT/RIGHT orientation, angle and confidence.
+-      if (armor_pose_estimator_ && i < armor_pose_estimator_->orientations().size()) {
+-        const auto & orientation = armor_pose_estimator_->orientations()[i];
+-        std::ostringstream label;
+-        label << armorDirectionName(orientation.direction) << " " << std::showpos << std::fixed
+-              << std::setprecision(1) << orientation.relative_yaw_deg << "deg q=" << std::noshowpos
+-              << std::setprecision(2) << orientation.confidence << " range="
+-              << std::sqrt(
+-                   armor.pose.position.x * armor.pose.position.x +
+-                   armor.pose.position.y * armor.pose.position.y +
+-                   armor.pose.position.z * armor.pose.position.z)
+-              << "m";
+-        text_marker_.text += " " + label.str();
+-        if (!debug_result_image_.empty() && orientation.source_index < armors.size()) {
+-          const auto center = armors[orientation.source_index].center;
+-          const cv::Point origin(
+-            std::clamp(
+-              static_cast<int>(center.x) - 90, 0, std::max(0, debug_result_image_.cols - 320)),
+-            std::clamp(
+-              static_cast<int>(center.y) + 45, 20, std::max(20, debug_result_image_.rows - 5)));
+-          const cv::Scalar color = orientation.direction == ArmorDirection::UNKNOWN
+-                                     ? cv::Scalar(255, 180, 0)
+-                                     : cv::Scalar(0, 255, 0);
+-          cv::putText(
+-            debug_result_image_, label.str(), origin, cv::FONT_HERSHEY_SIMPLEX, 0.55, color, 2);
+-        }
+-      }
+-      marker_array_.markers.emplace_back(armor_marker_);
+-      marker_array_.markers.emplace_back(text_marker_);
+-    }
+-    publishMarkers();
+-    if (!debug_result_image_.empty()) {
+-      const auto preview = letterboxPreview(debug_result_image_, {preview_width_, preview_height_});
+-      result_img_pub_.publish(cv_bridge::CvImage(img_msg->header, "rgb8", preview).toImageMsg());
+-    }
+-  }
+-
+-  // Publishing detected armors
++  const auto pose_done = SteadyClock::now();
++
++  // The control path completes before any drawing, resize, image encoding or markers.
+   armors_pub_->publish(armors_msg_);
+-  if (debug_ && armors_data_pub_->get_subscription_count() > 0) {
+-    // Same-frame counts distinguish classification/geometry, temporal selection,
+-    // and pose filtering without extra image processing or per-frame logging.
++  const auto result_done = SteadyClock::now();
++  const double result_age_ms =
++    std::max(0.0, (this->now() - rclcpp::Time(img_msg->header.stamp)).seconds() * 1000);
++  if (debug_ && armors_data_pub_ && armors_data_pub_->get_subscription_count() > 0) {
+     auto & diagnostic = detector_->debug_armors;
+     diagnostic.header = img_msg->header;
+     diagnostic.selected_candidates = armors.size();
+     diagnostic.pose_outputs = armors_msg_.armors.size();
+     armors_data_pub_->publish(diagnostic);
++  }
++  if (timing_enabled_) {
++    recordTiming(
++      *detector_timings_,
++      {milliseconds(callback_start, tf_done), milliseconds(tf_done, detection_done),
++       milliseconds(detection_done, pose_done), milliseconds(pose_done, result_done),
++       milliseconds(callback_start, result_done), result_age_ms},
++      img_msg->header, rm_interfaces::msg::PipelineTiming::DETECTOR, timing_pub_);
++  }
++
++  if (!debug_ || !preview_worker_) return;
++  const bool result_requested = result_img_pub_.getNumSubscribers() > 0;
++  const bool binary_requested = binary_img_pub_.getNumSubscribers() > 0;
++  const bool numbers_requested = number_img_pub_.getNumSubscribers() > 0;
++  const bool markers_requested = marker_pub_->get_subscription_count() > 0;
++  if (!result_requested && !binary_requested && !numbers_requested && !markers_requested) return;
++  PreviewJob job;
++  job.image = img_msg;
++  job.armors = armors;
++  job.poses = armors_msg_;
++  // Snapshot only immutable, same-frame data. The worker never reads detector/estimator state.
++  if (detector_->debug_armors.pose_available)
++    job.orientations = armor_pose_estimator_->orientations();
++  job.camera_center = cam_center_;
++  job.measured_tracks = measured_digit_tracks_;
++  job.predicted_tracks = predicted_digit_tracks_;
++  if (binary_requested) job.binary = detector_->binary_img;
++  if (numbers_requested && !armors.empty()) job.numbers = detector_->numberImages();
++  job.result_age_ms = result_age_ms;
++  job.enqueued_seconds = steadySeconds();
++  preview_worker_->submit(std::move(job));
++}
++
++void ArmorDetectorNode::recordTiming(
++  performance::StageTimings & timings, const std::vector<double> & values,
++  const std_msgs::msg::Header & header, uint8_t stage,
++  const rclcpp::Publisher<rm_interfaces::msg::PipelineTiming>::SharedPtr & publisher,
++  uint64_t replaced_frames)
++{
++  if (!timings.add(values) || !timings.ready(steadySeconds())) return;
++  const auto snapshot = timings.take(steadySeconds());
++  rm_interfaces::msg::PipelineTiming message;
++  message.header = header;
++  message.stage = stage;
++  message.sample_count = snapshot.sample_count;
++  message.window_seconds = snapshot.window_seconds;
++  message.labels = snapshot.labels;
++  message.mean_ms = snapshot.mean_ms;
++  message.p95_ms = snapshot.p95_ms;
++  message.max_ms = snapshot.max_ms;
++  message.replaced_frames = replaced_frames;
++  if (publisher) publisher->publish(message);
++  std::ostringstream summary;
++  for (size_t i = 0; i < snapshot.labels.size(); ++i)
++    summary << snapshot.labels[i] << "=" << std::fixed << std::setprecision(2)
++            << snapshot.mean_ms[i] << "/" << snapshot.p95_ms[i] << "ms ";
++  RCLCPP_INFO(
++    get_logger(), "%s timing n=%u mean/p95: %s(replaced=%llu)",
++    stage == rm_interfaces::msg::PipelineTiming::PREVIEW ? "preview" : "detector",
++    snapshot.sample_count, summary.str().c_str(), static_cast<unsigned long long>(replaced_frames));
++}
++
++void ArmorDetectorNode::renderPreview(PreviewJob job)
++{
++  const auto started = SteadyClock::now();
++  const double queue_wait_ms = std::max(0.0, (steadySeconds() - job.enqueued_seconds) * 1000);
++  cv::Mat result, binary, numbers;
++  if (result_img_pub_.getNumSubscribers() > 0) {
++    result = cv_bridge::toCvCopy(job.image, "rgb8")->image;
++    Detector::drawResults(result, job.armors);
++    for (const auto & prediction : job.predicted_tracks) {
++      if (
++        !prediction.confirmed ||
++        std::any_of(
++          job.measured_tracks.begin(), job.measured_tracks.end(),
++          [&](const TrackedDigit & measured) { return measured.track_id == prediction.track_id; }))
++        continue;
++      const auto & predicted = prediction.armor;
++      for (int edge = 0; edge < 4; ++edge) {
++        const auto a = predicted.corners[edge], b = predicted.corners[(edge + 1) % 4];
++        const double length = cv::norm(b - a);
++        for (double distance = 0; length >= 1 && distance < length; distance += 16)
++          cv::line(
++            result, a + (b - a) * static_cast<float>(distance / length),
++            a + (b - a) * static_cast<float>(std::min(distance + 8, length) / length),
++            {255, 200, 0}, 1);
++      }
++      cv::putText(
++        result, "PREDICTED T" + std::to_string(prediction.track_id), predicted.center,
++        cv::FONT_HERSHEY_SIMPLEX, 0.55, {255, 200, 0}, 1);
++    }
++    cv::circle(result, job.camera_center, 5, cv::Scalar(255, 0, 0), 2);
++    std::ostringstream age;
++    age << "Result age: " << std::fixed << std::setprecision(2) << job.result_age_ms << "ms";
++    cv::putText(result, age.str(), {10, 30}, cv::FONT_HERSHEY_SIMPLEX, 1.0, {0, 255, 0}, 2);
++  }
++  marker_array_.markers.clear();
++  armor_marker_.action = visualization_msgs::msg::Marker::ADD;
++  text_marker_.action = visualization_msgs::msg::Marker::ADD;
++  armor_marker_.id = text_marker_.id = 0;
++  armor_marker_.header = text_marker_.header = job.poses.header;
++  for (size_t i = 0; i < job.poses.armors.size(); ++i) {
++    const auto & armor = job.poses.armors[i];
++    armor_marker_.pose = armor.pose;
++    ++armor_marker_.id;
++    text_marker_.pose.position = armor.pose.position;
++    ++text_marker_.id;
++    text_marker_.pose.position.y -= 0.1;
++    text_marker_.text = armor.number;
++    if (i < job.orientations.size()) {
++      const auto & orientation = job.orientations[i];
++      std::ostringstream label;
++      label << armorDirectionName(orientation.direction) << " " << std::showpos << std::fixed
++            << std::setprecision(1) << orientation.relative_yaw_deg << "deg q=" << std::noshowpos
++            << std::setprecision(2) << orientation.confidence << " range="
++            << std::sqrt(
++                 armor.pose.position.x * armor.pose.position.x +
++                 armor.pose.position.y * armor.pose.position.y +
++                 armor.pose.position.z * armor.pose.position.z)
++            << "m";
++      text_marker_.text += " " + label.str();
++      if (!result.empty() && orientation.source_index < job.armors.size()) {
++        const auto center = job.armors[orientation.source_index].center;
++        const cv::Point origin(
++          std::clamp(static_cast<int>(center.x) - 90, 0, std::max(0, result.cols - 320)),
++          std::clamp(static_cast<int>(center.y) + 45, 20, std::max(20, result.rows - 5)));
++        const cv::Scalar color = orientation.direction == ArmorDirection::UNKNOWN
++                                   ? cv::Scalar(255, 180, 0)
++                                   : cv::Scalar(0, 255, 0);
++        cv::putText(result, label.str(), origin, cv::FONT_HERSHEY_SIMPLEX, 0.55, color, 2);
++      }
++    }
++    marker_array_.markers.push_back(armor_marker_);
++    marker_array_.markers.push_back(text_marker_);
++  }
++  if (!result.empty()) result = letterboxPreview(result, {preview_width_, preview_height_});
++  if (!job.binary.empty() && binary_img_pub_.getNumSubscribers() > 0) binary = job.binary;
++  if (!job.numbers.empty() && number_img_pub_.getNumSubscribers() > 0)
++    cv::vconcat(job.numbers, numbers);
++  const auto render_done = SteadyClock::now();
++  if (!result.empty())
++    result_img_pub_.publish(cv_bridge::CvImage(job.image->header, "rgb8", result).toImageMsg());
++  if (!binary.empty())
++    binary_img_pub_.publish(cv_bridge::CvImage(job.image->header, "mono8", binary).toImageMsg());
++  if (!numbers.empty())
++    number_img_pub_.publish(cv_bridge::CvImage(job.image->header, "mono8", numbers).toImageMsg());
++  if (marker_pub_->get_subscription_count() > 0) {
++    using Marker = visualization_msgs::msg::Marker;
++    if (job.poses.armors.empty()) {
++      armor_marker_.action = Marker::DELETEALL;
++      marker_array_.markers.push_back(armor_marker_);
++    }
++    marker_pub_->publish(marker_array_);
++  }
++  const auto published = SteadyClock::now();
++  if (timing_enabled_) {
++    const double frame_age_ms =
++      std::max(0.0, (this->now() - rclcpp::Time(job.image->header.stamp)).seconds() * 1000);
++    recordTiming(
++      *preview_timings_,
++      {queue_wait_ms, milliseconds(started, render_done), milliseconds(render_done, published),
++       frame_age_ms},
++      job.image->header, rm_interfaces::msg::PipelineTiming::PREVIEW, preview_timing_pub_,
++      preview_worker_->replaced());
+   }
+ }
+ 
+@@ -415,6 +539,15 @@
+   preview_width_ = integer("preview.width", preview_width_);
+   preview_height_ = integer("preview.height", preview_height_);
+   preview_max_fps_ = parameter("preview.max_fps", preview_max_fps_);
++  timing_enabled_ = parameter("timing.enabled", timing_enabled_);
++  timing_interval_ = parameter("timing.interval", timing_interval_);
++  if (!std::isfinite(timing_interval_) || timing_interval_ < 0.5 || timing_interval_ > 60)
++    throw std::invalid_argument("Timing interval must be in [0.5,60] seconds");
++  detector_timings_ = std::make_unique<performance::StageTimings>(
++    std::vector<std::string>{
++      "tf_ms", "detect_ms", "pnp_ms", "armors_publish_ms", "callback_to_result_ms",
++      "result_frame_age_ms"},
++    timing_interval_);
+   if (
+     preview_width_ < 128 || preview_height_ < 128 || preview_width_ > 3840 ||
+     preview_height_ > 2160 || !std::isfinite(preview_max_fps_) || preview_max_fps_ < 1 ||
+@@ -592,66 +725,6 @@
+     diagnostic.selection_valid_candidates = selection.valid_candidates;
+     diagnostic.selection_association_rejections = selection.association_rejections;
+   }
+-  debug_result_image_.release();
+-
+-  auto final_time = this->now();
+-  auto latency = (final_time - img_msg->header.stamp).seconds() * 1000;
+-
+-  // Publish debug info
+-  if (debug_) {
+-    if (binary_img_pub_.getNumSubscribers() > 0 && !detector_->binary_img.empty())
+-      binary_img_pub_.publish(
+-        cv_bridge::CvImage(img_msg->header, "mono8", detector_->binary_img).toImageMsg());
+-
+-    if (!armors.empty() && number_img_pub_.getNumSubscribers() > 0) {
+-      auto all_num_img = detector_->getAllNumbersImage();
+-      number_img_pub_.publish(
+-        *cv_bridge::CvImage(img_msg->header, "mono8", all_num_img).toImageMsg());
+-    }
+-
+-    // Keep the incoming image intact and publish once, after pose labels are ready.
+-    const double steady_seconds =
+-      std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+-    if (
+-      result_img_pub_.getNumSubscribers() == 0 ||
+-      !preview_limiter_.ready(steady_seconds, preview_max_fps_))
+-      return armors;
+-    debug_result_image_ = img.clone();
+-    auto & result_image = debug_result_image_;
+-    detector_->drawResults(result_image, armors);
+-    for (const auto & prediction : predicted_digit_tracks_) {
+-      if (
+-        !prediction.confirmed ||
+-        std::any_of(
+-          measured_digit_tracks_.begin(), measured_digit_tracks_.end(),
+-          [&](const TrackedDigit & measured) { return measured.track_id == prediction.track_id; }))
+-        continue;
+-      const auto & predicted = prediction.armor;
+-      for (int edge = 0; edge < 4; ++edge) {
+-        const auto a = predicted.corners[edge], b = predicted.corners[(edge + 1) % 4];
+-        const double length = cv::norm(b - a);
+-        if (length < 1) continue;
+-        for (double distance = 0; distance < length; distance += 16)
+-          cv::line(
+-            result_image, a + (b - a) * static_cast<float>(distance / length),
+-            a + (b - a) * static_cast<float>(std::min(distance + 8, length) / length),
+-            {255, 200, 0}, 1);
+-      }
+-      cv::putText(
+-        result_image, "PREDICTED T" + std::to_string(prediction.track_id), predicted.center,
+-        cv::FONT_HERSHEY_SIMPLEX, 0.55, {255, 200, 0}, 1);
+-    }
+-
+-    // Draw camera center
+-    cv::circle(result_image, cam_center_, 5, cv::Scalar(255, 0, 0), 2);
+-    // Draw latency
+-    std::stringstream latency_ss;
+-    latency_ss << "Latency: " << std::fixed << std::setprecision(2) << latency << "ms";
+-    auto latency_s = latency_ss.str();
+-    cv::putText(
+-      result_image, latency_s, cv::Point(10, 30), cv::FONT_HERSHEY_SIMPLEX, 1.0,
+-      cv::Scalar(0, 255, 0), 2);
+-  }
+ 
+   return armors;
+ }
+@@ -733,32 +806,49 @@
+ 
+ void ArmorDetectorNode::createDebugPublishers() noexcept
+ {
++  if (preview_worker_) return;
+   armors_data_pub_ =
+     this->create_publisher<rm_interfaces::msg::DebugArmors>("armor_detector/debug_armors", 10);
+   if (!this->has_parameter("armor_detector.result_img.jpeg_quality"))
+     this->declare_parameter("armor_detector.result_img.jpeg_quality", 50);
+   if (!this->has_parameter("armor_detector.binary_img.jpeg_quality"))
+     this->declare_parameter("armor_detector.binary_img.jpeg_quality", 50);
+-  binary_img_pub_ = image_transport::create_publisher(this, "armor_detector/binary_img");
+-  number_img_pub_ = image_transport::create_publisher(this, "armor_detector/number_img");
+-  result_img_pub_ = image_transport::create_publisher(this, "armor_detector/result_img");
++  auto preview_qos = rmw_qos_profile_default;
++  preview_qos.depth = 1;
++  binary_img_pub_ =
++    image_transport::create_publisher(this, "armor_detector/binary_img", preview_qos);
++  number_img_pub_ =
++    image_transport::create_publisher(this, "armor_detector/number_img", preview_qos);
++  result_img_pub_ =
++    image_transport::create_publisher(this, "armor_detector/result_img", preview_qos);
++  preview_timings_ = std::make_unique<performance::StageTimings>(
++    std::vector<std::string>{
++      "queue_wait_ms", "render_ms", "image_publish_ms", "preview_frame_age_ms"},
++    timing_interval_);
++  preview_worker_ = std::make_unique<LatestFrameWorker<PreviewJob>>(
++    [this](PreviewJob job) {
++      try {
++        renderPreview(std::move(job));
++      } catch (const std::exception & error) {
++        RCLCPP_WARN_THROTTLE(
++          get_logger(), *get_clock(), 2000, "Preview frame discarded: %s", error.what());
++        throw;
++      }
++    },
++    preview_max_fps_);
+ }
+ 
+ void ArmorDetectorNode::destroyDebugPublishers() noexcept
+ {
++  if (preview_worker_) {
++    preview_worker_->stop();
++    preview_worker_.reset();
++  }
+   armors_data_pub_.reset();
+ 
+   binary_img_pub_.shutdown();
+   number_img_pub_.shutdown();
+   result_img_pub_.shutdown();
+-}
+-
+-void ArmorDetectorNode::publishMarkers() noexcept
+-{
+-  using Marker = visualization_msgs::msg::Marker;
+-  armor_marker_.action = armors_msg_.armors.empty() ? Marker::DELETEALL : Marker::ADD;
+-  marker_array_.markers.emplace_back(armor_marker_);
+-  marker_pub_->publish(marker_array_);
+ }
+ 
+ void ArmorDetectorNode::setModeCallback(
+--- before/JF_vision/ros2_hik_camera/package.xml
++++ after/JF_vision/ros2_hik_camera/package.xml
+@@ -17,6 +17,8 @@
+   <depend>image_transport</depend>
+   <depend>image_transport_plugins</depend>
+   <depend>camera_info_manager</depend>
++  <depend>rm_interfaces</depend>
++  <depend>rm_utils</depend>
+ 
+   <exec_depend>camera_calibration</exec_depend>
+ 
+--- before/JF_vision/ros2_hik_camera/src/hik_camera_node.cpp
++++ after/JF_vision/ros2_hik_camera/src/hik_camera_node.cpp
+@@ -1,3 +1,9 @@
++#include <chrono>
++#include <cmath>
++#include <memory>
++#include <string>
++#include <vector>
++
+ #include "MvCameraControl.h"
+ // ROS
+ #include <camera_info_manager/camera_info_manager.hpp>
+@@ -9,6 +15,9 @@
+ #include <sensor_msgs/msg/image.hpp>
+ #include <stdexcept>
+ 
++#include "rm_interfaces/msg/pipeline_timing.hpp"
++#include "rm_utils/performance/stage_timings.hpp"
++
+ namespace hik_camera
+ {
+ class HikCameraNode : public rclcpp::Node
+@@ -46,6 +55,21 @@
+     bool use_sensor_data_qos = this->declare_parameter("use_sensor_data_qos", true);
+     auto qos = use_sensor_data_qos ? rmw_qos_profile_sensor_data : rmw_qos_profile_default;
+     camera_pub_ = image_transport::create_camera_publisher(this, "image_raw", qos);
++
++    rcl_interfaces::msg::ParameterDescriptor timing_descriptor;
++    timing_descriptor.read_only = true;
++    timing_descriptor.description = "Low-rate timing collection; change YAML and restart camera";
++    timing_enabled_ = declare_parameter("timing.enabled", true, timing_descriptor);
++    const double timing_interval = declare_parameter("timing.interval", 2.0, timing_descriptor);
++    if (!std::isfinite(timing_interval) || timing_interval <= 0)
++      throw std::invalid_argument("Camera timing.interval must be finite and positive");
++    if (timing_enabled_) {
++      timings_ = std::make_unique<fyt::performance::StageTimings>(
++        std::vector<std::string>{"sdk_wait_ms", "pixel_convert_ms", "image_publish_ms"},
++        timing_interval);
++      timing_pub_ = create_publisher<rm_interfaces::msg::PipelineTiming>(
++        "~/timing", rclcpp::SensorDataQoS().keep_last(1));
++    }
+ 
+     declareParameters();
+ 
+@@ -76,7 +100,9 @@
+       image_msg_.encoding = "rgb8";
+ 
+       while (rclcpp::ok()) {
++        const auto wait_start = std::chrono::steady_clock::now();
+         nRet = MV_CC_GetImageBuffer(camera_handle_, &out_frame, 1000);
++        const auto wait_end = std::chrono::steady_clock::now();
+         if (MV_OK == nRet) {
+           convert_param_.pDstBuffer = image_msg_.data.data();
+           convert_param_.nDstBufferSize = image_msg_.data.size();
+@@ -84,7 +110,9 @@
+           convert_param_.nSrcDataLen = out_frame.stFrameInfo.nFrameLen;
+           convert_param_.enSrcPixelType = out_frame.stFrameInfo.enPixelType;
+ 
++          const auto convert_start = std::chrono::steady_clock::now();
+           MV_CC_ConvertPixelType(camera_handle_, &convert_param_);
++          const auto convert_end = std::chrono::steady_clock::now();
+ 
+           image_msg_.header.stamp = this->now();
+           image_msg_.height = out_frame.stFrameInfo.nHeight;
+@@ -93,10 +121,20 @@
+           image_msg_.data.resize(image_msg_.width * image_msg_.height * 3);
+ 
+           camera_info_msg_.header = image_msg_.header;
++          const auto publish_start = std::chrono::steady_clock::now();
+           camera_pub_.publish(image_msg_, camera_info_msg_);
++          const auto publish_end = std::chrono::steady_clock::now();
+ 
+           MV_CC_FreeImageBuffer(camera_handle_, &out_frame);
+           fail_conut_ = 0;
++          if (timing_enabled_) {
++            const auto ms = [](std::chrono::steady_clock::duration elapsed) {
++              return std::chrono::duration<double, std::milli>(elapsed).count();
++            };
++            recordTimings(
++              {ms(wait_end - wait_start), ms(convert_end - convert_start),
++               ms(publish_end - publish_start)});
++          }
+         } else {
+           RCLCPP_WARN(this->get_logger(), "Get buffer failed! nRet: [%x]", nRet);
+           MV_CC_StopGrabbing(camera_handle_);
+@@ -126,6 +164,31 @@
+   }
+ 
+ private:
++  void recordTimings(const std::vector<double> & values)
++  {
++    const double steady_seconds =
++      std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
++    timings_->add(values);
++    if (!timings_->ready(steady_seconds)) return;
++    const auto snapshot = timings_->take(steady_seconds);
++    rm_interfaces::msg::PipelineTiming message;
++    message.header = image_msg_.header;
++    message.stage = rm_interfaces::msg::PipelineTiming::CAMERA;
++    message.sample_count = snapshot.sample_count;
++    message.window_seconds = snapshot.window_seconds;
++    message.labels = snapshot.labels;
++    message.mean_ms = snapshot.mean_ms;
++    message.p95_ms = snapshot.p95_ms;
++    message.max_ms = snapshot.max_ms;
++    timing_pub_->publish(message);
++    RCLCPP_INFO(
++      get_logger(),
++      "Camera timing n=%u mean/P95 ms: SDK wait %.2f/%.2f, convert %.2f/%.2f, publish %.2f/%.2f "
++      "(SDK wait includes waiting for the next frame; not exposure-to-display latency)",
++      snapshot.sample_count, snapshot.mean_ms[0], snapshot.p95_ms[0], snapshot.mean_ms[1],
++      snapshot.p95_ms[1], snapshot.mean_ms[2], snapshot.p95_ms[2]);
++  }
++
+   void declareParameters()
+   {
+     rcl_interfaces::msg::ParameterDescriptor param_desc;
+@@ -184,6 +247,9 @@
+   sensor_msgs::msg::Image image_msg_;
+ 
+   image_transport::CameraPublisher camera_pub_;
++  bool timing_enabled_ = false;
++  std::unique_ptr<fyt::performance::StageTimings> timings_;
++  rclcpp::Publisher<rm_interfaces::msg::PipelineTiming>::SharedPtr timing_pub_;
+ 
+   int nRet = MV_OK;
+   void * camera_handle_;
+--- before/JF_vision/rm_interfaces/CMakeLists.txt
++++ after/JF_vision/rm_interfaces/CMakeLists.txt
+@@ -22,6 +22,7 @@
+   "msg/DebugArmor.msg"
+   "msg/DebugArmors.msg"
+   "msg/TrackerDiagnostics.msg"
++  "msg/PipelineTiming.msg"
+   "msg/DebugRuneAngle.msg"
+   "msg/Measurement.msg"
+   "msg/JudgeSystemData.msg"
+--- before/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
++++ after/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
+@@ -5,6 +5,9 @@
+     detect_color: 1 # 0: red, 1: blue
+     # Default: experimental contour-envelope corners, with the original measured geometry.
+     use_ba: false # New target mounting pitch is unmeasured; do not impose old 15-degree prior.
++    timing:
++      enabled: true
++      interval: 2.0 # Low-rate stage summaries; no per-frame logs.
+     preview:
+       width: 1280
+       height: 720
+--- before/scripts/diagnose_detection.py
++++ after/scripts/diagnose_detection.py
+@@ -19,6 +19,58 @@
+     from rm_interfaces.msg import TrackerDiagnostics
+ except ImportError:
+     TrackerDiagnostics = None
++
++try:
++    from rm_interfaces.msg import PipelineTiming
++except ImportError:
++    PipelineTiming = None
++
++
++TIMING_TOPICS = {
++    '/camera_driver/timing': '相机取流',
++    '/armor_detector/timing': '检测与结果发布',
++    '/armor_detector/preview_timing': '异步预览',
++}
++TIMING_LABELS = {
++    'sdk_wait_ms': 'SDK取帧调用等待', 'pixel_convert_ms': '像素转换',
++    'image_publish_ms': '图像发布调用', 'tf_ms': 'TF查询',
++    'detect_ms': '预处理、分类及二维关联', 'pnp_ms': 'PnP',
++    'armors_publish_ms': 'Armors发布调用',
++    'callback_to_result_ms': '图像回调至结果发布',
++    'result_frame_age_ms': '结果发布时的图像帧龄',
++    'queue_wait_ms': '预览队列等待', 'render_ms': '预览绘制及缩放',
++    'preview_frame_age_ms': '预览发布后的图像帧龄',
++}
++
++
++def timing_snapshot(msg):
++    """Keep one timing window; tolerate unknown labels and malformed arrays."""
++    labels = list(msg.labels)
++    arrays = {name: list(getattr(msg, name)) for name in ('mean_ms', 'p95_ms', 'max_ms')}
++    errors = []
++    if any(len(values) != len(labels) for values in arrays.values()):
++        errors.append('计时标签与数值数组长度不一致')
++    metrics = []
++    for index, label in enumerate(labels):
++        row = {'label': label, 'label_zh': TIMING_LABELS.get(label, label)}
++        for name, values in arrays.items():
++            value = values[index] if index < len(values) else None
++            if value is None or not math.isfinite(value) or value < 0:
++                errors.append(f'{label}.{name}缺失或不是非负有限毫秒数')
++                value = None
++            row[name] = value
++        metrics.append(row)
++    window = msg.window_seconds
++    if not math.isfinite(window) or window < 0:
++        errors.append('窗口时长无效')
++        window = None
++    return {
++        'stage': msg.stage, 'sample_count': msg.sample_count,
++        'window_seconds': window, 'metrics': metrics,
++        'replaced_frames': msg.replaced_frames,
++        'stamp': {'sec': msg.header.stamp.sec, 'nanosec': msg.header.stamp.nanosec},
++        'frame_id': msg.header.frame_id, 'errors': errors,
++    }
+ 
+ 
+ REJECTION_REASONS = {
+@@ -301,6 +353,8 @@
+     tracker_reasons, tracker_states, tracker_totals = Counter(), Counter(), Counter()
+     tracker_ranges = {}
+     tracking_pairs = TrackingPairs()
++    pipeline_timings = {}
++    timing_received_at = {}
+     structured_frames = 0
+     metric_ranges = {}
+     numbers = Counter()
+@@ -317,7 +371,8 @@
+             'digit.allowed_numbers', 'digit.min_number_aspect_ratio',
+             'digit.max_number_aspect_ratio', 'digit.min_fill_ratio', 'digit.max_fill_ratio',
+             'digit.min_area', 'digit.min_side',
+-            'selection.enabled', 'selection.motion_enabled', 'selection.prediction_horizon',
++            'selection.enabled', 'selection.max_targets', 'selection.motion_enabled',
++            'selection.prediction_horizon',
+             'selection.recovery_timeout', 'selection.lost_timeout',
+             'selection.max_prediction_scale', 'selection.measurement_noise_px',
+             'selection.acceleration_noise', 'selection.min_observations',
+@@ -338,6 +393,10 @@
+         nonlocal best_score, last_image_sample, structured_frames
+         counts[topic] += 1
+         latest[topic] = msg
++        if topic in TIMING_TOPICS:
++            pipeline_timings[topic] = timing_snapshot(msg)
++            timing_received_at[topic] = time.monotonic()
++            return
+         if topic in ('/image_raw', '/armor_detector/debug_armors') and hasattr(msg, 'header'):
+             failure_samples.add(topic, msg)
+         if topic == '/armor_detector/debug_armors':
+@@ -422,6 +481,8 @@
+     }
+     if TrackerDiagnostics is not None:
+         topics['/armor_solver/debug_tracking'] = TrackerDiagnostics
++    if PipelineTiming is not None:
++        topics.update({topic: PipelineTiming for topic in TIMING_TOPICS})
+     if not args.counters_only:
+         topics.update({
+             '/image_raw': Image,
+@@ -467,6 +528,19 @@
+         'tracker_totals': dict(tracker_totals),
+         'tracker_metric_ranges': tracker_ranges,
+         'same_stamp_pipeline': tracking_pairs.report(),
++        'pipeline_timings': {
++            topic: dict(window, source_zh=TIMING_TOPICS[topic],
++                        received_age_seconds=time.monotonic() - timing_received_at[topic])
++            for topic, window in pipeline_timings.items()
++        },
++        'timing_missing_topics': [topic for topic in TIMING_TOPICS if topic not in pipeline_timings],
++        'timing_note': (
++            '每个主题只保存最近一个低频汇总窗口；mean/max统计该窗口，P95使用最近最多256个样本。'
++            'detect_ms包含预处理、数字分类和二维关联，不是单独LeNet耗时。'
++            'SDK等待含等待下一帧，不等于曝光或传感器传输延迟。'
++            '当前图像header在像素转换后赋值，result/preview帧龄不含取帧等待、转换和曝光。'
++            '图像publish耗时包含该发布调用中的编码/传输开销，不含查看器解码和GUI；'
++            '这些指标不能当作曝光到屏幕的端到端延迟。'),
+         'classified_candidate_metric_ranges': metric_ranges,
+         'structured_diagnostic_frames': structured_frames,
+         'failure_samples': failure_samples.records,
+@@ -530,6 +604,9 @@
+     # Query the graph even if the local environment lacks the new message type.
+     if '/armor_solver/debug_tracking' not in publisher_topics:
+         publisher_topics.append('/armor_solver/debug_tracking')
++    for topic in TIMING_TOPICS:
++        if topic not in publisher_topics:
++            publisher_topics.append(topic)
+     for topic in publisher_topics:
+         report['publishers'][topic] = [
+             {'node': endpoint.node_name, 'namespace': endpoint.node_namespace,
+@@ -550,6 +627,13 @@
+                         '不能据此判断三维全部通过。')
+     if not tracking_pairs.counts['paired_frames']:
+         warnings.append('没有相同时间戳的前后端诊断配对，暂不能判定PnP之后的具体丢失原因。')
++    if PipelineTiming is None:
++        warnings.append('当前环境未安装PipelineTiming；请编译rm_interfaces并重新加载环境。')
++    elif report['timing_missing_topics']:
++        warnings.append('未采集到部分阶段计时：' + '、'.join(
++            TIMING_TOPICS[topic] for topic in report['timing_missing_topics']) +
++            '；请运行超过2秒并确认新版节点已启动。预览计时需要打开预览订阅者，'
++            '关闭相机时没有真实相机计时；缺数据不代表耗时为0。')
+     report['diagnostic_warnings'] = warnings
+     (output / 'summary.json').write_text(json.dumps(report, indent=2, ensure_ascii=False))
+     print('收到消息：', dict(counts))
+@@ -563,6 +647,16 @@
+     print('三维跟踪原因（帧）：', report['tracker_reasons_zh'])
+     print('三维测量匹配/纯预测/续接（帧）：', report['tracker_totals'])
+     print('同时间戳前后端配对：', report['same_stamp_pipeline']['counts_zh'])
++    for topic, window in report['pipeline_timings'].items():
++        print(f"分段计时：{window['source_zh']}，窗口{window['window_seconds']}秒，"
++              f"{window['sample_count']}样本，累计替换{window['replaced_frames']}帧")
++        for row in window['metrics']:
++            print(f"  {row['label_zh']}：均值{row['mean_ms']} / P95 {row['p95_ms']} / "
++                  f"最大{row['max_ms']} ms")
++        for error in window['errors']:
++            print('计时数据提示：', error)
++    if report['pipeline_timings']:
++        print(report['timing_note'])
+     for warning in warnings:
+         print('诊断提示：', warning)
+     if args.failure_samples:
+--- before/README.md
++++ after/README.md
+@@ -127,11 +127,13 @@
+ | 解算 | [armor_solver.cpp](JF_vision/rm_auto_aim/armor_solver/src/armor_solver.cpp) | 目标外推、选板、角度与轨迹补偿、输出滤波 |
+ | 公共数学 | [rm_utils/math](JF_vision/rm_utils/include/rm_utils/math) | 自动微分 EKF、PnP、轨迹与手动补偿；粒子滤波为备用工具 |
+ 
+-检测默认调用链为 `imageCallback → 数字前景分割 → 多候选裁切 → 小图旋正/四方向批量LeNet/0.85阈值 → 类别白名单及轮廓过滤 → 最多三轨独立确认/关联 → 轮廓四点PnP → 发布Armors/720p调试图`。保留数字轮廓路线，`registration.enabled=false`、`tracking.enabled=false`；`selection.enabled=true`、`selection.motion_enabled=true`、`selection.max_targets=3`。三目标容器为每条轨迹保留独立的确认和二维运动状态，候选一对一分配，同一个候选不会重复占用多个框；最终画/发布0～3个本帧有效目标。下游 `armor_solver` 仍选择一个目标跟踪与瞄准，同时显示三个框不等于同时控制三个目标。
++检测默认调用链为 `imageCallback → 数字前景分割 → 多候选裁切 → 小图旋正/四方向批量LeNet/0.85阈值 → 类别白名单及轮廓过滤 → 最多三轨独立确认/关联 → 轮廓四点PnP → 立即发布Armors/诊断 → 提交最新预览快照`。保留数字轮廓路线，`registration.enabled=false`、`tracking.enabled=false`；`selection.enabled=true`、`selection.motion_enabled=true`、`selection.max_targets=3`。三目标容器为每条轨迹保留独立的确认和二维运动状态，候选一对一分配，同一个候选不会重复占用多个框；最终画/发布0～3个本帧有效目标。下游 `armor_solver` 仍选择一个目标跟踪与瞄准，同时显示三个框不等于同时控制三个目标。
+ 
+ 四点由当前数字前景轮廓的 `minAreaRect` 生成，再按数字自身方向固定为 **P0左下、P1左上、P2右上、P3右下**。默认 `classifier_deskew=true`，将矩形四个朝向直接仿射采样为20×28数字小图，再左右各补4像素，一次批量推理完成原来的四方向分类；不旋转整帧或大ROI，不增加角度搜索。获胜朝向对应的原图四点仅循环移位，不再按屏幕位置重新排序。该框仍表示数字包围区域，未实现真实端点细化；旋正处理平面内歪斜，不等于透视角点校正。
+ 
+-预览与检测采用不同分辨率：`/image_raw` 和 `CameraInfo` 继续为1440×1080，检测、四角、PnP使用原始坐标；`/armor_detector/result_img` 仅供显示，默认输出1280×720、最高30Hz。完整4:3图像等比缩为960×720，左右各留160像素黑边。`preview_image.hpp` 负责等比缩放和输出节流；`scripts/view_image.py` 默认优先订阅对应 `/compressed` 端点、只解码最新一帧，无压缩发布者时回退原图。720p预览不能作为原始标定图重新送入PnP。
++预览与检测采用不同分辨率：`/image_raw` 和 `CameraInfo` 继续为1440×1080，检测、四角、PnP使用原始坐标；`/armor_detector/result_img` 仅供显示，默认输出1280×720、最高30Hz。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。完整4:3图像等比缩为960×720，左右各留160像素黑边。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务与节流；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。720p预览不能作为原始标定图重新送入PnP。
++
++分段计时通过`/camera_driver/timing`、`/armor_detector/timing`及`/armor_detector/preview_timing`约每2秒汇总一次，包含样本数、均值、P95、最大值和预览累计替换帧数。相机记录SDK取帧调用等待、像素转换和发布调用；检测端记录TF、检测分类/关联、PnP、Armors发布及结果帧龄；预览记录排队、绘制缩放、图像发布及预览帧龄。均值/最大值覆盖该窗口，P95使用最近最多256个样本。SDK等待包含等待下一帧，图像header当前在像素转换后赋值，结果帧龄不包含取流等待、转换和曝光；图像发布计时包含调用中的编码与传输开销，不含查看器解码和GUI。这些指标用于定位瓶颈，不能当作曝光到屏幕的端到端延迟。检测器与相机均提供启动时读取的`timing.enabled=true`、`timing.interval=2.0`秒参数；关闭计时或修改间隔后需重启对应节点。默认运行时，相机、检测端各输出一条低频汇总日志，打开预览后另有预览汇总。图中的`Result age`在Armors发布后采样，覆盖图像header之后的排队、TF、检测、PnP和结果发布，不包括SDK取帧、像素转换、曝光或查看器显示。
+ 
+ 背景过滤默认只放行 `digit.allowed_numbers: ["3"]`，分类阈值为0.85；检查前景面积占旋转包围框的比例0.15～0.90，数字转正后的宽高比0.20～1.88。上限从1.10改为1.88：以实物比例6.25/10.2和原下限0.20作弱透视近似，减小左右侧转与上下俯仰的过滤不对称；它不是实机可视角度保证，也不能修复梯形形变、分割断笔或分类失败。候选仍保留最多64个供筛选。每条轨迹首次至少连续2帧并满足0.04秒确认；已有连续观测后维护图像中心横纵位置和速度，用相机时间戳预测下一帧的匹配位置，结合有上限的不确定性扩门，保留数字、尺度、语义角点及歧义检查。预测匹配优先，原位置门限作为急停/反向的保守兜底。外推最多0.10秒，预测偏移最多为上次框对角线的2倍；已锁定且确有漏帧时，距上次实测0.10～0.20秒内可在受限区域接受唯一有效候选，直接续接身份。此时匹配中心固定在最多0.10秒的预测位置，不再向远处外推；数字、尺度、语义角点检查继续生效。漏检不刷新最后观测时间，0.25秒未接回后重新确认。`selection.max_targets` 允许1～3，设为1可对比原来的单框限制；当前类别白名单仍只有数字3。全图检测和分类调用次数不变，最多3个测量的PnP可能增加计算量，不能据此保证端到端延迟不变。预测只参与现有候选关联，输出四点始终来自当前帧；缺失或歧义时不画旧框或预测框，不向PnP补造位姿。实际快速运动续接、背景抑制和远处召回仍需现场比较。
+ 
+--- before/read.md
++++ after/read.md
+@@ -181,6 +181,8 @@
+ 默认开启 `classifier_deskew`：根据旋转外接矩形直接采样出转正的20×28数字小图，左右各补4像素；四个朝向合为一次批量推理，保留横放、倒置目标的分类能力。没有新增逐角度搜索、等待帧或整图旋转。它针对画面内歪斜，不能消除左右侧转/上下俯仰的透视误差。需要对比时，将YAML中的 `classifier_deskew` 改为 `false` 后重启；这会恢复水平裁切输入，四方向批量推理仍保留。
+ 
+ 识别结果默认输出1280×720，最高30帧/秒；查看器优先使用压缩传输，启动命令保持原样。720p只影响显示，完整视野、原始1440×1080图像、内参和检测坐标保持对应。30帧/秒是输出上限，实际帧率取决于检测耗时与机器负载。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
++
++检测器完成PnP后会先发布装甲板结果，再交给独立预览线程绘图、缩放与压缩。预览线程只保留最新待处理帧：最多1帧处理中、1帧等待，新帧替换尚未处理的旧帧，减少窗口拖后；它不会把不同帧的框叠到当前图像。相机、原始坐标、内参和识别门限保持原设置。没有预览订阅者时不创建该帧显示任务；关闭debug或退出节点时会先停止工作线程。
+ 
+ 当前最多同时显示三个绿色框，均来自本帧有效轮廓。`selection.max_targets=3`，允许设置为1～3；设为1可对比原来的单框限制。每个框独立保持确认与运动状态，候选一对一分配，同一候选不能重复占用多个框；有歧义时允许少于三个框。每条新轨迹首次至少连续2帧且满足0.04秒确认；获得连续观测后，使用图像中心位置/速度卡尔曼及相机时间戳预测匹配位置，保留数字、尺度、语义角点和歧义检查，急停/反向时可在原位置门限内保守续接。预测外推最多0.10秒、偏移最多为上次框对角线的2倍；已锁定且确有漏帧时，距上次实测0.10～0.20秒内可在受限区域接受唯一有效候选，直接续接身份，此时匹配中心停在最多0.10秒的预测位置，不再向远处外推。短时漏检保留身份但不刷新最后观测时间，0.25秒未接回后重新严格确认。当前类别白名单仍只允许数字3；三个框可以是三块数字3装甲板，不会自动开放其他数字。全图检测和分类调用次数保持不变，最多三个框分别进入PnP，实际耗时仍需比较。后端仍只选择一个目标瞄准。预测只用于关联，不补画旧绿框、不显示预测框、不把预测四点送入PnP；旧多目标二维跟踪分支仍关闭。`/armor_detector/armors` 仍可能因PnP误差门限而为空；下游 `/armor_solver/target` 的 `tracking=true` 仍可能来自短时预测，应结合后端诊断中的 `measurement_matched` 判断这一帧是否获得了真实测量。
+ 
+@@ -508,6 +510,19 @@
+ | 后端 `prediction_only / measurement_matched / resumed` | 分别为短时纯预测、本帧有效测量更新、漏测后的恢复；预测不能计为新识别 |
+ | 后端时间异常 / 长停顿重置 / 超时 | 检查图像时间戳和输入间隔，不能靠放宽分类置信度解决 |
+ 
++同一条计数命令还会订阅3个低频计时主题，每个主题保存最近一个约2秒汇总窗口，输出均值/P95/最大值、样本数和累计预览替换帧数。相机与检测器均支持`timing.enabled`（默认true）及`timing.interval`（默认2.0秒），在对应节点的启动参数YAML中设置后重启；这些参数运行期间只读。检测器允许间隔0.5～60秒，相机要求间隔为正有限值。默认日志中，相机、检测器各约2秒汇总一次，预览开启后还会有独立预览汇总，不会逐帧打印。需要比较预览耗时时，保持终端C的结果预览开启，另开一个已加载环境的终端运行上述12秒诊断；不必关闭预览。仅运行2秒或没有预览订阅者时，预览计时可能没有数据，报告会明确提示，不能按0毫秒理解。
++
++| 计时主题或字段 | 含义与判断 |
++| --- | --- |
++| `/camera_driver/timing` | `sdk_wait_ms`是SDK取帧调用等待，含等待下一帧；`pixel_convert_ms`是像素转换；`image_publish_ms`是相机发布调用耗时 |
++| `/armor_detector/timing` | `tf_ms`、`detect_ms`、`pnp_ms`、`armors_publish_ms`分别定位TF、预处理/分类/二维关联、PnP和结果发布；`callback_to_result_ms`覆盖图像回调至结果发布 |
++| `result_frame_age_ms` / 画面`Result age` | Armors发布后距离图像header时间的帧龄，包含header之后的排队、TF、检测、PnP和结果发布；header在像素转换后赋值，因此不包含曝光、SDK取帧等待、像素转换，也不包含查看器解码与GUI显示 |
++| `/armor_detector/preview_timing` | `queue_wait_ms`是预览任务等待；`render_ms`含绘制缩放；`image_publish_ms`含该发布调用中的压缩与传输；`preview_frame_age_ms`为预览发布后的图像帧龄 |
++| `replaced_frames` | 预览累计替换的待处理任务数，表示丢弃旧预览以追上最新帧，不是识别失败数 |
++| `sample_count / P95` | 均值和最大值来自整个统计窗口，P95来自最近最多256个样本；这些窗口指标不等同于曝光到屏幕的完整延迟 |
++
++计数模式依旧不订阅、解码或保存图像，也不监听TF；增加的是低频标量计时消息。图像publish计时不包含查看器解码和GUI，`detect_ms`也不是单独LeNet推理耗时。曝光、40ms初次确认、三框和置信度仍沿用现有设置，先据这些阶段统计定位剩余瓶颈。
++
+ 三轨诊断沿用同一套字段：任一轨输出测量时整体选择状态为SELECTED，预测参与/身份保留/续接布尔值表示任一轨是否满足，age为保留轨迹中的最大观测龄；有效候选数按候选统计，不会乘以轨迹数。因此某条轨漏检时，应结合输出数量和同帧候选判断，不能仅凭整体SELECTED认定三个板都识别成功。
+ 
+ 计数包含所有前景候选，不能直接当作目标漏检率。上限1.88只放宽了俯仰方向的几何过滤，没有新增透视恢复、模型训练或推理次数。需要完整图像和TF快照时使用原命令：
+--- before/CHANGELOG.md
++++ after/CHANGELOG.md
+@@ -1,6 +1,13 @@
+ # 本地修改与验证日志
+ 
+ 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
++
++## 2026-11-15：识别结果优先发布与异步最新帧预览
++
++- 检测及PnP完成后先发布Armors和轻量诊断，再提交不可变的同帧预览快照。绘框、二值图/数字拼图、缩放及图像发布中的压缩编码移到独立预览线程，最多1个正在处理与1个待处理任务；待处理旧帧被新帧替换，避免显示队列积压。关闭debug或卸载节点时先停止并等待线程，再销毁发布者。
++- 新增相机取帧调用/像素转换/发布、检测TF/检测分类关联/PnP/Armors发布及帧龄、预览排队/绘制/发布及帧龄的低频计时，约每2秒汇总均值、P95、最大值和样本数；P95使用最近最多256个样本。预览另记录累计替换帧数。相机与检测器使用启动只读参数`timing.enabled=true`、`timing.interval=2.0`控制计时；图中延迟标记改为Armors发布后采样的`Result age`，避免沿用PnP之前的旧Latency含义。
++- `diagnose_detection.py --counters-only`增加低频计时订阅，保存每个来源最近窗口，兼容缺失的新消息类型并提示未采集到的阶段；仍无图像/TF采集。当前图像header在像素转换后赋值，SDK等待又包含等下一帧，因此结果/预览帧龄不能解释为曝光到屏幕的端到端延迟。
++- 三框独立关联、确认/恢复门限、曝光与增益、模型推理、相机标定、固定角点及后端EKF保持现有设置。原启动与预览命令不变，修改后重启整套自瞄。rm_interfaces、rm_utils、armor_detector、hik_camera编译通过；检测器整包CTest通过（129项C++功能用例，含6项线程/替换及4项计时统计检查，另含格式和静态检查），相机包5项检查通过；5项计时解析和原9项诊断检查通过。无相机、虚拟串口的隔离ROS验证97帧同时间戳720p JPEG预览、前后端结果、两类低频计时、debug关闭再开启及干净退出。未启动真实相机、未改曝光/识别门限，也未量化真实快速转动的延迟改善，真实快速转动延迟仍需实机比较。修改前备份路径记录在`log/verification/async-preview/backup.json`。
+ 
+ ## 2026-11-15：最多同时三个识别框
+ 
+--- /dev/null
++++ after/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/latest_frame_worker.hpp
+@@ -0,0 +1,110 @@
++// Copyright 2026. Licensed under the Apache License, Version 2.0.
++#ifndef ARMOR_DETECTOR_LATEST_FRAME_WORKER_HPP_
++#define ARMOR_DETECTOR_LATEST_FRAME_WORKER_HPP_
++
++#include <atomic>
++#include <chrono>
++#include <cmath>
++#include <condition_variable>
++#include <cstdint>
++#include <functional>
++#include <mutex>
++#include <optional>
++#include <stdexcept>
++#include <thread>
++#include <utility>
++
++namespace fyt::auto_aim
++{
++// One in-flight job and one replaceable pending job. The handler always runs
++// outside the queue lock; an overloaded preview never forms a frame backlog.
++template <class Job>
++class LatestFrameWorker
++{
++public:
++  using Handler = std::function<void(Job)>;
++
++  explicit LatestFrameWorker(Handler handler, double max_fps = 30) : handler_(std::move(handler))
++  {
++    if (!handler_ || !std::isfinite(max_fps) || max_fps < 1 || max_fps > 120)
++      throw std::invalid_argument("Worker requires a handler and frame rate in [1,120]");
++    period_ =
++      std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(1 / max_fps));
++    thread_ = std::thread([this] { run(); });
++  }
++
++  ~LatestFrameWorker() { stop(); }
++  LatestFrameWorker(const LatestFrameWorker &) = delete;
++  LatestFrameWorker & operator=(const LatestFrameWorker &) = delete;
++  LatestFrameWorker(LatestFrameWorker &&) = delete;
++  LatestFrameWorker & operator=(LatestFrameWorker &&) = delete;
++
++  bool submit(Job job)
++  {
++    {
++      std::lock_guard<std::mutex> lock(mutex_);
++      if (stopping_) return false;
++      const bool replaced = pending_.has_value();
++      pending_.emplace(std::move(job));
++      if (replaced) ++replaced_;
++    }
++    changed_.notify_one();
++    return true;
++  }
++
++  // Wait for the current handler before the owner's publishers are destroyed.
++  // Concurrent and repeated external stop calls are safe.
++  void stop()
++  {
++    std::lock_guard<std::mutex> join_lock(join_mutex_);
++    {
++      std::lock_guard<std::mutex> lock(mutex_);
++      stopping_ = true;
++      pending_.reset();
++    }
++    changed_.notify_all();
++    if (thread_.joinable() && thread_.get_id() != std::this_thread::get_id()) thread_.join();
++  }
++
++  uint64_t replaced() const noexcept { return replaced_.load(std::memory_order_relaxed); }
++  uint64_t failed() const noexcept { return failed_.load(std::memory_order_relaxed); }
++
++private:
++  using Clock = std::chrono::steady_clock;
++
++  void run()
++  {
++    std::unique_lock<std::mutex> lock(mutex_);
++    auto next_due = Clock::now();
++    while (!stopping_) {
++      changed_.wait(lock, [this] { return stopping_ || pending_.has_value(); });
++      if (stopping_) break;
++      // New submissions can replace pending_ throughout this timed wait.
++      changed_.wait_until(lock, next_due, [this] { return stopping_; });
++      if (stopping_) break;
++      Job job = std::move(*pending_);
++      pending_.reset();
++      next_due = Clock::now() + period_;
++      lock.unlock();
++      try {
++        handler_(std::move(job));
++      } catch (...) {
++        ++failed_;
++      }
++      lock.lock();
++    }
++  }
++
++  Handler handler_;
++  Clock::duration period_{};
++  std::mutex mutex_;
++  std::condition_variable changed_;
++  std::optional<Job> pending_;
++  bool stopping_ = false;
++  std::atomic<uint64_t> replaced_{0};
++  std::atomic<uint64_t> failed_{0};
++  std::mutex join_mutex_;
++  std::thread thread_;
++};
++}  // namespace fyt::auto_aim
++#endif
+--- /dev/null
++++ after/JF_vision/rm_auto_aim/armor_detector/test/test_latest_frame_worker.cpp
+@@ -0,0 +1,170 @@
++// Copyright 2026. Licensed under the Apache License, Version 2.0.
++#include <gtest/gtest.h>
++
++#include <chrono>
++#include <condition_variable>
++#include <future>
++#include <limits>
++#include <memory>
++#include <mutex>
++#include <stdexcept>
++#include <vector>
++
++#include "armor_detector/latest_frame_worker.hpp"
++
++using fyt::auto_aim::LatestFrameWorker;
++using namespace std::chrono_literals;
++
++namespace
++{
++struct FirstJobGate
++{
++  std::mutex mutex;
++  std::condition_variable changed;
++  bool entered = false;
++  bool released = false;
++  std::vector<int> completed;
++
++  void handle(int job)
++  {
++    std::unique_lock<std::mutex> lock(mutex);
++    if (job == 0) {
++      entered = true;
++      changed.notify_all();
++      changed.wait(lock, [&] { return released; });
++    }
++    completed.push_back(job);
++    changed.notify_all();
++  }
++  bool waitEntered()
++  {
++    std::unique_lock<std::mutex> lock(mutex);
++    return changed.wait_for(lock, 1s, [&] { return entered; });
++  }
++  void release()
++  {
++    std::lock_guard<std::mutex> lock(mutex);
++    released = true;
++    changed.notify_all();
++  }
++  bool waitCompleted(size_t count)
++  {
++    std::unique_lock<std::mutex> lock(mutex);
++    return changed.wait_for(lock, 1s, [&] { return completed.size() >= count; });
++  }
++};
++}  // namespace
++
++TEST(LatestFrameWorker, BusyHandlerDoesNotBlockSubmitAndOnlyNewestPendingJobRuns)
++{
++  FirstJobGate gate;
++  LatestFrameWorker<int> worker([&](int job) { gate.handle(job); }, 120);
++  EXPECT_TRUE(worker.submit(0));
++  const bool entered = gate.waitEntered();
++  EXPECT_TRUE(entered);
++  auto producer = std::async(
++    std::launch::async, [&] { return worker.submit(1) && worker.submit(2) && worker.submit(3); });
++  const auto status = producer.wait_for(100ms);
++  EXPECT_EQ(status, std::future_status::ready);
++  gate.release();
++  EXPECT_TRUE(producer.get());
++  EXPECT_TRUE(gate.waitCompleted(2));
++  worker.stop();
++  EXPECT_EQ(gate.completed, (std::vector<int>{0, 3}));
++  EXPECT_EQ(worker.replaced(), 2U);
++  EXPECT_EQ(worker.failed(), 0U);
++}
++
++TEST(LatestFrameWorker, RateLimitedWaitUsesLatestReplacementWithoutCatchUp)
++{
++  std::promise<void> first;
++  std::promise<int> second;
++  std::vector<std::chrono::steady_clock::time_point> times;
++  LatestFrameWorker<int> worker(
++    [&](int job) {
++      times.push_back(std::chrono::steady_clock::now());
++      if (job == 0)
++        first.set_value();
++      else
++        second.set_value(job);
++    },
++    4);
++  const auto before = std::chrono::steady_clock::now();
++  auto first_done = first.get_future();
++  auto second_done = second.get_future();
++  EXPECT_TRUE(worker.submit(0));
++  EXPECT_EQ(first_done.wait_for(1s), std::future_status::ready);
++  EXPECT_TRUE(worker.submit(1));
++  EXPECT_EQ(second_done.wait_for(30ms), std::future_status::timeout);
++  EXPECT_TRUE(worker.submit(2));
++  EXPECT_EQ(second_done.wait_for(1s), std::future_status::ready);
++  EXPECT_EQ(second_done.get(), 2);
++  worker.stop();
++  ASSERT_EQ(times.size(), 2U);
++  EXPECT_LT(times[0] - before, 500ms);
++  EXPECT_GE(times[1] - times[0], 200ms);
++  EXPECT_EQ(worker.replaced(), 1U);
++}
++
++TEST(LatestFrameWorker, StopWaitsForInFlightWorkAndDiscardsPendingWork)
++{
++  FirstJobGate gate;
++  LatestFrameWorker<int> worker([&](int job) { gate.handle(job); }, 120);
++  EXPECT_TRUE(worker.submit(0));
++  EXPECT_TRUE(gate.waitEntered());
++  EXPECT_TRUE(worker.submit(1));
++  auto stopped = std::async(std::launch::async, [&] { worker.stop(); });
++  EXPECT_EQ(stopped.wait_for(30ms), std::future_status::timeout);
++  gate.release();
++  EXPECT_EQ(stopped.wait_for(1s), std::future_status::ready);
++  stopped.get();
++  EXPECT_EQ(gate.completed, (std::vector<int>{0}));
++  EXPECT_FALSE(worker.submit(2));
++  worker.stop();
++}
++
++TEST(LatestFrameWorker, HandlerFailureIsCountedAndFollowingWorkStillRuns)
++{
++  std::promise<void> failed_job;
++  std::promise<int> following_job;
++  LatestFrameWorker<int> worker(
++    [&](int job) {
++      if (job == 0) {
++        failed_job.set_value();
++        throw std::runtime_error("preview conversion failed");
++      }
++      following_job.set_value(job);
++    },
++    120);
++  auto first = failed_job.get_future();
++  auto following = following_job.get_future();
++  EXPECT_TRUE(worker.submit(0));
++  EXPECT_EQ(first.wait_for(1s), std::future_status::ready);
++  EXPECT_TRUE(worker.submit(7));
++  EXPECT_EQ(following.wait_for(1s), std::future_status::ready);
++  EXPECT_EQ(following.get(), 7);
++  worker.stop();
++  EXPECT_EQ(worker.failed(), 1U);
++}
++
++TEST(LatestFrameWorker, InvalidHandlerAndFrameRatesAreRejectedBeforeStartingThread)
++{
++  EXPECT_THROW((LatestFrameWorker<int>({}, 30)), std::invalid_argument);
++  for (const double fps : {0.0, 0.5, 121.0, std::numeric_limits<double>::quiet_NaN()}) {
++    EXPECT_THROW((LatestFrameWorker<int>([](int) {}, fps)), std::invalid_argument);
++  }
++}
++
++TEST(LatestFrameWorker, IdleStopIsIdempotentAndSupportsMoveOnlyJobs)
++{
++  std::promise<int> value;
++  LatestFrameWorker<std::unique_ptr<int>> worker(
++    [&](std::unique_ptr<int> job) { value.set_value(*job); }, 120);
++  auto completed = value.get_future();
++  EXPECT_TRUE(worker.submit(std::make_unique<int>(42)));
++  EXPECT_EQ(completed.wait_for(1s), std::future_status::ready);
++  EXPECT_EQ(completed.get(), 42);
++  worker.stop();
++  worker.stop();
++  EXPECT_FALSE(worker.submit(std::make_unique<int>(99)));
++}
+--- /dev/null
++++ after/JF_vision/rm_auto_aim/armor_detector/test/test_stage_timings.cpp
+@@ -0,0 +1,58 @@
++// Copyright 2026. Licensed under the Apache License, Version 2.0.
++#include <gtest/gtest.h>
++
++#include <limits>
++
++#include "rm_utils/performance/stage_timings.hpp"
++using fyt::performance::StageTimings;
++TEST(StageTimings, DelaysReportAndResetsWindowAfterTaking)
++{
++  StageTimings timings({"detect", "pose"});
++  EXPECT_FALSE(timings.ready(10));
++  EXPECT_TRUE(timings.add({2, 4}));
++  EXPECT_TRUE(timings.add({4, 8}));
++  EXPECT_FALSE(timings.ready(11.9));
++  EXPECT_TRUE(timings.ready(12));
++  const auto report = timings.take(12);
++  EXPECT_EQ(report.sample_count, 2U);
++  EXPECT_DOUBLE_EQ(report.window_seconds, 2);
++  EXPECT_DOUBLE_EQ(report.mean_ms[0], 3);
++  EXPECT_DOUBLE_EQ(report.mean_ms[1], 6);
++  EXPECT_DOUBLE_EQ(report.p95_ms[0], 4);
++  EXPECT_DOUBLE_EQ(report.max_ms[1], 8);
++  EXPECT_FALSE(timings.ready(14));
++  EXPECT_EQ(timings.take(14).sample_count, 0U);
++}
++TEST(StageTimings, BoundedPercentileDoesNotDiscardWindowMeanOrMaximum)
++{
++  StageTimings timings({"stage"});
++  EXPECT_FALSE(timings.ready(1));
++  for (int i = 0; i < 44; ++i) timings.add({1000});
++  for (int i = 1; i <= 256; ++i) timings.add({static_cast<double>(i)});
++  const auto report = timings.take(3);
++  EXPECT_EQ(report.sample_count, 300U);
++  EXPECT_NEAR(report.mean_ms[0], 256.32, 1e-10);
++  EXPECT_DOUBLE_EQ(report.p95_ms[0], 244);
++  EXPECT_DOUBLE_EQ(report.max_ms[0], 1000);
++}
++TEST(StageTimings, InvalidSamplesDoNotPartiallyAlterStatistics)
++{
++  StageTimings timings({"one", "two"});
++  timings.ready(0);
++  EXPECT_FALSE(timings.add({100}));
++  EXPECT_FALSE(timings.add({100, -1}));
++  EXPECT_FALSE(timings.add({100, std::numeric_limits<double>::quiet_NaN()}));
++  EXPECT_TRUE(timings.add({2, 3}));
++  const auto report = timings.take(2);
++  EXPECT_EQ(report.sample_count, 1U);
++  EXPECT_DOUBLE_EQ(report.mean_ms[0], 2);
++  EXPECT_DOUBLE_EQ(report.max_ms[0], 2);
++}
++TEST(StageTimings, ConstructorRejectsUnboundedOrInvalidConfiguration)
++{
++  EXPECT_THROW((StageTimings({})), std::invalid_argument);
++  EXPECT_THROW((StageTimings(std::vector<std::string>(33, "field"))), std::invalid_argument);
++  EXPECT_THROW((StageTimings({"field"}, 0)), std::invalid_argument);
++  EXPECT_THROW(
++    (StageTimings({"field"}, std::numeric_limits<double>::infinity())), std::invalid_argument);
++}
+--- /dev/null
++++ after/JF_vision/rm_utils/include/rm_utils/performance/stage_timings.hpp
+@@ -0,0 +1,111 @@
++// Copyright 2026. Licensed under the Apache License, Version 2.0.
++#ifndef RM_UTILS_PERFORMANCE_STAGE_TIMINGS_HPP_
++#define RM_UTILS_PERFORMANCE_STAGE_TIMINGS_HPP_
++
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <stdexcept>
++#include <string>
++#include <utility>
++#include <vector>
++
++namespace fyt
++{
++namespace performance
++{
++// Single-owner accumulator. Use separate instances for capture, detection and
++// preview threads. Means/maxima cover the full window; P95 uses the most recent
++// 256 samples, keeping collection bounded and avoiding per-frame allocation.
++class StageTimings
++{
++public:
++  struct Snapshot
++  {
++    uint32_t sample_count = 0;
++    double window_seconds = 0;
++    std::vector<std::string> labels;
++    std::vector<double> mean_ms, p95_ms, max_ms;
++  };
++
++  explicit StageTimings(std::vector<std::string> labels, double interval_seconds = 2.0)
++  : labels_(std::move(labels)),
++    interval_(interval_seconds),
++    sums_(labels_.size(), 0),
++    maxima_(labels_.size(), 0),
++    recent_(capacity_ * labels_.size(), 0)
++  {
++    if (labels_.empty() || labels_.size() > 32 || !std::isfinite(interval_) || interval_ <= 0)
++      throw std::invalid_argument("Invalid stage timing labels or interval");
++  }
++
++  // Invalid observations do not partially update a window or affect detection.
++  bool add(const std::vector<double> & values)
++  {
++    if (values.size() != labels_.size()) return false;
++    for (const double value : values)
++      if (!std::isfinite(value) || value < 0) return false;
++    for (size_t i = 0; i < values.size(); ++i) {
++      sums_[i] += values[i];
++      maxima_[i] = std::max(maxima_[i], values[i]);
++      recent_[next_ * values.size() + i] = values[i];
++    }
++    next_ = (next_ + 1) % capacity_;
++    if (recent_count_ < capacity_) ++recent_count_;
++    ++count_;
++    return true;
++  }
++
++  bool ready(double steady_seconds)
++  {
++    if (!std::isfinite(steady_seconds) || steady_seconds < 0) return false;
++    if (!initialized_ || steady_seconds < start_) {
++      initialized_ = true;
++      start_ = steady_seconds;
++      return false;
++    }
++    return count_ > 0 && steady_seconds - start_ >= interval_;
++  }
++
++  Snapshot take(double steady_seconds)
++  {
++    Snapshot result;
++    result.sample_count = count_;
++    result.labels = labels_;
++    result.window_seconds =
++      initialized_ && std::isfinite(steady_seconds) ? std::max(0.0, steady_seconds - start_) : 0;
++    result.mean_ms.resize(labels_.size(), 0);
++    result.p95_ms.resize(labels_.size(), 0);
++    result.max_ms = maxima_;
++    if (count_) {
++      std::vector<double> sorted(recent_count_);
++      const size_t rank = (95 * recent_count_ + 99) / 100 - 1;
++      for (size_t i = 0; i < labels_.size(); ++i) {
++        result.mean_ms[i] = sums_[i] / count_;
++        for (size_t j = 0; j < recent_count_; ++j) sorted[j] = recent_[j * labels_.size() + i];
++        std::nth_element(sorted.begin(), sorted.begin() + rank, sorted.end());
++        result.p95_ms[i] = sorted[rank];
++      }
++    }
++    count_ = 0;
++    next_ = recent_count_ = 0;
++    std::fill(sums_.begin(), sums_.end(), 0);
++    std::fill(maxima_.begin(), maxima_.end(), 0);
++    initialized_ = std::isfinite(steady_seconds) && steady_seconds >= 0;
++    start_ = initialized_ ? steady_seconds : 0;
++    return result;
++  }
++
++private:
++  static constexpr size_t capacity_ = 256;
++  std::vector<std::string> labels_;
++  double interval_;
++  std::vector<double> sums_, maxima_, recent_;
++  size_t next_ = 0, recent_count_ = 0;
++  uint32_t count_ = 0;
++  bool initialized_ = false;
++  double start_ = 0;
++};
++}  // namespace performance
++}  // namespace fyt
++#endif
+--- /dev/null
++++ after/JF_vision/rm_interfaces/msg/PipelineTiming.msg
+@@ -0,0 +1,15 @@
++# Low-rate summaries; P95 uses at most the latest 256 observations in the window.
++# The header is the most recent image header, not a new exposure timestamp.
++std_msgs/Header header
++uint8 CAMERA=1
++uint8 DETECTOR=2
++uint8 PREVIEW=3
++uint8 stage
++uint32 sample_count
++float64 window_seconds
++string[] labels
++float64[] mean_ms
++float64[] p95_ms
++float64[] max_ms
++# Lifetime count of pending preview frames replaced by newer frames; zero otherwise.
++uint64 replaced_frames

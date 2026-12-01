@@ -1,0 +1,279 @@
+// Copyright 2026. Licensed under the Apache License, Version 2.0.
+#include "armor_detector/corner_stabilizer.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <opencv2/imgproc.hpp>
+#include <stdexcept>
+
+namespace fyt::auto_aim
+{
+namespace
+{
+constexpr double kInfinity = std::numeric_limits<double>::infinity();
+}  // namespace
+
+void CornerStabilizerOptions::validate() const
+{
+  for (const double value :
+       {tau_static_ms, tau_fast_ms, speed_low_diag_per_s, speed_high_diag_per_s, reset_gap_s,
+        max_lag_ratio})
+    if (!std::isfinite(value) || value <= 0)
+      throw std::invalid_argument("Corner filter time/speed thresholds must be positive");
+  for (const double value : {center_gate_px, center_gate_scale, ambiguity_margin})
+    if (!std::isfinite(value) || value <= 0)
+      throw std::invalid_argument("Corner filter association thresholds must be positive");
+  if (tau_fast_ms > tau_static_ms)
+    throw std::invalid_argument("Corner filter tau_fast_ms must not exceed tau_static_ms");
+  if (speed_high_diag_per_s <= speed_low_diag_per_s)
+    throw std::invalid_argument("Corner filter speed_high must exceed speed_low");
+  if (max_lag_ratio >= 2.0 || ambiguity_margin >= 1.0)
+    throw std::invalid_argument("Corner filter lag/ambiguity thresholds are out of range");
+}
+
+cv::Point2f CornerStabilizer::meanOf(const std::array<cv::Point2f, 4> & corners)
+{
+  cv::Point2f mean(0, 0);
+  for (const auto & corner : corners) mean += corner;
+  return mean * 0.25f;
+}
+
+double CornerStabilizer::diagonalOf(const std::array<cv::Point2f, 4> & corners)
+{
+  return std::max(cv::norm(corners[0] - corners[2]), cv::norm(corners[1] - corners[3]));
+}
+
+bool CornerStabilizer::validCorners(const std::array<cv::Point2f, 4> & corners)
+{
+  for (const auto & corner : corners)
+    if (!std::isfinite(corner.x) || !std::isfinite(corner.y)) return false;
+  const std::vector<cv::Point2f> points(corners.begin(), corners.end());
+  if (!cv::isContourConvex(points)) return false;
+  const double area = cv::contourArea(points, true);
+  return std::isfinite(area) && area > 1.0;
+}
+
+CornerStabilizer::CornerStabilizer(const CornerStabilizerOptions & options) : options_(options)
+{
+  options_.validate();
+}
+
+void CornerStabilizer::reset()
+{
+  tracks_.clear();
+  has_context_ = false;
+  last_stamp_ = 0;
+  image_size_ = {};
+  frame_id_.clear();
+  diagnostic_ = {};
+}
+
+void CornerStabilizer::resetContext()
+{
+  tracks_.clear();
+  has_context_ = false;
+  last_stamp_ = 0;
+  ++diagnostic_.reset_count;
+}
+
+void CornerStabilizer::expire(double stamp_seconds)
+{
+  const size_t before = tracks_.size();
+  tracks_.erase(
+    std::remove_if(
+      tracks_.begin(), tracks_.end(),
+      [&](const Track & track) { return stamp_seconds - track.stamp > options_.reset_gap_s; }),
+    tracks_.end());
+  diagnostic_.expired += static_cast<uint32_t>(before - tracks_.size());
+}
+
+int CornerStabilizer::match(
+  const std::string & number, const cv::Point2f & center, double diagonal) const
+{
+  int best = -1;
+  double best_cost = kInfinity;
+  for (size_t index = 0; index < tracks_.size(); ++index) {
+    const auto & track = tracks_[index];
+    if (track.number != number) continue;
+    const double gate =
+      options_.center_gate_px + options_.center_gate_scale * std::max(track.diagonal, diagonal);
+    const double distance = cv::norm(center - track.center);
+    if (!std::isfinite(distance) || distance > gate) continue;
+    const double cost = distance / gate;
+    if (cost < best_cost) {
+      best_cost = cost;
+      best = static_cast<int>(index);
+    }
+  }
+  return best;
+}
+
+void CornerStabilizer::remember(
+  int index, const Armor & armor, double stamp_seconds, bool use_corners)
+{
+  Track track;
+  track.number = armor.number;
+  track.corners = armor.corners;
+  track.center = use_corners ? meanOf(armor.corners) : armor.center;
+  track.diagonal = diagonalOf(armor.corners);
+  track.stamp = stamp_seconds;
+  if (index >= 0 && static_cast<size_t>(index) < tracks_.size())
+    tracks_[static_cast<size_t>(index)] = track;
+  else
+    tracks_.push_back(track);
+}
+
+std::vector<StabilizedArmor> CornerStabilizer::update(
+  const std::vector<Armor> & armors, const std::vector<bool> & reset_flags, double stamp_seconds,
+  cv::Size image_size, const std::string & frame_id)
+{
+  std::vector<StabilizedArmor> outputs(armors.size());
+  for (size_t index = 0; index < armors.size(); ++index) {
+    outputs[index].armor = armors[index];
+    outputs[index].raw = armors[index];
+  }
+  diagnostic_ = {};
+  if (
+    armors.empty() || !std::isfinite(stamp_seconds) || stamp_seconds <= 0 ||
+    image_size.width <= 0 || image_size.height <= 0)
+    return outputs;
+  if (
+    has_context_ &&
+    (image_size != image_size_ || frame_id != frame_id_ || stamp_seconds <= last_stamp_))
+    resetContext();
+  has_context_ = true;
+  last_stamp_ = stamp_seconds;
+  image_size_ = image_size;
+  frame_id_ = frame_id;
+  expire(stamp_seconds);
+
+  // 关联（数字一致 + 中心门），歧义时不滤波、不更新状态。
+  std::vector<int> best(armors.size(), -1);
+  std::vector<double> best_cost(armors.size(), kInfinity);
+  std::vector<double> second_cost(armors.size(), kInfinity);
+  std::vector<double> diagonals(armors.size(), 0.0);
+  std::vector<bool> raw_valid(armors.size(), false);
+  std::vector<bool> ambiguous(armors.size(), false);
+  for (size_t index = 0; index < armors.size(); ++index) {
+    if (!validCorners(armors[index].corners)) continue;
+    raw_valid[index] = true;
+    diagonals[index] = diagonalOf(armors[index].corners);
+    for (size_t track_index = 0; track_index < tracks_.size(); ++track_index) {
+      const auto & track = tracks_[track_index];
+      if (track.number != armors[index].number) continue;
+      const double gate = options_.center_gate_px +
+                          options_.center_gate_scale * std::max(track.diagonal, diagonals[index]);
+      const double distance = cv::norm(armors[index].center - track.center);
+      if (!std::isfinite(distance) || distance > gate) continue;
+      const double cost = distance / gate;
+      if (cost < best_cost[index]) {
+        second_cost[index] = best_cost[index];
+        best_cost[index] = cost;
+        best[index] = static_cast<int>(track_index);
+      } else if (cost < second_cost[index]) {
+        second_cost[index] = cost;
+      }
+    }
+    ambiguous[index] = best[index] >= 0 && std::isfinite(second_cost[index]) &&
+                       second_cost[index] - best_cost[index] <= options_.ambiguity_margin;
+  }
+
+  struct Pair
+  {
+    double cost;
+    size_t armor;
+    size_t track;
+  };
+  std::vector<Pair> pairs;
+  for (size_t index = 0; index < armors.size(); ++index) {
+    if (best[index] < 0 || ambiguous[index] || !raw_valid[index]) continue;
+    pairs.push_back({best_cost[index], index, static_cast<size_t>(best[index])});
+  }
+  std::sort(
+    pairs.begin(), pairs.end(), [](const Pair & a, const Pair & b) { return a.cost < b.cost; });
+  std::vector<int> assigned(armors.size(), -1);
+  std::vector<bool> track_used(tracks_.size(), false);
+  for (const auto & pair : pairs) {
+    if (track_used[pair.track]) continue;
+    assigned[pair.armor] = static_cast<int>(pair.track);
+    track_used[pair.track] = true;
+  }
+
+  for (size_t index = 0; index < armors.size(); ++index) {
+    auto & output = outputs[index];
+    const auto & raw = armors[index];
+    if (!raw_valid[index]) {
+      ++diagnostic_.passed_through;
+      continue;
+    }
+    const bool force_reset = index < reset_flags.size() && reset_flags[index];
+    if (ambiguous[index]) {
+      ++diagnostic_.ambiguous;
+      ++diagnostic_.passed_through;
+      continue;
+    }
+    if (force_reset) {
+      output.reset = true;
+      ++diagnostic_.reset;
+      remember(assigned[index], raw, stamp_seconds, true);
+      continue;
+    }
+    const int track_index = assigned[index];
+    if (track_index < 0) {
+      ++diagnostic_.passed_through;
+      remember(-1, raw, stamp_seconds, true);
+      continue;
+    }
+    const auto & track = tracks_[static_cast<size_t>(track_index)];
+    const double dt = stamp_seconds - track.stamp;
+    if (!std::isfinite(dt) || dt <= 1e-6 || dt > options_.reset_gap_s) {
+      output.reset = true;
+      ++diagnostic_.reset;
+      remember(track_index, raw, stamp_seconds, true);
+      continue;
+    }
+    // 滞后上限按“当前帧”对角线衡量：相对当前测量尺寸的不一致更直观，
+    // 触发时回退原始四角（安全方向），不会把过期形状送进 PnP。
+    const double diagonal = std::max(diagonals[index], 1e-6);
+    const double center_step = cv::norm(raw.center - track.center);
+    const double speed = diagonal > 1e-6 ? center_step / (diagonal * dt) : 0.0;
+    const double span = options_.speed_high_diag_per_s - options_.speed_low_diag_per_s;
+    const double blend =
+      span > 1e-9 ? std::clamp((speed - options_.speed_low_diag_per_s) / span, 0.0, 1.0) : 0.0;
+    const double tau_ms =
+      options_.tau_static_ms + (options_.tau_fast_ms - options_.tau_static_ms) * blend;
+    const double alpha = 1.0 - std::exp(-(dt * 1000.0) / tau_ms);
+    std::array<cv::Point2f, 4> filtered{};
+    double lag = 0.0;
+    for (size_t corner = 0; corner < 4; ++corner) {
+      filtered[corner] = static_cast<float>(alpha) * raw.corners[corner] +
+                         static_cast<float>(1.0 - alpha) * track.corners[corner];
+      lag = std::max(lag, static_cast<double>(cv::norm(filtered[corner] - raw.corners[corner])));
+    }
+    output.alpha = alpha;
+    output.track_age = dt;
+    output.speed_diag_per_s = speed;
+    output.lag_px = lag;
+    const bool bounded = lag <= options_.max_lag_ratio * diagonal;
+    if (!validCorners(filtered) || !bounded) {
+      // 滤波输出不可用或滞后超限：本帧回退原始并重建状态，绝不输出非法/过期形状。
+      output.fallback = true;
+      output.reset = true;
+      ++diagnostic_.fallback;
+      ++diagnostic_.reset;
+      remember(track_index, raw, stamp_seconds, true);
+      continue;
+    }
+    Armor filtered_armor = raw;
+    filtered_armor.corners = filtered;
+    filtered_armor.center = meanOf(filtered);
+    output.armor = filtered_armor;
+    output.filtered = true;
+    ++diagnostic_.filtered;
+    remember(track_index, filtered_armor, stamp_seconds, true);
+  }
+  // 空帧返回空结果，不下发历史；保持"当前帧无测量则输出空"的既有语义。
+  return outputs;
+}
+}  // namespace fyt::auto_aim

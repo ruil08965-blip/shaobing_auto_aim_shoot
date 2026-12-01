@@ -1,0 +1,59 @@
+{
+  "build_packages": [
+    "armor_detector",
+    "rm_bringup"
+  ],
+  "build_passed": true,
+  "ctest_passed": 13,
+  "gtest": {
+    "tests": 149,
+    "failures": 0,
+    "errors": 0,
+    "disabled": 0
+  },
+  "new_regressions_red_then_green": [
+    "MultiTargetReturnsThreeDistinctFirstMeasurements",
+    "NewNeighborIsReturnedOnItsFirstFrame",
+    "MultiTargetTimeoutAndContextResetAdmitFreshMeasurements",
+    "CrossingRemainsAmbiguousWithoutTemporalConfirmation",
+    "SingleTargetReturnsOriginalFirstMeasurement",
+    "MotionAndRecoveryStillUseFreshMeasurements",
+    "ExpiredOrResetTargetsReturnWithoutAnotherConfirmation",
+    "InvalidMeasurementsAndTimestampsStillProduceNothing",
+    "ZeroConfirmationTimeIsValidButInvalidTimesAreRejected"
+  ],
+  "protected_files_unchanged": 101,
+  "changed_files": [
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/single_target_selector.hpp",
+    "JF_vision/rm_auto_aim/armor_detector/src/single_target_selector.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/src/multi_target_selector.cpp",
+    "JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml",
+    "JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/test/test_multi_target_selector.cpp",
+    "README.md",
+    "read.md",
+    "CHANGELOG.md"
+  ],
+  "installed_selection": {
+    "enabled": true,
+    "max_targets": 3,
+    "motion_enabled": true,
+    "prediction_horizon": 0.1,
+    "recovery_timeout": 0.2,
+    "max_prediction_scale": 2.0,
+    "measurement_noise_px": 2.0,
+    "acceleration_noise": 3000.0,
+    "min_observations": 1,
+    "confirm_time": 0.0,
+    "lost_timeout": 0.25,
+    "center_gate_scale": 0.6,
+    "center_gate_px": 12.0,
+    "max_scale_ratio": 1.8,
+    "ambiguity_margin": 0.1
+  },
+  "classifier_threshold": 0.85,
+  "backup": "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/readme-backups/before-no-frontend-confirmation-20261119_164608.tar.gz",
+  "hardware_started": false,
+  "live_latency_and_false_positive_rate_measured": false,
+  "review": "No remaining actionable issues; unrelated formatting restored."
+}

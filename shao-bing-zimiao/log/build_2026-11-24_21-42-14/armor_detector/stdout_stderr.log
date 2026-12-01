@@ -1,0 +1,152 @@
+-- Found ament_cmake_auto: 1.3.14 (/opt/ros/humble/share/ament_cmake_auto/cmake)
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+-- Found ament_cmake_cppcheck: 0.12.15 (/opt/ros/humble/share/ament_cmake_cppcheck/cmake)
+-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_detector` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.
+-- Added test 'xmllint' to check XML markup files
+-- Added test 'clang_format' to check C / C++ code style
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+Consolidate compiler generated dependencies of target armor_detector_node
+[  4%] Built target armor_detector_node
+Consolidate compiler generated dependencies of target armor_detector
+Consolidate compiler generated dependencies of target gtest_main
+[  6%] Building CXX object CMakeFiles/armor_detector.dir/src/angle_rescue.cpp.o
+[ 11%] Built target gtest_main
+Consolidate compiler generated dependencies of target gtest
+[ 16%] Built target gtest
+[ 18%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector.cpp.o
+[ 20%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o
+[ 23%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_pose_estimator.cpp.o
+[ 25%] Building CXX object CMakeFiles/armor_detector.dir/src/ba_solver.cpp.o
+[ 27%] Building CXX object CMakeFiles/armor_detector.dir/src/digit_tracker.cpp.o
+[ 30%] Building CXX object CMakeFiles/armor_detector.dir/src/multi_target_selector.cpp.o
+[ 32%] Building CXX object CMakeFiles/armor_detector.dir/src/number_classifier.cpp.o
+[ 34%] Building CXX object CMakeFiles/armor_detector.dir/src/online_quad_tracker.cpp.o
+[ 37%] Building CXX object CMakeFiles/armor_detector.dir/src/single_target_selector.cpp.o
+[ 39%] Linking CXX shared library libarmor_detector.so
+[ 44%] Built target armor_detector
+Consolidate compiler generated dependencies of target test_angle_rescue
+Consolidate compiler generated dependencies of target test_detector
+[ 46%] Building CXX object CMakeFiles/test_angle_rescue.dir/test/test_angle_rescue.cpp.o
+[ 48%] Building CXX object CMakeFiles/test_detector.dir/test/test_detector.cpp.o
+[ 51%] Linking CXX executable test_angle_rescue
+[ 51%] Built target test_angle_rescue
+Consolidate compiler generated dependencies of target test_pose_estimator
+[ 53%] Building CXX object CMakeFiles/test_pose_estimator.dir/test/test_pose_estimator.cpp.o
+[ 55%] Linking CXX executable test_detector
+[ 55%] Built target test_detector
+Consolidate compiler generated dependencies of target test_digit_geometry
+[ 58%] Building CXX object CMakeFiles/test_digit_geometry.dir/test/test_digit_geometry.cpp.o
+[ 60%] Linking CXX executable test_digit_geometry
+[ 60%] Built target test_digit_geometry
+Consolidate compiler generated dependencies of target test_template_matcher
+[ 62%] Linking CXX executable test_template_matcher
+[ 65%] Built target test_template_matcher
+[ 67%] Building CXX object CMakeFiles/test_online_quad_tracker.dir/test/test_online_quad_tracker.cpp.o
+[ 69%] Linking CXX executable test_pose_estimator
+[ 69%] Built target test_pose_estimator
+Consolidate compiler generated dependencies of target test_digit_tracker
+[ 72%] Building CXX object CMakeFiles/test_digit_tracker.dir/test/test_digit_tracker.cpp.o
+[ 74%] Linking CXX executable test_online_quad_tracker
+[ 74%] Built target test_online_quad_tracker
+Consolidate compiler generated dependencies of target test_preview_image
+[ 76%] Building CXX object CMakeFiles/test_preview_image.dir/test/test_preview_image.cpp.o
+[ 79%] Linking CXX executable test_digit_tracker
+[ 81%] Linking CXX executable test_preview_image
+[ 81%] Built target test_digit_tracker
+Consolidate compiler generated dependencies of target test_single_target_selector
+[ 83%] Building CXX object CMakeFiles/test_single_target_selector.dir/test/test_single_target_selector.cpp.o
+[ 83%] Built target test_preview_image
+Consolidate compiler generated dependencies of target test_multi_target_selector
+[ 86%] Building CXX object CMakeFiles/test_multi_target_selector.dir/test/test_multi_target_selector.cpp.o
+[ 88%] Linking CXX executable test_multi_target_selector
+[ 88%] Built target test_multi_target_selector
+Consolidate compiler generated dependencies of target test_latest_frame_worker
+[ 90%] Linking CXX executable test_latest_frame_worker
+[ 93%] Built target test_latest_frame_worker
+Consolidate compiler generated dependencies of target test_stage_timings
+[ 95%] Linking CXX executable test_stage_timings
+[ 97%] Built target test_stage_timings
+[100%] Linking CXX executable test_single_target_selector
+[100%] Built target test_single_target_selector
+-- Install configuration: "Release"
+-- Execute custom install script
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/armor_detector/armor_detector_node
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/model/label.txt
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/model/label_led.txt
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/model/lenet.onnx
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/model/lenet_led.onnx
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/model/mlp.onnx
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/model/led_training_report.json
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/armor_detector.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/armor_detector_node.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/armor_pose_estimator.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/ba_solver.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/digit_template_matcher.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/digit_tracker.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/graph_optimizer.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/latest_frame_worker.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/multi_target_selector.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/number_classifier.hpp
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/online_quad_tracker.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/preview_image.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/preview_overlay.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/single_target_selector.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/target_geometry.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/include/armor_detector/types.hpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/library_path.sh
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/library_path.dsv
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/libarmor_detector.so
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/BA.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/blue.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/classify.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/digit_3.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/gray_bin.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/hsv_bin.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/led_1_mask.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/led_3_mask.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/led_7_mask.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/model.svg
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/num_bin.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/num_raw.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/num_roi.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/num_warp.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/origin1.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/origin2.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/pca1.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/pca2.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/raw.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/red.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/docs/test.png
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/ament_index/resource_index/package_run_dependencies/armor_detector
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/ament_index/resource_index/parent_prefix_path/armor_detector
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/ament_prefix_path.sh
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/ament_prefix_path.dsv
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/path.sh
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/environment/path.dsv
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/local_setup.bash
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/local_setup.sh
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/local_setup.zsh
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/local_setup.dsv
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.dsv
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/ament_index/resource_index/packages/armor_detector
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/ament_index/resource_index/rclcpp_components/armor_detector
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/cmake/ament_cmake_export_libraries-extras.cmake
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/cmake/armor_detectorConfig.cmake
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/cmake/armor_detectorConfig-version.cmake
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/share/armor_detector/package.xml

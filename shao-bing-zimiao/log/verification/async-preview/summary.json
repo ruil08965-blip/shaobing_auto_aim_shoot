@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "scope": [
+    "Armors before visualization",
+    "latest-only asynchronous preview",
+    "low-rate stage timings"
+  ],
+  "cpp_tests": {
+    "test_detector.gtest.xml": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "disabled": 0
+    },
+    "test_digit_geometry.gtest.xml": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "disabled": 0
+    },
+    "test_digit_tracker.gtest.xml": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "disabled": 0
+    },
+    "test_latest_frame_worker.gtest.xml": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "disabled": 0
+    },
+    "test_multi_target_selector.gtest.xml": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "disabled": 0
+    },
+    "test_pose_estimator.gtest.xml": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "disabled": 0
+    },
+    "test_preview_image.gtest.xml": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "disabled": 0
+    },
+    "test_single_target_selector.gtest.xml": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "disabled": 0
+    },
+    "test_stage_timings.gtest.xml": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "disabled": 0
+    },
+    "test_template_matcher.gtest.xml": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "disabled": 0
+    }
+  },
+  "cpp_test_count": 129,
+  "python_test_count": 14,
+  "camera_package_checks": 5,
+  "build_logs": [
+    "build-dependencies.log",
+    "build-vision.log",
+    "build-detector-final.log"
+  ],
+  "ctest_logs": [
+    "detector-ctest.log",
+    "camera-ctest.log"
+  ],
+  "smoke": {
+    "passed": true,
+    "camera": false,
+    "virtual_serial": true,
+    "domain": 192,
+    "parameters": {
+      "selection.max_targets": 3,
+      "timing.enabled": true,
+      "timing.interval": 2.0,
+      "selection.recovery_timeout": 0.2,
+      "classifier_deskew": true,
+      "digit.max_number_aspect_ratio": 1.88,
+      "preview.width": 1280,
+      "preview.height": 720
+    },
+    "detector_frames": 97,
+    "armors_frames": 103,
+    "jpeg_frames": 97,
+    "same_frame_pairs": 97,
+    "debug_restart_passed": true,
+    "jpeg_shape": [
+      720,
+      1280,
+      3
+    ],
+    "timings": {
+      "/armor_detector/timing": {
+        "samples": 31,
+        "labels": [
+          "tf_ms",
+          "detect_ms",
+          "pnp_ms",
+          "armors_publish_ms",
+          "callback_to_result_ms",
+          "result_frame_age_ms"
+        ],
+        "mean_ms": [
+          0.0318246129032258,
+          3.241665451612904,
+          0.00516383870967742,
+          0.04426419354838709,
+          3.3229180967741927,
+          6.083287387096773
+        ],
+        "p95_ms": [
+          0.043932,
+          4.778302,
+          0.00855,
+          0.079669,
+          4.888659,
+          8.989475
+        ],
+        "replaced_frames": 0
+      },
+      "/armor_detector/preview_timing": {
+        "samples": 29,
+        "labels": [
+          "queue_wait_ms",
+          "render_ms",
+          "image_publish_ms",
+          "preview_frame_age_ms"
+        ],
+        "mean_ms": [
+          0.09386165502605606,
+          2.348030310344828,
+          2.7567682413793104,
+          10.916080999999998
+        ],
+        "p95_ms": [
+          0.5937269997957628,
+          2.775499,
+          4.634803,
+          12.963575
+        ],
+        "replaced_frames": 0
+      }
+    },
+    "launch_returncode": 0
+  },
+  "real_camera_started": false,
+  "live_rotation_latency_verified": false,
+  "backup": "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/readme-backups/before-async-preview-20261115_204257.tar.gz",
+  "changed_files": {
+    "JF_vision/rm_auto_aim/armor_detector/CMakeLists.txt": "6e4545a9618e9d43861c4ea8d704a60c9afc4aae023b32ba24375d6a150b006d",
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp": "e01553f4a23c83d1ea0b8d569fb06e665161cd40e9cb6a63725708ec84ae1fdd",
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp": "204dea7a6f35acec951891a70691adc60a3c1dbaf6a8d507d41d00e765e1edda",
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp": "936c7133a02ce5d5bfc567abdefaba8ddd4d9d8acc7fe7d54f0afd282fd5222d",
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp": "467723f2887e0b2af0ab10a2cd94f0f56eb55e28b28a803bac136cdd3a8630c3",
+    "JF_vision/ros2_hik_camera/package.xml": "4839a5f44e15618cd91eb470b7d7c521292904b1669c70c0b85b1ee8828aecc5",
+    "JF_vision/ros2_hik_camera/src/hik_camera_node.cpp": "2c0f69824d812dbb764380f21e2fdc1a791d6ae3e5a52bcffe160d1a48855423",
+    "JF_vision/rm_interfaces/CMakeLists.txt": "e4a20f6de2692e903190ec9202e1e142f9325e37f944eb2e4ce42038a1f522bd",
+    "JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml": "735f5dac7626dfd03b84805e17ea87e6ce60957faa7774919676ea3769116a6c",
+    "scripts/diagnose_detection.py": "be3a424f33825f619c943f2af05a8d7a03f1b96960c0e242791721ba0cef682b",
+    "README.md": "dc92d9b441dbcb63f6eb25f9bcf8555b2e2b4e35f06a6be475606a85307f5fd7",
+    "read.md": "17d27b54c9068d1b52d5714cfb1d34d27315745351a83bd83e38a7ee64c1e739",
+    "CHANGELOG.md": "6b12b5090803a6bc1105cbebd1a252fe6033c900aaf5b7d304f3a6147b63195a",
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/latest_frame_worker.hpp": "e66e912c1436013709332744971ca0b987ee43415edddcde7d88413cc9bfe762",
+    "JF_vision/rm_auto_aim/armor_detector/test/test_latest_frame_worker.cpp": "5c6e1626d0aabb20c9e60d23fa86c9f5052c84f89333a72ce80c4733afa85fa6",
+    "JF_vision/rm_auto_aim/armor_detector/test/test_stage_timings.cpp": "c56b243a47d6da744881956f6ca67ae98430160f0b1901aa66b4afb978995f3a",
+    "JF_vision/rm_utils/include/rm_utils/performance/stage_timings.hpp": "95120d18393e37548d7c69b30d5eba679cea78dae58f989888e80288c736323a",
+    "JF_vision/rm_interfaces/msg/PipelineTiming.msg": "27cadefa000e40343a49e23b9b937b542b102ed5dde8269ed2f6ea5edc2a169b"
+  }
+}

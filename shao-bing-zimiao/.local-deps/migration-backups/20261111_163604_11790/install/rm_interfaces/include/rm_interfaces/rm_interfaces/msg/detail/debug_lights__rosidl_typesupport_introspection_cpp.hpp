@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_interfaces/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/debug_lights__rosidl_typesupport_introspection_cpp.hpp

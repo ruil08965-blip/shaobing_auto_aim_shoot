@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/roborts_msgs/rosidl_cmake/srv/gimbal/FricWhl_Request.msg

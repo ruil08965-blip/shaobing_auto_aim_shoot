@@ -1,0 +1,120 @@
+{
+  "status": "implemented, built and verified on offline fixtures; camera unavailable",
+  "preview": [
+    1280,
+    720,
+    75
+  ],
+  "recognition_changed": false,
+  "kalman_deleted_or_modified": false,
+  "pnp_changed": false,
+  "temporal_smoothing": false,
+  "same_frame_header_check": true,
+  "subpixel_fixedpoint_shift": 8,
+  "tests": {
+    "ctest_targets": 13,
+    "gtest_cases": 138,
+    "viewer_tests": 18,
+    "failed": 0
+  },
+  "virtual_integration": {
+    "camera_started": false,
+    "virtual_serial": true,
+    "tf": "odom -> camera_optical_frame",
+    "armors": 1,
+    "tracking": true,
+    "fixture_not_a_metric_accuracy_measurement": true,
+    "same_frame_header_verified": true,
+    "preview_dimensions": [
+      1280,
+      720
+    ],
+    "result_image_saved": true,
+    "target_id": "3",
+    "nodes": [
+      "armor_detector",
+      "armor_solver",
+      "robot_state_publisher",
+      "serial_driver"
+    ],
+    "passed": true
+  },
+  "viewer_transports": [
+    {
+      "transport": "raw",
+      "passed": true,
+      "decoded_dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "transport": "compressed",
+      "passed": true,
+      "decoded_dimensions": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "runtime": {
+    "restarted": true,
+    "launch_pid": 37049,
+    "pgid": 37049,
+    "old_launch_pid": 32195,
+    "command": [
+      "/opt/ros/humble/bin/ros2",
+      "launch",
+      "rm_bringup",
+      "auto_aim.launch.py"
+    ],
+    "viewer_restarted": false,
+    "note": "Same launch arguments; no extra viewer started."
+  },
+  "live_parameters": {
+    "passed": true,
+    "parameters": {
+      "preview.width": 1280,
+      "preview.height": 720,
+      "preview.max_fps": 75.0,
+      "selection.motion_enabled": true,
+      "selection.max_targets": 3,
+      "classifier_threshold": 0.85,
+      "classifier_batch_size": 3
+    },
+    "result_publishers": 1,
+    "raw_publishers": 0
+  },
+  "review": "No important/critical findings",
+  "backup": "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/readme-backups/before-preview-subpixel-20261117_212141.tar.gz",
+  "limitations": [
+    "No real-camera motion/jitter or end-to-end latency measurement",
+    "Rendering changes do not remove measured corner noise",
+    "Viewer ordering epoch recovery has documented clock-reset/old-packet ambiguity"
+  ],
+  "preview_render_benchmark": {
+    "median_ms": {
+      "one_target": [
+        1.789155,
+        1.532791
+      ],
+      "three_targets": [
+        1.858727,
+        1.56594
+      ]
+    },
+    "p95_ms": {
+      "one_target": [
+        2.358877,
+        2.039219
+      ],
+      "three_targets": [
+        2.416706,
+        2.092784
+      ]
+    },
+    "samples": 500,
+    "scope": "Allocation + resize + overlay; excludes JPEG encoding, detection and true end-to-end latency",
+    "report": "benchmark/REPORT.md"
+  }
+}

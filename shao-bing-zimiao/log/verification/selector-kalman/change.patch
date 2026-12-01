@@ -1,0 +1,625 @@
+--- before/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/single_target_selector.hpp
++++ after/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/single_target_selector.hpp
+@@ -18,6 +18,11 @@
+   double center_gate_px = 12;
+   double max_scale_ratio = 1.8;
+   double ambiguity_margin = 0.10;
++  bool motion_enabled = true;
++  double prediction_horizon = 0.10;   // Seconds since the last real observation.
++  double max_prediction_scale = 2.0;  // Maximum prediction displacement in quad diagonals.
++  double measurement_noise_px = 2.0;
++  double acceleration_noise = 3000.0;  // Acceleration standard deviation, pixels/s^2.
+   void validate() const;
+ };
+ 
+@@ -32,6 +37,9 @@
+   void reset();
+ 
+ private:
++  void updateMotion(const Armor & measured, double stamp_seconds, bool new_target);
++  void predictMotion(double dt, cv::Vec4d & state, cv::Matx22d & covariance) const;
++
+   SingleTargetOptions options_;
+   bool has_context_ = false;
+   double last_stamp_ = 0;
+@@ -43,6 +51,11 @@
+   double first_seen_ = 0;
+   double last_seen_ = 0;
+   int observations_ = 0;
++  // Four states (u, v, du/dt, dv/dt). The independent image axes share the
++  // same 2x2 position/velocity covariance; all calculations are fixed-size.
++  cv::Vec4d motion_state_ = cv::Vec4d::all(0);
++  cv::Matx22d motion_covariance_ = cv::Matx22d::eye();
++  bool velocity_initialized_ = false;
+ };
+ }  // namespace fyt::auto_aim
+ #endif
+--- before/JF_vision/rm_auto_aim/armor_detector/src/single_target_selector.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/src/single_target_selector.cpp
+@@ -34,7 +34,8 @@
+ }
+ 
+ double associationCost(
+-  const Armor & candidate, const Armor & previous, const SingleTargetOptions & options)
++  const Armor & candidate, const Armor & previous, const SingleTargetOptions & options,
++  const cv::Point2d & predicted_center, double predicted_sigma, bool use_prediction)
+ {
+   const double infinity = std::numeric_limits<double>::infinity();
+   if (candidate.number != previous.number || candidate.type != previous.type) return infinity;
+@@ -45,7 +46,26 @@
+   const double gate =
+     options.center_gate_px + options.center_gate_scale * std::max(previous_size, candidate_size);
+   const double displacement = cv::norm(candidate.center - previous.center);
+-  if (displacement > gate) return infinity;
++  double position_cost;
++  if (use_prediction) {
++    // Covariance may widen the ordinary gate by at most half. Prediction is
++    // separately bounded, so a noisy estimate cannot search the whole image.
++    const double predicted_gate = gate + std::min(0.5 * gate, 3 * predicted_sigma);
++    const double predicted_error = cv::norm(cv::Point2d(candidate.center) - predicted_center);
++    if (displacement > options.max_prediction_scale * previous_size + gate) return infinity;
++    if (predicted_error <= predicted_gate) {
++      position_cost = predicted_error / predicted_gate;
++    } else if (displacement <= gate) {
++      // An abrupt stop/reversal may invalidate the velocity. Keep the original
++      // local gate as a fallback, ranked below every valid predicted match.
++      position_cost = 2.0 + std::log(options.max_scale_ratio) + displacement / gate;
++    } else {
++      return infinity;
++    }
++  } else {
++    if (displacement > gate) return infinity;
++    position_cost = displacement / gate;
++  }
+   double squared_error = 0;
+   for (size_t i = 0; i < candidate.corners.size(); ++i) {
+     const auto difference = (candidate.corners[i] - candidate.center) / candidate_size -
+@@ -57,7 +77,7 @@
+   // cyclic corner relabels. Trying all cyclic alignments would hide that error.
+   constexpr double max_corner_error = 0.35;
+   if (!std::isfinite(corner_error) || corner_error > max_corner_error) return infinity;
+-  return displacement / gate + corner_error + std::abs(std::log(ratio));
++  return position_cost + corner_error + std::abs(std::log(ratio));
+ }
+ 
+ bool preferred(const Armor & candidate, const Armor & incumbent, cv::Size image_size)
+@@ -85,18 +105,82 @@
+ {
+   for (const double value :
+        {confirm_time, lost_timeout, center_gate_scale, center_gate_px, max_scale_ratio,
+-        ambiguity_margin})
++        ambiguity_margin, prediction_horizon, max_prediction_scale, measurement_noise_px,
++        acceleration_noise})
+     if (!std::isfinite(value) || value <= 0)
+       throw std::invalid_argument("Single-target thresholds must be finite and positive");
+   if (
+     min_observations < 2 || min_observations > 1000 || max_scale_ratio <= 1 ||
+-    ambiguity_margin >= 1 || confirm_time > lost_timeout)
++    ambiguity_margin >= 1 || confirm_time > lost_timeout || prediction_horizon > lost_timeout ||
++    prediction_horizon > 1 || max_prediction_scale > 10 || measurement_noise_px > 1000 ||
++    acceleration_noise > 1e6)
+     throw std::invalid_argument("Inconsistent single-target thresholds");
+ }
+ 
+ SingleTargetSelector::SingleTargetSelector(const SingleTargetOptions & options) : options_(options)
+ {
+   options_.validate();
++}
++
++void SingleTargetSelector::predictMotion(
++  double dt, cv::Vec4d & state, cv::Matx22d & covariance) const
++{
++  state = motion_state_;
++  state[0] += state[2] * dt;
++  state[1] += state[3] * dt;
++  const cv::Matx22d transition(1, dt, 0, 1);
++  const double dt2 = dt * dt;
++  const double variance = options_.acceleration_noise * options_.acceleration_noise;
++  const cv::Matx22d process_noise(
++    variance * dt2 * dt2 / 4, variance * dt2 * dt / 2, variance * dt2 * dt / 2, variance * dt2);
++  // Always predict from the last accepted posterior using the entire elapsed
++  // interval. Missing frames neither advance that posterior nor reduce age.
++  covariance = transition * motion_covariance_ * transition.t() + process_noise;
++}
++
++void SingleTargetSelector::updateMotion(
++  const Armor & measured, double stamp_seconds, bool new_target)
++{
++  const double variance = options_.measurement_noise_px * options_.measurement_noise_px;
++  const double dt = stamp_seconds - last_seen_;
++  if (
++    new_target || !options_.motion_enabled || dt < 0.001 ||
++    dt > options_.prediction_horizon + 1e-9) {
++    motion_state_ = {measured.center.x, measured.center.y, 0, 0};
++    motion_covariance_ = {variance, 0, 0, variance};
++    velocity_initialized_ = false;
++    return;
++  }
++  if (!velocity_initialized_) {
++    // Bootstrap from two real observations rather than waiting several frames
++    // for a zero-velocity prior to catch up with a moving target.
++    motion_state_ = {
++      measured.center.x, measured.center.y, (measured.center.x - last_measured_.center.x) / dt,
++      (measured.center.y - last_measured_.center.y) / dt};
++    const double acceleration = options_.acceleration_noise * dt / 2;
++    motion_covariance_ = {
++      variance, variance / dt, variance / dt,
++      2 * variance / (dt * dt) + acceleration * acceleration};
++    velocity_initialized_ = true;
++    return;
++  }
++
++  cv::Vec4d prior;
++  cv::Matx22d covariance;
++  predictMotion(dt, prior, covariance);
++  const double innovation_variance = covariance(0, 0) + variance;
++  const double position_gain = covariance(0, 0) / innovation_variance;
++  const double velocity_gain = covariance(1, 0) / innovation_variance;
++  const double du = measured.center.x - prior[0], dv = measured.center.y - prior[1];
++  motion_state_ = {
++    prior[0] + position_gain * du, prior[1] + position_gain * dv, prior[2] + velocity_gain * du,
++    prior[3] + velocity_gain * dv};
++  // Joseph form keeps the posterior positive despite roundoff.
++  const cv::Matx22d correction(1 - position_gain, 0, -velocity_gain, 1);
++  const cv::Matx22d measurement_noise(
++    variance * position_gain * position_gain, variance * position_gain * velocity_gain,
++    variance * velocity_gain * position_gain, variance * velocity_gain * velocity_gain);
++  motion_covariance_ = correction * covariance * correction.t() + measurement_noise;
+ }
+ 
+ std::vector<Armor> SingleTargetSelector::select(
+@@ -119,14 +203,37 @@
+     has_target_ = false;
+     locked_ = false;
+     observations_ = 0;
+-  }
++    velocity_initialized_ = false;
++  }
++
++  cv::Point2d predicted_center(last_measured_.center);
++  double predicted_sigma = 0;
++  const double age = stamp_seconds - last_seen_;
++  const bool use_prediction = options_.motion_enabled && locked_ && velocity_initialized_ &&
++                              age <= options_.prediction_horizon + 1e-9;
++  if (use_prediction) {
++    cv::Vec4d prior;
++    cv::Matx22d covariance;
++    predictMotion(age, prior, covariance);
++    cv::Point2d displacement = cv::Point2d(prior[0], prior[1]) - predicted_center;
++    const double distance = cv::norm(displacement);
++    const double limit = options_.max_prediction_scale * diagonal(last_measured_);
++    if (distance > limit) displacement *= limit / distance;
++    predicted_center += displacement;
++    predicted_sigma = std::sqrt(std::max(0.0, covariance(0, 0)));
++  }
++  const auto costFor = [&](const Armor & candidate) {
++    return associationCost(
++      candidate, last_measured_, options_, predicted_center, predicted_sigma, use_prediction);
++  };
+ 
+   const Armor * selected = nullptr;
++  bool new_target = !has_target_;
+   if (locked_) {
+     double best = std::numeric_limits<double>::infinity(), second = best;
+     for (const auto & candidate : fresh_candidates) {
+       if (!validMeasurement(candidate)) continue;
+-      const double cost = associationCost(candidate, last_measured_, options_);
++      const double cost = costFor(candidate);
+       if (cost < best) {
+         second = best;
+         best = cost;
+@@ -151,7 +258,7 @@
+       double best = std::numeric_limits<double>::infinity(), second = best;
+       for (const auto & candidate : fresh_candidates) {
+         if (!validMeasurement(candidate)) continue;
+-        const double cost = associationCost(candidate, last_measured_, options_);
++        const double cost = costFor(candidate);
+         if (cost < best) {
+           second = best;
+           best = cost;
+@@ -165,11 +272,13 @@
+         return {};
+       }
+     }
+-    if (!has_target_ || !std::isfinite(associationCost(*selected, last_measured_, options_))) {
++    if (!has_target_ || !std::isfinite(costFor(*selected))) {
+       first_seen_ = stamp_seconds;
+       observations_ = 0;
+-    }
+-  }
++      new_target = true;
++    }
++  }
++  updateMotion(*selected, stamp_seconds, new_target);
+   has_target_ = true;
+   last_measured_ = *selected;
+   last_seen_ = stamp_seconds;
+@@ -191,5 +300,8 @@
+   first_seen_ = 0;
+   last_seen_ = 0;
+   observations_ = 0;
++  motion_state_ = cv::Vec4d::all(0);
++  motion_covariance_ = cv::Matx22d::eye();
++  velocity_initialized_ = false;
+ }
+ }  // namespace fyt::auto_aim
+--- before/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp
+@@ -246,3 +246,237 @@
+   options.ambiguity_margin = std::numeric_limits<double>::quiet_NaN();
+   EXPECT_THROW(SingleTargetSelector{options}, std::invalid_argument);
+ }
++
++TEST(SingleTargetSelector, EstablishedMotionAssociatesBeyondPreviousPositionGate)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  // The old gate is about 60px. These measured steps are 72px, but agree
++  // with the previously observed 800px/s motion at the image timestamps.
++  for (int step = 1; step <= 4; ++step) {
++    const auto fresh = measured(240 + 72 * step);
++    const auto output = feed(selector, {fresh}, 1.05 + 0.09 * step);
++    ASSERT_EQ(output.size(), 1U) << "motion step " << step;
++    EXPECT_EQ(output[0].center, fresh.center);
++  }
++}
++
++TEST(SingleTargetSelector, ShortMissingFramesReconnectToFreshMovingMeasurement)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  EXPECT_TRUE(feed(selector, {}, 1.075).empty());
++  EXPECT_TRUE(feed(selector, {}, 1.10).empty());
++  const auto fresh = measured(312);
++  const auto output = feed(selector, {fresh}, 1.14);
++  ASSERT_EQ(output.size(), 1U);
++  EXPECT_EQ(output[0].corners, fresh.corners);
++  EXPECT_TRUE(output[0].pose_points_valid);
++}
++
++TEST(SingleTargetSelector, ImageTimeIntervalsDeterminePredictionInBothAxes)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200, 200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(230, 230)}, 1.05).size(), 1U);
++  for (const double stamp : {1.07, 1.10, 1.19, 1.23}) {
++    const float coordinate = 200 + 600 * (stamp - 1.0);
++    const auto fresh = measured(coordinate, coordinate);
++    const auto output = feed(selector, {fresh}, stamp);
++    ASSERT_EQ(output.size(), 1U) << "image stamp " << stamp;
++    EXPECT_EQ(output[0].center, fresh.center);
++  }
++}
++
++TEST(SingleTargetSelector, PredictedLocationWinsOverOldLocationAndFarHighConfidenceBackground)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  const auto fresh = measured(312, 200, 0.86f);
++  const auto old_location = measured(240, 200, 0.999f);
++  const auto far_background = measured(650, 200, 0.999f);
++  const auto output = feed(selector, {far_background, old_location, fresh}, 1.14);
++  ASSERT_EQ(output.size(), 1U);
++  EXPECT_EQ(output[0].center, fresh.center);
++}
++
++TEST(SingleTargetSelector, MotionPredictionDoesNotRelaxNumberOrSemanticCornerChecks)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  auto other_number = measured(312);
++  other_number.number = "4";
++  auto relabelled = measured(312);
++  std::rotate(relabelled.corners.begin(), relabelled.corners.begin() + 1, relabelled.corners.end());
++  EXPECT_TRUE(feed(selector, {other_number, relabelled}, 1.14).empty());
++  EXPECT_EQ(feed(selector, {measured(316)}, 1.145).size(), 1U);
++}
++
++TEST(SingleTargetSelector, AbruptStopCanReconnectNearLastMeasuredLocation)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  ASSERT_EQ(feed(selector, {measured(280)}, 1.10).size(), 1U);
++  for (const double stamp : {1.15, 1.20, 1.25}) {
++    const auto output = feed(selector, {measured(280)}, stamp);
++    ASSERT_EQ(output.size(), 1U);
++    EXPECT_EQ(output[0].center, measured(280).center);
++  }
++}
++
++TEST(SingleTargetSelector, AbruptReversalUsesBoundedPreviousPositionFallback)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  ASSERT_EQ(feed(selector, {measured(280)}, 1.10).size(), 1U);
++  for (int step = 1; step <= 3; ++step) {
++    const auto fresh = measured(280 - 40 * step);
++    const auto output = feed(selector, {fresh}, 1.10 + 0.05 * step);
++    ASSERT_EQ(output.size(), 1U);
++    EXPECT_EQ(output[0].center, fresh.center);
++  }
++}
++
++TEST(SingleTargetSelector, PredictionIsNotExtrapolatedPastHorizon)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  // Still within identity retention, but beyond the 0.10s prediction horizon.
++  // An 800px/s line must not authorize a 96px jump after that horizon.
++  EXPECT_TRUE(feed(selector, {measured(336)}, 1.17).empty());
++}
++
++TEST(SingleTargetSelector, LostTrackDoesNotPublishPredictionsOrExtendItsOwnLifetime)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  for (const double stamp : {1.075, 1.10, 1.14, 1.20, 1.29})
++    EXPECT_TRUE(feed(selector, {}, stamp).empty());
++  const auto new_target = measured(600);
++  EXPECT_TRUE(feed(selector, {new_target}, 1.31).empty());
++  const auto confirmed = feed(selector, {new_target}, 1.36);
++  ASSERT_EQ(confirmed.size(), 1U);
++  EXPECT_EQ(confirmed[0].center, new_target.center);
++  const auto output = feed(selector, {measured(600), measured(640, 200, 0.999f)}, 1.41);
++  ASSERT_EQ(output.size(), 1U);
++  EXPECT_EQ(output[0].center, new_target.center);
++}
++
++TEST(SingleTargetSelector, MovingOutputPreservesFreshCornersAndClassificationExactly)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  auto fresh = measured(312, 201.25f, 0.913f, 1.03f);
++  fresh.corners[0].x += 1.25f;
++  fresh.quarter_turns_ccw = 1;
++  fresh.classfication_result = "measured moving digit";
++  const auto output = feed(selector, {fresh}, 1.14);
++  ASSERT_EQ(output.size(), 1U);
++  EXPECT_EQ(output[0].center, fresh.center);
++  EXPECT_EQ(output[0].corners, fresh.corners);
++  EXPECT_FLOAT_EQ(output[0].confidence, fresh.confidence);
++  EXPECT_TRUE(output[0].pose_points_valid);
++  EXPECT_EQ(output[0].quarter_turns_ccw, fresh.quarter_turns_ccw);
++  EXPECT_EQ(output[0].classfication_result, fresh.classfication_result);
++}
++
++TEST(SingleTargetSelector, DisablingMotionRestoresPreviousPositionGate)
++{
++  SingleTargetOptions options;
++  options.motion_enabled = false;
++  SingleTargetSelector selector(options);
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  EXPECT_TRUE(feed(selector, {measured(312)}, 1.14).empty());
++}
++
++TEST(SingleTargetSelector, InitialFastAppearanceCannotSkipStrictConfirmation)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  EXPECT_TRUE(feed(selector, {measured(312)}, 1.05).empty());
++  EXPECT_EQ(feed(selector, {measured(312)}, 1.10).size(), 1U);
++}
++
++TEST(SingleTargetSelector, ExplicitResetClearsMotionBeforeNewConfirmation)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  selector.reset();
++  EXPECT_TRUE(feed(selector, {measured(500)}, 2.0).empty());
++  ASSERT_EQ(feed(selector, {measured(500)}, 2.05).size(), 1U);
++  const auto output = feed(selector, {measured(500), measured(540, 200, 0.999f)}, 2.10);
++  ASSERT_EQ(output.size(), 1U);
++  EXPECT_EQ(output[0].center, measured(500).center);
++}
++
++TEST(SingleTargetSelector, InvalidMotionOptionsAreRejected)
++{
++  using Member = double SingleTargetOptions::*;
++  const std::array<Member, 4> members{
++    &SingleTargetOptions::prediction_horizon, &SingleTargetOptions::max_prediction_scale,
++    &SingleTargetOptions::measurement_noise_px, &SingleTargetOptions::acceleration_noise};
++  for (const auto member : members) {
++    for (const double invalid :
++         {0.0, -1.0, std::numeric_limits<double>::quiet_NaN(),
++          std::numeric_limits<double>::infinity()}) {
++      SingleTargetOptions options;
++      options.*member = invalid;
++      EXPECT_THROW(SingleTargetSelector{options}, std::invalid_argument);
++    }
++  }
++}
++
++TEST(SingleTargetSelector, HighSpeedLongGapCannotAuthorizeUnboundedPrediction)
++{
++  SingleTargetOptions options;
++  options.confirm_time = 0.005;
++  SingleTargetSelector selector(options);
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.01).size(), 1U);
++  // Real observations established 4000px/s. The unbounded 90ms prediction
++  // would be x=600, beyond two quad diagonals plus the local matching gate.
++  EXPECT_TRUE(feed(selector, {measured(600)}, 1.10).empty());
++}
++
++TEST(SingleTargetSelector, AmbiguousPredictedMatchesCannotRefreshLockLifetime)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  EXPECT_TRUE(feed(selector, {measured(310), measured(314)}, 1.14).empty());
++  for (const double stamp : {1.20, 1.29})
++    EXPECT_TRUE(feed(selector, {measured(238), measured(242)}, stamp).empty());
++  // Expiry is still counted from the last accepted measurement at 1.05.
++  EXPECT_TRUE(feed(selector, {measured(440)}, 1.31).empty());
++  EXPECT_EQ(feed(selector, {measured(440)}, 1.36).size(), 1U);
++}
++
++TEST(SingleTargetSelector, TimestampRollbackAndFrameChangeClearEstablishedVelocity)
++{
++  for (const bool change_frame : {false, true}) {
++    SingleTargetSelector selector;
++    EXPECT_TRUE(feed(selector, {measured(200)}, 1.0).empty());
++    ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++    const std::string next_frame = change_frame ? "another_camera" : "camera";
++    if (!change_frame) {
++      EXPECT_TRUE(feed(selector, {measured(500)}, 1.0).empty());
++    }
++    EXPECT_TRUE(selector.select({measured(500)}, 1.10, image_size, next_frame).empty());
++    ASSERT_EQ(selector.select({measured(500)}, 1.15, image_size, next_frame).size(), 1U);
++    const auto output =
++      selector.select({measured(500), measured(540, 200, 0.999f)}, 1.20, image_size, next_frame);
++    ASSERT_EQ(output.size(), 1U);
++    EXPECT_EQ(output[0].center, measured(500).center);
++  }
++}
+--- before/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
+@@ -432,6 +432,15 @@
+   selection.center_gate_px = parameter("selection.center_gate_px", selection.center_gate_px);
+   selection.max_scale_ratio = parameter("selection.max_scale_ratio", selection.max_scale_ratio);
+   selection.ambiguity_margin = parameter("selection.ambiguity_margin", selection.ambiguity_margin);
++  selection.motion_enabled = parameter("selection.motion_enabled", selection.motion_enabled);
++  selection.prediction_horizon =
++    parameter("selection.prediction_horizon", selection.prediction_horizon);
++  selection.max_prediction_scale =
++    parameter("selection.max_prediction_scale", selection.max_prediction_scale);
++  selection.measurement_noise_px =
++    parameter("selection.measurement_noise_px", selection.measurement_noise_px);
++  selection.acceleration_noise =
++    parameter("selection.acceleration_noise", selection.acceleration_noise);
+   target_selector_ = std::make_unique<SingleTargetSelector>(selection);
+   detector_->template_number = parameter("registration.number_id", std::string("3"));
+   if (
+--- before/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
++++ after/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
+@@ -55,6 +55,11 @@
+       full_search_interval: 0.25
+     selection:
+       enabled: true # Keep multiple candidates; publish/draw at most one verified current target.
++      motion_enabled: true # Lightweight image-plane Kalman association; old tracking stays off.
++      prediction_horizon: 0.10 # Seconds since the last accepted real observation.
++      max_prediction_scale: 2.0 # Maximum predicted displacement in previous quad diagonals.
++      measurement_noise_px: 2.0 # Center measurement standard deviation, pixels.
++      acceleration_noise: 3000.0 # Image-plane acceleration standard deviation, pixels/s^2.
+       min_observations: 2
+       confirm_time: 0.04
+       lost_timeout: 0.25
+--- before/README.md
++++ after/README.md
+@@ -116,7 +116,7 @@
+ | 数字分类 | [number_classifier.cpp](JF_vision/rm_auto_aim/armor_detector/src/number_classifier.cpp) | 小图旋正采样、四方向一次批量 LeNet 推理、置信度和类别过滤 |
+ | 可选字形配准 | [digit_template_matcher.cpp](JF_vision/rm_auto_aim/armor_detector/src/digit_template_matcher.cpp) | 默认关闭；在去畸变坐标中拟合字形并映射固定参考四角 |
+ | 可选二维关联 | [digit_tracker.cpp](JF_vision/rm_auto_aim/armor_detector/src/digit_tracker.cpp) | 默认关闭；每目标独立ID、连续确认、歧义拒绝与搜索预测 |
+-| 轻量单目标选择 | [single_target_selector.cpp](JF_vision/rm_auto_aim/armor_detector/src/single_target_selector.cpp) | 默认开启；短时确认与位置/尺度关联，最终输出0或1个当前测量 |
++| 轻量单目标选择 | [single_target_selector.cpp](JF_vision/rm_auto_aim/armor_detector/src/single_target_selector.cpp) | 默认开启；连续确认、图像位置/速度卡尔曼预测关联，最终输出0或1个当前测量 |
+ | 手测物理模型 | [target_geometry.hpp](JF_vision/rm_auto_aim/armor_detector/include/armor_detector/target_geometry.hpp) | 米制尺寸、左上留白定位、板中心原点、四物点 |
+ | 位姿估计 | [armor_pose_estimator.cpp](JF_vision/rm_auto_aim/armor_detector/src/armor_pose_estimator.cpp) | IPPE 候选、统一误差比较、方向质量与弱历史辅助 |
+ | 约束细化 | [ba_solver.cpp](JF_vision/rm_auto_aim/armor_detector/src/ba_solver.cpp)、[graph_optimizer.cpp](JF_vision/rm_auto_aim/armor_detector/src/graph_optimizer.cpp) | 用 g2o 优化 yaw 和平移，重投影包含畸变 |
+@@ -126,19 +126,19 @@
+ | 解算 | [armor_solver.cpp](JF_vision/rm_auto_aim/armor_solver/src/armor_solver.cpp) | 目标外推、选板、角度与轨迹补偿、输出滤波 |
+ | 公共数学 | [rm_utils/math](JF_vision/rm_utils/include/rm_utils/math) | 自动微分 EKF、PnP、轨迹与手动补偿；粒子滤波为备用工具 |
+ 
+-检测默认调用链为 `imageCallback → 数字前景分割 → 多候选裁切 → 小图旋正/四方向批量LeNet/0.85阈值 → 类别白名单及轮廓过滤 → 轻量单目标选择 → 轮廓四点PnP → 发布Armors/720p调试图`。保留数字轮廓路线，`registration.enabled=false`、`tracking.enabled=false`；`selection.enabled=true`，最终只画/发布零个或一个有效目标，下游原有 `armor_solver` 三维跟踪继续工作。
++检测默认调用链为 `imageCallback → 数字前景分割 → 多候选裁切 → 小图旋正/四方向批量LeNet/0.85阈值 → 类别白名单及轮廓过滤 → 轻量单目标选择 → 轮廓四点PnP → 发布Armors/720p调试图`。保留数字轮廓路线，`registration.enabled=false`、`tracking.enabled=false`；`selection.enabled=true`、`selection.motion_enabled=true`，单目标选择器内的二维运动预测参与候选匹配，最终只画/发布零个或一个本帧有效目标，下游原有 `armor_solver` 三维跟踪继续工作。
+ 
+ 四点由当前数字前景轮廓的 `minAreaRect` 生成，再按数字自身方向固定为 **P0左下、P1左上、P2右上、P3右下**。默认 `classifier_deskew=true`，将矩形四个朝向直接仿射采样为20×28数字小图，再左右各补4像素，一次批量推理完成原来的四方向分类；不旋转整帧或大ROI，不增加角度搜索。获胜朝向对应的原图四点仅循环移位，不再按屏幕位置重新排序。该框仍表示数字包围区域，未实现真实端点细化；旋正处理平面内歪斜，不等于透视角点校正。
+ 
+ 预览与检测采用不同分辨率：`/image_raw` 和 `CameraInfo` 继续为1440×1080，检测、四角、PnP使用原始坐标；`/armor_detector/result_img` 仅供显示，默认输出1280×720、最高30Hz。完整4:3图像等比缩为960×720，左右各留160像素黑边。`preview_image.hpp` 负责等比缩放和输出节流；`scripts/view_image.py` 默认优先订阅对应 `/compressed` 端点、只解码最新一帧，无压缩发布者时回退原图。720p预览不能作为原始标定图重新送入PnP。
+ 
+-背景过滤默认只放行 `digit.allowed_numbers: ["3"]`，分类阈值为0.85；检查前景面积占旋转包围框的比例0.15～0.90，数字转正后的宽高比0.20～1.88。上限从1.10改为1.88：以实物比例6.25/10.2和原下限0.20作弱透视近似，减小左右侧转与上下俯仰的过滤不对称；它不是实机可视角度保证，也不能修复梯形形变、分割断笔或分类失败。候选仍保留最多64个供筛选。轻量选择器首次至少连续2帧并满足0.04秒确认，已锁定时优先保持位置/尺度/角点一致的目标；缺失或歧义时输出空，0.25秒丢失后重新确认。输出四点始终来自当前帧，不用旧框补造当前位姿。阈值为本轮调试起点，实际背景抑制和远处召回仍需现场比较。
++背景过滤默认只放行 `digit.allowed_numbers: ["3"]`，分类阈值为0.85；检查前景面积占旋转包围框的比例0.15～0.90，数字转正后的宽高比0.20～1.88。上限从1.10改为1.88：以实物比例6.25/10.2和原下限0.20作弱透视近似，减小左右侧转与上下俯仰的过滤不对称；它不是实机可视角度保证，也不能修复梯形形变、分割断笔或分类失败。候选仍保留最多64个供筛选。轻量选择器首次至少连续2帧并满足0.04秒确认；已有连续观测后维护图像中心横纵位置和速度，用相机时间戳预测下一帧的匹配位置，结合有上限的不确定性扩门，保留数字、尺度、语义角点及歧义检查。预测匹配优先，原位置门限作为急停/反向的保守兜底。外推最多0.10秒，预测偏移最多为上次框对角线的2倍；漏检不刷新最后观测时间，0.25秒未接回后重新确认。全图检测和分类推理次数不变，预测只参与现有候选关联，输出四点始终来自当前帧；缺失或歧义时不画旧框或预测框，不向PnP补造位姿。实际快速运动续接、背景抑制和远处召回仍需现场比较。
+ 
+ `DebugArmors` 包含原图时间戳、粗筛拒绝计数、分类通过数、轮廓过滤通过数、二维确认/选择后数量和PnP输出数量；每个候选带拒绝原因、宽高比和前景占比。前景面积复用连通域已有计数，默认轮廓路径每候选只评估一次；没有调试订阅者时不发布该消息，不逐帧打印日志。`scripts/diagnose_detection.py --counters-only` 只收集结构化计数，不订阅图像或TF。
+ 
+ 诊断命令加 `--failure-samples 8` 可保存有界数量的失败阶段原图，与同时间戳、同光学frame的DebugArmors配对，避免只保留到容易识别的首帧/亮帧。先观察有效数字，再保留1秒内位置/面积接近它的失败候选；每阶段最多2张，排除无前景和正常输出帧。仅显式采样时启用，不改变正常检测路径。候选失败不等于真实目标失败，配对图片仍需人工判断。
+ 
+-模板配准和新增二维关联的源码、配置与回归保留，默认不执行：关闭配准后不加载照片模板、不运行ECC；关闭旧二维关联后不使用其预测搜索ROI或预测框；当前短时确认由独立轻量单目标选择器负责。后续启用对应开关时才走这些研究分支。固定四角编号不等于模板配准，轮廓路线也保持同一组P0～P3约定。
++模板配准和旧多目标二维关联的源码、配置与回归保留，默认不执行：关闭配准后不加载照片模板、不运行ECC；关闭旧二维关联后不使用其预测搜索ROI或预测框。当前连续确认与二维卡尔曼预测关联由独立轻量单目标选择器负责，不受旧 `tracking.enabled=false` 限制；其 `selection.motion_enabled=false` 可用于恢复原位置关联作对比，修改后重启。后续启用对应开关时才走这些研究分支。固定四角编号不等于模板配准，轮廓路线也保持同一组P0～P3约定。
+ 
+ 板面为135×125 mm，数字参考区域为62.5×102 mm；左/上留白35.5/13.3 mm定位，右/下留白36.1/8 mm原样保存，不做闭合误差平差。物体原点位于板主体中心。配置位于 [armor_detector_params.yaml](JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml) 的 `geometry` 段，单位米。仅 `geometry.number_ids: ["3"]` 使用本次尺寸输出位姿；其他数字需先加入检测白名单才可能显示二维框，不能直接套用3的尺寸。PnP、投影和可选BA共用该模型，手测值与相机K/D不变。
+ 
+--- before/read.md
++++ after/read.md
+@@ -182,9 +182,9 @@
+ 
+ 识别结果默认输出1280×720，最高30帧/秒；查看器优先使用压缩传输，启动命令保持原样。720p只影响显示，完整视野、原始1440×1080图像、内参和检测坐标保持对应。30帧/秒是输出上限，实际帧率取决于检测耗时与机器负载。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
+ 
+-当前最多显示一个绿色框，来自本帧有效轮廓。独立轻量选择器首次至少连续2帧且满足0.04秒确认，锁定后优先匹配原目标的位置和尺度；短时丢失/歧义时允许零个框，0.25秒后重新确认。原二维跟踪分支仍关闭，不显示黄色预测框。`/armor_detector/armors` 仍可能因PnP误差门限而为空；下游 `/armor_solver/target` 的 `tracking=true` 仍可能来自其原有短时预测。
+-
+-这次恢复用于继续对比和讨论，不能据此认定背景误识别或距离漏检已经解决。轮廓包围框是虚拟四角，斜视时存在透视近似误差；先观察完整数字、点号和框的变化，再用已知距离检查测距。
++当前最多显示一个绿色框，来自本帧有效轮廓。独立轻量选择器首次至少连续2帧且满足0.04秒确认；获得连续观测后，使用图像中心位置/速度卡尔曼及相机时间戳预测匹配位置，保留数字、尺度、语义角点和歧义检查，急停/反向时可在原位置门限内保守续接。预测外推最多0.10秒、偏移最多为上次框对角线的2倍；短时漏检保留身份但不刷新最后观测时间，0.25秒未接回后重新严格确认。全图检测和分类推理次数保持不变。预测只用于关联，不补画旧绿框、不显示预测框、不把预测四点送入PnP；旧多目标二维跟踪分支仍关闭。`/armor_detector/armors` 仍可能因PnP误差门限而为空；下游 `/armor_solver/target` 的 `tracking=true` 仍可能来自其原有短时预测，本轮未修改三维EKF。
++
++本轮二维修改用于改善快速移动时的同目标续接，真实快速运动效果仍需实机比较，不能据此认定背景误识别或距离漏检已经解决。轮廓包围框是虚拟四角，斜视时存在透视近似误差；先观察完整数字、点号和框的变化，再用已知距离检查测距。
+ 
+ #### 3.4.1 本轮尺寸和标定
+ 
+@@ -211,7 +211,12 @@
+ | --- | --- |
+ | `registration.enabled` | `false`：数字轮廓外接矩形四点；不加载模板、不运行ECC |
+ | `tracking.enabled` | `false`：保留的多目标二维关联分支关闭，不进行该分支预测搜索 |
+-| `selection.enabled` | `true`：过滤后最多输出一个目标；至少2帧、0.04秒确认，丢失超时0.25秒 |
++| `selection.enabled` | `true`：过滤后最多输出一个本帧目标；至少2帧、0.04秒确认，丢失超时0.25秒 |
++| `selection.motion_enabled` | `true`：单目标选择器内启用二维位置/速度卡尔曼预测关联；改为false可对比原位置关联 |
++| `selection.prediction_horizon` | `0.10`秒：允许运动外推的最长观测间隔 |
++| `selection.max_prediction_scale` | `2.0`：预测中心偏移的上限，单位为上次框的对角线长度 |
++| `selection.measurement_noise_px` | `2.0`像素：二维中心测量噪声起点 |
++| `selection.acceleration_noise` | `3000.0`像素/秒²：二维运动模型的加速度噪声起点 |
+ | `digit.allowed_numbers` | `["3"]`，检测与画框只放行3，可在线修改；与仅限制PnP的geometry编号不同 |
+ | `classifier_threshold` | `0.85`，提高会减少部分误检，也可能增加远处漏检 |
+ | `classifier_deskew` | `true`，数字小图旋正，四方向一次批量推理；修改后重启 |
+@@ -220,7 +225,7 @@
+ | `preview.width / height / max_fps` | `1280 / 720 / 30.0`，只控制显示输出 |
+ | `geometry.number_ids` | `["3"]`，仅3使用本轮手测尺寸做PnP |
+ 
+-模板图片路径、`reference_corners`、配准门限及二维关联参数保留为可选研究分支。模板和旧二维关联两个开关均关闭，其参数不用于默认画框；轻量单目标选择器由selection段独立控制；后续启用时需重新验证模板/几何与时序行为。原有 `armor_solver` 三维跟踪独立于这里的二维开关，继续运行。
++模板图片路径、`reference_corners`、配准门限及旧tracking段参数保留为可选研究分支。模板和旧多目标二维关联两个开关均关闭，其参数不用于默认画框；当前单目标确认及运动预测由selection段独立控制，selection参数均在启动时读取，修改后重启检测器。`tracking.enabled=false` 不会关闭 `selection.motion_enabled=true` 的预测关联。后续启用研究分支时需重新验证模板/几何与时序行为。原有 `armor_solver` 三维跟踪独立于这里的二维开关，继续运行。
+ 
+ <a id="orientation"></a>
+ 结果中的 LEFT/RIGHT/FRONT/UNKNOWN 是板面朝向诊断，`q` 是质量分数。默认关闭固定俯仰BA时，方向标签会保守显示UNKNOWN、q=0，但仍可输出PnP位姿和距离；这不等于环境错误。方向参数在 [armor_detector_params.yaml](JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml) 的 `pose` 段，修改后重启节点。更详细的算法脉络见 README。
+@@ -510,7 +515,7 @@
+ 
+ 这会额外保存最多8张失败阶段原图及同一时间戳、同一光学frame的候选统计，每阶段最多2张；先观察到有效数字，随后仅保留1秒内位置和面积仍接近该目标的失败候选。无前景的黑图和正常输出帧不占名额。`summary.json` 的 `failure_samples` 给出图片、阶段及配对数据。它只在手动诊断时解码并保留少量图像，不改变检测节点；不能与 `--counters-only` 同用。失败阶段可能由背景候选引起，仍需看图确认目标，不能直接把样本当作训练标签。
+ 
+-让数字3清晰留在画面内，结果保存在 `log/detection_时间/`。先看原图、内参、图像尺寸和TF，再看数字候选、通过分类的数量以及最终位姿数量。当前默认轮廓路线有框但无位姿时，检查几何编号、轮廓四点完整性、标定和3px重投影门限。只有手动启用研究分支后，才额外检查模板配准及二维连续确认；分类成功不代表PnP已经通过。
++让数字3清晰留在画面内，结果保存在 `log/detection_时间/`。先看原图、内参、图像尺寸和TF，再看数字候选、通过分类的数量以及最终位姿数量。当前默认轮廓路线有框但无位姿时，检查几何编号、轮廓四点完整性、标定和3px重投影门限。`temporal_confirmation_or_association` 表示候选已通过分类/轮廓过滤，但当前单目标确认或关联没有输出；模板配准及旧tracking分支仅在对应开关开启后参与。分类成功不代表二维关联或PnP已经通过。
+ 
+ | 现象 | 先检查什么 |
+ | --- | --- |
+@@ -519,7 +524,8 @@
+ | 原图没有更新 | 相机终端是否仍运行、图像话题、DDS 域与 QoS |
+ | 原图正常，结果图没有 | 检测器、debug、CameraInfo、`odom → camera_optical_frame` |
+ | 有结果图，但没有框 | 数字前景模式、曝光、digit.value_min、digit.saturation_max、分类置信度 |
+-| 候选可见但无有效四角/位姿 | 默认检查分类阈值、轮廓完整性、几何编号、标定和3px重投影误差；模板/二维关联仅在对应开关开启时参与 |
++| 候选可见但无有效四角/位姿 | 先区分分类/轮廓过滤、当前selection确认/关联、PnP输出；再检查几何编号、标定和3px重投影误差 |
++| 快速移动时框消失 | 看同帧诊断是否停在分类、轮廓过滤或 `temporal_confirmation_or_association`；检查selection运动开关、时间戳和漏检间隔，不只降低分类置信度 |
+ | 只显示预测，armors为空 | 当前单目标选择器不画预测框；若手动启用二维关联，检查丢失或歧义，预测不能补作当前位姿 |
+ | 导航只有地图、没有位姿 | 雷达/IMU、终端 A 安装 TF、LIO 与定位初始化 |
+ | 有导航速度但底盘不动 | 终端 C 是否启用 chassis、串口/固件及话题接口 |
+--- before/CHANGELOG.md
++++ after/CHANGELOG.md
+@@ -1,6 +1,14 @@
+ # 本地修改与验证日志
+ 
+ 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
++
++## 2026-11-14：二维单目标运动预测关联
++
++- 在回退版本的轻量单目标选择器中加入图像中心横纵位置/速度四状态卡尔曼，用相机时间戳预测候选匹配位置；保留首次至少连续2次且0.04秒确认、数字/尺度/语义角点检查及歧义拒绝。预测合理的候选优先，原位置门限作为急停或反向的保守兜底。
++- 预测外推最多0.10秒，中心偏移最多为上次框对角线的2倍，并对不确定性扩门设上限。漏检保留短时身份但不刷新最后观测时间，0.25秒未接回后重新严格确认；时间或图像上下文异常时清空运动状态。
++- 新增selection启动参数：`motion_enabled=true`、`prediction_horizon=0.10`、`max_prediction_scale=2.0`、`measurement_noise_px=2.0`、`acceleration_noise=3000.0`。旧 `tracking.enabled=false` 分支保持关闭，selection内的运动预测独立开启；修改参数后需重启检测器。
++- 全图检测、分类器推理次数、小图旋正、1.88比例上限、固定角点顺序、原始标定/手测尺寸和720p预览保持原有路线。输出只含本帧实测四点；没有测量时不画旧框或预测框，不把预测四点送入PnP。本轮未修改三维EKF或恢复预览平滑。
++- 检测包编译通过；33项二维选择/运动关联、15项检测/分类及3项几何检查全部通过，覆盖旧位置门限外续接、短漏帧、急停反向、背景/歧义拒绝、预测上限及状态清零。隔离ROS域的无相机/虚拟串口启动检查读回全部新参数，并确认旧tracking分支关闭、小图旋正/1.88/720p保持。真实快速移动效果仍待实机比较；未重启用户正在运行的自瞄。修改前备份路径记录在 `log/verification/selector-kalman/backup.json`。
+ 
+ ## 2026-11-14：按用户选择回退至防抖修改之前
+ 

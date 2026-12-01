@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_decision_interfaces/rosidl_generator_rs/rm_decision_interfaces/rust/src/msg/rmw.rs

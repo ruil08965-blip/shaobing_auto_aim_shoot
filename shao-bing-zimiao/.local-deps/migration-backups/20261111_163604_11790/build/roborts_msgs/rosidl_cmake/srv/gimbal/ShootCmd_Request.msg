@@ -1,0 +1,5 @@
+uint8 STOP = 0
+uint8 ONCE = 1
+uint8 CONTINUOUS = 2
+uint8 mode
+uint8 number

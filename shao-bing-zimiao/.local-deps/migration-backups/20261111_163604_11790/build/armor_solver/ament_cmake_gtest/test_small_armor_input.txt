@@ -1,0 +1,51 @@
+-- run_test.py: invoking following command in '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver':
+ - /home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_small_armor_input --gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml
+
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from SmallArmorInputTest
+[ RUN      ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter
+[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:33] : Starting ArmorSolverNode!
+[0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-07 21:34:33] : Set Mode to SMALL_RUNE_RED
+[0m[       OK ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter (1020 ms)
+[ RUN      ] SmallArmorInputTest.MixedInputTracksSmallOneAndFilteredFramesReachLost
+[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:34] : Starting ArmorSolverNode!
+[0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-07 21:34:34] : Set Mode to SMALL_RUNE_RED
+[0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:34] : Init EKF!
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:34] : Tracker state: TRACKING 1
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:34] : Tracker state: TEMP_LOST 1
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:34] : Tracker state: LOST 1
+[0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:34] : Init EKF!
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:34] : Tracker state: TRACKING 1
+[0m[       OK ] SmallArmorInputTest.MixedInputTracksSmallOneAndFilteredFramesReachLost (1013 ms)
+[ RUN      ] SmallArmorInputTest.PreservesNormalFourAndOutpostThreeModels
+[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:35] : Starting ArmorSolverNode!
+[0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-07 21:34:35] : Set Mode to SMALL_RUNE_RED
+[0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:35] : Init EKF!
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TRACKING 3
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TEMP_LOST 3
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: LOST 3
+[0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:35] : Init EKF!
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TRACKING 4
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TEMP_LOST 4
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: LOST 4
+[0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:35] : Init EKF!
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TRACKING 5
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TEMP_LOST 5
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: LOST 5
+[0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:34:35] : Init EKF!
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TRACKING outpost
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: TEMP_LOST outpost
+[0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-07 21:34:35] : Tracker state: LOST outpost
+[0m[       OK ] SmallArmorInputTest.PreservesNormalFourAndOutpostThreeModels (1009 ms)
+[----------] 3 tests from SmallArmorInputTest (3042 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (3042 ms total)
+[  PASSED  ] 3 tests.
+
+
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml'
+-- run_test.py: verify result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml'

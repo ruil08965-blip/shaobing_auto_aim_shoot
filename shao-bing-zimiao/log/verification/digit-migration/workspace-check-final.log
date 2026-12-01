@@ -1,0 +1,121 @@
+All system dependencies have been satisfied
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.864s
+
+OK
+旧构建产物已保留到：/tmp/autoaim-copy-ouz0xpny/copied/.local-deps/migration-backups/20261112_204609_905438
+旧缓存已保留到：/tmp/autoaim-stale-v9_eovfs/中文工作区/.local-deps/migration-backups/20261112_204609_906525
+旧构建产物已保留到：/tmp/autoaim-paths-xpyp5xh0/中文工作区/.local-deps/migration-backups/20261112_204609_907233
+Starting >>> rm_interfaces
+Starting >>> livox_ros_driver2
+Starting >>> costmap_converter_msgs
+Starting >>> rm_utils
+Starting >>> rm_decision_interfaces
+Starting >>> roborts_msgs
+Starting >>> behaviortree_ros2
+Starting >>> linefit_ground_segmentation
+Starting >>> pb_omni_pid_pursuit_controller
+Starting >>> btcpp_ros2_interfaces
+Starting >>> fake_vel_transform
+Starting >>> hik_camera
+Starting >>> imu_complementary_filter
+Starting >>> pointcloud_to_laserscan
+Starting >>> rm_robot_description
+Starting >>> rmoss_gz_resources
+Finished <<< rm_interfaces [0.11s]
+Finished <<< costmap_converter_msgs [0.11s]
+Finished <<< rm_decision_interfaces [0.10s]
+Finished <<< roborts_msgs [0.10s]
+Finished <<< behaviortree_ros2 [0.09s]
+Finished <<< linefit_ground_segmentation [0.08s]
+Starting >>> costmap_converter
+Starting >>> teb_msgs
+Starting >>> sdformat_tools
+Starting >>> linefit_ground_segmentation_ros
+Starting >>> roborts_base
+Starting >>> rm_behavior_tree
+Finished <<< btcpp_ros2_interfaces [0.12s]
+Finished <<< imu_complementary_filter [0.11s]
+Starting >>> btcpp_ros2_samples
+Finished <<< teb_msgs [0.34s]
+Finished <<< linefit_ground_segmentation_ros [0.33s]
+Finished <<< roborts_base [0.32s]
+Finished <<< rm_behavior_tree [0.31s]
+Finished <<< btcpp_ros2_samples [0.28s]
+Finished <<< costmap_converter [0.51s]
+Starting >>> teb_local_planner
+Finished <<< teb_local_planner [0.03s]
+Finished <<< sdformat_tools [0.69s]
+Finished <<< rm_robot_description [1.36s]
+Finished <<< rm_utils [1.73s]
+Starting >>> armor_detector
+Starting >>> armor_solver
+Starting >>> rm_serial_driver
+Finished <<< rmoss_gz_resources [1.75s]
+Starting >>> pb2025_robot_description
+Finished <<< pb2025_robot_description [0.02s]
+Finished <<< pointcloud_to_laserscan [1.84s]
+Finished <<< hik_camera [2.54s]
+Finished <<< fake_vel_transform [2.56s]
+Finished <<< pb_omni_pid_pursuit_controller [2.62s]
+Starting >>> rm_navigation
+Finished <<< rm_serial_driver [1.79s]
+Finished <<< rm_navigation [2.30s]
+Finished <<< armor_detector [3.52s]
+Finished <<< armor_solver [5.34s]
+Starting >>> rm_auto_aim
+Finished <<< rm_auto_aim [1.32s]
+Starting >>> rm_bringup
+Finished <<< rm_bringup [0.05s]
+Finished <<< livox_ros_driver2 [22.0s]
+Starting >>> ros2_livox_simulation
+Starting >>> fast_lio
+Starting >>> icp_registration
+Starting >>> point_lio
+Finished <<< fast_lio [0.03s]
+Finished <<< ros2_livox_simulation [0.04s]
+Starting >>> pb_rm_simulation
+Finished <<< point_lio [0.03s]
+Finished <<< pb_rm_simulation [0.03s]
+Finished <<< icp_registration [1.97s]
+Starting >>> rm_nav_bringup
+Finished <<< rm_nav_bringup [0.07s]
+
+Summary: 37 packages finished [24.4s]
+Summary: 435 tests, 0 errors, 0 failures, 0 skipped
+Launches 36 libraries 126 failures 0
+[]
+{"camera_started": false, "virtual_serial": true, "tf": "odom -> camera_optical_frame", "armors": 1, "tracking": true, "fixture_not_a_metric_accuracy_measurement": true, "result_image_saved": true, "target_id": "3", "nodes": ["armor_detector", "armor_solver", "robot_state_publisher", "serial_driver"], "passed": true}
+{
+  "hardware_opened": false,
+  "armors": 1,
+  "result_images": 39,
+  "pose_labels": [
+    "3 UNKNOWN +7.1deg q=0.00 range=0.74m"
+  ],
+  "debug_toggle_passed": true,
+  "fixture_not_a_metric_accuracy_measurement": true,
+  "latest_armors": 1,
+  "size_mismatch_rejected": true,
+  "invalid_digit_parameter_rejected": true,
+  "geometry_is_read_only": true,
+  "oversized_integer_rejected": true,
+  "invalid_calibration_recovered": true
+}
+PASS: firmware CRC frames, fragmented feedback, degrees and full camera TF
+PASS: feedback-only mode suppresses gimbal control
+PASS: best-effort ROS command -> 29-byte 0x0306 frame and correct field scales
+PASS: invalid floating-point commands rejected
+Log: /home/z/桌面/shaobing/shao-bing-zimiao/log/roborts_protocol_check.log
+PASS publish_test_obstacles.py
+PASS publish_dynamic_obstacle.py
+PASS publish_viapoints.py
+PASS export_to_mat.py
+PASS export_to_svg.py
+PASS visualize_velocity_profile.py (Agg)
+PASS: map resource loaded, map server active, /map received
+PASS: default behavior tree and its plugins loaded
+PASS: native Gazebo started, robot spawned, simulation clock received
+
+Workspace acceptance checks passed. No real hardware was opened.

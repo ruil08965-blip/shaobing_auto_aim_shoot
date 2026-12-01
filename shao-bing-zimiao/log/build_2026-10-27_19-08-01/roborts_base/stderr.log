@@ -1,0 +1,130 @@
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    g2o_DIR
+
+
+In file included from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/handle.h:23,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/roborts_sdk.h:5,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/roborts_base_node.cpp:18:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Publisher<Cmd>::Publish(Cmd&)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:171:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  171 |     bool ret = GetHandle()->GetProtocol()->SendMessage(GetCommandInfo().get(), &message);
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘roborts_sdk::Client<Cmd, Ack>::SharedFuture roborts_sdk::Client<Cmd, Ack>::AsyncSendRequest(roborts_sdk::Client<Cmd, Ack>::SharedRequest, CallbackType&&)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:266:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  266 |     bool ret = GetHandle()->GetProtocol()->SendRequest(GetCommandInfo().get(), request_header.get(), request.get());
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Service<Cmd, Ack>::SendResponse(std::shared_ptr<roborts_sdk::MessageHeader>, std::shared_ptr<_Tp>)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:353:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  353 |     bool ret = GetHandle()->GetProtocol()->SendResponse(GetCommandInfo().get(), request_header.get(), response.get());
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+In file included from /opt/ros/humble/include/rclcpp/rclcpp/logging.hpp:24,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/client.hpp:40,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/callback_group.hpp:24,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/any_executable.hpp:20,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/memory_strategy.hpp:25,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/memory_strategies.hpp:18,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/executor_options.hpp:20,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/executor.hpp:37,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/executors/multi_threaded_executor.hpp:25,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/executors.hpp:21,
+                 from /opt/ros/humble/include/rclcpp/rclcpp/rclcpp.hpp:155,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/include/config.h:21,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/roborts_base_node.cpp:19:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/roborts_base_node.cpp: In function ‘int main(int, char**)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/roborts_base_node.cpp:44:35: warning: format ‘%d’ expects argument of type ‘int’, but argument 6 has type ‘long int’ [-Wformat=]
+   44 |   RCLCPP_INFO(node->get_logger(), "Opening %s at %d baud", serial_port.c_str(), baud_rate);
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~                       ~~~~~~~~~
+      |                                                                                 |
+      |                                                                                 long int
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/roborts_base_node.cpp:44:51: note: format string is defined here
+   44 |   RCLCPP_INFO(node->get_logger(), "Opening %s at %d baud", serial_port.c_str(), baud_rate);
+      |                                                  ~^
+      |                                                   |
+      |                                                   int
+      |                                                  %ld
+In file included from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/handle.h:23,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/roborts_sdk.h:5,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/include/chassis.h:20,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/chassis.cpp:18:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Publisher<Cmd>::Publish(Cmd&)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:171:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  171 |     bool ret = GetHandle()->GetProtocol()->SendMessage(GetCommandInfo().get(), &message);
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘roborts_sdk::Client<Cmd, Ack>::SharedFuture roborts_sdk::Client<Cmd, Ack>::AsyncSendRequest(roborts_sdk::Client<Cmd, Ack>::SharedRequest, CallbackType&&)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:266:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  266 |     bool ret = GetHandle()->GetProtocol()->SendRequest(GetCommandInfo().get(), request_header.get(), request.get());
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Service<Cmd, Ack>::SendResponse(std::shared_ptr<roborts_sdk::MessageHeader>, std::shared_ptr<_Tp>)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:353:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  353 |     bool ret = GetHandle()->GetProtocol()->SendResponse(GetCommandInfo().get(), request_header.get(), response.get());
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/handle.h:23,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/roborts_sdk.h:5,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/include/gimbal.h:20,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/gimbal.cpp:18:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Publisher<Cmd>::Publish(Cmd&)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:171:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  171 |     bool ret = GetHandle()->GetProtocol()->SendMessage(GetCommandInfo().get(), &message);
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘roborts_sdk::Client<Cmd, Ack>::SharedFuture roborts_sdk::Client<Cmd, Ack>::AsyncSendRequest(roborts_sdk::Client<Cmd, Ack>::SharedRequest, CallbackType&&)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:266:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  266 |     bool ret = GetHandle()->GetProtocol()->SendRequest(GetCommandInfo().get(), request_header.get(), request.get());
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Service<Cmd, Ack>::SendResponse(std::shared_ptr<roborts_sdk::MessageHeader>, std::shared_ptr<_Tp>)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:353:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  353 |     bool ret = GetHandle()->GetProtocol()->SendResponse(GetCommandInfo().get(), request_header.get(), response.get());
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+In file included from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/handle.h:23,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/roborts_sdk.h:5,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/include/referee_system.h:20,
+                 from /home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/referee_system.cpp:18:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Publisher<Cmd>::Publish(Cmd&)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:171:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  171 |     bool ret = GetHandle()->GetProtocol()->SendMessage(GetCommandInfo().get(), &message);
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘roborts_sdk::Client<Cmd, Ack>::SharedFuture roborts_sdk::Client<Cmd, Ack>::AsyncSendRequest(roborts_sdk::Client<Cmd, Ack>::SharedRequest, CallbackType&&)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:266:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  266 |     bool ret = GetHandle()->GetProtocol()->SendRequest(GetCommandInfo().get(), request_header.get(), request.get());
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Service<Cmd, Ack>::SendResponse(std::shared_ptr<roborts_sdk::MessageHeader>, std::shared_ptr<_Tp>)’:
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:353:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  353 |     bool ret = GetHandle()->GetProtocol()->SendResponse(GetCommandInfo().get(), request_header.get(), response.get());
+      |                           ^~
+/home/wxa/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~

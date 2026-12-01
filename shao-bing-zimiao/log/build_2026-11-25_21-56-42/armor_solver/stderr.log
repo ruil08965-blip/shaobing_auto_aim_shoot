@@ -1,0 +1,25 @@
+In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_solver` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/motion_model.hpp:21,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_tracker.hpp:32,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/src/armor_tracker.cpp:19:
+/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/include/rm_utils/math/extended_kalman_filter.hpp: In instantiation of ‘fyt::ExtendedKalmanFilter<N_X, N_Z, PredicFunc, MeasureFunc>::GateResult fyt::ExtendedKalmanFilter<N_X, N_Z, PredicFunc, MeasureFunc>::updateGated(const MatrixZ1&, double) [with int N_X = 10; int N_Z = 4; PredicFunc = fyt::auto_aim::Predict; MeasureFunc = fyt::auto_aim::Measure; fyt::ExtendedKalmanFilter<N_X, N_Z, PredicFunc, MeasureFunc>::MatrixZ1 = Eigen::Matrix<double, 4, 1>]’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/src/armor_tracker.cpp:183:44:   required from here
+/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/include/rm_utils/math/extended_kalman_filter.hpp:157:6: error: no match for call to ‘(fyt::auto_aim::Measure) (ceres::Jet<double, 10> [10], ceres::Jet<double, 4> [4])’
+  157 |     h(x_p_jet, z_p_jet);
+      |     ~^~~~~~~~~~~~~~~~~~
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_tracker.hpp:32,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/src/armor_tracker.cpp:19:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/motion_model.hpp:98:8: note: candidate: ‘template<class T> void fyt::auto_aim::Measure::operator()(const T*, T*)’
+   98 |   void operator()(const T x[X_N], T z[Z_N])
+      |        ^~~~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/motion_model.hpp:98:8: note:   template argument deduction/substitution failed:
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/motion_model.hpp:21,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_tracker.hpp:32,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/src/armor_tracker.cpp:19:
+/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/include/rm_utils/math/extended_kalman_filter.hpp:157:6: note:   deduced conflicting types for parameter ‘T’ (‘ceres::Jet<double, 10>’ and ‘ceres::Jet<double, 4>’)
+  157 |     h(x_p_jet, z_p_jet);
+      |     ~^~~~~~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/armor_solver.dir/build.make:104：CMakeFiles/armor_solver.dir/src/armor_tracker.cpp.o] 错误 1
+gmake[2]: *** 正在等待未完成的任务....
+gmake[1]: *** [CMakeFiles/Makefile2:163：CMakeFiles/armor_solver.dir/all] 错误 2
+gmake: *** [Makefile:146：all] 错误 2

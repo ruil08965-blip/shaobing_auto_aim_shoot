@@ -1,0 +1,177 @@
+{
+  "build_packages": [
+    "armor_detector",
+    "rm_bringup"
+  ],
+  "build_passed": true,
+  "ctest_passed": 14,
+  "gtest": {
+    "tests": 158,
+    "failures": 0,
+    "errors": 0,
+    "disabled": 0
+  },
+  "new_angle_rescue_tests": 9,
+  "protected_files_unchanged": 117,
+  "changed_files": [
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp",
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/number_classifier.hpp",
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/src/number_classifier.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/CMakeLists.txt",
+    "JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml",
+    "README.md",
+    "read.md",
+    "CHANGELOG.md"
+  ],
+  "new_files": [
+    "JF_vision/rm_auto_aim/armor_detector/src/angle_rescue.cpp",
+    "JF_vision/rm_auto_aim/armor_detector/test/test_angle_rescue.cpp"
+  ],
+  "classifier_threshold": 0.75,
+  "angle_rescue_enabled": true,
+  "max_rescue_candidates": 2,
+  "maximum_patches_per_rescue_batch": 16,
+  "maximum_additional_inference_batches": 1,
+  "same_frame_only": true,
+  "normal_detection_methods_unchanged": true,
+  "primary_zero_outputs_required": true,
+  "backup": "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/readme-backups/before-angle-rescue-075-20261119_193753.tar.gz",
+  "benchmark": {
+    "opencv": "4.5.4",
+    "opencv_threads": 16,
+    "rounds": 200,
+    "warmup": 30,
+    "threshold": 0.75,
+    "scenes": [
+      {
+        "name": "empty",
+        "before_count": 0,
+        "after_count": 0,
+        "after_confidence": 0,
+        "disabled": {
+          "median_ms": 1.96577,
+          "p95_ms": 2.61297
+        },
+        "enabled": {
+          "median_ms": 2.02102,
+          "p95_ms": 2.61722
+        }
+      },
+      {
+        "name": "normal1",
+        "before_count": 1,
+        "after_count": 1,
+        "after_confidence": 1,
+        "disabled": {
+          "median_ms": 2.28818,
+          "p95_ms": 3.03537
+        },
+        "enabled": {
+          "median_ms": 2.24748,
+          "p95_ms": 2.96443
+        }
+      },
+      {
+        "name": "normal3",
+        "before_count": 3,
+        "after_count": 3,
+        "after_confidence": 1,
+        "disabled": {
+          "median_ms": 2.58613,
+          "p95_ms": 3.39181
+        },
+        "enabled": {
+          "median_ms": 2.64468,
+          "p95_ms": 3.4021
+        }
+      },
+      {
+        "name": "shear1",
+        "before_count": 0,
+        "after_count": 1,
+        "after_confidence": 0.788893,
+        "disabled": {
+          "median_ms": 2.469,
+          "p95_ms": 3.29389
+        },
+        "enabled": {
+          "median_ms": 2.76128,
+          "p95_ms": 3.64145
+        }
+      },
+      {
+        "name": "broken1",
+        "before_count": 0,
+        "after_count": 1,
+        "after_confidence": 0.999999,
+        "disabled": {
+          "median_ms": 2.52656,
+          "p95_ms": 3.42466
+        },
+        "enabled": {
+          "median_ms": 3.29525,
+          "p95_ms": 4.40839
+        }
+      },
+      {
+        "name": "negative_bars",
+        "before_count": 0,
+        "after_count": 0,
+        "after_confidence": 0,
+        "disabled": {
+          "median_ms": 2.13899,
+          "p95_ms": 2.80584
+        },
+        "enabled": {
+          "median_ms": 2.14229,
+          "p95_ms": 2.846
+        }
+      }
+    ],
+    "scope": "Paired isolated Detector::detect benchmark, full1440x1080 images, identical classifier threshold.75 and current model. Excludes camera, ROS transport, TF, PnP and preview. Controlled fixtures are not live recall/false-positive-rate evidence."
+  },
+  "capacity_benchmark": {
+    "opencv": "4.5.4",
+    "opencv_threads": 16,
+    "rounds": 200,
+    "warmup": 30,
+    "threshold": 0.75,
+    "scenes": [
+      {
+        "name": "shear2",
+        "before_count": 0,
+        "after_count": 2,
+        "after_confidence": 0.788893,
+        "disabled": {
+          "median_ms": 2.56022,
+          "p95_ms": 3.17748
+        },
+        "enabled": {
+          "median_ms": 2.97733,
+          "p95_ms": 3.62542
+        }
+      },
+      {
+        "name": "shear3_cap2",
+        "before_count": 0,
+        "after_count": 2,
+        "after_confidence": 0.788893,
+        "disabled": {
+          "median_ms": 2.94862,
+          "p95_ms": 4.4082
+        },
+        "enabled": {
+          "median_ms": 3.30545,
+          "p95_ms": 4.5349
+        }
+      }
+    ],
+    "scope": "Paired isolated Detector::detect benchmark, full1440x1080 images, identical classifier threshold.75 and current model. Excludes camera, ROS transport, TF, PnP and preview. Controlled fixtures are not live recall/false-positive-rate evidence."
+  },
+  "hardware_started": false,
+  "live_latency_and_false_positive_rate_measured": false,
+  "new_model_trained": false,
+  "review": "Author self-review. Coarse gates on merged fragments verified RED then GREEN; independent final review could not complete."
+}

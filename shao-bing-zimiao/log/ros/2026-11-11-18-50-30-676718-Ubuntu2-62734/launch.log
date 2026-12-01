@@ -1,0 +1,28 @@
+1794394230.6772861 [INFO] [launch]: All log files can be found below /home/z/桌面/shaobing/shao-bing-zimiao/log/ros/2026-11-11-18-50-30-676718-Ubuntu2-62734
+1794394230.6773686 [INFO] [launch]: Default logging verbosity is set to INFO
+1794394231.4902625 [INFO] [joint_state_publisher-1]: process started with pid [62752]
+1794394231.4903669 [INFO] [robot_state_publisher-2]: process started with pid [62754]
+1794394231.4904101 [INFO] [spawn_entity.py-3]: process started with pid [62756]
+1794394231.4904418 [INFO] [gzserver-4]: process started with pid [62758]
+1794394231.7329845 [spawn_entity.py-3] [INFO] [1794394231.732773001] [spawn_entity]: Spawn Entity started
+1794394231.7332215 [spawn_entity.py-3] [INFO] [1794394231.732950092] [spawn_entity]: Loading entity published on topic robot_description
+1794394231.7340219 [spawn_entity.py-3] [INFO] [1794394231.733951471] [spawn_entity]: Waiting for entity xml on robot_description
+1794394231.7452214 [spawn_entity.py-3] [INFO] [1794394231.745081488] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+1794394231.7453694 [spawn_entity.py-3] [INFO] [1794394231.745245380] [spawn_entity]: Waiting for service /spawn_entity
+1794394231.8093655 [gzserver-4] [WARN] [1794394231.809041594] [gazebo]: New subscription discovered on topic '/clock', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+1794394232.2491357 [spawn_entity.py-3] [INFO] [1794394232.248852104] [spawn_entity]: Calling service /spawn_entity
+1794394232.5254357 [spawn_entity.py-3] [INFO] [1794394232.525198799] [spawn_entity]: Spawn status: Entity pushed to spawn queue, but spawn service timed outwaiting for entity to appear in simulation under the name [robot]
+1794394232.5257695 [spawn_entity.py-3] [ERROR] [1794394232.525410141] [spawn_entity]: Spawn service failed. Exiting.
+1794394232.5796657 [gzserver-4] [INFO] [1794394232.579428167] [imu_plugin]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+1794394232.6485407 [ERROR] [spawn_entity.py-3]: process has died [pid 62756, exit code 1, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -entity robot -topic robot_description -x 4.3 -y 3.35 -z 1.16 -Y 0.0 --ros-args'].
+1794394232.6491623 [gzserver-4] [INFO] [1794394232.649068513] [LivoxPointsPlugin]: load csv file name: /home/z/Lb/shaobing/shao-bing-zimiao/install/ros2_livox_simulation/share/ros2_livox_simulation/scan_mode/mid360.csv
+1794394232.6493030 [gzserver-4] cannot read csv file!/home/z/Lb/shaobing/shao-bing-zimiao/install/ros2_livox_simulation/share/ros2_livox_simulation/scan_mode/mid360.csv
+1794394232.6493330 [gzserver-4] [INFO] [1794394232.649116171] [LivoxPointsPlugin]: cannot get csv file! /home/z/Lb/shaobing/shao-bing-zimiao/install/ros2_livox_simulation/share/ros2_livox_simulation/scan_mode/mid360.csv will return !
+1794394232.7545185 [gzserver-4] [INFO] [1794394232.754269586] [mecanum_controller]: Subscribed to [/cmd_vel_chassis]
+1794394232.8161697 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1794394232.8178997 [INFO] [gzserver-4]: sending signal 'SIGINT' to process[gzserver-4]
+1794394232.8183548 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1794394232.8187432 [INFO] [joint_state_publisher-1]: sending signal 'SIGINT' to process[joint_state_publisher-1]
+1794394232.8207176 [ERROR] [joint_state_publisher-1]: process has died [pid 62752, exit code -2, cmd '/opt/ros/humble/lib/joint_state_publisher/joint_state_publisher --ros-args -r __node:=joint_state_publisher --params-file /tmp/launch_params_pe2fic2e'].
+1794394232.9220777 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 62754]
+1794394232.9769371 [INFO] [gzserver-4]: process has finished cleanly [pid 62758]

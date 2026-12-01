@@ -1,0 +1,1 @@
+/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_msgs/rosidl_generator_py/roborts_msgs/srv/_shoot_cmd_s.c

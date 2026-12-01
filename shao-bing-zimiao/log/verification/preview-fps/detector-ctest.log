@@ -1,0 +1,147 @@
+Internal ctest changing into directory: /home/z/桌面/shaobing/shao-bing-zimiao/build/armor_detector
+Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+      Start  1: cppcheck
+ 1/13 Test  #1: cppcheck .........................   Passed    0.15 sec
+      Start  2: test_detector
+ 2/13 Test  #2: test_detector ....................   Passed    0.23 sec
+      Start  3: test_pose_estimator
+ 3/13 Test  #3: test_pose_estimator ..............   Passed    0.14 sec
+      Start  4: test_digit_geometry
+ 4/13 Test  #4: test_digit_geometry ..............   Passed    0.06 sec
+      Start  5: test_template_matcher
+ 5/13 Test  #5: test_template_matcher ............   Passed    0.31 sec
+      Start  6: test_digit_tracker
+ 6/13 Test  #6: test_digit_tracker ...............   Passed    0.12 sec
+      Start  7: test_preview_image
+ 7/13 Test  #7: test_preview_image ...............   Passed    0.07 sec
+      Start  8: test_single_target_selector
+ 8/13 Test  #8: test_single_target_selector ......   Passed    0.16 sec
+      Start  9: test_multi_target_selector
+ 9/13 Test  #9: test_multi_target_selector .......   Passed    0.12 sec
+      Start 10: test_latest_frame_worker
+10/13 Test #10: test_latest_frame_worker .........   Passed    0.38 sec
+      Start 11: test_stage_timings
+11/13 Test #11: test_stage_timings ...............   Passed    0.06 sec
+      Start 12: xmllint
+12/13 Test #12: xmllint ..........................   Passed    2.69 sec
+      Start 13: clang_format
+13/13 Test #13: clang_format .....................***Failed    0.32 sec
+-- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':
+ - /opt/ros/humble/bin/ament_clang_format --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml
+Code style divergence in file 'include/armor_detector/latest_frame_worker.hpp':
+
+[include/armor_detector/latest_frame_worker.hpp:30:8]: Replace [] with [\n      ]
+-     if (!handler_ || !std::isfinite(max_fps) || max_fps < 0 ||
++     if (
++       !handler_ || !std::isfinite(max_fps) || max_fps < 0 ||
+[include/armor_detector/latest_frame_worker.hpp:30:62]: Replace [\n        ] with [ ]
+-     if (!handler_ || !std::isfinite(max_fps) || max_fps < 0 ||
+-         (max_fps > 0 && max_fps < 1) || max_fps > 120)
++     if (!handler_ || !std::isfinite(max_fps) || max_fps < 0 || (max_fps > 0 && max_fps < 1) || max_fps > 120)
+[include/armor_detector/latest_frame_worker.hpp:31:39]: Replace [ ] with [\n      ]
+-         (max_fps > 0 && max_fps < 1) || max_fps > 120)
++         (max_fps > 0 && max_fps < 1) ||
++       max_fps > 120)
+[include/armor_detector/latest_frame_worker.hpp:33:13]: Replace [ ] with [\n      ]
+-     period_ = max_fps == 0 ? Clock::duration::zero()
++     period_ =
++       max_fps == 0 ? Clock::duration::zero()
+[include/armor_detector/latest_frame_worker.hpp:33:26]: Replace [ ] with [\n        ]
+-     period_ = max_fps == 0 ? Clock::duration::zero()
++     period_ = max_fps == 0
++         ? Clock::duration::zero()
+[include/armor_detector/latest_frame_worker.hpp:33:52]: Replace [\n                           ] with [\n        ]
+-     period_ = max_fps == 0 ? Clock::duration::zero()
+-                            : std::chrono::duration_cast<Clock::duration>(
++     period_ = max_fps == 0 ? Clock::duration::zero()
++         : std::chrono::duration_cast<Clock::duration>(
+[include/armor_detector/latest_frame_worker.hpp:34:73]: Replace [\n                               ] with []
+-                            : std::chrono::duration_cast<Clock::duration>(
+-                                std::chrono::duration<double>(1 / max_fps));
++                            : std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(1 / max_fps));
+
+1 files with 7 code style divergences
+No code style divergence in file 'include/armor_detector/armor_detector.hpp'
+
+No code style divergence in file 'include/armor_detector/armor_detector_node.hpp'
+
+No code style divergence in file 'include/armor_detector/armor_pose_estimator.hpp'
+
+No code style divergence in file 'include/armor_detector/ba_solver.hpp'
+
+No code style divergence in file 'include/armor_detector/digit_template_matcher.hpp'
+
+No code style divergence in file 'include/armor_detector/digit_tracker.hpp'
+
+No code style divergence in file 'include/armor_detector/graph_optimizer.hpp'
+
+No code style divergence in file 'include/armor_detector/multi_target_selector.hpp'
+
+No code style divergence in file 'include/armor_detector/number_classifier.hpp'
+
+No code style divergence in file 'include/armor_detector/preview_image.hpp'
+
+No code style divergence in file 'include/armor_detector/single_target_selector.hpp'
+
+No code style divergence in file 'include/armor_detector/target_geometry.hpp'
+
+No code style divergence in file 'include/armor_detector/types.hpp'
+
+No code style divergence in file 'src/armor_detector.cpp'
+
+No code style divergence in file 'src/armor_detector_node.cpp'
+
+No code style divergence in file 'src/armor_pose_estimator.cpp'
+
+No code style divergence in file 'src/ba_solver.cpp'
+
+No code style divergence in file 'src/digit_template_matcher.cpp'
+
+No code style divergence in file 'src/digit_tracker.cpp'
+
+No code style divergence in file 'src/graph_optimizer.cpp'
+
+No code style divergence in file 'src/multi_target_selector.cpp'
+
+No code style divergence in file 'src/number_classifier.cpp'
+
+No code style divergence in file 'src/single_target_selector.cpp'
+
+No code style divergence in file 'test/test_detector.cpp'
+
+No code style divergence in file 'test/test_digit_geometry.cpp'
+
+No code style divergence in file 'test/test_digit_tracker.cpp'
+
+No code style divergence in file 'test/test_latest_frame_worker.cpp'
+
+No code style divergence in file 'test/test_multi_target_selector.cpp'
+
+No code style divergence in file 'test/test_pose_estimator.cpp'
+
+No code style divergence in file 'test/test_preview_image.cpp'
+
+No code style divergence in file 'test/test_single_target_selector.cpp'
+
+No code style divergence in file 'test/test_stage_timings.cpp'
+
+No code style divergence in file 'test/test_template_matcher.cpp'
+
+-- run_test.py: return code 1
+-- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml'
+
+
+92% tests passed, 1 tests failed out of 13
+
+Label Time Summary:
+clang_format    =   0.32 sec*proc (1 test)
+cppcheck        =   0.15 sec*proc (1 test)
+gtest           =   1.66 sec*proc (10 tests)
+linter          =   3.15 sec*proc (3 tests)
+xmllint         =   2.69 sec*proc (1 test)
+
+Total Test time (real) =   4.82 sec
+
+The following tests FAILED:
+	 13 - clang_format (Failed)
+Errors while running CTest

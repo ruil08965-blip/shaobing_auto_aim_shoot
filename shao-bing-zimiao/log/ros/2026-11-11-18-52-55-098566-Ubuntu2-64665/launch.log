@@ -1,0 +1,31 @@
+1794394375.0990546 [INFO] [launch]: All log files can be found below /home/z/桌面/shaobing/shao-bing-zimiao/log/ros/2026-11-11-18-52-55-098566-Ubuntu2-64665
+1794394375.0991266 [INFO] [launch]: Default logging verbosity is set to INFO
+1794394375.8745563 [INFO] [joint_state_publisher-1]: process started with pid [64678]
+1794394375.8746908 [INFO] [robot_state_publisher-2]: process started with pid [64680]
+1794394375.8747420 [INFO] [spawn_entity.py-3]: process started with pid [64682]
+1794394375.8747854 [INFO] [gzserver-4]: process started with pid [64684]
+1794394376.1293445 [spawn_entity.py-3] [INFO] [1794394376.129138932] [spawn_entity]: Spawn Entity started
+1794394376.1295838 [spawn_entity.py-3] [INFO] [1794394376.129343766] [spawn_entity]: Loading entity published on topic robot_description
+1794394376.1305916 [spawn_entity.py-3] [INFO] [1794394376.130527788] [spawn_entity]: Waiting for entity xml on robot_description
+1794394376.1412449 [spawn_entity.py-3] [INFO] [1794394376.141174175] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+1794394376.1413660 [spawn_entity.py-3] [INFO] [1794394376.141324252] [spawn_entity]: Waiting for service /spawn_entity
+1794394376.6441474 [spawn_entity.py-3] [INFO] [1794394376.643883781] [spawn_entity]: Calling service /spawn_entity
+1794394377.0000188 [spawn_entity.py-3] [INFO] [1794394376.999742995] [spawn_entity]: Spawn status: Entity pushed to spawn queue, but spawn service timed outwaiting for entity to appear in simulation under the name [robot]
+1794394377.0002513 [spawn_entity.py-3] [ERROR] [1794394376.999919557] [spawn_entity]: Spawn service failed. Exiting.
+1794394377.0472579 [gzserver-4] [INFO] [1794394377.047041124] [imu_plugin]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+1794394377.1254690 [ERROR] [spawn_entity.py-3]: process has died [pid 64682, exit code 1, cmd '/opt/ros/humble/lib/gazebo_ros/spawn_entity.py -entity robot -topic robot_description -x 4.3 -y 3.35 -z 1.16 -Y 0.0 --ros-args'].
+1794394377.1664484 [gzserver-4] [INFO] [1794394377.166221347] [LivoxPointsPlugin]: load csv file name: /home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation/share/ros2_livox_simulation/scan_mode/mid360.csv
+1794394377.2025959 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1794394377.2037833 [INFO] [gzserver-4]: sending signal 'SIGINT' to process[gzserver-4]
+1794394377.2041016 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1794394377.2043502 [INFO] [joint_state_publisher-1]: sending signal 'SIGINT' to process[joint_state_publisher-1]
+1794394377.2282295 [ERROR] [joint_state_publisher-1]: process has died [pid 64678, exit code -2, cmd '/opt/ros/humble/lib/joint_state_publisher/joint_state_publisher --ros-args -r __node:=joint_state_publisher --params-file /tmp/launch_params_vem71mru'].
+1794394377.3072402 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 64680]
+1794394377.5122142 [gzserver-4] cannot convert str:
+1794394377.5123444 [gzserver-4] data size:800000
+1794394377.5123935 [gzserver-4] [INFO] [1794394377.512032015] [LivoxPointsPlugin]: ros topic name: /livox/lidar
+1794394377.5195625 [gzserver-4] [INFO] [1794394377.519335442] [LivoxPointsPlugin]: scan info size: 800000
+1794394377.5197475 [gzserver-4] [INFO] [1794394377.519638459] [LivoxPointsPlugin]: sample: 30000
+1794394377.5197809 [gzserver-4] [INFO] [1794394377.519648022] [LivoxPointsPlugin]: downsample: 1
+1794394381.0743513 [gzserver-4] [INFO] [1794394381.074129009] [mecanum_controller]: Subscribed to [/cmd_vel_chassis]
+1794394381.2726231 [INFO] [gzserver-4]: process has finished cleanly [pid 64684]

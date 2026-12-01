@@ -1,0 +1,53 @@
+[ 11%] Built target gtest_main
+[ 76%] Built target armor_detector
+[ 88%] Built target gtest
+Consolidate compiler generated dependencies of target test_detector
+[ 94%] Building CXX object CMakeFiles/test_detector.dir/test/test_detector.cpp.o
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void DigitClassification_SameFrameBatchMatchesSingleCandidateWithRemaindersAndRoiOrigins_Test::TestBody()’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:316:89: error: no matching function for call to ‘fyt::auto_aim::NumberClassifier::NumberClassifier(std::string, std::string, double, <brace-enclosed initializer list>, const size_t&)’
+  316 |       NumberClassifier batched(model.string(), labels.string(), 0.7, {"negative"}, limit);
+      |                                                                                         ^
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:26,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:22:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/number_classifier.hpp:40:3: note: candidate: ‘fyt::auto_aim::NumberClassifier::NumberClassifier(const string&, const string&, double, const std::vector<std::__cxx11::basic_string<char> >&)’
+   40 |   NumberClassifier(
+      |   ^~~~~~~~~~~~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/number_classifier.hpp:40:3: note:   candidate expects 4 arguments, 5 provided
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:319:15: error: ‘class fyt::auto_aim::NumberClassifier’ has no member named ‘classifyBatch’; did you mean ‘classify’?
+  319 |       batched.classifyBatch(actual, origins);
+      |               ^~~~~~~~~~~~~
+      |               classify
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void DigitClassification_InvalidBatchEntriesDoNotShiftOtherCandidatesOrKeepOldResults_Test::TestBody()’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:348:17: error: ‘class fyt::auto_aim::NumberClassifier’ has no member named ‘classifyBatch’; did you mean ‘classify’?
+  348 |   d.classifier->classifyBatch(candidates, std::vector<cv::Point>(7, origin));
+      |                 ^~~~~~~~~~~~~
+      |                 classify
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:363:17: error: ‘class fyt::auto_aim::NumberClassifier’ has no member named ‘classifyBatch’; did you mean ‘classify’?
+  363 |   d.classifier->classifyBatch(candidates, {origin});
+      |                 ^~~~~~~~~~~~~
+      |                 classify
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:366:17: error: ‘class fyt::auto_aim::NumberClassifier’ has no member named ‘classifyBatch’; did you mean ‘classify’?
+  366 |   d.classifier->classifyBatch(candidates, {});
+      |                 ^~~~~~~~~~~~~
+      |                 classify
+In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:15:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function ‘virtual void DigitClassification_ValidatesBatchLimitsAndOriginsBeforeMutatingCandidates_Test::TestBody()’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:375:81: error: no matching function for call to ‘fyt::auto_aim::NumberClassifier::NumberClassifier(std::string, std::string, double, <brace-enclosed initializer list>, const size_t&)’
+  375 |       NumberClassifier(model.string(), labels.string(), 0.7, {"negative"}, limit),
+      |                                                                                 ^
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:26,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:22:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/number_classifier.hpp:40:3: note: candidate: ‘fyt::auto_aim::NumberClassifier::NumberClassifier(const string&, const string&, double, const std::vector<std::__cxx11::basic_string<char> >&)’
+   40 |   NumberClassifier(
+      |   ^~~~~~~~~~~~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/number_classifier.hpp:40:3: note:   candidate expects 4 arguments, 5 provided
+In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:15:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:379:28: error: ‘class fyt::auto_aim::NumberClassifier’ has no member named ‘classifyBatch’; did you mean ‘classify’?
+  379 |   EXPECT_THROW(classifier->classifyBatch(candidates, {}), std::invalid_argument);
+      |                            ^~~~~~~~~~~~~
+gmake[3]: *** [CMakeFiles/test_detector.dir/build.make:76：CMakeFiles/test_detector.dir/test/test_detector.cpp.o] 错误 1
+gmake[2]: *** [CMakeFiles/Makefile2:231：CMakeFiles/test_detector.dir/all] 错误 2
+gmake[1]: *** [CMakeFiles/Makefile2:238：CMakeFiles/test_detector.dir/rule] 错误 2
+gmake: *** [Makefile:231：test_detector] 错误 2

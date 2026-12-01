@@ -1,0 +1,776 @@
+[INFO] [launch]: All log files can be found below /home/z/桌面/shaobing/shao-bing-zimiao/log/ros/2026-11-14-10-31-19-757347-Ubuntu2-26013
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [26030]
+[INFO] [virtual_serial_node-2]: process started with pid [26032]
+[INFO] [component_container_mt-3]: process started with pid [26034]
+[INFO] [armor_solver_node-4]: process started with pid [26036]
+[INFO] [component_container_mt-5]: process started with pid [26038]
+[robot_state_publisher-1] [INFO] [1794623479.960171977] [robot_state_publisher]: got segment aim_link
+[robot_state_publisher-1] [INFO] [1794623479.960234469] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1794623479.960240827] [robot_state_publisher]: got segment camera_optical_frame
+[component_container_mt-3] [INFO] [1794623480.187406471] [armor_detector_container]: Load Library: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/libarmor_detector.so
+[component_container_mt-5] [INFO] [1794623480.188647849] [camera_container]: Load Library: /home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib/libhik_camera.so
+[component_container_mt-5] [INFO] [1794623480.191620036] [camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<hik_camera::HikCameraNode>
+[component_container_mt-5] [INFO] [1794623480.191640661] [camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<hik_camera::HikCameraNode>
+[component_container_mt-5] [INFO] [1794623480.193704895] [camera_driver]: Starting HikCameraNode!
+[component_container_mt-5] [INFO] [1794623480.195940151] [camera_driver]: Found camera count = 1
+[component_container_mt-3] [INFO] [1794623480.228375360] [armor_detector_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [INFO] [1794623480.228416813] [armor_detector_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/armor_detector' in container '/armor_detector_container'
+[component_container_mt-5] [INFO] [1794623480.477728570] [camera_driver]: Exposure time: 500.000000
+[component_container_mt-5] [INFO] [1794623480.478683428] [camera_driver]: Gain: 8.000000
+[component_container_mt-5] [INFO] [1794623480.494332595] [camera_driver]: camera calibration URL: package://rm_bringup/config/camera_info.yaml
+[component_container_mt-5] [INFO] [1794623480.494743400] [camera_driver]: Publishing image!
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera_driver' in container '/camera_container'
+[virtual_serial_node-2] [38;2;255;255;255m[INFO]  [serial_driver]  [2026-11-14 10:31:19] : Starting VirtualSerialNode!
+[component_container_mt-3] [38;2;255;255;255m[INFO]  [armor_detector]  [2026-11-14 10:31:20] : Starting ArmorDetectorNode!
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 10:31:20] : Experimental digit envelope PnP; verify physical accuracy, 2D temporal tracking disabled
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 10:31:20] : Set mode to AUTO_AIM_BLUE
+[armor_solver_node-4] [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:31:19] : Starting ArmorSolverNode!
+[armor_solver_node-4] [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-14 10:31:19] : Set Mode to AUTO_AIM_BLUE
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:20] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:20] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:25] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:25] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:25] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:25] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:25] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:25] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:25] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:26] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:26] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:26] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:26] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:26] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:26] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:27] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:27] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:27] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:27] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:28] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:28] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:29] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:39] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:39] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:41] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:41] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:41] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:41] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:42] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:42] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:42] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:42] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:42] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:42] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:42] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:42] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:42] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:42] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:42] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:42] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:43] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:43] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:43] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:43] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:43] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:43] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:43] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:43] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:43] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:43] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:45] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:45] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:49] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:49] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:49] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:49] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:50] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:50] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:32:58] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:58] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:58] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:32:59] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:00] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:00] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:00] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:00] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:00] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:00] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:00] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:00] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:01] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:01] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:01] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:01] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:01] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:01] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:01] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:02] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:33:02] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:04] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:33:04] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:05] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:05] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:06] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:33:06] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:06] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:06] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:07] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:33:08] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:08] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:33:09] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:09] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:09] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:10] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:33:10] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:10] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:10] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:11] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:11] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:11] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:11] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:11] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:11] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:11] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:11] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:11] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:11] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:12] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:13] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:13] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:33:13] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:13] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:14] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:15] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:33:15] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:15] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:15] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:15] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:16] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:17] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:17] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:17] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:17] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:33:18] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:02] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:02] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:03] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:04] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:04] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:04] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:05] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:06] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:07] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:07] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:08] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:08] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:08] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:08] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:08] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:08] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:08] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:08] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:08] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:09] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:13] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:13] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:14] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:14] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:14] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:14] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:15] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:15] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:15] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:16] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:16] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:16] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:16] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:16] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:16] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:16] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:17] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:17] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:17] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:17] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:17] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:17] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:18] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:19] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:20] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:20] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:20] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:20] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:20] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:20] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:21] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:24] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:25] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:25] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:25] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:25] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:25] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:26] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:27] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:27] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:27] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:27] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:28] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:28] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:28] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:28] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:28] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:29] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:29] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:29] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:30] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:30] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:32] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:32] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:33] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:33] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:33] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:33] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:33] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:33] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:33] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:33] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:34] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:34] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:34] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:35] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:35] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:35] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:35] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:36] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:37] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:37] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:37] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:38] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:39] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:39] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:40] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:40] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:40] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:41] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:41] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:42] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:42] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:42] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:42] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:44] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:44] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:45] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:45] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:45] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:45] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:45] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:45] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:45] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:45] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:45] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:45] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:45] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:46] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:47] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:48] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:49] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:50] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:51] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:51] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:53] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:53] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:53] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:53] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:53] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:54] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:54] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:54] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:54] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:54] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:54] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:54] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:54] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:54] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:55] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:55] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:55] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:55] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:55] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:55] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:55] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:55] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:55] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:55] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:58] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:58] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:58] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:58] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:38:59] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:59] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:59] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:38:59] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:00] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:00] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:00] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:01] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:01] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:01] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:01] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:01] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:01] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:01] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:01] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:01] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:01] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:01] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:01] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:05] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:05] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:05] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:06] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:07] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:07] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:08] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:08] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:08] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:08] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:09] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:10] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:10] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:10] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:10] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:11] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:11] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:11] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:11] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:11] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:11] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:12] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:12] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:12] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:12] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:12] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:12] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:13] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:13] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:13] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:14] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:15] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:15] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:15] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:16] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:16] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:16] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:17] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:17] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:17] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:18] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:19] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:19] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:19] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:19] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:19] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:19] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:19] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:19] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:19] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:19] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:20] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:20] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:20] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:20] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:20] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:21] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:21] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:22] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:22] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:23] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:24] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:26] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:26] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:26] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:27] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:27] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:27] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:27] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:27] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:27] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:27] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:27] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:27] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:28] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:28] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:28] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:28] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:29] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:29] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:29] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:29] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:29] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:29] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:29] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:29] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:29] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:30] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:35] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:35] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:36] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:36] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:38] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:38] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:38] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:38] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:38] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:39] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:40] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:40] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:41] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:39:41] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:41] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:42] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:42] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:42] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:42] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:42] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:43] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:44] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:39:45] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:42:57] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:42:57] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:42:57] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:42:57] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:42:57] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:42:57] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:42:57] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:42:57] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:42:58] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:42:58] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:43:00] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:00] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:43:00] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:00] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:43:00] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:00] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:43:01] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:01] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:02] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:02] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:02] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:03] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:04] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:05] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:05] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:05] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:05] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:05] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:06] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:43:07] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:07] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:43:08] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:08] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:08] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:08] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:11] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:11] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:11] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:12] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:12] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:12] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:13] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:13] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:13] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:13] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:13] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:13] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:43:14] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:14] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:14] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:14] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:14] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:14] : Tracker state: TRACKING 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:15] : Tracker state: TEMP_LOST 3
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:43:15] : Tracker state: LOST 3
+[component_container_mt-5] [WARN] [1794624393.985724116] [camera_driver]: Get buffer failed! nRet: [80000007]
+[component_container_mt-5] [WARN] [1794624419.474245123] [camera_driver]: Get buffer failed! nRet: [80000003]
+[component_container_mt-5] [WARN] [1794624419.486105629] [camera_driver]: Get buffer failed! nRet: [80000003]
+[component_container_mt-5] [WARN] [1794624419.497886147] [camera_driver]: Get buffer failed! nRet: [80000003]
+[component_container_mt-5] [WARN] [1794624419.509679686] [camera_driver]: Get buffer failed! nRet: [80000003]
+[component_container_mt-5] [WARN] [1794624419.521437586] [camera_driver]: Get buffer failed! nRet: [80000003]
+[component_container_mt-5] [FATAL] [1794624419.532179328] [camera_driver]: Camera failed!
+[component_container_mt-5] [INFO] [1794624424.728485519] [camera_driver]: HikCameraNode destroyed!
+[INFO] [component_container_mt-5]: process has finished cleanly [pid 26038]
+[component_container_mt-3] [INFO] [1794624807.303551668] [armor_detector_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [INFO] [1794624807.303588455] [armor_detector_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [WARN] [1794624807.303741920] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 10:53:27] : Set mode to AUTO_AIM_BLUE
+[component_container_mt-3] [0m[38;2;255;255;255m[INFO]  [armor_detector]  [2026-11-14 10:53:27] : Starting ArmorDetectorNode!
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 10:53:27] : Experimental digit envelope PnP; verify physical accuracy, 2D temporal tracking disabled
+[armor_solver_node-4] [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-14 10:53:27] : Set Mode to AUTO_AIM_BLUE
+[component_container_mt-3] [INFO] [1794624906.872817914] [armor_detector_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [INFO] [1794624906.872864314] [armor_detector_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [WARN] [1794624906.873020740] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[component_container_mt-3] [0m[38;2;255;255;255m[INFO]  [armor_detector]  [2026-11-14 10:55:06] : Starting ArmorDetectorNode!
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 10:55:06] : Experimental digit envelope PnP; verify physical accuracy, 2D temporal tracking disabled
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 10:55:06] : Set mode to AUTO_AIM_BLUE
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 10:55:06] : Set mode to AUTO_AIM_BLUE
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 10:55:06] : Set mode to AUTO_AIM_BLUE
+[armor_solver_node-4] [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-14 10:55:06] : Set Mode to AUTO_AIM_BLUE
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:55:31] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:55:31] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-14 10:55:31] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-14 10:55:31] : Tracker state: LOST 3
+[component_container_mt-3] [INFO] [1794626366.033971595] [armor_detector_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [INFO] [1794626366.034010819] [armor_detector_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [WARN] [1794626366.034157961] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[component_container_mt-3] [0m[38;2;255;255;255m[INFO]  [armor_detector]  [2026-11-14 11:19:26] : Starting ArmorDetectorNode!
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 11:19:26] : Experimental digit envelope PnP; verify physical accuracy, 2D temporal tracking disabled
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 11:19:27] : Set mode to AUTO_AIM_BLUE
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 11:19:27] : Set mode to AUTO_AIM_BLUE
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 11:19:27] : Set mode to AUTO_AIM_BLUE
+[armor_solver_node-4] [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-14 11:19:25] : Set Mode to AUTO_AIM_BLUE
+[component_container_mt-3] [INFO] [1794626409.547578844] [armor_detector_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [INFO] [1794626409.547608333] [armor_detector_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [WARN] [1794626409.548492267] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[component_container_mt-3] [0m[38;2;255;255;255m[INFO]  [armor_detector]  [2026-11-14 11:20:09] : Starting ArmorDetectorNode!
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 11:20:09] : Experimental digit envelope PnP; verify physical accuracy, 2D temporal tracking disabled
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 11:20:09] : Set mode to AUTO_AIM_BLUE
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 11:20:09] : Set mode to AUTO_AIM_BLUE
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 11:20:09] : Set mode to AUTO_AIM_BLUE
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-14 11:20:09] : Set mode to AUTO_AIM_BLUE
+[armor_solver_node-4] [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-14 11:20:09] : Set Mode to AUTO_AIM_BLUE
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [armor_solver_node-4]: sending signal 'SIGINT' to process[armor_solver_node-4]
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 26030]
+[INFO] [component_container_mt-3]: sending signal 'SIGINT' to process[component_container_mt-3]
+[INFO] [virtual_serial_node-2]: sending signal 'SIGINT' to process[virtual_serial_node-2]
+[component_container_mt-3] [INFO] [1794626656.652371325] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1794626656.652381795] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[virtual_serial_node-2] [INFO] [1794626656.652375421] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[armor_solver_node-4] [INFO] [1794626656.652372690] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[armor_solver_node-4] [INFO] [1794626657.043010889] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_mt-3] [INFO] [1794626657.043613718] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[virtual_serial_node-2] [INFO] [1794626657.043860957] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [armor_solver_node-4]: process has finished cleanly [pid 26036]
+[armor_solver_node-4] [0m
+[INFO] [virtual_serial_node-2]: process has finished cleanly [pid 26032]
+[virtual_serial_node-2] [0m
+[INFO] [component_container_mt-3]: process has finished cleanly [pid 26034]
+[component_container_mt-3] [0m

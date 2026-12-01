@@ -1,0 +1,58 @@
+{
+  "round": "aim-stabilization-stage0",
+  "date": "2026-11-25",
+  "goal": [
+    "审计补全",
+    "基线工具",
+    "识别链保护哈希",
+    "离线回放基线"
+  ],
+  "recognition_chain_changed": false,
+  "control_chain_changed": false,
+  "added_tools": {
+    "scripts/aim_baseline.py": "只读基线采集（armors/target/cmd/diagnostics/timing）",
+    "scripts/protected_hashes.py": "识别链保护文件哈希生成/校验",
+    "JF_vision/rm_auto_aim/armor_detector/test/test_offline_frames.cpp": "手动离线帧回放（AIM_REPLAY_DIR）",
+    "docs/aim_latency_baseline.md": "L0 采集方法与验收口径"
+  },
+  "docs_updated": [
+    "docs/aim_chain_audit.md",
+    "README.md",
+    "read.md",
+    "CHANGELOG.md"
+  ],
+  "build": {
+    "package": "armor_detector",
+    "result": "pass",
+    "log": "build-armor-detector.log"
+  },
+  "ctest": {
+    "result": "100% tests passed, 0 tests failed out of 15",
+    "tests": 15,
+    "log": "ctest.log",
+    "includes_new_offline_frames": true
+  },
+  "protected_hashes": {
+    "files": 29,
+    "verification": "pass",
+    "manifest": "protected-sha256.json"
+  },
+  "scripts_syntax_check": "python3 -m py_compile pass",
+  "offline_replay_smoke": {
+    "directory": "JF_vision/rm_auto_aim/armor_detector/docs",
+    "frames": 20,
+    "red_mode_detections": 2,
+    "blue_mode_detections": 0,
+    "note": "文档照片冒烟，仅验证工具链路；不代表真实相机基线"
+  },
+  "limitations": [
+    "本机当前无相机输入，静止/慢转/快转的真实基线数值未采集",
+    "离线回放冒烟使用仓库文档照片，不是 1440x1080 原始帧或实景验收",
+    "aim_baseline.py 需要在启动整套自瞄后由用户在实机运行"
+  ],
+  "rollback": [
+    "删除本阶段新增文件并恢复备份（before-stage0.tar.gz 内含 CHANGELOG/README/read/audit/CMakeLists 改动前版本）即可回到阶段前状态",
+    "阶段0未改动识别链与控制链文件，哈希校验通过"
+  ],
+  "next": "阶段1：Gate-A 角点质量门 + PnP 位姿连续性（新增模块 + 节点层挂接，识别链零改动）"
+}

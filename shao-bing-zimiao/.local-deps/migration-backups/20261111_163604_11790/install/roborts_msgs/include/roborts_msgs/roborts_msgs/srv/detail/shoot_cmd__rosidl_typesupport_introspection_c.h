@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/roborts_msgs/rosidl_typesupport_introspection_c/roborts_msgs/srv/detail/shoot_cmd__rosidl_typesupport_introspection_c.h

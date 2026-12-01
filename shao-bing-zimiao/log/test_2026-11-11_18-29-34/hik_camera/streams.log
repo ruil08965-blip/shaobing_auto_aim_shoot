@@ -1,0 +1,108 @@
+[0.081s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib:${LD_LIBRARY_PATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.127s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/CTestConfiguration.ini
+[0.127s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/CTestConfiguration.ini
+[0.127s]    Site: Ubuntu2
+[0.127s]    Build name: (empty)
+[0.127s]  Add coverage exclude regular expressions.
+[0.128s] Create new tag: 20261111-1029 - Experimental
+[0.128s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/CTestConfiguration.ini
+[0.128s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/CTestConfiguration.ini
+[0.128s] Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera
+[0.128s] Constructing a list of tests
+[0.128s] Done constructing a list of tests
+[0.128s] Updating test list for fixtures
+[0.128s] Added 0 tests to meet fixture requirements
+[0.128s] Checking test dependency graph...
+[0.128s] Checking test dependency graph end
+[0.128s] test 1
+[0.128s]     Start 1: cppcheck
+[0.128s] 
+[0.129s] 1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/cppcheck.xunit.xml" "--package-name" "hik_camera" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/cppcheck.xunit.xml" "--include_dirs" "/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/ros2_hik_camera/hikSDK/include"
+[0.129s] 1: Test timeout computed to be: 300
+[0.152s] 1: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/ros2_hik_camera':
+[0.152s] 1:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/cppcheck.xunit.xml --include_dirs /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/ros2_hik_camera/hikSDK/include
+[0.230s] 1: cppcheck 2.7 has known performance issues and therefore will not be used, set the AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS environment variable to override this.
+[0.240s] 1: -- run_test.py: return code 0
+[0.240s] 1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/cppcheck.xunit.xml'
+[0.249s] 1/5 Test #1: cppcheck .........................   Passed    0.16 sec
+[0.249s] test 2
+[0.249s]     Start 2: flake8
+[0.249s] 
+[0.249s] 2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/flake8.xunit.xml" "--package-name" "hik_camera" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/ament_flake8/flake8.txt" "--command" "/opt/ros/humble/bin/ament_flake8" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/flake8.xunit.xml"
+[0.249s] 2: Test timeout computed to be: 60
+[0.295s] 2: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/ros2_hik_camera':
+[0.295s] 2:  - /opt/ros/humble/bin/ament_flake8 --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/flake8.xunit.xml
+[0.416s] 2: from ament_index_python.packages import get_package_share_directory, get_package_prefix
+[0.416s] 2: ^
+[0.416s] 2: 1     F401 'ament_index_python.packages.get_package_prefix' imported but unused
+[0.416s] 2: 
+[0.416s] 2: ./launch/hik_camera.launch.py:3:1: F401 'ament_index_python.packages.get_package_prefix' imported but unused
+[0.416s] 2: 
+[0.416s] 2: 
+[0.416s] 2: 1 files checked
+[0.416s] 2: 1 errors
+[0.416s] 2: 
+[0.416s] 2: 'F'-type errors: 1
+[0.417s] 2: 
+[0.417s] 2: Checked files:
+[0.417s] 2: 
+[0.417s] 2: * ./launch/hik_camera.launch.py
+[0.429s] 2: -- run_test.py: return code 1
+[0.429s] 2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/flake8.xunit.xml'
+[0.440s] 2/5 Test #2: flake8 ...........................***Failed    0.19 sec
+[0.440s] test 3
+[0.440s]     Start 3: lint_cmake
+[0.440s] 
+[0.440s] 3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/lint_cmake.xunit.xml" "--package-name" "hik_camera" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/ament_lint_cmake/lint_cmake.txt" "--command" "/opt/ros/humble/bin/ament_lint_cmake" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/lint_cmake.xunit.xml"
+[0.440s] 3: Test timeout computed to be: 60
+[0.485s] 3: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/ros2_hik_camera':
+[0.485s] 3:  - /opt/ros/humble/bin/ament_lint_cmake --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/lint_cmake.xunit.xml
+[0.536s] 3: 
+[0.536s] 3: No problems found
+[0.543s] 3: -- run_test.py: return code 0
+[0.543s] 3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/lint_cmake.xunit.xml'
+[0.549s] 3/5 Test #3: lint_cmake .......................   Passed    0.11 sec
+[0.550s] test 4
+[0.550s]     Start 4: pep257
+[0.550s] 
+[0.550s] 4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/pep257.xunit.xml" "--package-name" "hik_camera" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/ament_pep257/pep257.txt" "--command" "/opt/ros/humble/bin/ament_pep257" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/pep257.xunit.xml"
+[0.550s] 4: Test timeout computed to be: 60
+[0.595s] 4: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/ros2_hik_camera':
+[0.595s] 4:  - /opt/ros/humble/bin/ament_pep257 --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/pep257.xunit.xml
+[0.700s] 4: checking ./launch/hik_camera.launch.py
+[0.700s] 4: No problems found
+[0.713s] 4: -- run_test.py: return code 0
+[0.713s] 4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/pep257.xunit.xml'
+[0.721s] 4/5 Test #4: pep257 ...........................   Passed    0.17 sec
+[0.721s] test 5
+[0.721s]     Start 5: xmllint
+[0.722s] 
+[0.722s] 5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/xmllint.xunit.xml" "--package-name" "hik_camera" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/xmllint.xunit.xml"
+[0.722s] 5: Test timeout computed to be: 60
+[0.800s] 5: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/ros2_hik_camera':
+[0.800s] 5:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/xmllint.xunit.xml
+[3.138s] 5: File 'package.xml' is valid
+[3.138s] 5: 
+[3.138s] 5: No problems found
+[3.152s] 5: -- run_test.py: return code 0
+[3.152s] 5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/test_results/hik_camera/xmllint.xunit.xml'
+[3.164s] 5/5 Test #5: xmllint ..........................   Passed    2.44 sec
+[3.164s] 
+[3.164s] 80% tests passed, 1 tests failed out of 5
+[3.164s] 
+[3.164s] Label Time Summary:
+[3.164s] cppcheck      =   0.16 sec*proc (1 test)
+[3.164s] flake8        =   0.19 sec*proc (1 test)
+[3.165s] lint_cmake    =   0.11 sec*proc (1 test)
+[3.165s] linter        =   3.08 sec*proc (5 tests)
+[3.165s] pep257        =   0.17 sec*proc (1 test)
+[3.165s] xmllint       =   2.44 sec*proc (1 test)
+[3.165s] 
+[3.165s] Total Test time (real) =   3.08 sec
+[3.165s] 
+[3.165s] The following tests FAILED:
+[3.165s] 	  2 - flake8 (Failed)
+[3.167s] Errors while running CTest
+[3.167s] Output from these tests are in: /home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera/Testing/Temporary/LastTest.log
+[3.167s] Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+[3.168s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/hik_camera' returned '8': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib:${LD_LIBRARY_PATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

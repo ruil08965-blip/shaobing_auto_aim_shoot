@@ -1,0 +1,1 @@
+/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_msgs/rosidl_generator_c/roborts_msgs/srv/detail/fric_whl__type_support.h

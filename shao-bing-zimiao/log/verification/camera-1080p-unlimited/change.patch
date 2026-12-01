@@ -1,0 +1,184 @@
+--- before/JF_vision/ros2_hik_camera/src/hik_camera_node.cpp
++++ after/JF_vision/ros2_hik_camera/src/hik_camera_node.cpp
+@@ -54,11 +54,11 @@
+     checkSdk(MV_CC_CreateHandle(&camera_handle_, device_list.pDeviceInfo[0]), "CreateHandle");
+     std::unique_ptr<void, CameraCloser> setup_handle(camera_handle_);
+     checkSdk(MV_CC_OpenDevice(camera_handle_), "OpenDevice");
+-    configureRoi();
++    configureFullSensor();
+ 
+     // Get camera infomation
+     checkSdk(MV_CC_GetImageInfo(camera_handle_, &img_info_), "GetImageInfo");
+-    image_msg_.data.resize(1280 * 720 * 3);
++    image_msg_.data.resize(1440 * 1080 * 3);
+ 
+     // Init convert param
+     convert_param_.nWidth = img_info_.nWidthValue;
+@@ -98,10 +98,10 @@
+         throw std::runtime_error("Cannot load full-sensor camera calibration");
+       const auto native_info = camera_info_manager_->getCameraInfo();
+       if (native_info.width != sensor_width_ || native_info.height != sensor_height_)
+-        throw std::runtime_error("Camera calibration must match the full sensor, before ROI crop");
+-      camera_info_msg_ = cropCameraInfo(native_info, 1280, 720, offset_x_, offset_y_);
++        throw std::runtime_error("Camera calibration must match the 1440x1080 full sensor");
++      camera_info_msg_ = native_info;
+       RCLCPP_INFO(
+-        get_logger(), "CameraInfo for 1280x720: fx=%.6f fy=%.6f cx=%.6f cy=%.6f",
++        get_logger(), "Full-sensor CameraInfo for 1440x1080: fx=%.6f fy=%.6f cx=%.6f cy=%.6f",
+         camera_info_msg_.k[0], camera_info_msg_.k[4], camera_info_msg_.k[2], camera_info_msg_.k[5]);
+     } else {
+       throw std::runtime_error("Invalid camera info URL: " + camera_info_url);
+@@ -124,10 +124,11 @@
+         nRet = MV_CC_GetImageBuffer(camera_handle_, &out_frame, 1000);
+         const auto wait_end = std::chrono::steady_clock::now();
+         if (MV_OK == nRet) {
+-          if (out_frame.stFrameInfo.nWidth != 1280 || out_frame.stFrameInfo.nHeight != 720) {
++          if (out_frame.stFrameInfo.nWidth != 1440 || out_frame.stFrameInfo.nHeight != 1080) {
+             MV_CC_FreeImageBuffer(camera_handle_, &out_frame);
+             RCLCPP_FATAL(
+-              get_logger(), "Camera returned an unexpected size; refusing non-720p data");
++              get_logger(),
++              "Camera returned an unexpected size; expected 1440x1080 full-sensor data");
+             rclcpp::shutdown();
+             break;
+           }
+@@ -214,21 +215,20 @@
+     return value.nCurValue;
+   }
+ 
+-  void configureRoi()
++  void configureFullSensor()
+   {
+     rcl_interfaces::msg::ParameterDescriptor descriptor;
+     descriptor.read_only = true;
+-    descriptor.description = "Hardware sensor ROI locked to 1280x720; restart required";
+-    const auto width = declare_parameter<int64_t>("image_width", 1280, descriptor);
+-    const auto height = declare_parameter<int64_t>("image_height", 720, descriptor);
+-    if (width != 1280 || height != 720)
+-      throw std::invalid_argument("Camera hardware capture is locked to 1280x720");
++    descriptor.description = "Full-sensor capture locked to native 1440x1080; restart required";
++    const auto width = declare_parameter<int64_t>("image_width", 1440, descriptor);
++    const auto height = declare_parameter<int64_t>("image_height", 1080, descriptor);
++    if (width != 1440 || height != 1080)
++      throw std::invalid_argument("Camera capture is locked to native 1440x1080");
+     sensor_width_ = readInteger("WidthMax");
+     sensor_height_ = readInteger("HeightMax");
+-    if (sensor_width_ < 1280 || sensor_height_ < 720)
+-      throw std::runtime_error("Sensor cannot provide a 1280x720 hardware ROI");
+-    offset_x_ = (sensor_width_ - 1280) / 2;
+-    offset_y_ = (sensor_height_ - 720) / 2;
++    if (sensor_width_ != 1440 || sensor_height_ != 1080)
++      throw std::runtime_error("Expected a native 1440x1080 sensor matching the calibration");
++    offset_x_ = offset_y_ = 0;
+     const auto set = [this](const char * name, unsigned int value) {
+       checkSdk(MV_CC_SetIntValue(camera_handle_, name, value), std::string("Set ") + name);
+       if (readInteger(name) != value)
+@@ -236,14 +236,14 @@
+     };
+     set("OffsetX", 0);
+     set("OffsetY", 0);
+-    set("Width", 1280);
+-    set("Height", 720);
++    set("Width", 1440);
++    set("Height", 1080);
+     set("OffsetX", offset_x_);
+     set("OffsetY", offset_y_);
+     declare_parameter<int64_t>("roi_offset_x", offset_x_, descriptor);
+     declare_parameter<int64_t>("roi_offset_y", offset_y_, descriptor);
+     RCLCPP_INFO(
+-      get_logger(), "Hardware ROI 1280x720 at (%u,%u), full sensor %ux%u; no image resize",
++      get_logger(), "Full-sensor capture 1440x1080 at (%u,%u), sensor %ux%u; no crop or resize",
+       offset_x_, offset_y_, sensor_width_, sensor_height_);
+   }
+ 
+--- before/JF_vision/ros2_hik_camera/config/camera_params.yaml
++++ after/JF_vision/ros2_hik_camera/config/camera_params.yaml
+@@ -1,9 +1,9 @@
+ /hik_camera:
+   ros__parameters:
+     camera_name: narrow_stereo
+-    image_width: 1280
+-    image_height: 720
+-    frame_rate: 0.0 # No artificial camera rate limit; centre ROI adjusts CameraInfo.
++    image_width: 1440
++    image_height: 1080
++    frame_rate: 0.0 # Unlimited native full-sensor capture; original CameraInfo.
+ 
+     exposure_time: 10000.0
+     gain: 8.0
+--- before/JF_vision/rm_bringup/config/node_params/camera_driver_params.yaml
++++ after/JF_vision/rm_bringup/config/node_params/camera_driver_params.yaml
+@@ -1,8 +1,8 @@
+ /**:
+   ros__parameters:
+     camera_info_url: package://rm_bringup/config/camera_info.yaml
+-    image_width: 1280 # Sensor ROI; original 1440x1080 calibration is adjusted by the driver.
+-    image_height: 720
++    image_width: 1440 # Native full sensor, with the original calibration and complete field of view.
++    image_height: 1080
+     frame_rate: 0.0 # Disable the camera's former 60fps limiter.
+     exposure_time: 1500.0 # microseconds; initial value for white printed digits
+     gain: 8.0 # this MV-CA016-10UC reports a hardware range of 0..17.0166
+--- before/README.md
++++ after/README.md
+@@ -131,7 +131,7 @@
+ 
+ 四点由当前数字前景轮廓的 `minAreaRect` 生成，再按数字自身方向固定为 **P0左下、P1左上、P2右上、P3右下**。默认 `classifier_deskew=true`，将矩形四个朝向直接仿射采样为20×28数字小图，再左右各补4像素，一次批量推理完成原来的四方向分类；不旋转整帧或大ROI，不增加角度搜索。获胜朝向对应的原图四点仅循环移位，不再按屏幕位置重新排序。该框仍表示数字包围区域，未实现真实端点细化；旋正处理平面内歪斜，不等于透视角点校正。
+ 
+-相机硬件固定取中心1280×720 ROI，`/image_raw`、`CameraInfo`、检测和PnP均对应这张720p原图；`/armor_detector/result_img` 仅供显示，固定输出1280×720，默认不设人为帧率上限（`preview.max_fps=0`）。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。当前海康原图即为16:9的1280×720，不再加两侧黑边；查看其他比例图像时查看器仍等比缩放留边。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务和可选限速；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。查看器右上角实时显示最近1秒的新画面FPS，数字每0.25秒刷新；GUI重复刷新不计帧，断流后显示0。全幅1440×1080标定仍保留在camera_info.yaml，驱动按硬件ROI `(80,180)` 同步修正K/P主点，fx/fy和D不缩放；720p画面会裁掉部分全幅视野。裁切后的CameraInfo不可再次当作全幅标定输入。相机 `frame_rate=0` 与预览 `max_fps=0` 都不施加人为限速，实际帧率由取流、检测和传输决定。
++相机恢复原生1440×1080全幅取流，`/image_raw`、`CameraInfo`、检测和PnP使用原始尺寸与坐标；`/armor_detector/result_img` 仅供显示，固定输出1280×720，默认不设人为帧率上限（`preview.max_fps=0`）。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。全幅4:3原图等比缩为960×720，左右各留160像素黑边，保持完整视野和原比例。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务和可选限速；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。查看器右上角实时显示最近1秒的新画面FPS，数字每0.25秒刷新；GUI重复刷新不计帧，断流后显示0。全幅1440×1080标定保留在camera_info.yaml，设备偏移为 `(0,0)`，发布原始K/P/D；不再使用中心720p裁切的主点偏移，预览缩放不影响PnP输入。相机 `frame_rate=0` 与预览 `max_fps=0` 都不施加人为限速，实际帧率由取流、检测和传输决定。
+ 
+ 分段计时通过`/camera_driver/timing`、`/armor_detector/timing`及`/armor_detector/preview_timing`约每2秒汇总一次，包含样本数、均值、P95、最大值和预览累计替换帧数。相机记录SDK取帧调用等待、像素转换和发布调用；检测端记录TF、检测分类/关联、PnP、Armors发布及结果帧龄；预览记录排队、绘制缩放、图像发布及预览帧龄。均值/最大值覆盖该窗口，P95使用最近最多256个样本。SDK等待包含等待下一帧，图像header当前在像素转换后赋值，结果帧龄不包含取流等待、转换和曝光；图像发布计时包含调用中的编码与传输开销，不含查看器解码和GUI。这些指标用于定位瓶颈，不能当作曝光到屏幕的端到端延迟。检测器与相机均提供启动时读取的`timing.enabled=true`、`timing.interval=2.0`秒参数；关闭计时或修改间隔后需重启对应节点。默认运行时，相机、检测端各输出一条低频汇总日志，打开预览后另有预览汇总。图中的`Result age`在Armors发布后采样，覆盖图像header之后的排队、TF、检测、PnP和结果发布，不包括SDK取帧、像素转换、曝光或查看器显示。
+ 
+--- before/read.md
++++ after/read.md
+@@ -107,7 +107,7 @@
+ python3 scripts/view_image.py /image_raw
+ ```
+ 
+-应弹出720p预览窗口。此时只开启相机，没有装甲板检测框。查看器默认优先订阅 `/image_raw/compressed`，保留最新帧；如果只有原图发布者则自动回退 `/image_raw`。相机在硬件端固定取中心1280×720区域，原图和显示均为720p，不再先读取1440×1080后缩小。中心ROI偏移为 `(80,180)`，视野会裁掉左右各80像素、上下各180像素；数字的像素大小保持原值。
++应弹出720p预览窗口。此时只开启相机，没有装甲板检测框。查看器默认优先订阅 `/image_raw/compressed`，保留最新帧；如果只有原图发布者则自动回退 `/image_raw`。相机恢复原生1440×1080全幅取流，不裁切视野；查看器等比缩为960×720，左右各留160像素黑边，窗口画布仍为1280×720。相机 `frame_rate=0.0` 和预览 `max_fps=0.0` 均不设人为帧率上限。
+ 
+ 如果没有画面，在终端 B 按 `Ctrl+C` 退出查看器，再分别检查：
+ 
+@@ -180,7 +180,7 @@
+ 
+ 默认开启 `classifier_deskew`：根据旋转外接矩形直接采样出转正的20×28数字小图，左右各补4像素；四个朝向合为一次批量推理，保留横放、倒置目标的分类能力。没有新增逐角度搜索、等待帧或整图旋转。它针对画面内歪斜，不能消除左右侧转/上下俯仰的透视误差。需要对比时，将YAML中的 `classifier_deskew` 改为 `false` 后重启；这会恢复水平裁切输入，四方向批量推理仍保留。
+ 
+-识别结果和查看器固定输出1280×720，预览不设人为帧率上限（`preview.max_fps: 0.0`），实际帧率取决于相机、检测、压缩传输和机器负载。查看器右上角显示 `FPS: xx.x`，统计最近1秒内成功解码并提交显示的新画面，每0.25秒刷新数字；重复刷新旧画面不计帧，断流约1秒后降至0。原图预览和识别结果预览均支持，关闭并按原命令重新打开预览窗口即可显示FPS。取消输出限速还需重启检测节点。查看器优先使用压缩传输，启动命令保持原样。当前相机原图也固定为1280×720；检测、四角和PnP均使用这个ROI坐标，CameraInfo由驱动根据原始标定自动裁切对应。相机 `frame_rate: 0.0` 和预览 `max_fps: 0.0` 均表示不设人为帧率上限，实际FPS仍取决于设备及处理速度。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
++识别结果和查看器固定输出1280×720，预览不设人为帧率上限（`preview.max_fps: 0.0`），实际帧率取决于相机、检测、压缩传输和机器负载。查看器右上角显示 `FPS: xx.x`，统计最近1秒内成功解码并提交显示的新画面，每0.25秒刷新数字；重复刷新旧画面不计帧，断流约1秒后降至0。原图预览和识别结果预览均支持，关闭并按原命令重新打开预览窗口即可显示FPS。取消输出限速还需重启检测节点。查看器优先使用压缩传输，启动命令保持原样。相机原图固定为1440×1080全幅；检测、四角和PnP使用原图坐标和原始内参，显示才等比缩放到720p。相机 `frame_rate: 0.0` 和预览 `max_fps: 0.0` 均表示不设人为帧率上限，实际FPS取决于设备及处理速度，窗口FPS表示收到并提交显示的新画面，不等于相机硬件帧率。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
+ 
+ 检测器完成PnP后会先发布装甲板结果，再交给独立预览线程绘图、缩放与压缩。预览线程只保留最新待处理帧：最多1帧处理中、1帧等待，新帧替换尚未处理的旧帧，减少窗口拖后；它不会把不同帧的框叠到当前图像。相机、原始坐标、内参和识别门限保持原设置。没有预览订阅者时不创建该帧显示任务；关闭debug或退出节点时会先停止工作线程。
+ 
+@@ -203,7 +203,7 @@
+ 
+ `geometry.number_ids: ["3"]` 表示当前仅对3使用该物理模型输出位姿；其他类别只有加入digit.allowed_numbers白名单后才可能显示二维框。修改几何后重启检测器，不能只把不同物理宽度的字形加入编号列表。当前 `registration.enabled=false`，模板相关参数不参与默认检测。
+ 
+-相机读取 [camera_info.yaml](JF_vision/rm_bringup/config/camera_info.yaml) 中保留的1440×1080全幅标定，驱动为硬件中心ROI自动生成1280×720的CameraInfo：焦距fx/fy和畸变D不变，主点cx减80、cy减180（当前K主点为611.974378、354.778655），投影矩阵P同样扣除裁切偏移。不要把标定文件尺寸直接改成720p，也不要把ROI后的内参再次放回原始标定文件，否则会重复裁切。PnP重投影门限仍为3px。图像与发布的CameraInfo尺寸不一致时可保留二维候选诊断，但跳过PnP并提示检查标定。手机照片不能套用这份海康内参。分类器只采样候选数字小图；四点一直保存当前原图ROI坐标，用同步裁切后的K/D做PnP，不要再次手动去畸变。原图与内参不随分类旋转，相机真实安装方向仍由TF外参表达。
++相机使用 [camera_info.yaml](JF_vision/rm_bringup/config/camera_info.yaml) 中的1440×1080全幅标定，发布的原图与CameraInfo均为1440×1080，ROI偏移恢复为 `(0,0)`，K/P/D使用原值（K主点691.974378、534.778655），不再扣除720p裁切偏移。PnP重投影门限仍为3px；图像与CameraInfo尺寸不一致时跳过PnP并提示检查标定。手机照片不能套用海康内参。分类器只采样候选数字小图；四点始终保存原图坐标，显示用的720p缩放不会改变PnP输入，不要再次手动去畸变或按预览尺寸缩放内参。相机真实安装方向仍由TF外参表达。
+ 
+ #### 3.4.2 当前路线与保留的研究开关
+ 
+@@ -554,6 +554,6 @@
+ | 导航只有地图、没有位姿 | 雷达/IMU、终端 A 安装 TF、LIO 与定位初始化 |
+ | 有导航速度但底盘不动 | 终端 C 是否启用 chassis、串口/固件及话题接口 |
+ 
+-相机参数在 `JF_vision/rm_bringup/config/node_params/camera_driver_params.yaml`；检测参数在同目录 `armor_detector_params.yaml`；内参在 `JF_vision/rm_bringup/config/camera_info.yaml`。驱动启动时应用 `image_width: 1280`、`image_height: 720` 的中心硬件ROI，拒绝其他尺寸；`frame_rate: 0.0` 解除相机60FPS限制。可用 `ros2 param get /camera_driver roi_offset_x`、`roi_offset_y`、`frame_rate_limit_enabled`、`device_resulting_fps` 查看设备设置，其中device_resulting_fps是设备报告的能力值，不是实际预览FPS。更换镜头、分辨率或安装位置后应重新核对标定。
++相机参数在 `JF_vision/rm_bringup/config/node_params/camera_driver_params.yaml`；检测参数在同目录 `armor_detector_params.yaml`；内参在 `JF_vision/rm_bringup/config/camera_info.yaml`。驱动启动时应用 `image_width: 1440`、`image_height: 1080` 的全幅取流，偏移固定为0，拒绝其他尺寸；`frame_rate: 0.0` 解除相机60FPS限制。可用 `ros2 param get /camera_driver roi_offset_x`、`roi_offset_y`、`frame_rate_limit_enabled`、`device_resulting_fps` 查看设备设置，其中device_resulting_fps是设备报告的能力值，不是实际预览FPS。更换镜头、分辨率或安装位置后应重新核对标定。
+ 
+ ROS 日志默认在 `log/ros`，FYT 日志在 `log/fyt`，软件验收在 `log/verification`。自动检查通过与真实相机精度、下位机动作和场地导航联调是不同的验证范围，具体记录见 CHANGELOG。
+--- before/CHANGELOG.md
++++ after/CHANGELOG.md
+@@ -1,6 +1,12 @@
+ # 本地修改与验证日志
+ 
+ 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
++
++## 2026-11-16：恢复1080p全幅取流，相机与720p预览均不限速
++
++- 按用户要求恢复MV-CA016-10UC原生1440×1080全幅取流，ROI偏移恢复为(0,0)，恢复完整视野和原始CameraInfo K/P/D；保留像素转换缓冲区与返回值检查。
++- 相机 `frame_rate=0.0` 继续关闭设备帧率限制，预览 `max_fps=0.0` 继续不限速；预览仍固定1280×720，完整4:3原图等比缩至960×720并在两侧留边，FPS显示保持。
++- 构建与相机包6项CTest通过；实机确认1440×1080原图与CameraInfo同时间戳、原始K/P/D恢复，JPEG预览仍为1280×720。关闭启动时发现的两套旧自瞄后只运行一套新版，预览窗口已打开。最近当前场景采样：取流216.0FPS、检测95.7FPS、预览输出86.4FPS，属于实测窗口而非全场景最大保证；原识别、三框、跟踪与PnP逻辑不变。记录保存在 `log/verification/camera-1080p-unlimited/`。
+ 
+ ## 2026-11-16：相机硬件720p取流与内参同步
+ 

@@ -1,0 +1,26 @@
+构建目录：/home/z/.cache/shaobing/f8083f5c128d7174/build
+安装目录：/home/z/.cache/shaobing/f8083f5c128d7174/install
+[0.201s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'armor_detector' is in: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector
+	'armor_solver' is in: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding armor_detector armor_solver
+
+This may be promoted to an error in a future release of colcon-override-check.
+Starting >>> armor_detector
+--- stderr: armor_detector
+In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_detector` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.
+---
+Finished <<< armor_detector [24.0s]
+Starting >>> armor_solver
+--- stderr: armor_solver
+In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_solver` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.
+---
+Finished <<< armor_solver [22.0s]
+
+Summary: 2 packages finished [46.1s]
+  2 packages had stderr output: armor_detector armor_solver
+编译数据库已更新：/home/z/桌面/shaobing/shao-bing-zimiao/build/compile_commands.json（601 条）

@@ -1,0 +1,41 @@
+Internal ctest changing into directory: /home/z/桌面/shaobing/shao-bing-zimiao/build/armor_detector
+Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+      Start  1: cppcheck
+ 1/14 Test  #1: cppcheck .........................   Passed    0.09 sec
+      Start  2: test_detector
+ 2/14 Test  #2: test_detector ....................   Passed    0.24 sec
+      Start  3: test_angle_rescue
+ 3/14 Test  #3: test_angle_rescue ................   Passed    0.19 sec
+      Start  4: test_pose_estimator
+ 4/14 Test  #4: test_pose_estimator ..............   Passed    0.12 sec
+      Start  5: test_digit_geometry
+ 5/14 Test  #5: test_digit_geometry ..............   Passed    0.04 sec
+      Start  6: test_template_matcher
+ 6/14 Test  #6: test_template_matcher ............   Passed    0.25 sec
+      Start  7: test_digit_tracker
+ 7/14 Test  #7: test_digit_tracker ...............   Passed    0.08 sec
+      Start  8: test_preview_image
+ 8/14 Test  #8: test_preview_image ...............   Passed    0.06 sec
+      Start  9: test_single_target_selector
+ 9/14 Test  #9: test_single_target_selector ......   Passed    0.08 sec
+      Start 10: test_multi_target_selector
+10/14 Test #10: test_multi_target_selector .......   Passed    0.08 sec
+      Start 11: test_latest_frame_worker
+11/14 Test #11: test_latest_frame_worker .........   Passed    0.36 sec
+      Start 12: test_stage_timings
+12/14 Test #12: test_stage_timings ...............   Passed    0.05 sec
+      Start 13: xmllint
+13/14 Test #13: xmllint ..........................   Passed    1.34 sec
+      Start 14: clang_format
+14/14 Test #14: clang_format .....................   Passed    0.24 sec
+
+100% tests passed, 0 tests failed out of 14
+
+Label Time Summary:
+clang_format    =   0.24 sec*proc (1 test)
+cppcheck        =   0.09 sec*proc (1 test)
+gtest           =   1.55 sec*proc (11 tests)
+linter          =   1.68 sec*proc (3 tests)
+xmllint         =   1.34 sec*proc (1 test)
+
+Total Test time (real) =   3.23 sec

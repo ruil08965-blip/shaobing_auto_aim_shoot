@@ -1,0 +1,196 @@
+{
+  "duration_seconds": 10.000324795000779,
+  "message_counts": {
+    "/image_raw": 368,
+    "/armor_detector/armors": 378,
+    "/armor_detector/debug_armors": 378,
+    "/armor_detector/binary_img": 347,
+    "/armor_detector/result_img": 225
+  },
+  "digit_candidates_per_frame": {
+    "2": 106,
+    "3": 77,
+    "1": 89,
+    "0": 28,
+    "4": 36,
+    "6": 11,
+    "5": 16,
+    "7": 2,
+    "9": 4,
+    "12": 2,
+    "8": 6,
+    "10": 1
+  },
+  "classified_digits_per_frame": {
+    "0": 357,
+    "1": 20,
+    "2": 1
+  },
+  "final_armors_per_frame": {
+    "0": 378
+  },
+  "detected_numbers": {},
+  "parameters": {
+    "/armor_detector": {
+      "debug": true,
+      "detect_color": 1,
+      "classifier_threshold": 0.7,
+      "target_frame": "odom",
+      "digit.foreground_mode": "white",
+      "digit.value_min": 75,
+      "digit.saturation_max": 90
+    },
+    "/camera_driver": {
+      "exposure_time": 10000.0,
+      "gain": 8.0
+    }
+  },
+  "images": {
+    "/image_raw": {
+      "frame_id": "camera_optical_frame",
+      "stamp": {
+        "sec": 1794487516,
+        "nanosec": 915713295
+      },
+      "encoding": "rgb8",
+      "width": 1440,
+      "height": 1080,
+      "file": "raw_latest.png"
+    },
+    "/armor_detector/result_img": {
+      "frame_id": "camera_optical_frame",
+      "stamp": {
+        "sec": 1794487516,
+        "nanosec": 898939816
+      },
+      "encoding": "rgb8",
+      "width": 1440,
+      "height": 1080,
+      "file": "result_latest.png"
+    },
+    "/armor_detector/binary_img": {
+      "frame_id": "camera_optical_frame",
+      "stamp": {
+        "sec": 1794487516,
+        "nanosec": 915713295
+      },
+      "encoding": "mono8",
+      "width": 1440,
+      "height": 1080,
+      "file": "binary_latest.png"
+    }
+  },
+  "tf": {
+    "latest": {
+      "header": {
+        "stamp": {
+          "sec": 1794487516,
+          "nanosec": 961964558
+        },
+        "frame_id": "odom"
+      },
+      "child_frame_id": "camera_optical_frame",
+      "transform": {
+        "translation": {
+          "x": -0.128,
+          "y": 1.567547902908612e-17,
+          "z": 0.23
+        },
+        "rotation": {
+          "x": -0.5,
+          "y": -0.5,
+          "z": 0.5000000000000001,
+          "w": 0.5
+        }
+      }
+    },
+    "image_stamp": {
+      "header": {
+        "stamp": {
+          "sec": 1794487516,
+          "nanosec": 915713295
+        },
+        "frame_id": "odom"
+      },
+      "child_frame_id": "camera_optical_frame",
+      "transform": {
+        "translation": {
+          "x": -0.128,
+          "y": 1.567547902908612e-17,
+          "z": 0.23
+        },
+        "rotation": {
+          "x": -0.5,
+          "y": -0.5,
+          "z": 0.5000000000000001,
+          "w": 0.5
+        }
+      }
+    }
+  },
+  "publishers": {
+    "/image_raw": [
+      {
+        "node": "camera_driver",
+        "namespace": "/",
+        "type": "sensor_msgs/msg/Image"
+      }
+    ],
+    "/armor_detector/result_img": [
+      {
+        "node": "armor_detector",
+        "namespace": "/",
+        "type": "sensor_msgs/msg/Image"
+      }
+    ],
+    "/recive_angle_": []
+  },
+  "image_errors": [],
+  "raw_first.png": {
+    "gray_max": 94,
+    "gray_mean": 34.24959362139918,
+    "pixels_above_binary_threshold": 21158
+  },
+  "raw_brightest.png": {
+    "gray_max": 254,
+    "gray_mean": 168.8813425925926,
+    "pixels_above_binary_threshold": 1019734
+  },
+  "raw_latest.png": {
+    "gray_max": 254,
+    "gray_mean": 23.984452160493827,
+    "pixels_above_binary_threshold": 121314
+  },
+  "/armor_detector/debug_armors": {
+    "data": [
+      {
+        "center_x": 683,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 10938,
+        "quarter_turns_ccw": 0,
+        "accepted": false
+      },
+      {
+        "center_x": 814,
+        "type": "small",
+        "number": "negative",
+        "confidence": 0.0,
+        "area": 5146,
+        "quarter_turns_ccw": 0,
+        "accepted": false
+      }
+    ]
+  },
+  "/armor_detector/armors": {
+    "header": {
+      "stamp": {
+        "sec": 1794487516,
+        "nanosec": 915713295
+      },
+      "frame_id": "camera_optical_frame"
+    },
+    "armors": []
+  }
+}

@@ -1,0 +1,50 @@
+UpdateCTestConfiguration  from :/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/CTestConfiguration.ini
+Parse Config file:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/CTestConfiguration.ini
+   Site: wxa
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261107-1332 - Experimental
+UpdateCTestConfiguration  from :/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/CTestConfiguration.ini
+Parse Config file:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/CTestConfiguration.ini
+Test project /home/wxa/shaobing/shao-bing-zimiao/build/armor_solver
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_small_armor_input
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml" "--package-name" "armor_solver" "--output-file" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/ament_cmake_gtest/test_small_armor_input.txt" "--command" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_small_armor_input" "--gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml"
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver':
+1:  - /home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_small_armor_input --gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml
+1: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+1: [==========] Running 3 tests from 1 test suite.
+1: [----------] Global test environment set-up.
+1: [----------] 3 tests from SmallArmorInputTest
+1: [ RUN      ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter
+1: [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:32:53] : Starting ArmorSolverNode!
+1: [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-07 21:32:53] : Set Mode to SMALL_RUNE_RED
+1/1 Test #1: test_small_armor_input ...........***Timeout  60.06 sec
+-- run_test.py: invoking following command in '/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver':
+ - /home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_small_armor_input --gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from SmallArmorInputTest
+[ RUN      ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter
+[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-07 21:32:53] : Starting ArmorSolverNode!
+[0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-07 21:32:53] : Set Mode to SMALL_RUNE_RED
+
+
+0% tests passed, 1 tests failed out of 1
+
+Label Time Summary:
+gtest    =  60.06 sec*proc (1 test)
+
+Total Test time (real) =  60.07 sec
+
+The following tests FAILED:
+	  1 - test_small_armor_input (Timeout)

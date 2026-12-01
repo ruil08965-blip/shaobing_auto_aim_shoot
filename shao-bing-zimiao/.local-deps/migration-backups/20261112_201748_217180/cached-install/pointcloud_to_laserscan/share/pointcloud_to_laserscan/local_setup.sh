@@ -1,0 +1,1 @@
+/home/z/.cache/shaobing/f8083f5c128d7174/build/pointcloud_to_laserscan/ament_cmake_environment_hooks/local_setup.sh

@@ -1,0 +1,177 @@
+/**:
+  ros__parameters:
+    debug: true  
+    target_frame: odom
+    detect_color: 1 # 0: red, 1: blue
+    # 160x160mm red/blue LED digit panels; measured contour-envelope corners.
+    use_ba: false # New target mounting pitch is unmeasured; do not impose old 15-degree prior.
+    timing:
+      enabled: true
+      interval: 2.0 # Low-rate stage summaries; no per-frame logs.
+    preview:
+      width: 1280
+      height: 720
+      max_fps: 75.0 # 720p preview only; camera capture and detection remain uncapped.
+    digit:
+      foreground_mode: color # Red/blue emissive digits; mode selects the target colour.
+      value_min: 160 # Weak colour support floor; bright LED cores seed the foreground below.
+      saturation_max: 90
+      color_difference_min: 25 # Selected channel minus max(green, opposite colour).
+      color_close_kernel: 7 # Odd, 1..15; connect LED dots within this frame only.
+      color_seed_ratio: 0.98 # Current-frame colour peak; bounded 2px support avoids panel glow.
+      min_area: 200
+      min_side: 8
+      max_candidates: 64
+      max_area_fraction: 0.60
+      max_aspect_ratio: 5.0
+      allowed_numbers: ["1", "3", "7"]
+      min_fill_ratio: 0.15
+      max_fill_ratio: 0.90
+      min_number_aspect_ratio: 0.20
+      min_number_1_aspect_ratio: 0.145 # 1 is narrower; keep 3's original 0.20 threshold.
+      max_number_aspect_ratio: 1.88 # Preserve existing tilt filter tolerance for the new glyph.
+      max_number_7_aspect_ratio: 2.40 # 92/72 times the original width; 1/3 retain 1.88.
+    registration:
+      enabled: false # Restore the previous per-frame digit-envelope method; no template/ECC.
+      number_id: "3"
+      template_path: "package://armor_detector/docs/led_3_mask.png"
+      # Fixed target-space order: P0 BL, P1 TL, P2 TR, P3 BR. Never sort in screen space.
+      reference_corners: [28.0, 554.0, 28.0, 24.0, 335.0, 24.0, 335.0, 554.0]
+      max_candidates: 8
+      max_working_side: 192
+      iterations: 35
+      min_ecc: 0.80
+      min_iou: 0.65
+      min_foreground_precision: 0.80
+      min_foreground_recall: 0.80
+      max_contour_distance_fraction: 0.03
+      min_quadrant_support: 0.60
+    tracking:
+      enabled: false # Per-frame 2D output. Downstream armor_solver tracking remains active.
+      min_observations: 2
+      confirm_time: 0.04
+      loss_timeout: 0.25
+      reset_gap: 0.75
+      center_gate_px: 12.0
+      center_gate_scale: 0.75
+      max_scale_ratio: 1.8
+      corner_gate_scale: 0.35
+      ambiguity_margin: 0.12
+      prediction_horizon: 0.10
+      search_padding: 2.0
+      full_search_interval: 0.25
+    selection:
+      enabled: true # Keep multiple candidates; publish/draw up to three verified current targets.
+      max_targets: 3 # Independent confirmed tracks, supported range 1..3.
+      motion_enabled: true # Lightweight image-plane Kalman association; old tracking stays off.
+      prediction_horizon: 0.10 # Seconds since the last accepted real observation.
+      recovery_timeout: 0.20 # After a missed frame: unique match near the bounded horizon endpoint.
+      max_prediction_scale: 2.0 # Maximum predicted displacement in previous quad diagonals.
+      measurement_noise_px: 2.0 # Center measurement standard deviation, pixels.
+      acceleration_noise: 3000.0 # Image-plane acceleration standard deviation, pixels/s^2.
+      min_observations: 1 # First valid candidate is admitted without another image.
+      confirm_time: 0.0 # No fixed 40ms confirmation wait.
+      lost_timeout: 0.25
+      center_gate_scale: 0.6
+      center_gate_px: 12.0
+      max_scale_ratio: 1.8
+      ambiguity_margin: 0.10
+    # Both boards: 160mm square. Digit dimensions inferred by subtracting margins.
+    # Default digit 3 centre is 6mm left of board centre. PnP origin is board centre.
+    geometry:
+      number_ids: ["1", "3", "7"]
+      board_width: 0.160
+      board_height: 0.160
+      digit_width: 0.072
+      digit_height: 0.144
+      margin_left: 0.038
+      margin_right: 0.050
+      margin_top: 0.008
+      margin_bottom: 0.008
+      # Digit 1: 160 - 37.9 - 70 = 52.1mm wide, centre 16.05mm left.
+      digit_1:
+        board_width: 0.160
+        board_height: 0.160
+        digit_width: 0.0521
+        digit_height: 0.144
+        margin_left: 0.0379
+        margin_right: 0.070
+        margin_top: 0.008
+        margin_bottom: 0.008
+
+      # Red and blue 7 share this geometry: 160 - 30 - 38 = 92mm.
+      digit_7:
+        board_width: 0.160
+        board_height: 0.160
+        digit_width: 0.092
+        digit_height: 0.144
+        margin_left: 0.030
+        margin_right: 0.038
+        margin_top: 0.008
+        margin_bottom: 0.008
+
+    classifier_model: "package://armor_detector/model/lenet_led.onnx"
+    classifier_labels: "package://armor_detector/model/label_led.txt"
+    classifier_threshold: 0.75
+    classifier_deskew: true # Direct small-patch deskew, four orientations in one batched inference.
+    classifier_batch_size: 3 # Candidates from ONE image; flush remainders now, never wait for frames.
+    angle_rescue:
+      enabled: true # Only after no primary detections; <=2 candidates, one same-frame batch.
+    ignore_classes: ["negative"]
+
+    # Orientation options are read at startup. Angles are degrees, time is seconds.
+    # LEFT/RIGHT describe the model +X normal relative to the horizontal sight ray.
+    # yaw_display_sign changes labels only, never the published pose quaternion.
+    pose:
+      armor_pitch_deg: 15.0
+      outpost_pitch_deg: -15.0
+      max_roll_deg: 15.0
+      refinement_iterations: 20
+      max_reprojection_error_px: 3.0
+      pixel_noise_std: 0.6
+      max_yaw_std_deg: 10.0
+      min_error_gap_px: 0.15
+      min_relative_error_gap: 0.25
+      front_threshold_deg: 5.0
+      min_edge_length_px: 8.0
+      history_timeout: 0.2
+      association_distance: 0.35
+      history_max_error_increase_px: 0.15
+      history_max_yaw_delta_deg: 35.0
+      yaw_display_sign: 1.0
+
+    # 阶段1：角点质量门与 PnP 位姿连续性（识别链外的新阶段；修改后重启检测器）。
+    stabilization:
+      corner_gate_enabled: true
+      suspect_policy: "skip" # skip=跳过本帧测量交下游短时预测；pass=透传原始四角做 A/B 对照
+      gate_min_edge_px: 8.0
+      gate_min_area_px: 400.0
+      gate_max_dt_s: 0.12 # 超过该间隔视为新轨，不做时序检查（秒）
+      gate_history_timeout_s: 0.25
+      gate_max_single_corner_residual_ratio: 0.10 # 最大残差/框对角线
+      gate_single_corner_median_multiplier: 3.0
+      gate_max_edge_change_ratio: 0.35 # 允许正常透视梯形变形
+      gate_max_area_change_ratio: 0.45
+      gate_center_gate_px: 16.0
+      gate_center_gate_scale: 0.8
+      gate_ambiguity_margin: 0.10
+      gate_max_consecutive_rejections: 2 # 同一目标最多连续跳过 2 帧，之后强制放行并重建历史；0=全部放行仅统计
+      corner_filter_enabled: true
+      filter_tau_static_ms: 400.0 # 激进静态平滑；快速段按中心/旋转/缩放触发回落到 6ms
+      filter_hold_px: 1.0 # 死区保持：最大角点偏差≤1px时冻结输出，消除低频呼吸
+      filter_tau_fast_ms: 6.0
+      filter_speed_low_diag_per_s: 0.12
+      filter_speed_high_diag_per_s: 2.0
+      filter_rot_ref_rad_s: 1.5 # 原地快速自转触发快速跟随
+      filter_scale_ref_per_s: 1.0 # 快速逼近/远离触发快速跟随
+      filter_motion_filter_tau_ms: 100.0
+      filter_reset_gap_s: 0.25
+      filter_max_lag_ratio: 0.35
+      show_raw_corners: true # 预览叠加同帧原始检测灰框；仅显示，不参与 PnP
+      preview_refine_used_corners: false # 不对绿框做预览端重新找边；绿框=实际送PnP的四角
+      pnp_continuity_enabled: true
+      pnp_max_dt_s: 0.20
+      pnp_max_position_step_m: 0.35
+      pnp_max_speed_mps: 6.0
+      pnp_max_yaw_step_deg: 90.0 # 拦截接近 180 度的两解翻转
+      pnp_max_yaw_rate_deg_s: 720.0 # 允许真实快速自旋

@@ -1,0 +1,12 @@
+# generated from colcon_core/shell/template/command_prefix.sh.em
+. "/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/share/hik_camera/package.sh"
+. "/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/share/rm_decision_interfaces/package.sh"
+. "/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/share/rm_interfaces/package.sh"
+. "/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description/share/rm_robot_description/package.sh"
+. "/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils/share/rm_utils/package.sh"
+. "/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/share/roborts_msgs/package.sh"
+. "/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/share/armor_detector/package.sh"
+. "/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/share/armor_solver/package.sh"
+. "/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver/share/rm_serial_driver/package.sh"
+. "/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base/share/roborts_base/package.sh"
+. "/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim/share/rm_auto_aim/package.sh"

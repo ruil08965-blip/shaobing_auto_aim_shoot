@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "scope": "loss-stage diagnostics, bounded 2D reacquisition and backend EKF/time fixes",
+  "builds": [
+    "build-dependencies.log",
+    "build-vision.log",
+    "build-solver-final.log"
+  ],
+  "ctest": [
+    "detector-ctest.log",
+    "solver-ctest-final.log"
+  ],
+  "cpp_tests": {
+    "armor_detector": {
+      "test_detector.gtest.xml": {
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "test_digit_geometry.gtest.xml": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "test_digit_tracker.gtest.xml": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "test_pose_estimator.gtest.xml": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "test_preview_image.gtest.xml": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "test_single_target_selector.gtest.xml": {
+        "tests": 38,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "test_template_matcher.gtest.xml": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      }
+    },
+    "armor_solver": {
+      "test_small_armor_input.gtest.xml": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      },
+      "test_tracking_recovery.gtest.xml": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "disabled": 0
+      }
+    }
+  },
+  "cpp_test_count": 121,
+  "python_test_count": 9,
+  "smoke_test": {
+    "passed": true,
+    "camera": false,
+    "virtual_serial": true,
+    "domain": 189,
+    "parameters": {
+      "/armor_detector": {
+        "selection.motion_enabled": true,
+        "selection.recovery_timeout": 0.2,
+        "selection.prediction_horizon": 0.1,
+        "tracking.enabled": false,
+        "classifier_deskew": true,
+        "digit.max_number_aspect_ratio": 1.88
+      },
+      "/armor_solver": {
+        "tracker.max_prediction_gap": 0.25,
+        "tracker.lost_time_thres": 1.0
+      }
+    },
+    "detector_frames": 10,
+    "tracker_frames": 10,
+    "paired_frames": 10,
+    "counter_report_paired_frames": 6,
+    "launch_returncode": 0
+  },
+  "real_camera_started": false,
+  "live_motion_quality_verified": false,
+  "backup": "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/readme-backups/before-tracking-recovery-20261114_201216.tar.gz",
+  "changed_files": {
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/single_target_selector.hpp": "5a99c697435c99d6054d289af31232628be1c89163791eeee3608d5fc7248d4b",
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp": "6474d62c4053883c3c1ed366345807af56c7a28c9af073bee7d5bdaa9c7e78f9",
+    "JF_vision/rm_auto_aim/armor_detector/src/single_target_selector.cpp": "5441f93d2257654a0db2305da2c14a8c3a9a792b40003b6350c364c3e050e8c0",
+    "JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp": "488e6a9f77027da2032d29f32c42f2edeb68ffcc30470dd11eb9ff1af6baa462",
+    "JF_vision/rm_auto_aim/armor_solver/CMakeLists.txt": "b3cf992568bc8ebcc1114b322e183143945e5891462ad306ff6e2486db9b24f0",
+    "JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_solver_node.hpp": "414eb799f239472f42ec43f9c1179d1a75958734136fca81395e97701003de8f",
+    "JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_tracker.hpp": "c0c4dee1de1c9cd11cbbfbf7156b03e9e26d3740f978814e6b789207ba5a4387",
+    "JF_vision/rm_auto_aim/armor_solver/include/armor_solver/motion_model.hpp": "72b2125cb8c7ff11adc45318495b7dafe9afe5c0b956191337e81641bf6f462b",
+    "JF_vision/rm_auto_aim/armor_solver/src/armor_solver_node.cpp": "b600d3121ea6518de84012fc7654c45f01f82665b79eaa0b5e337a5ae2803a8a",
+    "JF_vision/rm_auto_aim/armor_solver/src/armor_tracker.cpp": "bd17490c00872cb181c8345315b9074d45d7d3febd712fdc7724cad0a22d9601",
+    "JF_vision/rm_interfaces/CMakeLists.txt": "db8ea1f284451046f50f870546f6493f3c261899e1a7ec885ecfda80db501363",
+    "JF_vision/rm_interfaces/msg/DebugArmors.msg": "33fdbde46856182724b0db22e82b96c0cc5cc4a7e127a9bbc005a931845726b1",
+    "JF_vision/rm_utils/include/rm_utils/math/extended_kalman_filter.hpp": "5be0a67238f22195e2e592f0a65d3643547479121df196071176b001517de59d",
+    "JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml": "ace9753a9786b7eba94e2bf2e87d715759fbb59686b9dc321584988a014e707a",
+    "JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml": "df6e4dd5cbb21c256d18e70bc43d312e79ed4631c6b858b51d00101b6934f7b5",
+    "scripts/diagnose_detection.py": "5069d0746e67fb0c53251efc6f4848eb417a8e4bd7c63dd70c97356f47186a8a",
+    "README.md": "9b514e39843294c83da39bfe5986f0761d0d8f148fd5da68c8c3021d420ea79a",
+    "read.md": "25860e3803dd55272c5bc104ee35fc8f31355b2a9fe6bd133f37a581f7154073",
+    "CHANGELOG.md": "b07c523b09a1024cc48c846518121d7e84ef8162deba0ebc5283b221ba4c3f50",
+    "JF_vision/rm_interfaces/msg/TrackerDiagnostics.msg": "fe2c89f5012ad677ed1e584e24796a011794a263e783cc8f9b564926d741b145",
+    "JF_vision/rm_auto_aim/armor_solver/test/test_tracking_recovery.cpp": "fed3711f32dc6b99b91811a09f9e23f574fded89d180ac4dbb66984a6c16b0d3"
+  },
+  "known_limit": "Stage and candidate counters are not ground-truth target recall; live motion remains to be checked."
+}

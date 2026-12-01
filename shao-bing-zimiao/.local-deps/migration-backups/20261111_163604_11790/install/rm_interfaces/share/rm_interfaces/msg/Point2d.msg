@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_interfaces/msg/Point2d.msg

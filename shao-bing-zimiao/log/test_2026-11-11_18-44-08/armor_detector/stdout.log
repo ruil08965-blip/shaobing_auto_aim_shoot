@@ -1,0 +1,193 @@
+UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+   Site: Ubuntu2
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261111-1044 - Experimental
+UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini
+Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_detector
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_detector.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml"
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+1:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml
+1: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+1: [==========] Running 6 tests from 3 test suites.
+1: [----------] Global test environment set-up.
+1: [----------] 1 test from ArmorDetectorNodeTest
+1: [ RUN      ] ArmorDetectorNodeTest.NodeStartupTest
+1: [       OK ] ArmorDetectorNodeTest.NodeStartupTest (22 ms)
+1: [----------] 1 test from ArmorDetectorNodeTest (22 ms total)
+1: 
+1: [----------] 3 tests from SmallArmorGeometry
+1: [ RUN      ] SmallArmorGeometry.RejectsUpperBoundaryAndFormerLargeRange
+1: [       OK ] SmallArmorGeometry.RejectsUpperBoundaryAndFormerLargeRange (0 ms)
+1: [ RUN      ] SmallArmorGeometry.PreservesUnequalLightPairsInEitherOrder
+1: [       OK ] SmallArmorGeometry.PreservesUnequalLightPairsInEitherOrder (0 ms)
+1: [ RUN      ] SmallArmorGeometry.KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry
+1: [       OK ] SmallArmorGeometry.KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry (0 ms)
+1: [----------] 3 tests from SmallArmorGeometry (0 ms total)
+1: 
+1: [----------] 2 tests from SmallArmorClassification
+1: [ RUN      ] SmallArmorClassification.AllowsOneAndPreservesOtherSmallClasses
+1: [       OK ] SmallArmorClassification.AllowsOneAndPreservesOtherSmallClasses (1 ms)
+1: [ RUN      ] SmallArmorClassification.PreservesThresholdIgnoreAndBaseFilters
+1: [       OK ] SmallArmorClassification.PreservesThresholdIgnoreAndBaseFilters (1 ms)
+1: [----------] 2 tests from SmallArmorClassification (2 ms total)
+1: 
+1: [----------] Global test environment tear-down
+1: [==========] 6 tests from 3 test suites ran. (24 ms total)
+1: [  PASSED  ] 6 tests.
+1: -- run_test.py: return code 0
+1: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'
+1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'
+1/5 Test #1: test_detector ....................   Passed    0.38 sec
+test 2
+    Start 2: test_pose_estimator
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_pose_estimator.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml"
+2: Test timeout computed to be: 60
+2: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':
+2:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml
+2: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+2: [==========] Running 18 tests from 1 test suite.
+2: [----------] Global test environment set-up.
+2: [----------] 18 tests from ArmorPoseEstimatorTest
+2: [ RUN      ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns
+2: [       OK ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns (5 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection
+2: [       OK ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection (4 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch
+2: [       OK ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch (4 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight
+2: [       OK ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight (2 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose
+2: [       OK ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose (5 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown
+2: [       OK ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown (4 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty
+2: [       OK ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty (2 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect
+2: [       OK ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect (3 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges
+2: [       OK ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges (9 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry
+2: [       OK ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry (3 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected
+2: [       OK ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected (0 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported
+2: [       OK ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported (2 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation
+2: [       OK ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation (0 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection
+2: [       OK ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection (0 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection
+2: [       OK ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection (1 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection
+2: [       OK ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection (33 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal
+2: [       OK ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal (9 ms)
+2: [ RUN      ] ArmorPoseEstimatorTest.SmallOneRetainsNumberAndPoseWithAndWithoutBA
+2: [       OK ] ArmorPoseEstimatorTest.SmallOneRetainsNumberAndPoseWithAndWithoutBA (1 ms)
+2: [----------] 18 tests from ArmorPoseEstimatorTest (88 ms total)
+2: 
+2: [----------] Global test environment tear-down
+2: [==========] 18 tests from 1 test suite ran. (88 ms total)
+2: [  PASSED  ] 18 tests.
+2: -- run_test.py: return code 0
+2: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'
+2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'
+2/5 Test #2: test_pose_estimator ..............   Passed    0.22 sec
+test 3
+    Start 3: cppcheck
+
+3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml" "--include_dirs" "/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include"
+3: Test timeout computed to be: 300
+3: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':
+3:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml --include_dirs /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include
+3: [test/test_pose_estimator.cpp:144]: (error: syntaxError) syntax error
+3: 1 errors
+3: -- run_test.py: return code 1
+3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml'
+3/5 Test #3: cppcheck .........................***Failed    0.64 sec
+test 4
+    Start 4: xmllint
+
+4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml"
+4: Test timeout computed to be: 60
+4: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':
+4:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml
+4: File 'package.xml' is valid
+4: 
+4: No problems found
+4: -- run_test.py: return code 0
+4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml'
+4/5 Test #4: xmllint ..........................   Passed    1.14 sec
+test 5
+    Start 5: clang_format
+
+5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_clang_format/clang_format.txt" "--command" "/opt/ros/humble/bin/ament_clang_format" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml"
+5: Test timeout computed to be: 60
+5: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':
+5:  - /opt/ros/humble/bin/ament_clang_format --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml
+5: No code style divergence in file 'include/armor_detector/armor_detector.hpp'
+5: 
+5: No code style divergence in file 'include/armor_detector/armor_detector_node.hpp'
+5: 
+5: No code style divergence in file 'include/armor_detector/armor_pose_estimator.hpp'
+5: 
+5: No code style divergence in file 'include/armor_detector/ba_solver.hpp'
+5: 
+5: No code style divergence in file 'include/armor_detector/graph_optimizer.hpp'
+5: 
+5: No code style divergence in file 'include/armor_detector/light_corner_corrector.hpp'
+5: 
+5: No code style divergence in file 'include/armor_detector/number_classifier.hpp'
+5: 
+5: No code style divergence in file 'include/armor_detector/types.hpp'
+5: 
+5: No code style divergence in file 'src/armor_detector.cpp'
+5: 
+5: No code style divergence in file 'src/armor_detector_node.cpp'
+5: 
+5: No code style divergence in file 'src/armor_pose_estimator.cpp'
+5: 
+5: No code style divergence in file 'src/ba_solver.cpp'
+5: 
+5: No code style divergence in file 'src/graph_optimizer.cpp'
+5: 
+5: No code style divergence in file 'src/light_corner_corrector.cpp'
+5: 
+5: No code style divergence in file 'src/number_classifier.cpp'
+5: 
+5: No code style divergence in file 'test/test_detector.cpp'
+5: 
+5: No code style divergence in file 'test/test_pose_estimator.cpp'
+5: 
+5: No problems found
+5: -- run_test.py: return code 0
+5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml'
+5/5 Test #5: clang_format .....................   Passed    0.31 sec
+
+80% tests passed, 1 tests failed out of 5
+
+Label Time Summary:
+clang_format    =   0.31 sec*proc (1 test)
+cppcheck        =   0.64 sec*proc (1 test)
+gtest           =   0.60 sec*proc (2 tests)
+linter          =   2.10 sec*proc (3 tests)
+xmllint         =   1.14 sec*proc (1 test)
+
+Total Test time (real) =   2.70 sec
+
+The following tests FAILED:
+	  3 - cppcheck (Failed)

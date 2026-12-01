@@ -6,10 +6,10 @@
       "type": "process",
       "command": "/usr/bin/bash",
       "args": [
-        "${workspaceFolder}/scripts/build_auto_aim.bash"
+        "${workspaceFolder}/shao-bing-zimiao/scripts/build_auto_aim.bash"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}/shao-bing-zimiao"
       },
       "group": {
         "kind": "build",
@@ -24,10 +24,10 @@
       "type": "process",
       "command": "/usr/bin/bash",
       "args": [
-        "${workspaceFolder}/scripts/setup_auto_aim_deps.bash"
+        "${workspaceFolder}/shao-bing-zimiao/scripts/setup_auto_aim_deps.bash"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}/shao-bing-zimiao"
       },
       "problemMatcher": []
     },
@@ -36,11 +36,11 @@
       "type": "process",
       "command": "/usr/bin/python3",
       "args": [
-        "${workspaceFolder}/scripts/workspace_paths.py",
+        "${workspaceFolder}/shao-bing-zimiao/scripts/workspace_paths.py",
         "merge"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}/shao-bing-zimiao"
       },
       "problemMatcher": []
     },
@@ -49,10 +49,10 @@
       "type": "process",
       "command": "/usr/bin/bash",
       "args": [
-        "${workspaceFolder}/scripts/build_workspace.bash"
+        "${workspaceFolder}/shao-bing-zimiao/scripts/build_workspace.bash"
       ],
       "options": {
-        "cwd": "${workspaceFolder}",
+        "cwd": "${workspaceFolder}/shao-bing-zimiao",
         "env": {
           "AUTO_AIM_BUILD_TESTING": "ON"
         }
@@ -66,10 +66,10 @@
       "type": "process",
       "command": "/usr/bin/bash",
       "args": [
-        "${workspaceFolder}/scripts/check_workspace.bash"
+        "${workspaceFolder}/shao-bing-zimiao/scripts/check_workspace.bash"
       ],
       "options": {
-        "cwd": "${workspaceFolder}",
+        "cwd": "${workspaceFolder}/shao-bing-zimiao",
         "env": {
           "AUTO_AIM_BUILD_TESTING": "ON"
         }

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="(empty)"
+	BuildStamp="20261111-1212-Experimental"
+	Name="Ubuntu2"
+	Generator="ctest-3.22.1"
+	CompilerName="/usr/bin/c++"
+	CompilerVersion="11.4.0"
+	OSName="Linux"
+	Hostname="Ubuntu2"
+	OSRelease="6.8.0-136-generic"
+	OSVersion="#136~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul  3 16:29:11 UTC "
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="186"
+	ProcessorCacheSize="18432"
+	NumberOfLogicalCPU="16"
+	NumberOfPhysicalCPU="12"
+	TotalVirtualMemory="2047"
+	TotalPhysicalMemory="63853"
+	LogicalProcessorsPerPhysical="1"
+	ProcessorClockFrequency="4217.4"
+	>
+	<Testing>
+		<StartDateTime>Nov 11 20:12 CST</StartDateTime>
+		<StartTestTime>1794399136</StartTestTime>
+		<TestList>
+			<Test>./test_costmap_polygons</Test>
+		</TestList>
+		<Test Status="passed">
+			<Name>test_costmap_polygons</Name>
+			<Path>.</Path>
+			<FullName>./test_costmap_polygons</FullName>
+			<FullCommandLine>/usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/test_results/costmap_converter/test_costmap_polygons.gtest.xml" "--package-name" "costmap_converter" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/ament_cmake_gtest/test_costmap_polygons.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/test_costmap_polygons" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/test_results/costmap_converter/test_costmap_polygons.gtest.xml"</FullCommandLine>
+			<Results>
+				<NamedMeasurement type="numeric/double" name="Execution Time">
+					<Value>0.134767</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="numeric/double" name="Processors">
+					<Value>1</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Completion Status">
+					<Value>Completed</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Command Line">
+					<Value>/usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/test_results/costmap_converter/test_costmap_polygons.gtest.xml" "--package-name" "costmap_converter" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/ament_cmake_gtest/test_costmap_polygons.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/test_costmap_polygons" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/test_results/costmap_converter/test_costmap_polygons.gtest.xml"</Value>
+				</NamedMeasurement>
+				<NamedMeasurement type="text/string" name="Environment">
+					<Value>#CTEST_RESOURCE_GROUP_COUNT=</Value>
+				</NamedMeasurement>
+				<Measurement>
+					<Value>-- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter':
+ - /home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/test_costmap_polygons --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/test_results/costmap_converter/test_costmap_polygons.gtest.xml
+[==========] Running 5 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from CostmapToPolygonsDBSMCCHTest
+[ RUN      ] CostmapToPolygonsDBSMCCHTest.regionQuery
+[       OK ] CostmapToPolygonsDBSMCCHTest.regionQuery (0 ms)
+[ RUN      ] CostmapToPolygonsDBSMCCHTest.dbScan
+[       OK ] CostmapToPolygonsDBSMCCHTest.dbScan (0 ms)
+[----------] 2 tests from CostmapToPolygonsDBSMCCHTest (0 ms total)
+
+[----------] 3 tests from CostmapToPolygonsDBSMCCH
+[ RUN      ] CostmapToPolygonsDBSMCCH.EmptyMap
+[       OK ] CostmapToPolygonsDBSMCCH.EmptyMap (0 ms)
+[ RUN      ] CostmapToPolygonsDBSMCCH.SimplifyPolygon
+[       OK ] CostmapToPolygonsDBSMCCH.SimplifyPolygon (0 ms)
+[ RUN      ] CostmapToPolygonsDBSMCCH.SimplifyPolygonPerfectLines
+[       OK ] CostmapToPolygonsDBSMCCH.SimplifyPolygonPerfectLines (0 ms)
+[----------] 3 tests from CostmapToPolygonsDBSMCCH (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 2 test suites ran. (0 ms total)
+[  PASSED  ] 5 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/test_results/costmap_converter/test_costmap_polygons.gtest.xml'
+-- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/costmap_converter/test_results/costmap_converter/test_costmap_polygons.gtest.xml'
+</Value>
+				</Measurement>
+			</Results>
+			<Labels>
+				<Label>gtest</Label>
+			</Labels>
+		</Test>
+		<EndDateTime>Nov 11 20:12 CST</EndDateTime>
+		<EndTestTime>1794399136</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

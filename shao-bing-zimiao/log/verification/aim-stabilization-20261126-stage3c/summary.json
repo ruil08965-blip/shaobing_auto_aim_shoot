@@ -1,0 +1,67 @@
+{
+  "round": "aim-stabilization-stage3c",
+  "date": "2026-11-26",
+  "trigger": "用户提供 10 秒静止 CSV + 录屏，并说明相机已从云台拆下",
+  "csv_analysis": {
+    "file": "log/stabilization_20261126_193710.csv",
+    "frames": 813,
+    "duration_s": 10.0,
+    "fps": 81.2,
+    "alpha_mean": 0.127,
+    "lag_px_p50": 0.0,
+    "lag_px_p95": 0.23,
+    "raw_center_std_px": [
+      1.34,
+      0.47
+    ],
+    "raw_center_frame_step_mean_px": 0.119,
+    "raw_corner_std_px": [
+      3.64,
+      0.67,
+      1.13,
+      3.13
+    ],
+    "raw_size_std_px": [
+      0.45,
+      0.88
+    ],
+    "raw_angle_std_deg": 1.28,
+    "used_center_std_px": [
+      1.23,
+      0.46
+    ],
+    "conclusion": "识别原始角点本身已很稳（帧间仅~0.12px），120ms EMA 无低频抑制力；残差是 0.3~1Hz 的形状/角度低频摆动；相机未装云台时画面本身的运动也会被当成抖动"
+  },
+  "changes": {
+    "filter": "tau_static 120→400ms；新增 filter_hold_px=1.0 死区保持：无快速触发且原始角点最大偏差≤1px 时冻结输出，偏差积累后平滑跟上；速度/旋转/缩放触发激活时绕过保持",
+    "tests": "新增 死区冻结低频摆动、真实运动解除保持、旋转触发绕过保持 3 例"
+  },
+  "build": {
+    "packages": [
+      "armor_detector",
+      "armor_solver"
+    ],
+    "result": "pass"
+  },
+  "ctest": {
+    "armor_detector": "100% tests passed, 0 tests failed out of 19",
+    "armor_solver": "100% tests passed, 0 tests failed out of 7"
+  },
+  "launch_smoke": {
+    "params_readback": {
+      "filter_tau_static_ms": 400.0,
+      "filter_hold_px": 1.0,
+      "preview_refine_used_corners": false
+    },
+    "log": "Stabilization: corner gate on, corner filter on, PnP continuity on; suspect policy skip; raw corner overlay on; preview refine off"
+  },
+  "protected_hashes": {
+    "files": 29,
+    "verification": "pass"
+  },
+  "limitations": [
+    "验证条件：相机需固定（桌面/三脚架/装回云台）；手持画面晃动不能用滤波消除",
+    "死区 1px 与 400ms 是否足够需再次提供固定相机的 10 秒 CSV 判断"
+  ],
+  "next": "固定相机后重采 CSV，比较 raw vs used 标准差下降与运动滞后；如仍不够可把 hold 提到 1.5~2px 或给 PnP 位姿增加低频稳定"
+}

@@ -1,0 +1,47 @@
+In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_detector` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp: In member function ‘void fyt::auto_aim::ArmorDetectorNode::imageCallback(sensor_msgs::msg::Image_<std::allocator<void> >::ConstSharedPtr)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:299:40: error: narrowing conversion of ‘(sensor_msgs::msg::Image_<std::allocator<void> >::_width_type)((const std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>*)(& img_msg))->std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>::operator->()->sensor_msgs::msg::Image_<std::allocator<void> >::width’ from ‘sensor_msgs::msg::Image_<std::allocator<void> >::_width_type’ {aka ‘unsigned int’} to ‘int’ [-Werror=narrowing]
+  299 |       armors, stamp_seconds, {img_msg->width, img_msg->height}, img_msg->header.frame_id);
+      |                               ~~~~~~~~~^~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:299:56: error: narrowing conversion of ‘(sensor_msgs::msg::Image_<std::allocator<void> >::_height_type)((const std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>*)(& img_msg))->std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>::operator->()->sensor_msgs::msg::Image_<std::allocator<void> >::height’ from ‘sensor_msgs::msg::Image_<std::allocator<void> >::_height_type’ {aka ‘unsigned int’} to ‘int’ [-Werror=narrowing]
+  299 |       armors, stamp_seconds, {img_msg->width, img_msg->height}, img_msg->header.frame_id);
+      |                                               ~~~~~~~~~^~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:358:30: error: no matching function for call to ‘fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(std::vector<fyt::auto_aim::Armor>&, std::vector<fyt::auto_aim::CornerGateResult>&, std::vector<bool>&, uint32_t&, uint32_t, uint32_t, const _header_type&)’
+  358 |     publishStabilizationDebug(
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~^
+  359 |       armors, gate_results, gate_used, continuity_rejected,
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  360 |       static_cast<uint32_t>(pose_armors.size()), static_cast<uint32_t>(armors_msg_.armors.size()),
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  361 |       img_msg->header);
+      |       ~~~~~~~~~~~~~~~~        
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:50:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:86:8: note: candidate: ‘void fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(const std::vector<fyt::auto_aim::Armor>&, const std::vector<fyt::auto_aim::CornerGateResult>&, const std::vector<bool>&, uint32_t, uint32_t, const Header&)’
+   86 |   void publishStabilizationDebug(
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:86:8: note:   candidate expects 6 arguments, 7 provided
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp: At global scope:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:793:6: error: no declaration matches ‘void fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(const std::vector<fyt::auto_aim::Armor>&, const std::vector<fyt::auto_aim::CornerGateResult>&, const std::vector<bool>&, uint32_t, uint32_t, uint32_t, const Header&)’
+  793 | void ArmorDetectorNode::publishStabilizationDebug(
+      |      ^~~~~~~~~~~~~~~~~
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:50:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:86:8: note: candidate is: ‘void fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(const std::vector<fyt::auto_aim::Armor>&, const std::vector<fyt::auto_aim::CornerGateResult>&, const std::vector<bool>&, uint32_t, uint32_t, const Header&)’
+   86 |   void publishStabilizationDebug(
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:69:7: note: ‘class fyt::auto_aim::ArmorDetectorNode’ defined here
+   69 | class ArmorDetectorNode : public rclcpp::Node
+      |       ^~~~~~~~~~~~~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp: In function ‘double fyt::auto_aim::{anonymous}::signedArea(const std::array<cv::Point_<float>, 4>&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp:22:14: error: ‘contourArea’ is not a member of ‘cv’
+   22 |   return cv::contourArea(points, true);
+      |              ^~~~~~~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp: In function ‘uint32_t fyt::auto_aim::{anonymous}::validateQuad(const std::array<cv::Point_<float>, 4>&, cv::Size, const fyt::auto_aim::CornerGateOptions&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp:61:12: error: ‘isContourConvex’ is not a member of ‘cv’
+   61 |   if (!cv::isContourConvex(points)) return CornerGateReason::NON_CONVEX;
+      |            ^~~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/armor_detector.dir/build.make:146：CMakeFiles/armor_detector.dir/src/corner_gate.cpp.o] 错误 1
+gmake[2]: *** 正在等待未完成的任务....
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [CMakeFiles/armor_detector.dir/build.make:104：CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o] 错误 1
+gmake[1]: *** [CMakeFiles/Makefile2:185：CMakeFiles/armor_detector.dir/all] 错误 2
+gmake: *** [Makefile:146：all] 错误 2

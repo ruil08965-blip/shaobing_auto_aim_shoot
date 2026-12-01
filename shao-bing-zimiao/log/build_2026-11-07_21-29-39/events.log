@@ -1,0 +1,829 @@
+[0.000000] (-) TimerEvent: {}
+[0.000109] (-) JobUnselected: {'identifier': 'hik_camera'}
+[0.000127] (-) JobUnselected: {'identifier': 'rm_decision_interfaces'}
+[0.000288] (-) JobUnselected: {'identifier': 'rm_interfaces'}
+[0.000299] (-) JobUnselected: {'identifier': 'rm_robot_description'}
+[0.000310] (-) JobUnselected: {'identifier': 'rm_serial_driver'}
+[0.000320] (-) JobUnselected: {'identifier': 'rm_utils'}
+[0.000329] (-) JobUnselected: {'identifier': 'roborts_base'}
+[0.000339] (-) JobUnselected: {'identifier': 'roborts_msgs'}
+[0.000351] (armor_detector) JobQueued: {'identifier': 'armor_detector', 'dependencies': OrderedDict([('rm_interfaces', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils')])}
+[0.000371] (armor_solver) JobQueued: {'identifier': 'armor_solver', 'dependencies': OrderedDict([('rm_interfaces', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils')])}
+[0.000453] (rm_auto_aim) JobQueued: {'identifier': 'rm_auto_aim', 'dependencies': OrderedDict([('rm_interfaces', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils'), ('armor_detector', '/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector'), ('armor_solver', '/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver')])}
+[0.000468] (rm_bringup) JobQueued: {'identifier': 'rm_bringup', 'dependencies': OrderedDict([('hik_camera', '/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera'), ('rm_decision_interfaces', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces'), ('rm_interfaces', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_robot_description', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description'), ('rm_utils', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils'), ('roborts_msgs', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs'), ('armor_detector', '/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector'), ('armor_solver', '/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver'), ('rm_serial_driver', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver'), ('roborts_base', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base'), ('rm_auto_aim', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim')])}
+[0.000488] (armor_detector) JobStarted: {'identifier': 'armor_detector'}
+[0.017122] (armor_detector) JobProgress: {'identifier': 'armor_detector', 'progress': 'cmake'}
+[0.018424] (armor_detector) Command: {'cmd': ['/usr/bin/cmake', '/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release', '-DPython3_EXECUTABLE=/usr/bin/python3', '-Dg2o_DIR=/opt/g2o-new/lib/cmake/g2o', '-DAMENT_CMAKE_SYMLINK_INSTALL=1', '-DCMAKE_INSTALL_PREFIX=/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector'], 'cwd': '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7897'), ('CMAKE_BUILD_PARALLEL_LEVEL', '1'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'wxa'), ('LC_TIME', 'en_US.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'http://127.0.0.1:7897'), ('XDG_SESSION_TYPE', 'wayland'), ('ALLUSERSPROFILE', '/opt/MVS/MVFG'), ('LOG_FORMAT', 'json'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/g2o-new/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib'), ('HOME', '/home/wxa'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('NVM_BIN', '/home/wxa/.nvm/versions/node/v22.23.4/bin'), ('NVM_INC', '/home/wxa/.nvm/versions/node/v22.23.4/include/node'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/wxa/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'en_US.UTF-8'), ('MANAGERPID', '2658'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/4d89bf5c-a8fb-4828-b022-1919ba7ec2e0.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2838'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j1'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '5371'), ('NVM_DIR', '/home/wxa/.nvm'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897'), ('COLCON_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-67c028b0-f53d-4083-bad9-c1866f20872f'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'wxa'), ('ALL_PROXY', 'http://127.0.0.1:7897'), ('http_proxy', 'http://127.0.0.1:7897'), ('JOURNAL_STREAM', '8:10747'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('PKG_CONFIG_PATH', '/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'wxa'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('MVCAM_SDK_PATH', '/opt/MVS'), ('PATH', '/usr/bin:/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/home/wxa/.codex/tmp/arg0-linux/codex-arg0aC3OYX:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/wxa/.nvm/versions/node/v22.23.4/bin:/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/wxa:@/tmp/.ICE-unix/2802,unix/wxa:/tmp/.ICE-unix/2802'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a1b4f9-9191-77e0-85b4-019803b24b54'), ('INVOCATION_ID', 'd07daaa4b19149328189fdb6fffe7026'), ('MVCAM_GENICAM_CLPROTOCOL', '/opt/MVS/lib/CLProtocol'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.3L23X3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAC6Vls1rlKK2p+8Y6OR3BDMQM27yszOhSOhNNexqlGLs='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a1b4f9-9191-77e0-85b4-019803b24b54'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAC6Vls1rlKK2p+8Y6OR3BDMQM27yszOhSOhNNexqlGLs='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897'), ('LC_NUMERIC', 'en_US.UTF-8'), ('MVCAM_SDK_VERSION', ''), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/opt/ros/humble'), ('MVCAM_COMMON_RUNENV', '/opt/MVS/lib')]), 'shell': False}
+[0.050593] (armor_detector) StdoutLine: {'line': b'-- Found ament_cmake_auto: 1.3.14 (/opt/ros/humble/share/ament_cmake_auto/cmake)\n'}
+[0.100042] (-) TimerEvent: {}
+[0.166987] (armor_detector) StdoutLine: {'line': b'-- Override CMake install command with custom implementation using symlinks instead of copying resources\n'}
+[0.200105] (-) TimerEvent: {}
+[0.294006] (armor_detector) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[0.297909] (armor_detector) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.300425] (-) TimerEvent: {}
+[0.308597] (armor_detector) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[0.319501] (armor_detector) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.332993] (armor_detector) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.372674] (armor_detector) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[0.375070] (armor_detector) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[0.400487] (-) TimerEvent: {}
+[0.467813] (armor_detector) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[0.500638] (-) TimerEvent: {}
+[0.600863] (-) TimerEvent: {}
+[0.701045] (-) TimerEvent: {}
+[0.703381] (armor_detector) StdoutLine: {'line': b'-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)\n'}
+[0.704587] (armor_detector) StdoutLine: {'line': b'-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target\n'}
+[0.725334] (armor_detector) StdoutLine: {'line': b'-- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)\n'}
+[0.736766] (armor_detector) StdoutLine: {'line': b"-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built\n"}
+[0.742611] (armor_detector) StderrLine: {'line': b'In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_detector` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.\n'}
+[0.750235] (armor_detector) StdoutLine: {'line': b"-- Added test 'cppcheck' to perform static code analysis on C / C++ code\n"}
+[0.750476] (armor_detector) StdoutLine: {'line': b'-- Configured cppcheck include dirs: /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include\n'}
+[0.750520] (armor_detector) StdoutLine: {'line': b'-- Configured cppcheck exclude dirs and/or files: \n'}
+[0.751382] (armor_detector) StdoutLine: {'line': b"-- Added test 'xmllint' to check XML markup files\n"}
+[0.752788] (armor_detector) StdoutLine: {'line': b"-- Added test 'clang_format' to check C / C++ code style\n"}
+[0.756106] (armor_detector) StdoutLine: {'line': b'-- Configuring done\n'}
+[0.801164] (-) TimerEvent: {}
+[0.808232] (armor_detector) StdoutLine: {'line': b'-- Generating done\n'}
+[0.820521] (armor_detector) StdoutLine: {'line': b'-- Build files have been written to: /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector\n'}
+[0.829795] (armor_detector) CommandEnded: {'returncode': 0}
+[0.830327] (armor_detector) JobProgress: {'identifier': 'armor_detector', 'progress': 'build'}
+[0.830887] (armor_detector) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector'], 'cwd': '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('HTTPS_PROXY', 'http://127.0.0.1:7897'), ('CMAKE_BUILD_PARALLEL_LEVEL', '1'), ('CODEX_CI', '1'), ('no_proxy', 'localhost,127.0.0.1,::1'), ('LANGUAGE', 'zh_CN:en'), ('USER', 'wxa'), ('LC_TIME', 'en_US.UTF-8'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('all_proxy', 'http://127.0.0.1:7897'), ('XDG_SESSION_TYPE', 'wayland'), ('ALLUSERSPROFILE', '/opt/MVS/MVFG'), ('LOG_FORMAT', 'json'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver/lib:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector/lib:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/lib:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/g2o-new/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib:/opt/MVS/lib/64:/opt/MVS/lib/32:/opt/MVS/lib/64:/opt/MVS/lib/32:/usr/local/cmake-4.3.1/lib'), ('HOME', '/home/wxa'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,::1'), ('NVM_BIN', '/home/wxa/.nvm/versions/node/v22.23.4/bin'), ('NVM_INC', '/home/wxa/.nvm/versions/node/v22.23.4/include/node'), ('GIO_LAUNCHED_DESKTOP_FILE', '/home/wxa/.local/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('LC_MONETARY', 'en_US.UTF-8'), ('MANAGERPID', '2658'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/4d89bf5c-a8fb-4828-b022-1919ba7ec2e0.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '2838'), ('IM_CONFIG_CHECK_ENV', '1'), ('MAKEFLAGS', '-j1'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '5371'), ('NVM_DIR', '/home/wxa/.nvm'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897'), ('COLCON_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install'), ('CODEX_PERMISSION_PROFILE', ':workspace'), ('CODEX_TOOL_CALL_ID', 'exec-67c028b0-f53d-4083-bad9-c1866f20872f'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'wxa'), ('ALL_PROXY', 'http://127.0.0.1:7897'), ('http_proxy', 'http://127.0.0.1:7897'), ('JOURNAL_STREAM', '8:10747'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('PKG_CONFIG_PATH', '/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:/usr/local/opencv413/lib/pkgconfig:'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'wxa'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('MVCAM_SDK_PATH', '/opt/MVS'), ('PATH', '/usr/bin:/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/home/wxa/.codex/tmp/arg0-linux/codex-arg0aC3OYX:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/home/wxa/.nvm/versions/node/v22.23.4/bin:/opt/ros/humble/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/opencv413/bin:/usr/local/cmake-4.3.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/wxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/wxa:@/tmp/.ICE-unix/2802,unix/wxa:/tmp/.ICE-unix/2802'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a1b4f9-9191-77e0-85b4-019803b24b54'), ('INVOCATION_ID', 'd07daaa4b19149328189fdb6fffe7026'), ('MVCAM_GENICAM_CLPROTOCOL', '/opt/MVS/lib/CLProtocol'), ('PAPERSIZE', 'letter'), ('XDG_MENU_PREFIX', 'gnome-'), ('LC_ADDRESS', 'en_US.UTF-8'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('CODEX_SANDBOX_NETWORK_DISABLED', '1'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('LC_TELEPHONE', 'en_US.UTF-8'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.3L23X3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAC6Vls1rlKK2p+8Y6OR3BDMQM27yszOhSOhNNexqlGLs='), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'en_US.UTF-8'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CODEX_THREAD_ID', '01a1b4f9-9191-77e0-85b4-019803b24b54'), ('LC_MEASUREMENT', 'en_US.UTF-8'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('LC_IDENTIFICATION', 'en_US.UTF-8'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAC6Vls1rlKK2p+8Y6OR3BDMQM27yszOhSOhNNexqlGLs='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('ZSH_TMUX_AUTOSTART', 'false'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897'), ('LC_NUMERIC', 'en_US.UTF-8'), ('MVCAM_SDK_VERSION', ''), ('LC_PAPER', 'en_US.UTF-8'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/wxa/shaobing/shao-bing-zimiao/install/rm_utils:/home/wxa/shaobing/shao-bing-zimiao/install/rm_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/rm_bringup:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_base:/home/wxa/shaobing/shao-bing-zimiao/install/roborts_msgs:/home/wxa/shaobing/shao-bing-zimiao/install/rm_serial_driver:/home/wxa/shaobing/shao-bing-zimiao/install/rm_auto_aim:/home/wxa/shaobing/shao-bing-zimiao/install/armor_solver:/home/wxa/shaobing/shao-bing-zimiao/install/armor_detector:/home/wxa/shaobing/shao-bing-zimiao/install/rm_robot_description:/home/wxa/shaobing/shao-bing-zimiao/install/rm_decision_interfaces:/home/wxa/shaobing/shao-bing-zimiao/install/hik_camera:/opt/ros/humble'), ('MVCAM_COMMON_RUNENV', '/opt/MVS/lib')]), 'shell': False}
+[0.889980] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target armor_detector\n'}
+[0.901259] (-) TimerEvent: {}
+[0.925485] (armor_detector) StdoutLine: {'line': b'[  5%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector.cpp.o\n'}
+[1.001407] (-) TimerEvent: {}
+[1.101634] (-) TimerEvent: {}
+[1.201870] (-) TimerEvent: {}
+[1.302085] (-) TimerEvent: {}
+[1.402257] (-) TimerEvent: {}
+[1.502454] (-) TimerEvent: {}
+[1.602659] (-) TimerEvent: {}
+[1.702869] (-) TimerEvent: {}
+[1.803084] (-) TimerEvent: {}
+[1.903276] (-) TimerEvent: {}
+[2.003463] (-) TimerEvent: {}
+[2.103684] (-) TimerEvent: {}
+[2.203968] (-) TimerEvent: {}
+[2.304179] (-) TimerEvent: {}
+[2.404379] (-) TimerEvent: {}
+[2.504587] (-) TimerEvent: {}
+[2.604785] (-) TimerEvent: {}
+[2.705061] (-) TimerEvent: {}
+[2.805307] (-) TimerEvent: {}
+[2.905579] (-) TimerEvent: {}
+[3.005864] (-) TimerEvent: {}
+[3.106079] (-) TimerEvent: {}
+[3.206265] (-) TimerEvent: {}
+[3.306449] (-) TimerEvent: {}
+[3.406744] (-) TimerEvent: {}
+[3.506957] (-) TimerEvent: {}
+[3.607173] (-) TimerEvent: {}
+[3.707389] (-) TimerEvent: {}
+[3.807612] (-) TimerEvent: {}
+[3.907827] (-) TimerEvent: {}
+[4.008030] (-) TimerEvent: {}
+[4.108192] (-) TimerEvent: {}
+[4.208371] (-) TimerEvent: {}
+[4.308576] (-) TimerEvent: {}
+[4.408779] (-) TimerEvent: {}
+[4.509008] (-) TimerEvent: {}
+[4.592601] (armor_detector) StdoutLine: {'line': b'[ 11%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o\n'}
+[4.609202] (-) TimerEvent: {}
+[4.709568] (-) TimerEvent: {}
+[4.809780] (-) TimerEvent: {}
+[4.909992] (-) TimerEvent: {}
+[5.010240] (-) TimerEvent: {}
+[5.110420] (-) TimerEvent: {}
+[5.210626] (-) TimerEvent: {}
+[5.310824] (-) TimerEvent: {}
+[5.411039] (-) TimerEvent: {}
+[5.511222] (-) TimerEvent: {}
+[5.611463] (-) TimerEvent: {}
+[5.711677] (-) TimerEvent: {}
+[5.811902] (-) TimerEvent: {}
+[5.912117] (-) TimerEvent: {}
+[6.012427] (-) TimerEvent: {}
+[6.112717] (-) TimerEvent: {}
+[6.213001] (-) TimerEvent: {}
+[6.313295] (-) TimerEvent: {}
+[6.413506] (-) TimerEvent: {}
+[6.513708] (-) TimerEvent: {}
+[6.613924] (-) TimerEvent: {}
+[6.714195] (-) TimerEvent: {}
+[6.814381] (-) TimerEvent: {}
+[6.914608] (-) TimerEvent: {}
+[7.014825] (-) TimerEvent: {}
+[7.115048] (-) TimerEvent: {}
+[7.215246] (-) TimerEvent: {}
+[7.315471] (-) TimerEvent: {}
+[7.416337] (-) TimerEvent: {}
+[7.516634] (-) TimerEvent: {}
+[7.616838] (-) TimerEvent: {}
+[7.717073] (-) TimerEvent: {}
+[7.817422] (-) TimerEvent: {}
+[7.917691] (-) TimerEvent: {}
+[8.018181] (-) TimerEvent: {}
+[8.118552] (-) TimerEvent: {}
+[8.218834] (-) TimerEvent: {}
+[8.319018] (-) TimerEvent: {}
+[8.419210] (-) TimerEvent: {}
+[8.519453] (-) TimerEvent: {}
+[8.619672] (-) TimerEvent: {}
+[8.719856] (-) TimerEvent: {}
+[8.820047] (-) TimerEvent: {}
+[8.920251] (-) TimerEvent: {}
+[9.020442] (-) TimerEvent: {}
+[9.120636] (-) TimerEvent: {}
+[9.220854] (-) TimerEvent: {}
+[9.321066] (-) TimerEvent: {}
+[9.421302] (-) TimerEvent: {}
+[9.521524] (-) TimerEvent: {}
+[9.621738] (-) TimerEvent: {}
+[9.721938] (-) TimerEvent: {}
+[9.822113] (-) TimerEvent: {}
+[9.922317] (-) TimerEvent: {}
+[10.022531] (-) TimerEvent: {}
+[10.122749] (-) TimerEvent: {}
+[10.222992] (-) TimerEvent: {}
+[10.323206] (-) TimerEvent: {}
+[10.423397] (-) TimerEvent: {}
+[10.523627] (-) TimerEvent: {}
+[10.623862] (-) TimerEvent: {}
+[10.724090] (-) TimerEvent: {}
+[10.824324] (-) TimerEvent: {}
+[10.924562] (-) TimerEvent: {}
+[11.024810] (-) TimerEvent: {}
+[11.125081] (-) TimerEvent: {}
+[11.225355] (-) TimerEvent: {}
+[11.325570] (-) TimerEvent: {}
+[11.425820] (-) TimerEvent: {}
+[11.526234] (-) TimerEvent: {}
+[11.626767] (-) TimerEvent: {}
+[11.727174] (-) TimerEvent: {}
+[11.827425] (-) TimerEvent: {}
+[11.927648] (-) TimerEvent: {}
+[12.027943] (-) TimerEvent: {}
+[12.128196] (-) TimerEvent: {}
+[12.228433] (-) TimerEvent: {}
+[12.328642] (-) TimerEvent: {}
+[12.428920] (-) TimerEvent: {}
+[12.529217] (-) TimerEvent: {}
+[12.629408] (-) TimerEvent: {}
+[12.729711] (-) TimerEvent: {}
+[12.829931] (-) TimerEvent: {}
+[12.930204] (-) TimerEvent: {}
+[13.030403] (-) TimerEvent: {}
+[13.130709] (-) TimerEvent: {}
+[13.230911] (-) TimerEvent: {}
+[13.331224] (-) TimerEvent: {}
+[13.431491] (-) TimerEvent: {}
+[13.531697] (-) TimerEvent: {}
+[13.631936] (-) TimerEvent: {}
+[13.732268] (-) TimerEvent: {}
+[13.832520] (-) TimerEvent: {}
+[13.932792] (-) TimerEvent: {}
+[14.033066] (-) TimerEvent: {}
+[14.133290] (-) TimerEvent: {}
+[14.233557] (-) TimerEvent: {}
+[14.333869] (-) TimerEvent: {}
+[14.434090] (-) TimerEvent: {}
+[14.534287] (-) TimerEvent: {}
+[14.634488] (-) TimerEvent: {}
+[14.734812] (-) TimerEvent: {}
+[14.835137] (-) TimerEvent: {}
+[14.935422] (-) TimerEvent: {}
+[15.035730] (-) TimerEvent: {}
+[15.136020] (-) TimerEvent: {}
+[15.236295] (-) TimerEvent: {}
+[15.336501] (-) TimerEvent: {}
+[15.436715] (-) TimerEvent: {}
+[15.536955] (-) TimerEvent: {}
+[15.637177] (-) TimerEvent: {}
+[15.737419] (-) TimerEvent: {}
+[15.837661] (-) TimerEvent: {}
+[15.937887] (-) TimerEvent: {}
+[16.038139] (-) TimerEvent: {}
+[16.138438] (-) TimerEvent: {}
+[16.238641] (-) TimerEvent: {}
+[16.338898] (-) TimerEvent: {}
+[16.439191] (-) TimerEvent: {}
+[16.539391] (-) TimerEvent: {}
+[16.639585] (-) TimerEvent: {}
+[16.739804] (-) TimerEvent: {}
+[16.840018] (-) TimerEvent: {}
+[16.940335] (-) TimerEvent: {}
+[17.040543] (-) TimerEvent: {}
+[17.140800] (-) TimerEvent: {}
+[17.241025] (-) TimerEvent: {}
+[17.341224] (-) TimerEvent: {}
+[17.441473] (-) TimerEvent: {}
+[17.541742] (-) TimerEvent: {}
+[17.641956] (-) TimerEvent: {}
+[17.742145] (-) TimerEvent: {}
+[17.842327] (-) TimerEvent: {}
+[17.942557] (-) TimerEvent: {}
+[18.042762] (-) TimerEvent: {}
+[18.142998] (-) TimerEvent: {}
+[18.243295] (-) TimerEvent: {}
+[18.343575] (-) TimerEvent: {}
+[18.443886] (-) TimerEvent: {}
+[18.544185] (-) TimerEvent: {}
+[18.644433] (-) TimerEvent: {}
+[18.744685] (-) TimerEvent: {}
+[18.844918] (-) TimerEvent: {}
+[18.945154] (-) TimerEvent: {}
+[19.045359] (-) TimerEvent: {}
+[19.145583] (-) TimerEvent: {}
+[19.245803] (-) TimerEvent: {}
+[19.346062] (-) TimerEvent: {}
+[19.446560] (-) TimerEvent: {}
+[19.546802] (-) TimerEvent: {}
+[19.647024] (-) TimerEvent: {}
+[19.747240] (-) TimerEvent: {}
+[19.847514] (-) TimerEvent: {}
+[19.947758] (-) TimerEvent: {}
+[20.048021] (-) TimerEvent: {}
+[20.148315] (-) TimerEvent: {}
+[20.248578] (-) TimerEvent: {}
+[20.348845] (-) TimerEvent: {}
+[20.449050] (-) TimerEvent: {}
+[20.549235] (-) TimerEvent: {}
+[20.649462] (-) TimerEvent: {}
+[20.749677] (-) TimerEvent: {}
+[20.849869] (-) TimerEvent: {}
+[20.950077] (-) TimerEvent: {}
+[21.050279] (-) TimerEvent: {}
+[21.150627] (-) TimerEvent: {}
+[21.250995] (-) TimerEvent: {}
+[21.351223] (-) TimerEvent: {}
+[21.451416] (-) TimerEvent: {}
+[21.551620] (-) TimerEvent: {}
+[21.651818] (-) TimerEvent: {}
+[21.752021] (-) TimerEvent: {}
+[21.852207] (-) TimerEvent: {}
+[21.952394] (-) TimerEvent: {}
+[22.052604] (-) TimerEvent: {}
+[22.152813] (-) TimerEvent: {}
+[22.253023] (-) TimerEvent: {}
+[22.353260] (-) TimerEvent: {}
+[22.453452] (-) TimerEvent: {}
+[22.553670] (-) TimerEvent: {}
+[22.653869] (-) TimerEvent: {}
+[22.754076] (-) TimerEvent: {}
+[22.854295] (-) TimerEvent: {}
+[22.954495] (-) TimerEvent: {}
+[23.054711] (-) TimerEvent: {}
+[23.154911] (-) TimerEvent: {}
+[23.255117] (-) TimerEvent: {}
+[23.355299] (-) TimerEvent: {}
+[23.455472] (-) TimerEvent: {}
+[23.555731] (-) TimerEvent: {}
+[23.655946] (-) TimerEvent: {}
+[23.756232] (-) TimerEvent: {}
+[23.856447] (-) TimerEvent: {}
+[23.956691] (-) TimerEvent: {}
+[24.056900] (-) TimerEvent: {}
+[24.157100] (-) TimerEvent: {}
+[24.257352] (-) TimerEvent: {}
+[24.357582] (-) TimerEvent: {}
+[24.457801] (-) TimerEvent: {}
+[24.558004] (-) TimerEvent: {}
+[24.658246] (-) TimerEvent: {}
+[24.758493] (-) TimerEvent: {}
+[24.858720] (-) TimerEvent: {}
+[24.958951] (-) TimerEvent: {}
+[25.059184] (-) TimerEvent: {}
+[25.159406] (-) TimerEvent: {}
+[25.259642] (-) TimerEvent: {}
+[25.359857] (-) TimerEvent: {}
+[25.460061] (-) TimerEvent: {}
+[25.560290] (-) TimerEvent: {}
+[25.660493] (-) TimerEvent: {}
+[25.760712] (-) TimerEvent: {}
+[25.860914] (-) TimerEvent: {}
+[25.961118] (-) TimerEvent: {}
+[26.061352] (-) TimerEvent: {}
+[26.161566] (-) TimerEvent: {}
+[26.261875] (-) TimerEvent: {}
+[26.362075] (-) TimerEvent: {}
+[26.462253] (-) TimerEvent: {}
+[26.562507] (-) TimerEvent: {}
+[26.662770] (-) TimerEvent: {}
+[26.763051] (-) TimerEvent: {}
+[26.863220] (-) TimerEvent: {}
+[26.963394] (-) TimerEvent: {}
+[27.063673] (-) TimerEvent: {}
+[27.163951] (-) TimerEvent: {}
+[27.264183] (-) TimerEvent: {}
+[27.364387] (-) TimerEvent: {}
+[27.464669] (-) TimerEvent: {}
+[27.564945] (-) TimerEvent: {}
+[27.665171] (-) TimerEvent: {}
+[27.765368] (-) TimerEvent: {}
+[27.865668] (-) TimerEvent: {}
+[27.965881] (-) TimerEvent: {}
+[28.066081] (-) TimerEvent: {}
+[28.166276] (-) TimerEvent: {}
+[28.266459] (-) TimerEvent: {}
+[28.366755] (-) TimerEvent: {}
+[28.466984] (-) TimerEvent: {}
+[28.567285] (-) TimerEvent: {}
+[28.667561] (-) TimerEvent: {}
+[28.761734] (armor_detector) StdoutLine: {'line': b'[ 16%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_pose_estimator.cpp.o\n'}
+[28.767656] (-) TimerEvent: {}
+[28.867843] (-) TimerEvent: {}
+[28.968088] (-) TimerEvent: {}
+[29.068319] (-) TimerEvent: {}
+[29.168526] (-) TimerEvent: {}
+[29.268748] (-) TimerEvent: {}
+[29.369015] (-) TimerEvent: {}
+[29.469310] (-) TimerEvent: {}
+[29.569578] (-) TimerEvent: {}
+[29.669861] (-) TimerEvent: {}
+[29.770076] (-) TimerEvent: {}
+[29.870285] (-) TimerEvent: {}
+[29.970472] (-) TimerEvent: {}
+[30.070788] (-) TimerEvent: {}
+[30.171098] (-) TimerEvent: {}
+[30.271400] (-) TimerEvent: {}
+[30.371679] (-) TimerEvent: {}
+[30.471872] (-) TimerEvent: {}
+[30.572100] (-) TimerEvent: {}
+[30.672333] (-) TimerEvent: {}
+[30.772576] (-) TimerEvent: {}
+[30.872838] (-) TimerEvent: {}
+[30.973091] (-) TimerEvent: {}
+[31.073332] (-) TimerEvent: {}
+[31.173623] (-) TimerEvent: {}
+[31.273920] (-) TimerEvent: {}
+[31.374290] (-) TimerEvent: {}
+[31.474489] (-) TimerEvent: {}
+[31.574745] (-) TimerEvent: {}
+[31.675096] (-) TimerEvent: {}
+[31.775474] (-) TimerEvent: {}
+[31.875891] (-) TimerEvent: {}
+[31.976104] (-) TimerEvent: {}
+[32.076326] (-) TimerEvent: {}
+[32.176603] (-) TimerEvent: {}
+[32.276911] (-) TimerEvent: {}
+[32.377200] (-) TimerEvent: {}
+[32.477440] (-) TimerEvent: {}
+[32.577816] (-) TimerEvent: {}
+[32.678150] (-) TimerEvent: {}
+[32.778365] (-) TimerEvent: {}
+[32.878692] (-) TimerEvent: {}
+[32.979124] (-) TimerEvent: {}
+[33.079357] (-) TimerEvent: {}
+[33.179584] (-) TimerEvent: {}
+[33.279862] (-) TimerEvent: {}
+[33.380074] (-) TimerEvent: {}
+[33.480283] (-) TimerEvent: {}
+[33.580548] (-) TimerEvent: {}
+[33.680798] (-) TimerEvent: {}
+[33.781024] (-) TimerEvent: {}
+[33.881244] (-) TimerEvent: {}
+[33.981477] (-) TimerEvent: {}
+[34.081691] (-) TimerEvent: {}
+[34.181907] (-) TimerEvent: {}
+[34.282262] (-) TimerEvent: {}
+[34.382504] (-) TimerEvent: {}
+[34.482747] (-) TimerEvent: {}
+[34.582967] (-) TimerEvent: {}
+[34.683242] (-) TimerEvent: {}
+[34.783445] (-) TimerEvent: {}
+[34.883663] (-) TimerEvent: {}
+[34.983883] (-) TimerEvent: {}
+[35.084096] (-) TimerEvent: {}
+[35.184280] (-) TimerEvent: {}
+[35.284525] (-) TimerEvent: {}
+[35.384839] (-) TimerEvent: {}
+[35.485139] (-) TimerEvent: {}
+[35.585306] (-) TimerEvent: {}
+[35.685487] (-) TimerEvent: {}
+[35.785686] (-) TimerEvent: {}
+[35.885960] (-) TimerEvent: {}
+[35.986184] (-) TimerEvent: {}
+[36.086380] (-) TimerEvent: {}
+[36.186599] (-) TimerEvent: {}
+[36.286859] (-) TimerEvent: {}
+[36.387190] (-) TimerEvent: {}
+[36.487468] (-) TimerEvent: {}
+[36.587710] (-) TimerEvent: {}
+[36.687988] (-) TimerEvent: {}
+[36.788268] (-) TimerEvent: {}
+[36.888547] (-) TimerEvent: {}
+[36.988816] (-) TimerEvent: {}
+[37.089119] (-) TimerEvent: {}
+[37.189296] (-) TimerEvent: {}
+[37.289488] (-) TimerEvent: {}
+[37.389762] (-) TimerEvent: {}
+[37.437521] (armor_detector) StdoutLine: {'line': b'[ 22%] Building CXX object CMakeFiles/armor_detector.dir/src/ba_solver.cpp.o\n'}
+[37.489874] (-) TimerEvent: {}
+[37.590091] (-) TimerEvent: {}
+[37.690287] (-) TimerEvent: {}
+[37.790559] (-) TimerEvent: {}
+[37.890832] (-) TimerEvent: {}
+[37.991104] (-) TimerEvent: {}
+[38.091314] (-) TimerEvent: {}
+[38.191599] (-) TimerEvent: {}
+[38.291810] (-) TimerEvent: {}
+[38.392079] (-) TimerEvent: {}
+[38.492382] (-) TimerEvent: {}
+[38.592698] (-) TimerEvent: {}
+[38.692939] (-) TimerEvent: {}
+[38.793178] (-) TimerEvent: {}
+[38.893403] (-) TimerEvent: {}
+[38.993817] (-) TimerEvent: {}
+[39.094253] (-) TimerEvent: {}
+[39.194451] (-) TimerEvent: {}
+[39.294653] (-) TimerEvent: {}
+[39.394934] (-) TimerEvent: {}
+[39.495346] (-) TimerEvent: {}
+[39.595762] (-) TimerEvent: {}
+[39.695999] (-) TimerEvent: {}
+[39.796234] (-) TimerEvent: {}
+[39.896416] (-) TimerEvent: {}
+[39.996664] (-) TimerEvent: {}
+[40.096919] (-) TimerEvent: {}
+[40.197159] (-) TimerEvent: {}
+[40.297364] (-) TimerEvent: {}
+[40.397571] (-) TimerEvent: {}
+[40.497800] (-) TimerEvent: {}
+[40.598010] (-) TimerEvent: {}
+[40.698239] (-) TimerEvent: {}
+[40.798480] (-) TimerEvent: {}
+[40.898733] (-) TimerEvent: {}
+[40.998976] (-) TimerEvent: {}
+[41.099194] (-) TimerEvent: {}
+[41.199421] (-) TimerEvent: {}
+[41.299832] (-) TimerEvent: {}
+[41.400156] (-) TimerEvent: {}
+[41.500400] (-) TimerEvent: {}
+[41.600641] (-) TimerEvent: {}
+[41.690543] (armor_detector) StdoutLine: {'line': b'[ 27%] Building CXX object CMakeFiles/armor_detector.dir/src/light_corner_corrector.cpp.o\n'}
+[41.700745] (-) TimerEvent: {}
+[41.800956] (-) TimerEvent: {}
+[41.901182] (-) TimerEvent: {}
+[42.001351] (-) TimerEvent: {}
+[42.101563] (-) TimerEvent: {}
+[42.201769] (-) TimerEvent: {}
+[42.301961] (-) TimerEvent: {}
+[42.402159] (-) TimerEvent: {}
+[42.502371] (-) TimerEvent: {}
+[42.602581] (-) TimerEvent: {}
+[42.702779] (-) TimerEvent: {}
+[42.802998] (-) TimerEvent: {}
+[42.903222] (-) TimerEvent: {}
+[43.003394] (-) TimerEvent: {}
+[43.103617] (-) TimerEvent: {}
+[43.203882] (-) TimerEvent: {}
+[43.304122] (-) TimerEvent: {}
+[43.404363] (-) TimerEvent: {}
+[43.504571] (-) TimerEvent: {}
+[43.604774] (-) TimerEvent: {}
+[43.704964] (-) TimerEvent: {}
+[43.792537] (armor_detector) StdoutLine: {'line': b'[ 33%] Building CXX object CMakeFiles/armor_detector.dir/src/number_classifier.cpp.o\n'}
+[43.805161] (-) TimerEvent: {}
+[43.905365] (-) TimerEvent: {}
+[44.005569] (-) TimerEvent: {}
+[44.105966] (-) TimerEvent: {}
+[44.206577] (-) TimerEvent: {}
+[44.306902] (-) TimerEvent: {}
+[44.407185] (-) TimerEvent: {}
+[44.507408] (-) TimerEvent: {}
+[44.607628] (-) TimerEvent: {}
+[44.707843] (-) TimerEvent: {}
+[44.808079] (-) TimerEvent: {}
+[44.908292] (-) TimerEvent: {}
+[45.008520] (-) TimerEvent: {}
+[45.108776] (-) TimerEvent: {}
+[45.208991] (-) TimerEvent: {}
+[45.309205] (-) TimerEvent: {}
+[45.409429] (-) TimerEvent: {}
+[45.509740] (-) TimerEvent: {}
+[45.609947] (-) TimerEvent: {}
+[45.710257] (-) TimerEvent: {}
+[45.810546] (-) TimerEvent: {}
+[45.910829] (-) TimerEvent: {}
+[46.011140] (-) TimerEvent: {}
+[46.111304] (-) TimerEvent: {}
+[46.211506] (-) TimerEvent: {}
+[46.311719] (-) TimerEvent: {}
+[46.411940] (-) TimerEvent: {}
+[46.512150] (-) TimerEvent: {}
+[46.612347] (-) TimerEvent: {}
+[46.711891] (armor_detector) StdoutLine: {'line': b'[ 38%] Linking CXX shared library libarmor_detector.so\n'}
+[46.712417] (-) TimerEvent: {}
+[46.812558] (-) TimerEvent: {}
+[46.912843] (-) TimerEvent: {}
+[47.013060] (-) TimerEvent: {}
+[47.113247] (-) TimerEvent: {}
+[47.121337] (armor_detector) StdoutLine: {'line': b'[ 44%] Built target armor_detector\n'}
+[47.133719] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target armor_detector_node\n'}
+[47.146741] (armor_detector) StdoutLine: {'line': b'[ 55%] Built target armor_detector_node\n'}
+[47.158268] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target gtest_main\n'}
+[47.174333] (armor_detector) StdoutLine: {'line': b'[ 66%] Built target gtest_main\n'}
+[47.187721] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target gtest\n'}
+[47.197892] (armor_detector) StdoutLine: {'line': b'[ 77%] Built target gtest\n'}
+[47.213419] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target test_detector\n'}
+[47.213559] (-) TimerEvent: {}
+[47.227029] (armor_detector) StdoutLine: {'line': b'[ 83%] Building CXX object CMakeFiles/test_detector.dir/test/test_detector.cpp.o\n'}
+[47.313754] (-) TimerEvent: {}
+[47.413983] (-) TimerEvent: {}
+[47.514212] (-) TimerEvent: {}
+[47.614520] (-) TimerEvent: {}
+[47.714744] (-) TimerEvent: {}
+[47.815001] (-) TimerEvent: {}
+[47.915241] (-) TimerEvent: {}
+[48.015443] (-) TimerEvent: {}
+[48.115653] (-) TimerEvent: {}
+[48.215852] (-) TimerEvent: {}
+[48.316179] (-) TimerEvent: {}
+[48.416502] (-) TimerEvent: {}
+[48.516704] (-) TimerEvent: {}
+[48.616875] (-) TimerEvent: {}
+[48.717083] (-) TimerEvent: {}
+[48.817305] (-) TimerEvent: {}
+[48.917496] (-) TimerEvent: {}
+[49.017798] (-) TimerEvent: {}
+[49.118017] (-) TimerEvent: {}
+[49.218364] (-) TimerEvent: {}
+[49.318724] (-) TimerEvent: {}
+[49.419176] (-) TimerEvent: {}
+[49.519466] (-) TimerEvent: {}
+[49.619796] (-) TimerEvent: {}
+[49.720015] (-) TimerEvent: {}
+[49.820216] (-) TimerEvent: {}
+[49.920514] (-) TimerEvent: {}
+[50.020794] (-) TimerEvent: {}
+[50.121005] (-) TimerEvent: {}
+[50.221236] (-) TimerEvent: {}
+[50.321416] (-) TimerEvent: {}
+[50.421626] (-) TimerEvent: {}
+[50.521817] (-) TimerEvent: {}
+[50.622071] (-) TimerEvent: {}
+[50.722329] (-) TimerEvent: {}
+[50.822537] (-) TimerEvent: {}
+[50.922722] (-) TimerEvent: {}
+[51.022888] (-) TimerEvent: {}
+[51.123059] (-) TimerEvent: {}
+[51.223366] (-) TimerEvent: {}
+[51.323646] (-) TimerEvent: {}
+[51.424058] (-) TimerEvent: {}
+[51.524453] (-) TimerEvent: {}
+[51.624632] (-) TimerEvent: {}
+[51.724835] (-) TimerEvent: {}
+[51.825040] (-) TimerEvent: {}
+[51.925215] (-) TimerEvent: {}
+[51.939959] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[51.940612] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[51.940673] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[51.940723] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[51.940773] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[51.940826] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[51.940904] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[51.940954] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[51.941002] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[51.941050] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[51.941098] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:116:7:\n'}
+[51.941157] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[0].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[51.941204] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[51.941243] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[51.941280] (armor_detector) StderrLine: {'line': b'In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,\n'}
+[51.941323] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:16:\n'}
+[51.941362] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()\xe2\x80\x99:\n'}
+[51.941407] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:116:39: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[51.941444] (armor_detector) StderrLine: {'line': b'  116 |       EXPECT_TRUE(detector.matchLights({makeLight(0, 100), makeLight(distance * 100, 100)}).empty());\n'}
+[51.941481] (armor_detector) StderrLine: {'line': b'      |                   ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[51.941521] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[51.941564] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[51.941605] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[51.941654] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[51.941694] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[51.941734] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[51.941776] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[51.941819] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[51.941865] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[51.941910] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[51.941952] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:116:7:\n'}
+[51.941994] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[1].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[51.942035] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[51.942075] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[51.942119] (armor_detector) StderrLine: {'line': b'In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,\n'}
+[51.942171] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:16:\n'}
+[51.942224] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()\xe2\x80\x99:\n'}
+[51.942267] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:116:39: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[51.942306] (armor_detector) StderrLine: {'line': b'  116 |       EXPECT_TRUE(detector.matchLights({makeLight(0, 100), makeLight(distance * 100, 100)}).empty());\n'}
+[51.942346] (armor_detector) StderrLine: {'line': b'      |                   ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[51.942384] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[51.942425] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[51.942462] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[51.942497] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[51.942533] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[51.942569] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[51.942611] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[51.942647] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[51.942684] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[51.942721] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[51.942759] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:119:99:\n'}
+[51.942802] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[0].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[51.942843] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[51.942880] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[51.942916] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()\xe2\x80\x99:\n'}
+[51.942952] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:119:47: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[51.942987] (armor_detector) StderrLine: {'line': b'  119 |       const auto armors = detector.matchLights({makeLight(0, 100), makeLight(distance * 100, 100)});\n'}
+[51.943023] (armor_detector) StderrLine: {'line': b'      |                           ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[51.943060] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[51.943100] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[51.943144] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[51.943186] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[51.943222] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[51.943260] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[51.943303] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[51.943350] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[51.943397] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[51.943443] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[51.943485] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:119:99:\n'}
+[51.943532] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[1].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[51.943577] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[51.943615] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[51.943651] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_RejectsUpperBoundaryAndFormerLargeRange_Test::TestBody()\xe2\x80\x99:\n'}
+[51.943687] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:119:47: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[51.943722] (armor_detector) StderrLine: {'line': b'  119 |       const auto armors = detector.matchLights({makeLight(0, 100), makeLight(distance * 100, 100)});\n'}
+[51.943763] (armor_detector) StderrLine: {'line': b'      |                           ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[51.987270] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[51.987484] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[51.987533] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[51.987572] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[51.987609] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[51.987646] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[51.987702] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[51.987739] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[51.987775] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[51.987815] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[51.987851] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_PreservesUnequalLightPairsInEitherOrder_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:131:68:\n'}
+[51.987885] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[0].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[51.987920] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[51.987955] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[51.987993] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_PreservesUnequalLightPairsInEitherOrder_Test::TestBody()\xe2\x80\x99:\n'}
+[51.988028] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:130:45: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[51.988065] (armor_detector) StderrLine: {'line': b'  130 |     const auto armors = detector.matchLights(\n'}
+[51.988100] (armor_detector) StderrLine: {'line': b'      |                         ~~~~~~~~~~~~~~~~~~~~^\n'}
+[51.988141] (armor_detector) StderrLine: {'line': b'  131 |       {makeLight(0, lengths.first), makeLight(400, lengths.second)});\n'}
+[51.988181] (armor_detector) StderrLine: {'line': b'      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[51.988216] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[51.988251] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[51.988285] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[51.988321] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[51.988356] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[51.988395] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[51.988432] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[51.988471] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[51.988511] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[51.988549] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[51.988585] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_PreservesUnequalLightPairsInEitherOrder_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:131:68:\n'}
+[51.988621] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[1].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[51.988658] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[51.988693] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[51.988727] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_PreservesUnequalLightPairsInEitherOrder_Test::TestBody()\xe2\x80\x99:\n'}
+[51.988762] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:130:45: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[51.988795] (armor_detector) StderrLine: {'line': b'  130 |     const auto armors = detector.matchLights(\n'}
+[51.988830] (armor_detector) StderrLine: {'line': b'      |                         ~~~~~~~~~~~~~~~~~~~~^\n'}
+[51.988864] (armor_detector) StderrLine: {'line': b'  131 |       {makeLight(0, lengths.first), makeLight(400, lengths.second)});\n'}
+[51.988898] (armor_detector) StderrLine: {'line': b'      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[52.025310] (-) TimerEvent: {}
+[52.039109] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[52.039532] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[52.039590] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[52.039632] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[52.039668] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[52.039706] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[52.039750] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[52.039786] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[52.039827] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[52.039867] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[52.039904] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:140:66:\n'}
+[52.039941] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[0].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[52.040021] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[52.040088] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[52.040183] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99:\n'}
+[52.040240] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:139:43: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[52.040279] (armor_detector) StderrLine: {'line': b'  139 |   const auto armors = detector.matchLights(\n'}
+[52.040315] (armor_detector) StderrLine: {'line': b'      |                       ~~~~~~~~~~~~~~~~~~~~^\n'}
+[52.040353] (armor_detector) StderrLine: {'line': b'  140 |     {makeLight(0, 100), makeLight(200, 100), makeLight(650, 100)});\n'}
+[52.040390] (armor_detector) StderrLine: {'line': b'      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[52.040426] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[52.040464] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[52.040501] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[52.040540] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[52.040585] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[52.040622] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[52.040672] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[52.040712] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[52.040759] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[52.040798] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[52.040840] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:140:66:\n'}
+[52.040882] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[1].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[52.040928] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[52.040964] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[52.041004] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99:\n'}
+[52.041043] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:139:43: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[52.041086] (armor_detector) StderrLine: {'line': b'  139 |   const auto armors = detector.matchLights(\n'}
+[52.041126] (armor_detector) StderrLine: {'line': b'      |                       ~~~~~~~~~~~~~~~~~~~~^\n'}
+[52.041182] (armor_detector) StderrLine: {'line': b'  140 |     {makeLight(0, 100), makeLight(200, 100), makeLight(650, 100)});\n'}
+[52.041219] (armor_detector) StderrLine: {'line': b'      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[52.041258] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[52.041304] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[52.041340] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[52.041376] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[52.041414] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[52.041451] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[52.041490] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[52.041529] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[52.041570] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[52.041614] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[52.041653] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:140:66:\n'}
+[52.041691] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[2].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[52.041727] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[52.041763] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[52.041797] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99:\n'}
+[52.041841] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:139:43: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[52.041885] (armor_detector) StderrLine: {'line': b'  139 |   const auto armors = detector.matchLights(\n'}
+[52.041923] (armor_detector) StderrLine: {'line': b'      |                       ~~~~~~~~~~~~~~~~~~~~^\n'}
+[52.041959] (armor_detector) StderrLine: {'line': b'  140 |     {makeLight(0, 100), makeLight(200, 100), makeLight(650, 100)});\n'}
+[52.041995] (armor_detector) StderrLine: {'line': b'      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[52.042041] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[52.042082] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[52.042118] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[52.042169] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[52.042211] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[52.042250] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[52.042294] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[52.042330] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[52.042366] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[52.042404] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[52.042440] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:143:3:\n'}
+[52.042476] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[0].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[52.042515] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[52.042550] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[52.042586] (armor_detector) StderrLine: {'line': b'In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,\n'}
+[52.042626] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:16:\n'}
+[52.042664] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99:\n'}
+[52.042705] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:143:35: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[52.042741] (armor_detector) StderrLine: {'line': b'  143 |   EXPECT_TRUE(detector.matchLights({makeLight(0, 50), makeLight(200, 100)}).empty());\n'}
+[52.042778] (armor_detector) StderrLine: {'line': b'      |               ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[52.042817] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[52.042860] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[52.042896] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[52.042937] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[52.042973] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[52.043015] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[52.043051] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[52.043090] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[52.043126] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[52.043182] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[52.043226] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:143:3:\n'}
+[52.043270] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[1].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[52.043311] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[52.043349] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[52.043388] (armor_detector) StderrLine: {'line': b'In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,\n'}
+[52.043428] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:16:\n'}
+[52.043473] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99:\n'}
+[52.043521] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:143:35: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[52.043562] (armor_detector) StderrLine: {'line': b'  143 |   EXPECT_TRUE(detector.matchLights({makeLight(0, 50), makeLight(200, 100)}).empty());\n'}
+[52.043602] (armor_detector) StderrLine: {'line': b'      |               ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[52.043638] (armor_detector) StderrLine: {'line': b'In file included from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/light_corner_corrector.hpp:22,\n'}
+[52.043679] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector.hpp:32,\n'}
+[52.043728] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:27:\n'}
+[52.043765] (armor_detector) StderrLine: {'line': b'In copy constructor \xe2\x80\x98fyt::auto_aim::Light::Light(const fyt::auto_aim::Light&)\xe2\x80\x99,\n'}
+[52.043800] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::_Construct(_Tp*, _Args&& ...) [with _Tp = fyt::auto_aim::Light; _Args = {const fyt::auto_aim::Light&}]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_construct.h:119:7,\n'}
+[52.043845] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98static _ForwardIterator std::__uninitialized_copy<_TrivialValueTypes>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; bool _TrivialValueTypes = false]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:92:18,\n'}
+[52.043884] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:151:15,\n'}
+[52.043925] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, std::allocator<_Tp>&) [with _InputIterator = const fyt::auto_aim::Light*; _ForwardIterator = fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_uninitialized.h:333:37,\n'}
+[52.043964] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const fyt::auto_aim::Light*; _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:1585:33,\n'}
+[52.044002] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = fyt::auto_aim::Light; _Alloc = std::allocator<fyt::auto_aim::Light>]\xe2\x80\x99 at /usr/include/c++/11/bits/stl_vector.h:629:21,\n'}
+[52.044039] (armor_detector) StderrLine: {'line': b'    inlined from \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99 at /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:148:3:\n'}
+[52.044074] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/types.hpp:55:8: error: \xe2\x80\x98<unnamed>[0].fyt::auto_aim::Light::tilt_angle\xe2\x80\x99 may be used uninitialized [-Werror=maybe-uninitialized]\n'}
+[52.044109] (armor_detector) StderrLine: {'line': b'   55 | struct Light : public cv::RotatedRect {\n'}
+[52.044156] (armor_detector) StderrLine: {'line': b'      |        ^~~~~\n'}
+[52.044192] (armor_detector) StderrLine: {'line': b'In file included from /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h:62,\n'}
+[52.044230] (armor_detector) StderrLine: {'line': b'                 from /home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:16:\n'}
+[52.044272] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp: In member function \xe2\x80\x98virtual void SmallArmorGeometry_KeepsSmallPairsInMixedSceneAndRejectsInvalidGeometry_Test::TestBody()\xe2\x80\x99:\n'}
+[52.044327] (armor_detector) StderrLine: {'line': b'/home/wxa/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:148:35: note: \xe2\x80\x98<anonymous>\xe2\x80\x99 declared here\n'}
+[52.044382] (armor_detector) StderrLine: {'line': b'  148 |   EXPECT_TRUE(detector.matchLights({makeLight(0, 100), tilted}).empty());\n'}
+[52.044435] (armor_detector) StderrLine: {'line': b'      |               ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[52.125413] (-) TimerEvent: {}
+[52.225615] (-) TimerEvent: {}
+[52.325812] (-) TimerEvent: {}
+[52.426002] (-) TimerEvent: {}
+[52.495224] (armor_detector) StderrLine: {'line': b'cc1plus: all warnings being treated as errors\n'}
+[52.525071] (armor_detector) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/test_detector.dir/build.make:76\xef\xbc\x9aCMakeFiles/test_detector.dir/test/test_detector.cpp.o] \xe9\x94\x99\xe8\xaf\xaf 1\n'}
+[52.525365] (armor_detector) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:215\xef\xbc\x9aCMakeFiles/test_detector.dir/all] \xe9\x94\x99\xe8\xaf\xaf 2\n'}
+[52.525451] (armor_detector) StderrLine: {'line': b'gmake: *** [Makefile:146\xef\xbc\x9aall] \xe9\x94\x99\xe8\xaf\xaf 2\n'}
+[52.526051] (-) TimerEvent: {}
+[52.526953] (armor_detector) CommandEnded: {'returncode': 2}
+[52.543464] (armor_detector) JobEnded: {'identifier': 'armor_detector', 'rc': 2}
+[52.554000] (armor_solver) JobSkipped: {'identifier': 'armor_solver'}
+[52.554062] (rm_auto_aim) JobSkipped: {'identifier': 'rm_auto_aim'}
+[52.554076] (rm_bringup) JobSkipped: {'identifier': 'rm_bringup'}
+[52.554088] (-) EventReactorShutdown: {}

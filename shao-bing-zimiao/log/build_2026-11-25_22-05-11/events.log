@@ -1,0 +1,1100 @@
+[0.000000] (-) TimerEvent: {}
+[0.000060] (-) JobUnselected: {'identifier': 'hik_camera'}
+[0.000090] (-) JobUnselected: {'identifier': 'rm_auto_aim'}
+[0.000108] (-) JobUnselected: {'identifier': 'rm_bringup'}
+[0.000123] (-) JobUnselected: {'identifier': 'rm_decision_interfaces'}
+[0.000141] (-) JobUnselected: {'identifier': 'rm_robot_description'}
+[0.000157] (-) JobUnselected: {'identifier': 'rm_serial_driver'}
+[0.000287] (-) JobUnselected: {'identifier': 'rm_utils'}
+[0.000571] (-) JobUnselected: {'identifier': 'roborts_base'}
+[0.000603] (-) JobUnselected: {'identifier': 'roborts_msgs'}
+[0.000626] (rm_interfaces) JobQueued: {'identifier': 'rm_interfaces', 'dependencies': OrderedDict()}
+[0.000652] (armor_detector) JobQueued: {'identifier': 'armor_detector', 'dependencies': OrderedDict([('rm_interfaces', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces'), ('rm_utils', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils')])}
+[0.000675] (armor_solver) JobQueued: {'identifier': 'armor_solver', 'dependencies': OrderedDict([('rm_interfaces', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces'), ('rm_utils', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils')])}
+[0.000702] (rm_interfaces) JobStarted: {'identifier': 'rm_interfaces'}
+[0.006956] (rm_interfaces) JobProgress: {'identifier': 'rm_interfaces', 'progress': 'cmake'}
+[0.007674] (rm_interfaces) JobProgress: {'identifier': 'rm_interfaces', 'progress': 'build'}
+[0.008399] (rm_interfaces) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('HTTPS_PROXY', 'http://127.0.0.1:7897/'), ('CMAKE_BUILD_PARALLEL_LEVEL', '2'), ('no_proxy', 'localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,::1,[::1]'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('npm_config_user_agent', 'npm/11.12.1 node/v24.15.0 linux x64 workspaces/false'), ('all_proxy', 'socks://127.0.0.1:7897/'), ('XDG_SESSION_TYPE', 'wayland'), ('npm_node_execpath', '/usr/local/bin/node'), ('SHLVL', '3'), ('LD_LIBRARY_PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('npm_config_noproxy', ''), ('VIPSHOME', '/target'), ('DSH_SESSION_ID', 'session-e6b2575b-f219-4990-8801-e6f4c7d9d65d'), ('HOME', '/home/z'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,::1,[::1]'), ('npm_package_json', '/home/z/Documents/deepseek-work/package.json'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('npm_config_userconfig', '/home/z/.npmrc'), ('npm_config_local_prefix', '/home/z/Documents/deepseek-work'), ('SYSTEMD_EXEC_PID', '1451'), ('MAKEFLAGS', '-j2'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('COLOR', '1'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897/'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'z'), ('ALL_PROXY', 'socks://127.0.0.1:7897/'), ('DSH_WEB_URL', 'http://127.0.0.1:3080'), ('npm_config_npm_version', '11.12.1'), ('npm_config_prefix', '/usr/local'), ('http_proxy', 'http://127.0.0.1:7897/'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('npm_config_cache', '/home/z/.npm'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('npm_config_node_gyp', '/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.npm/_npx/1e7f6d9597241db0/node_modules/.bin:/home/z/Documents/deepseek-work/node_modules/.bin:/home/z/Documents/node_modules/.bin:/home/z/node_modules/.bin:/home/node_modules/.bin:/node_modules/.bin:/usr/local/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1195,unix/Ubuntu2:/tmp/.ICE-unix/1195'), ('NODE', '/usr/local/bin/node'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/0fac7c17_c733_4b4b_be86_12154b0a51ef'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('DSH_PROFILE', 'web'), ('NODE_USE_ENV_PROXY', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.1JFDZ3'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('npm_lifecycle_script', '"dsh"'), ('GNOME_TERMINAL_SERVICE', ':1.260'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('DSH_HOME', '/home/z/.dsh'), ('SHELL', '/bin/bash'), ('DSH_SHELL', '1'), ('npm_lifecycle_event', 'npx'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('DSH_PROFILE_DIR', '/home/z/.dsh/profiles/web'), ('npm_config_globalconfig', '/usr/local/etc/npmrc'), ('npm_config_init_module', '/home/z/.npm-init.js'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('npm_execpath', '/usr/local/lib/node_modules/npm/bin/npm-cli.js'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('npm_config_global_prefix', '/usr/local'), ('npm_command', 'exec'), ('PYTHONPATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897/'), ('DSH_INSTALL_DIR', '/home/z/.npm/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh'), ('COLCON', '1'), ('DSH_NODE_EXECUTABLE', '/usr/local/bin/node'), ('VTE_VERSION', '6800'), ('EDITOR', 'vi'), ('CMAKE_PREFIX_PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble'), ('INIT_CWD', '/home/z/Documents/deepseek-work')]), 'shell': False}
+[0.035759] (rm_interfaces) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.099861] (-) TimerEvent: {}
+[0.123782] (rm_interfaces) StdoutLine: {'line': b'-- Override CMake install command with custom implementation using symlinks instead of copying resources\n'}
+[0.127886] (rm_interfaces) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)\n'}
+[0.128624] (rm_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.130059] (rm_interfaces) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.146548] (rm_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.163338] (rm_interfaces) StdoutLine: {'line': b'-- Found geometry_msgs: 4.9.2 (/opt/ros/humble/share/geometry_msgs/cmake)\n'}
+[0.199992] (-) TimerEvent: {}
+[0.300203] (-) TimerEvent: {}
+[0.400458] (-) TimerEvent: {}
+[0.458388] (rm_interfaces) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.10.1 (/opt/ros/humble/share/ament_cmake_ros/cmake)\n'}
+[0.500597] (-) TimerEvent: {}
+[0.600811] (-) TimerEvent: {}
+[0.626726] (rm_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.700902] (-) TimerEvent: {}
+[0.801097] (-) TimerEvent: {}
+[0.881562] (rm_interfaces) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.899715] (rm_interfaces) StdoutLine: {'line': b'-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)\n'}
+[0.901202] (-) TimerEvent: {}
+[0.925128] (rm_interfaces) StdoutLine: {'line': b'-- Using PYTHON_EXECUTABLE: /usr/bin/python3\n'}
+[0.925288] (rm_interfaces) StdoutLine: {'line': b'-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10\n'}
+[0.925333] (rm_interfaces) StdoutLine: {'line': b'-- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so\n'}
+[1.001313] (-) TimerEvent: {}
+[1.027508] (rm_interfaces) StdoutLine: {'line': b'-- Configuring done\n'}
+[1.069256] (rm_interfaces) StdoutLine: {'line': b'-- Generating done\n'}
+[1.079349] (rm_interfaces) StdoutLine: {'line': b'-- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces\n'}
+[1.101451] (-) TimerEvent: {}
+[1.103119] (rm_interfaces) StdoutLine: {'line': b'[  0%] Generating C code for ROS interfaces\n'}
+[1.112198] (rm_interfaces) StdoutLine: {'line': b'[  1%] Generating Rust code for ROS interfaces\n'}
+[1.201537] (-) TimerEvent: {}
+[1.301724] (-) TimerEvent: {}
+[1.402088] (-) TimerEvent: {}
+[1.502287] (-) TimerEvent: {}
+[1.602483] (-) TimerEvent: {}
+[1.702701] (-) TimerEvent: {}
+[1.706762] (rm_interfaces) StdoutLine: {'line': b'[  1%] Built target rm_interfaces__rs\n'}
+[1.727580] (rm_interfaces) StdoutLine: {'line': b'[  1%] Generating C++ code for ROS interfaces\n'}
+[1.802799] (-) TimerEvent: {}
+[1.903021] (-) TimerEvent: {}
+[2.003250] (-) TimerEvent: {}
+[2.103468] (-) TimerEvent: {}
+[2.203619] (-) TimerEvent: {}
+[2.303866] (-) TimerEvent: {}
+[2.404050] (-) TimerEvent: {}
+[2.504224] (-) TimerEvent: {}
+[2.604437] (-) TimerEvent: {}
+[2.704656] (-) TimerEvent: {}
+[2.741283] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_generator_c\n'}
+[2.751683] (rm_interfaces) StdoutLine: {'line': b'[  2%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/armor__functions.c.o\n'}
+[2.804791] (-) TimerEvent: {}
+[2.830104] (rm_interfaces) StdoutLine: {'line': b'[  2%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/armors__functions.c.o\n'}
+[2.904901] (-) TimerEvent: {}
+[2.941434] (rm_interfaces) StdoutLine: {'line': b'[  3%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/target__functions.c.o\n'}
+[3.005014] (-) TimerEvent: {}
+[3.006773] (rm_interfaces) StdoutLine: {'line': b'[  3%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/rune_target__functions.c.o\n'}
+[3.105176] (-) TimerEvent: {}
+[3.114870] (rm_interfaces) StdoutLine: {'line': b'[  4%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/point2d__functions.c.o\n'}
+[3.177925] (rm_interfaces) StdoutLine: {'line': b'[  5%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/gimbal_cmd__functions.c.o\n'}
+[3.205283] (-) TimerEvent: {}
+[3.252327] (rm_interfaces) StdoutLine: {'line': b'[  5%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/chassis_cmd__functions.c.o\n'}
+[3.305447] (-) TimerEvent: {}
+[3.315195] (rm_interfaces) StdoutLine: {'line': b'[  5%] Built target rm_interfaces__cpp\n'}
+[3.322525] (rm_interfaces) StdoutLine: {'line': b'[  6%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/debug_armor__functions.c.o\n'}
+[3.341459] (rm_interfaces) StdoutLine: {'line': b'[  6%] Built target ament_cmake_python_symlink_rm_interfaces\n'}
+[3.348445] (rm_interfaces) StdoutLine: {'line': b'[  6%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/debug_armors__functions.c.o\n'}
+[3.405606] (-) TimerEvent: {}
+[3.406385] (rm_interfaces) StdoutLine: {'line': b'[  7%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/stabilization_target__functions.c.o\n'}
+[3.418640] (rm_interfaces) StdoutLine: {'line': b'[  7%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/debug_stabilization__functions.c.o\n'}
+[3.477362] (rm_interfaces) StdoutLine: {'line': b'[  8%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/tracker_diagnostics__functions.c.o\n'}
+[3.489390] (rm_interfaces) StdoutLine: {'line': b'[  9%] Generating C++ type support for eProsima Fast-RTPS\n'}
+[3.505712] (-) TimerEvent: {}
+[3.546242] (rm_interfaces) StdoutLine: {'line': b'[ 10%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/pipeline_timing__functions.c.o\n'}
+[3.605806] (-) TimerEvent: {}
+[3.613464] (rm_interfaces) StdoutLine: {'line': b'[ 10%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/debug_rune_angle__functions.c.o\n'}
+[3.686205] (rm_interfaces) StdoutLine: {'line': b'[ 11%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/measurement__functions.c.o\n'}
+[3.705912] (-) TimerEvent: {}
+[3.743919] (rm_interfaces) StdoutLine: {'line': b'[ 11%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/judge_system_data__functions.c.o\n'}
+[3.806010] (-) TimerEvent: {}
+[3.808661] (rm_interfaces) StdoutLine: {'line': b'[ 12%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/operator_command__functions.c.o\n'}
+[3.870790] (rm_interfaces) StdoutLine: {'line': b'[ 12%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/msg/detail/serial_receive_data__functions.c.o\n'}
+[3.906137] (-) TimerEvent: {}
+[3.933178] (rm_interfaces) StdoutLine: {'line': b'[ 13%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_c.dir/rosidl_generator_c/rm_interfaces/srv/detail/set_mode__functions.c.o\n'}
+[4.006421] (-) TimerEvent: {}
+[4.028391] (rm_interfaces) StdoutLine: {'line': b'[ 14%] Linking C shared library librm_interfaces__rosidl_generator_c.so\n'}
+[4.064884] (rm_interfaces) StdoutLine: {'line': b'[ 14%] Built target rm_interfaces__rosidl_generator_c\n'}
+[4.076341] (rm_interfaces) StdoutLine: {'line': b'[ 15%] Generating C++ introspection for ROS interfaces\n'}
+[4.106580] (-) TimerEvent: {}
+[4.206744] (-) TimerEvent: {}
+[4.306912] (-) TimerEvent: {}
+[4.407097] (-) TimerEvent: {}
+[4.507300] (-) TimerEvent: {}
+[4.607497] (-) TimerEvent: {}
+[4.610368] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_typesupport_fastrtps_cpp\n'}
+[4.624266] (rm_interfaces) StdoutLine: {'line': b'[ 15%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/armor__type_support.cpp.o\n'}
+[4.707602] (-) TimerEvent: {}
+[4.807771] (-) TimerEvent: {}
+[4.878483] (rm_interfaces) StdoutLine: {'line': b'[ 16%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/armors__type_support.cpp.o\n'}
+[4.907862] (-) TimerEvent: {}
+[5.008123] (-) TimerEvent: {}
+[5.067663] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_typesupport_introspection_cpp\n'}
+[5.079017] (rm_interfaces) StdoutLine: {'line': b'[ 16%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/armor__type_support.cpp.o\n'}
+[5.108258] (-) TimerEvent: {}
+[5.208447] (-) TimerEvent: {}
+[5.222424] (rm_interfaces) StdoutLine: {'line': b'[ 16%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/target__type_support.cpp.o\n'}
+[5.308550] (-) TimerEvent: {}
+[5.327207] (rm_interfaces) StdoutLine: {'line': b'[ 17%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/armors__type_support.cpp.o\n'}
+[5.408617] (-) TimerEvent: {}
+[5.491536] (rm_interfaces) StdoutLine: {'line': b'[ 18%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/rune_target__type_support.cpp.o\n'}
+[5.508724] (-) TimerEvent: {}
+[5.608914] (-) TimerEvent: {}
+[5.629039] (rm_interfaces) StdoutLine: {'line': b'[ 18%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/target__type_support.cpp.o\n'}
+[5.709015] (-) TimerEvent: {}
+[5.750591] (rm_interfaces) StdoutLine: {'line': b'[ 18%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/point2d__type_support.cpp.o\n'}
+[5.809193] (-) TimerEvent: {}
+[5.894338] (rm_interfaces) StdoutLine: {'line': b'[ 19%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/rune_target__type_support.cpp.o\n'}
+[5.909292] (-) TimerEvent: {}
+[6.001019] (rm_interfaces) StdoutLine: {'line': b'[ 20%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/gimbal_cmd__type_support.cpp.o\n'}
+[6.009441] (-) TimerEvent: {}
+[6.109623] (-) TimerEvent: {}
+[6.160982] (rm_interfaces) StdoutLine: {'line': b'[ 20%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/point2d__type_support.cpp.o\n'}
+[6.209723] (-) TimerEvent: {}
+[6.276378] (rm_interfaces) StdoutLine: {'line': b'[ 21%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/chassis_cmd__type_support.cpp.o\n'}
+[6.309831] (-) TimerEvent: {}
+[6.407849] (rm_interfaces) StdoutLine: {'line': b'[ 22%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/gimbal_cmd__type_support.cpp.o\n'}
+[6.409896] (-) TimerEvent: {}
+[6.510036] (-) TimerEvent: {}
+[6.542327] (rm_interfaces) StdoutLine: {'line': b'[ 22%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/debug_armor__type_support.cpp.o\n'}
+[6.610206] (-) TimerEvent: {}
+[6.658394] (rm_interfaces) StdoutLine: {'line': b'[ 23%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/chassis_cmd__type_support.cpp.o\n'}
+[6.710320] (-) TimerEvent: {}
+[6.800814] (rm_interfaces) StdoutLine: {'line': b'[ 24%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/debug_armors__type_support.cpp.o\n'}
+[6.810438] (-) TimerEvent: {}
+[6.910620] (-) TimerEvent: {}
+[6.910908] (rm_interfaces) StdoutLine: {'line': b'[ 24%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/debug_armor__type_support.cpp.o\n'}
+[7.010743] (-) TimerEvent: {}
+[7.110940] (-) TimerEvent: {}
+[7.118010] (rm_interfaces) StdoutLine: {'line': b'[ 24%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/stabilization_target__type_support.cpp.o\n'}
+[7.177574] (rm_interfaces) StdoutLine: {'line': b'[ 25%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/debug_armors__type_support.cpp.o\n'}
+[7.211036] (-) TimerEvent: {}
+[7.311259] (-) TimerEvent: {}
+[7.379989] (rm_interfaces) StdoutLine: {'line': b'[ 26%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/debug_stabilization__type_support.cpp.o\n'}
+[7.411413] (-) TimerEvent: {}
+[7.478794] (rm_interfaces) StdoutLine: {'line': b'[ 26%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/stabilization_target__type_support.cpp.o\n'}
+[7.511616] (-) TimerEvent: {}
+[7.611782] (-) TimerEvent: {}
+[7.708519] (rm_interfaces) StdoutLine: {'line': b'[ 26%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/tracker_diagnostics__type_support.cpp.o\n'}
+[7.711853] (-) TimerEvent: {}
+[7.754086] (rm_interfaces) StdoutLine: {'line': b'[ 27%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/debug_stabilization__type_support.cpp.o\n'}
+[7.811959] (-) TimerEvent: {}
+[7.912139] (-) TimerEvent: {}
+[7.981574] (rm_interfaces) StdoutLine: {'line': b'[ 28%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/pipeline_timing__type_support.cpp.o\n'}
+[8.012305] (-) TimerEvent: {}
+[8.059297] (rm_interfaces) StdoutLine: {'line': b'[ 28%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/tracker_diagnostics__type_support.cpp.o\n'}
+[8.112500] (-) TimerEvent: {}
+[8.212685] (-) TimerEvent: {}
+[8.312924] (-) TimerEvent: {}
+[8.319585] (rm_interfaces) StdoutLine: {'line': b'[ 29%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/pipeline_timing__type_support.cpp.o\n'}
+[8.330987] (rm_interfaces) StdoutLine: {'line': b'[ 30%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/debug_rune_angle__type_support.cpp.o\n'}
+[8.413090] (-) TimerEvent: {}
+[8.513315] (-) TimerEvent: {}
+[8.591798] (rm_interfaces) StdoutLine: {'line': b'[ 30%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/measurement__type_support.cpp.o\n'}
+[8.613447] (-) TimerEvent: {}
+[8.682916] (rm_interfaces) StdoutLine: {'line': b'[ 31%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/debug_rune_angle__type_support.cpp.o\n'}
+[8.713585] (-) TimerEvent: {}
+[8.813771] (-) TimerEvent: {}
+[8.844804] (rm_interfaces) StdoutLine: {'line': b'[ 32%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/judge_system_data__type_support.cpp.o\n'}
+[8.913875] (-) TimerEvent: {}
+[8.921180] (rm_interfaces) StdoutLine: {'line': b'[ 32%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/measurement__type_support.cpp.o\n'}
+[9.013974] (-) TimerEvent: {}
+[9.114213] (-) TimerEvent: {}
+[9.119310] (rm_interfaces) StdoutLine: {'line': b'[ 32%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/operator_command__type_support.cpp.o\n'}
+[9.146621] (rm_interfaces) StdoutLine: {'line': b'[ 33%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/judge_system_data__type_support.cpp.o\n'}
+[9.214414] (-) TimerEvent: {}
+[9.314658] (-) TimerEvent: {}
+[9.376628] (rm_interfaces) StdoutLine: {'line': b'[ 34%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/msg/detail/dds_fastrtps/serial_receive_data__type_support.cpp.o\n'}
+[9.392129] (rm_interfaces) StdoutLine: {'line': b'[ 34%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/operator_command__type_support.cpp.o\n'}
+[9.414756] (-) TimerEvent: {}
+[9.514930] (-) TimerEvent: {}
+[9.615138] (-) TimerEvent: {}
+[9.645132] (rm_interfaces) StdoutLine: {'line': b'[ 35%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/rm_interfaces/srv/detail/dds_fastrtps/set_mode__type_support.cpp.o\n'}
+[9.645295] (rm_interfaces) StdoutLine: {'line': b'[ 35%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/msg/detail/serial_receive_data__type_support.cpp.o\n'}
+[9.715282] (-) TimerEvent: {}
+[9.815485] (-) TimerEvent: {}
+[9.896490] (rm_interfaces) StdoutLine: {'line': b'[ 35%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/rm_interfaces/srv/detail/set_mode__type_support.cpp.o\n'}
+[9.915585] (-) TimerEvent: {}
+[9.923657] (rm_interfaces) StdoutLine: {'line': b'[ 36%] Linking CXX shared library librm_interfaces__rosidl_typesupport_fastrtps_cpp.so\n'}
+[9.993418] (rm_interfaces) StdoutLine: {'line': b'[ 36%] Built target rm_interfaces__rosidl_typesupport_fastrtps_cpp\n'}
+[10.004451] (rm_interfaces) StdoutLine: {'line': b'[ 37%] Generating C++ type support dispatch for ROS interfaces\n'}
+[10.015693] (-) TimerEvent: {}
+[10.115856] (-) TimerEvent: {}
+[10.147310] (rm_interfaces) StdoutLine: {'line': b'[ 38%] Linking CXX shared library librm_interfaces__rosidl_typesupport_introspection_cpp.so\n'}
+[10.216000] (-) TimerEvent: {}
+[10.226671] (rm_interfaces) StdoutLine: {'line': b'[ 38%] Built target rm_interfaces__rosidl_typesupport_introspection_cpp\n'}
+[10.316121] (-) TimerEvent: {}
+[10.385210] (rm_interfaces) StdoutLine: {'line': b'running egg_info\n'}
+[10.385536] (rm_interfaces) StdoutLine: {'line': b'writing rm_interfaces.egg-info/PKG-INFO\n'}
+[10.385742] (rm_interfaces) StdoutLine: {'line': b'writing dependency_links to rm_interfaces.egg-info/dependency_links.txt\n'}
+[10.385939] (rm_interfaces) StdoutLine: {'line': b'writing top-level names to rm_interfaces.egg-info/top_level.txt\n'}
+[10.387668] (rm_interfaces) StdoutLine: {'line': b"reading manifest file 'rm_interfaces.egg-info/SOURCES.txt'\n"}
+[10.388307] (rm_interfaces) StdoutLine: {'line': b"writing manifest file 'rm_interfaces.egg-info/SOURCES.txt'\n"}
+[10.408840] (rm_interfaces) StdoutLine: {'line': b'[ 38%] Built target ament_cmake_python_build_rm_interfaces_egg\n'}
+[10.416249] (-) TimerEvent: {}
+[10.418850] (rm_interfaces) StdoutLine: {'line': b'[ 39%] Generating C type support for eProsima Fast-RTPS\n'}
+[10.516374] (-) TimerEvent: {}
+[10.616601] (-) TimerEvent: {}
+[10.716772] (-) TimerEvent: {}
+[10.767924] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_typesupport_cpp\n'}
+[10.779007] (rm_interfaces) StdoutLine: {'line': b'[ 39%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/armor__type_support.cpp.o\n'}
+[10.816862] (-) TimerEvent: {}
+[10.917079] (-) TimerEvent: {}
+[10.966720] (rm_interfaces) StdoutLine: {'line': b'[ 40%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/armors__type_support.cpp.o\n'}
+[11.017179] (-) TimerEvent: {}
+[11.117337] (-) TimerEvent: {}
+[11.144381] (rm_interfaces) StdoutLine: {'line': b'[ 40%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/target__type_support.cpp.o\n'}
+[11.217468] (-) TimerEvent: {}
+[11.312850] (rm_interfaces) StdoutLine: {'line': b'[ 41%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/rune_target__type_support.cpp.o\n'}
+[11.317709] (-) TimerEvent: {}
+[11.417930] (-) TimerEvent: {}
+[11.483326] (rm_interfaces) StdoutLine: {'line': b'[ 41%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/point2d__type_support.cpp.o\n'}
+[11.495516] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_typesupport_fastrtps_c\n'}
+[11.510277] (rm_interfaces) StdoutLine: {'line': b'[ 41%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/armor__type_support_c.cpp.o\n'}
+[11.518038] (-) TimerEvent: {}
+[11.618321] (-) TimerEvent: {}
+[11.658508] (rm_interfaces) StdoutLine: {'line': b'[ 42%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/gimbal_cmd__type_support.cpp.o\n'}
+[11.718448] (-) TimerEvent: {}
+[11.745552] (rm_interfaces) StdoutLine: {'line': b'[ 43%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/armors__type_support_c.cpp.o\n'}
+[11.818552] (-) TimerEvent: {}
+[11.822960] (rm_interfaces) StdoutLine: {'line': b'[ 44%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/chassis_cmd__type_support.cpp.o\n'}
+[11.918628] (-) TimerEvent: {}
+[11.969945] (rm_interfaces) StdoutLine: {'line': b'[ 44%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/target__type_support_c.cpp.o\n'}
+[11.988116] (rm_interfaces) StdoutLine: {'line': b'[ 44%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/debug_armor__type_support.cpp.o\n'}
+[12.018816] (-) TimerEvent: {}
+[12.119043] (-) TimerEvent: {}
+[12.153397] (rm_interfaces) StdoutLine: {'line': b'[ 45%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/debug_armors__type_support.cpp.o\n'}
+[12.206507] (rm_interfaces) StdoutLine: {'line': b'[ 46%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/rune_target__type_support_c.cpp.o\n'}
+[12.219225] (-) TimerEvent: {}
+[12.319424] (-) TimerEvent: {}
+[12.323528] (rm_interfaces) StdoutLine: {'line': b'[ 46%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/stabilization_target__type_support.cpp.o\n'}
+[12.419537] (-) TimerEvent: {}
+[12.428519] (rm_interfaces) StdoutLine: {'line': b'[ 46%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/point2d__type_support_c.cpp.o\n'}
+[12.500754] (rm_interfaces) StdoutLine: {'line': b'[ 47%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/debug_stabilization__type_support.cpp.o\n'}
+[12.519705] (-) TimerEvent: {}
+[12.619897] (-) TimerEvent: {}
+[12.660640] (rm_interfaces) StdoutLine: {'line': b'[ 48%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/gimbal_cmd__type_support_c.cpp.o\n'}
+[12.677286] (rm_interfaces) StdoutLine: {'line': b'[ 48%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/tracker_diagnostics__type_support.cpp.o\n'}
+[12.720034] (-) TimerEvent: {}
+[12.820249] (-) TimerEvent: {}
+[12.856271] (rm_interfaces) StdoutLine: {'line': b'[ 49%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/pipeline_timing__type_support.cpp.o\n'}
+[12.901618] (rm_interfaces) StdoutLine: {'line': b'[ 49%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/chassis_cmd__type_support_c.cpp.o\n'}
+[12.920371] (-) TimerEvent: {}
+[13.020590] (-) TimerEvent: {}
+[13.035603] (rm_interfaces) StdoutLine: {'line': b'[ 50%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/debug_rune_angle__type_support.cpp.o\n'}
+[13.120696] (-) TimerEvent: {}
+[13.124691] (rm_interfaces) StdoutLine: {'line': b'[ 51%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/debug_armor__type_support_c.cpp.o\n'}
+[13.207066] (rm_interfaces) StdoutLine: {'line': b'[ 51%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/measurement__type_support.cpp.o\n'}
+[13.220881] (-) TimerEvent: {}
+[13.321122] (-) TimerEvent: {}
+[13.361463] (rm_interfaces) StdoutLine: {'line': b'[ 52%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/debug_armors__type_support_c.cpp.o\n'}
+[13.371405] (rm_interfaces) StdoutLine: {'line': b'[ 53%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/judge_system_data__type_support.cpp.o\n'}
+[13.421293] (-) TimerEvent: {}
+[13.521712] (-) TimerEvent: {}
+[13.540514] (rm_interfaces) StdoutLine: {'line': b'[ 53%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/operator_command__type_support.cpp.o\n'}
+[13.595193] (rm_interfaces) StdoutLine: {'line': b'[ 53%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/stabilization_target__type_support_c.cpp.o\n'}
+[13.621809] (-) TimerEvent: {}
+[13.715620] (rm_interfaces) StdoutLine: {'line': b'[ 54%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/msg/serial_receive_data__type_support.cpp.o\n'}
+[13.721936] (-) TimerEvent: {}
+[13.822216] (-) TimerEvent: {}
+[13.878546] (rm_interfaces) StdoutLine: {'line': b'[ 55%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/debug_stabilization__type_support_c.cpp.o\n'}
+[13.900632] (rm_interfaces) StdoutLine: {'line': b'[ 55%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/rm_interfaces/srv/set_mode__type_support.cpp.o\n'}
+[13.922360] (-) TimerEvent: {}
+[14.022692] (-) TimerEvent: {}
+[14.073534] (rm_interfaces) StdoutLine: {'line': b'[ 56%] Linking CXX shared library librm_interfaces__rosidl_typesupport_cpp.so\n'}
+[14.110354] (rm_interfaces) StdoutLine: {'line': b'[ 56%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/tracker_diagnostics__type_support_c.cpp.o\n'}
+[14.114697] (rm_interfaces) StdoutLine: {'line': b'[ 56%] Built target rm_interfaces__rosidl_typesupport_cpp\n'}
+[14.122802] (-) TimerEvent: {}
+[14.126117] (rm_interfaces) StdoutLine: {'line': b'[ 57%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/pipeline_timing__type_support_c.cpp.o\n'}
+[14.223035] (-) TimerEvent: {}
+[14.323332] (-) TimerEvent: {}
+[14.342022] (rm_interfaces) StdoutLine: {'line': b'[ 57%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/debug_rune_angle__type_support_c.cpp.o\n'}
+[14.383494] (rm_interfaces) StdoutLine: {'line': b'[ 58%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/measurement__type_support_c.cpp.o\n'}
+[14.423475] (-) TimerEvent: {}
+[14.523745] (-) TimerEvent: {}
+[14.561077] (rm_interfaces) StdoutLine: {'line': b'[ 59%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/judge_system_data__type_support_c.cpp.o\n'}
+[14.606553] (rm_interfaces) StdoutLine: {'line': b'[ 59%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/operator_command__type_support_c.cpp.o\n'}
+[14.623828] (-) TimerEvent: {}
+[14.724014] (-) TimerEvent: {}
+[14.799584] (rm_interfaces) StdoutLine: {'line': b'[ 60%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/msg/detail/serial_receive_data__type_support_c.cpp.o\n'}
+[14.824129] (-) TimerEvent: {}
+[14.826763] (rm_interfaces) StdoutLine: {'line': b'[ 60%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/rm_interfaces/srv/detail/set_mode__type_support_c.cpp.o\n'}
+[14.924229] (-) TimerEvent: {}
+[15.024423] (-) TimerEvent: {}
+[15.028693] (rm_interfaces) StdoutLine: {'line': b'[ 61%] Generating C introspection for ROS interfaces\n'}
+[15.061819] (rm_interfaces) StdoutLine: {'line': b'[ 62%] Linking CXX shared library librm_interfaces__rosidl_typesupport_fastrtps_c.so\n'}
+[15.124505] (-) TimerEvent: {}
+[15.127002] (rm_interfaces) StdoutLine: {'line': b'[ 62%] Built target rm_interfaces__rosidl_typesupport_fastrtps_c\n'}
+[15.137542] (rm_interfaces) StdoutLine: {'line': b'[ 63%] Generating C type support dispatch for ROS interfaces\n'}
+[15.224616] (-) TimerEvent: {}
+[15.324796] (-) TimerEvent: {}
+[15.425018] (-) TimerEvent: {}
+[15.525207] (-) TimerEvent: {}
+[15.625446] (-) TimerEvent: {}
+[15.725608] (-) TimerEvent: {}
+[15.825784] (-) TimerEvent: {}
+[15.896664] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_typesupport_c\n'}
+[15.908025] (rm_interfaces) StdoutLine: {'line': b'[ 63%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/armor__type_support.cpp.o\n'}
+[15.925882] (-) TimerEvent: {}
+[15.931274] (rm_interfaces) StdoutLine: {'line': b'[ 64%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/armors__type_support.cpp.o\n'}
+[15.961800] (rm_interfaces) StdoutLine: {'line': b'[ 64%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/target__type_support.cpp.o\n'}
+[15.993723] (rm_interfaces) StdoutLine: {'line': b'[ 65%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/rune_target__type_support.cpp.o\n'}
+[16.018055] (rm_interfaces) StdoutLine: {'line': b'[ 65%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/point2d__type_support.cpp.o\n'}
+[16.026018] (-) TimerEvent: {}
+[16.042863] (rm_interfaces) StdoutLine: {'line': b'[ 66%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/gimbal_cmd__type_support.cpp.o\n'}
+[16.068089] (rm_interfaces) StdoutLine: {'line': b'[ 66%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/chassis_cmd__type_support.cpp.o\n'}
+[16.081909] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_typesupport_introspection_c\n'}
+[16.093607] (rm_interfaces) StdoutLine: {'line': b'[ 66%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/armor__type_support.c.o\n'}
+[16.094024] (rm_interfaces) StdoutLine: {'line': b'[ 67%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/debug_armor__type_support.cpp.o\n'}
+[16.123567] (rm_interfaces) StdoutLine: {'line': b'[ 68%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/armors__type_support.c.o\n'}
+[16.123693] (rm_interfaces) StdoutLine: {'line': b'[ 69%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/debug_armors__type_support.cpp.o\n'}
+[16.126138] (-) TimerEvent: {}
+[16.147175] (rm_interfaces) StdoutLine: {'line': b'[ 69%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/stabilization_target__type_support.cpp.o\n'}
+[16.162753] (rm_interfaces) StdoutLine: {'line': b'[ 69%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/target__type_support.c.o\n'}
+[16.175597] (rm_interfaces) StdoutLine: {'line': b'[ 70%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/debug_stabilization__type_support.cpp.o\n'}
+[16.195602] (rm_interfaces) StdoutLine: {'line': b'[ 71%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/rune_target__type_support.c.o\n'}
+[16.201800] (rm_interfaces) StdoutLine: {'line': b'[ 71%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/tracker_diagnostics__type_support.cpp.o\n'}
+[16.226243] (-) TimerEvent: {}
+[16.226792] (rm_interfaces) StdoutLine: {'line': b'[ 72%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/point2d__type_support.c.o\n'}
+[16.226967] (rm_interfaces) StdoutLine: {'line': b'[ 72%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/pipeline_timing__type_support.cpp.o\n'}
+[16.254263] (rm_interfaces) StdoutLine: {'line': b'[ 73%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/gimbal_cmd__type_support.c.o\n'}
+[16.254517] (rm_interfaces) StdoutLine: {'line': b'[ 73%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/debug_rune_angle__type_support.cpp.o\n'}
+[16.278615] (rm_interfaces) StdoutLine: {'line': b'[ 74%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/measurement__type_support.cpp.o\n'}
+[16.293943] (rm_interfaces) StdoutLine: {'line': b'[ 74%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/chassis_cmd__type_support.c.o\n'}
+[16.310782] (rm_interfaces) StdoutLine: {'line': b'[ 75%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/judge_system_data__type_support.cpp.o\n'}
+[16.324732] (rm_interfaces) StdoutLine: {'line': b'[ 76%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/debug_armor__type_support.c.o\n'}
+[16.326332] (-) TimerEvent: {}
+[16.343010] (rm_interfaces) StdoutLine: {'line': b'[ 76%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/operator_command__type_support.cpp.o\n'}
+[16.358023] (rm_interfaces) StdoutLine: {'line': b'[ 77%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/debug_armors__type_support.c.o\n'}
+[16.367417] (rm_interfaces) StdoutLine: {'line': b'[ 78%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/msg/serial_receive_data__type_support.cpp.o\n'}
+[16.394733] (rm_interfaces) StdoutLine: {'line': b'[ 78%] Building CXX object CMakeFiles/rm_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/rm_interfaces/srv/set_mode__type_support.cpp.o\n'}
+[16.396256] (rm_interfaces) StdoutLine: {'line': b'[ 78%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/stabilization_target__type_support.c.o\n'}
+[16.420378] (rm_interfaces) StdoutLine: {'line': b'[ 79%] Linking CXX shared library librm_interfaces__rosidl_typesupport_c.so\n'}
+[16.426457] (-) TimerEvent: {}
+[16.431848] (rm_interfaces) StdoutLine: {'line': b'[ 80%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/debug_stabilization__type_support.c.o\n'}
+[16.455953] (rm_interfaces) StdoutLine: {'line': b'[ 80%] Built target rm_interfaces__rosidl_typesupport_c\n'}
+[16.461856] (rm_interfaces) StdoutLine: {'line': b'[ 80%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/tracker_diagnostics__type_support.c.o\n'}
+[16.472818] (rm_interfaces) StdoutLine: {'line': b'[ 81%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/pipeline_timing__type_support.c.o\n'}
+[16.495516] (rm_interfaces) StdoutLine: {'line': b'[ 81%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/debug_rune_angle__type_support.c.o\n'}
+[16.519600] (rm_interfaces) StdoutLine: {'line': b'[ 82%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/measurement__type_support.c.o\n'}
+[16.524239] (rm_interfaces) StdoutLine: {'line': b'[ 83%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/judge_system_data__type_support.c.o\n'}
+[16.526562] (-) TimerEvent: {}
+[16.548458] (rm_interfaces) StdoutLine: {'line': b'[ 83%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/operator_command__type_support.c.o\n'}
+[16.554180] (rm_interfaces) StdoutLine: {'line': b'[ 84%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/msg/detail/serial_receive_data__type_support.c.o\n'}
+[16.576887] (rm_interfaces) StdoutLine: {'line': b'[ 84%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/rm_interfaces/srv/detail/set_mode__type_support.c.o\n'}
+[16.610418] (rm_interfaces) StdoutLine: {'line': b'[ 85%] Linking C shared library librm_interfaces__rosidl_typesupport_introspection_c.so\n'}
+[16.626623] (-) TimerEvent: {}
+[16.647493] (rm_interfaces) StdoutLine: {'line': b'[ 85%] Built target rm_interfaces__rosidl_typesupport_introspection_c\n'}
+[16.667847] (rm_interfaces) StdoutLine: {'line': b'[ 85%] Built target rm_interfaces\n'}
+[16.688316] (rm_interfaces) StdoutLine: {'line': b'[ 86%] Generating Python code for ROS interfaces\n'}
+[16.726767] (-) TimerEvent: {}
+[16.826932] (-) TimerEvent: {}
+[16.927089] (-) TimerEvent: {}
+[17.027245] (-) TimerEvent: {}
+[17.127417] (-) TimerEvent: {}
+[17.227627] (-) TimerEvent: {}
+[17.327790] (-) TimerEvent: {}
+[17.427976] (-) TimerEvent: {}
+[17.528250] (-) TimerEvent: {}
+[17.628497] (-) TimerEvent: {}
+[17.728676] (-) TimerEvent: {}
+[17.828827] (-) TimerEvent: {}
+[17.929018] (-) TimerEvent: {}
+[18.029182] (-) TimerEvent: {}
+[18.129341] (-) TimerEvent: {}
+[18.229604] (-) TimerEvent: {}
+[18.329761] (-) TimerEvent: {}
+[18.429931] (-) TimerEvent: {}
+[18.530106] (-) TimerEvent: {}
+[18.532518] (rm_interfaces) StdoutLine: {'line': b'[ 86%] Built target rm_interfaces__py\n'}
+[18.548666] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_generator_py\n'}
+[18.561358] (rm_interfaces) StdoutLine: {'line': b'[ 87%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_armors_s.c.o\n'}
+[18.562837] (rm_interfaces) StdoutLine: {'line': b'[ 87%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_armor_s.c.o\n'}
+[18.630263] (-) TimerEvent: {}
+[18.646219] (rm_interfaces) StdoutLine: {'line': b'[ 87%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_target_s.c.o\n'}
+[18.649475] (rm_interfaces) StdoutLine: {'line': b'[ 88%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_rune_target_s.c.o\n'}
+[18.730350] (-) TimerEvent: {}
+[18.733051] (rm_interfaces) StdoutLine: {'line': b'[ 88%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_point2d_s.c.o\n'}
+[18.767340] (rm_interfaces) StdoutLine: {'line': b'[ 89%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_gimbal_cmd_s.c.o\n'}
+[18.822392] (rm_interfaces) StdoutLine: {'line': b'[ 90%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_chassis_cmd_s.c.o\n'}
+[18.830554] (-) TimerEvent: {}
+[18.856342] (rm_interfaces) StdoutLine: {'line': b'[ 90%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_debug_armor_s.c.o\n'}
+[18.913469] (rm_interfaces) StdoutLine: {'line': b'[ 91%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_debug_armors_s.c.o\n'}
+[18.930715] (-) TimerEvent: {}
+[18.967034] (rm_interfaces) StdoutLine: {'line': b'[ 91%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_stabilization_target_s.c.o\n'}
+[19.026811] (rm_interfaces) StdoutLine: {'line': b'[ 92%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_debug_stabilization_s.c.o\n'}
+[19.030793] (-) TimerEvent: {}
+[19.074113] (rm_interfaces) StdoutLine: {'line': b'[ 92%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_tracker_diagnostics_s.c.o\n'}
+[19.125734] (rm_interfaces) StdoutLine: {'line': b'[ 93%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_pipeline_timing_s.c.o\n'}
+[19.130861] (-) TimerEvent: {}
+[19.167502] (rm_interfaces) StdoutLine: {'line': b'[ 94%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_debug_rune_angle_s.c.o\n'}
+[19.230962] (-) TimerEvent: {}
+[19.242485] (rm_interfaces) StdoutLine: {'line': b'[ 94%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_measurement_s.c.o\n'}
+[19.281922] (rm_interfaces) StdoutLine: {'line': b'[ 95%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_judge_system_data_s.c.o\n'}
+[19.327355] (rm_interfaces) StdoutLine: {'line': b'[ 95%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_operator_command_s.c.o\n'}
+[19.331062] (-) TimerEvent: {}
+[19.360735] (rm_interfaces) StdoutLine: {'line': b'[ 96%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/msg/_serial_receive_data_s.c.o\n'}
+[19.415543] (rm_interfaces) StdoutLine: {'line': b'[ 96%] Building C object CMakeFiles/rm_interfaces__rosidl_generator_py.dir/rosidl_generator_py/rm_interfaces/srv/_set_mode_s.c.o\n'}
+[19.431171] (-) TimerEvent: {}
+[19.498668] (rm_interfaces) StdoutLine: {'line': b'[ 97%] Linking C shared library rosidl_generator_py/rm_interfaces/librm_interfaces__rosidl_generator_py.so\n'}
+[19.531295] (-) TimerEvent: {}
+[19.541724] (rm_interfaces) StdoutLine: {'line': b'[ 97%] Built target rm_interfaces__rosidl_generator_py\n'}
+[19.549050] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_typesupport_introspection_c__pyext\n'}
+[19.549585] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_typesupport_fastrtps_c__pyext\n'}
+[19.561561] (rm_interfaces) StdoutLine: {'line': b'[ 97%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/rm_interfaces/_rm_interfaces_s.ep.rosidl_typesupport_introspection_c.c.o\n'}
+[19.561741] (rm_interfaces) StdoutLine: {'line': b'[ 97%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/rm_interfaces/_rm_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c.o\n'}
+[19.631426] (-) TimerEvent: {}
+[19.731608] (-) TimerEvent: {}
+[19.772348] (rm_interfaces) StdoutLine: {'line': b'[ 98%] Linking C shared library rosidl_generator_py/rm_interfaces/rm_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[19.777599] (rm_interfaces) StdoutLine: {'line': b'[ 99%] Linking C shared library rosidl_generator_py/rm_interfaces/rm_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[19.809217] (rm_interfaces) StdoutLine: {'line': b'[ 99%] Built target rm_interfaces__rosidl_typesupport_fastrtps_c__pyext\n'}
+[19.810586] (rm_interfaces) StdoutLine: {'line': b'[ 99%] Built target rm_interfaces__rosidl_typesupport_introspection_c__pyext\n'}
+[19.817230] (rm_interfaces) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target rm_interfaces__rosidl_typesupport_c__pyext\n'}
+[19.827960] (rm_interfaces) StdoutLine: {'line': b'[ 99%] Building C object CMakeFiles/rm_interfaces__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/rm_interfaces/_rm_interfaces_s.ep.rosidl_typesupport_c.c.o\n'}
+[19.831667] (-) TimerEvent: {}
+[19.931805] (-) TimerEvent: {}
+[20.028599] (rm_interfaces) StdoutLine: {'line': b'[100%] Linking C shared library rosidl_generator_py/rm_interfaces/rm_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[20.031869] (-) TimerEvent: {}
+[20.059162] (rm_interfaces) StdoutLine: {'line': b'[100%] Built target rm_interfaces__rosidl_typesupport_c__pyext\n'}
+[20.069535] (rm_interfaces) CommandEnded: {'returncode': 0}
+[20.070485] (rm_interfaces) JobProgress: {'identifier': 'rm_interfaces', 'progress': 'install'}
+[20.075835] (rm_interfaces) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('HTTPS_PROXY', 'http://127.0.0.1:7897/'), ('CMAKE_BUILD_PARALLEL_LEVEL', '2'), ('no_proxy', 'localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,::1,[::1]'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('npm_config_user_agent', 'npm/11.12.1 node/v24.15.0 linux x64 workspaces/false'), ('all_proxy', 'socks://127.0.0.1:7897/'), ('XDG_SESSION_TYPE', 'wayland'), ('npm_node_execpath', '/usr/local/bin/node'), ('SHLVL', '3'), ('LD_LIBRARY_PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('npm_config_noproxy', ''), ('VIPSHOME', '/target'), ('DSH_SESSION_ID', 'session-e6b2575b-f219-4990-8801-e6f4c7d9d65d'), ('HOME', '/home/z'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,::1,[::1]'), ('npm_package_json', '/home/z/Documents/deepseek-work/package.json'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('npm_config_userconfig', '/home/z/.npmrc'), ('npm_config_local_prefix', '/home/z/Documents/deepseek-work'), ('SYSTEMD_EXEC_PID', '1451'), ('MAKEFLAGS', '-j2'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('COLOR', '1'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897/'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'z'), ('ALL_PROXY', 'socks://127.0.0.1:7897/'), ('DSH_WEB_URL', 'http://127.0.0.1:3080'), ('npm_config_npm_version', '11.12.1'), ('npm_config_prefix', '/usr/local'), ('http_proxy', 'http://127.0.0.1:7897/'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('npm_config_cache', '/home/z/.npm'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('npm_config_node_gyp', '/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.npm/_npx/1e7f6d9597241db0/node_modules/.bin:/home/z/Documents/deepseek-work/node_modules/.bin:/home/z/Documents/node_modules/.bin:/home/z/node_modules/.bin:/home/node_modules/.bin:/node_modules/.bin:/usr/local/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1195,unix/Ubuntu2:/tmp/.ICE-unix/1195'), ('NODE', '/usr/local/bin/node'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/0fac7c17_c733_4b4b_be86_12154b0a51ef'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('DSH_PROFILE', 'web'), ('NODE_USE_ENV_PROXY', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.1JFDZ3'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('npm_lifecycle_script', '"dsh"'), ('GNOME_TERMINAL_SERVICE', ':1.260'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('DSH_HOME', '/home/z/.dsh'), ('SHELL', '/bin/bash'), ('DSH_SHELL', '1'), ('npm_lifecycle_event', 'npx'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('DSH_PROFILE_DIR', '/home/z/.dsh/profiles/web'), ('npm_config_globalconfig', '/usr/local/etc/npmrc'), ('npm_config_init_module', '/home/z/.npm-init.js'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/rm_interfaces'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('npm_execpath', '/usr/local/lib/node_modules/npm/bin/npm-cli.js'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('npm_config_global_prefix', '/usr/local'), ('npm_command', 'exec'), ('PYTHONPATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897/'), ('DSH_INSTALL_DIR', '/home/z/.npm/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh'), ('COLCON', '1'), ('DSH_NODE_EXECUTABLE', '/usr/local/bin/node'), ('VTE_VERSION', '6800'), ('EDITOR', 'vi'), ('CMAKE_PREFIX_PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble'), ('INIT_CWD', '/home/z/Documents/deepseek-work')]), 'shell': False}
+[20.081020] (rm_interfaces) StdoutLine: {'line': b'-- Install configuration: "Release"\n'}
+[20.081498] (rm_interfaces) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[20.081610] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/ament_index/resource_index/rosidl_interfaces/rm_interfaces\n'}
+[20.082209] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/armor.h\n'}
+[20.082333] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/armors.h\n'}
+[20.082392] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/chassis_cmd.h\n'}
+[20.082454] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/debug_armor.h\n'}
+[20.082507] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/debug_armors.h\n'}
+[20.082563] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/debug_rune_angle.h\n'}
+[20.082631] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/debug_stabilization.h\n'}
+[20.090669] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__functions.h\n'}
+[20.090911] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__struct.h\n'}
+[20.091048] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__type_support.h\n'}
+[20.091191] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__functions.h\n'}
+[20.091299] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__struct.h\n'}
+[20.091362] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__type_support.h\n'}
+[20.091422] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__functions.h\n'}
+[20.091480] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__struct.h\n'}
+[20.091537] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__type_support.h\n'}
+[20.091605] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__functions.h\n'}
+[20.091665] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__struct.h\n'}
+[20.091723] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__type_support.h\n'}
+[20.091783] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__functions.h\n'}
+[20.091841] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__struct.h\n'}
+[20.091899] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__type_support.h\n'}
+[20.091954] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__functions.h\n'}
+[20.092011] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__struct.h\n'}
+[20.092065] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__type_support.h\n'}
+[20.092118] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__functions.h\n'}
+[20.097602] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__struct.h\n'}
+[20.106260] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__type_support.h\n'}
+[20.113337] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__functions.h\n'}
+[20.113515] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__struct.h\n'}
+[20.113714] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__type_support.h\n'}
+[20.113846] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__functions.h\n'}
+[20.114032] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__struct.h\n'}
+[20.114273] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__type_support.h\n'}
+[20.114343] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__functions.h\n'}
+[20.114400] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__struct.h\n'}
+[20.114465] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__type_support.h\n'}
+[20.114518] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__functions.h\n'}
+[20.114581] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__struct.h\n'}
+[20.114637] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__type_support.h\n'}
+[20.114695] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__functions.h\n'}
+[20.114750] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__struct.h\n'}
+[20.114805] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__type_support.h\n'}
+[20.114858] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__functions.h\n'}
+[20.114914] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__struct.h\n'}
+[20.114967] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__type_support.h\n'}
+[20.115020] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__functions.h\n'}
+[20.115073] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__struct.h\n'}
+[20.115126] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__type_support.h\n'}
+[20.115179] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__functions.h\n'}
+[20.115235] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__struct.h\n'}
+[20.115292] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__type_support.h\n'}
+[20.115350] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__functions.h\n'}
+[20.121765] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__struct.h\n'}
+[20.127606] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__type_support.h\n'}
+[20.131939] (-) TimerEvent: {}
+[20.134795] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__functions.h\n'}
+[20.134952] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__struct.h\n'}
+[20.135028] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__type_support.h\n'}
+[20.135089] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__functions.h\n'}
+[20.135317] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__struct.h\n'}
+[20.135445] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__type_support.h\n'}
+[20.135533] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/gimbal_cmd.h\n'}
+[20.135635] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/judge_system_data.h\n'}
+[20.135720] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/measurement.h\n'}
+[20.135815] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/operator_command.h\n'}
+[20.135906] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/pipeline_timing.h\n'}
+[20.136002] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/point2d.h\n'}
+[20.136092] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/rosidl_generator_c__visibility_control.h\n'}
+[20.136170] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/rune_target.h\n'}
+[20.136254] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/serial_receive_data.h\n'}
+[20.136334] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/stabilization_target.h\n'}
+[20.143405] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/target.h\n'}
+[20.143601] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/tracker_diagnostics.h\n'}
+[20.143662] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__functions.h\n'}
+[20.143719] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__struct.h\n'}
+[20.143777] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__type_support.h\n'}
+[20.143837] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/set_mode.h\n'}
+[20.143952] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/environment/library_path.sh\n'}
+[20.144007] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/environment/library_path.dsv\n'}
+[20.144106] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__rosidl_typesupport_fastrtps_c.h\n'}
+[20.144204] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__rosidl_typesupport_fastrtps_c.h\n'}
+[20.144324] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__rosidl_typesupport_fastrtps_c.h\n'}
+[20.144411] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__rosidl_typesupport_fastrtps_c.h\n'}
+[20.144464] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__rosidl_typesupport_fastrtps_c.h\n'}
+[20.144517] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__rosidl_typesupport_fastrtps_c.h\n'}
+[20.144575] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__rosidl_typesupport_fastrtps_c.h\n'}
+[20.152280] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__rosidl_typesupport_fastrtps_c.h\n'}
+[20.152704] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__rosidl_typesupport_fastrtps_c.h\n'}
+[20.152840] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__rosidl_typesupport_fastrtps_c.h\n'}
+[20.152913] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__rosidl_typesupport_fastrtps_c.h\n'}
+[20.152987] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__rosidl_typesupport_fastrtps_c.h\n'}
+[20.153053] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__rosidl_typesupport_fastrtps_c.h\n'}
+[20.153116] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__rosidl_typesupport_fastrtps_c.h\n'}
+[20.153182] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__rosidl_typesupport_fastrtps_c.h\n'}
+[20.153252] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__rosidl_typesupport_fastrtps_c.h\n'}
+[20.159663] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__rosidl_typesupport_fastrtps_c.h\n'}
+[20.159802] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__rosidl_typesupport_fastrtps_c.h\n'}
+[20.159869] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/rosidl_typesupport_fastrtps_c__visibility_control.h\n'}
+[20.159924] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__rosidl_typesupport_fastrtps_c.h\n'}
+[20.160148] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__rosidl_typesupport_introspection_c.h\n'}
+[20.160206] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__rosidl_typesupport_introspection_c.h\n'}
+[20.160258] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__rosidl_typesupport_introspection_c.h\n'}
+[20.160309] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__rosidl_typesupport_introspection_c.h\n'}
+[20.160361] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__rosidl_typesupport_introspection_c.h\n'}
+[20.160412] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__rosidl_typesupport_introspection_c.h\n'}
+[20.160464] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__rosidl_typesupport_introspection_c.h\n'}
+[20.166335] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__rosidl_typesupport_introspection_c.h\n'}
+[20.166482] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__rosidl_typesupport_introspection_c.h\n'}
+[20.166574] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__rosidl_typesupport_introspection_c.h\n'}
+[20.166633] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__rosidl_typesupport_introspection_c.h\n'}
+[20.166687] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__rosidl_typesupport_introspection_c.h\n'}
+[20.166758] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__rosidl_typesupport_introspection_c.h\n'}
+[20.166811] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__rosidl_typesupport_introspection_c.h\n'}
+[20.166863] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__rosidl_typesupport_introspection_c.h\n'}
+[20.166916] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__rosidl_typesupport_introspection_c.h\n'}
+[20.175871] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__rosidl_typesupport_introspection_c.h\n'}
+[20.176013] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__rosidl_typesupport_introspection_c.h\n'}
+[20.176068] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/rosidl_typesupport_introspection_c__visibility_control.h\n'}
+[20.176120] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__rosidl_typesupport_introspection_c.h\n'}
+[20.176526] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/armor.hpp\n'}
+[20.176648] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/armors.hpp\n'}
+[20.176730] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/chassis_cmd.hpp\n'}
+[20.176785] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/debug_armor.hpp\n'}
+[20.176836] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/debug_armors.hpp\n'}
+[20.176887] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/debug_rune_angle.hpp\n'}
+[20.176939] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/debug_stabilization.hpp\n'}
+[20.184680] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__builder.hpp\n'}
+[20.184915] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__struct.hpp\n'}
+[20.185056] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__traits.hpp\n'}
+[20.185192] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__type_support.hpp\n'}
+[20.185295] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__builder.hpp\n'}
+[20.185453] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__struct.hpp\n'}
+[20.185585] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__traits.hpp\n'}
+[20.185743] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__type_support.hpp\n'}
+[20.185906] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__builder.hpp\n'}
+[20.186099] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__struct.hpp\n'}
+[20.186275] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__traits.hpp\n'}
+[20.186400] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__type_support.hpp\n'}
+[20.186538] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__builder.hpp\n'}
+[20.186819] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__struct.hpp\n'}
+[20.186909] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__traits.hpp\n'}
+[20.186993] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__type_support.hpp\n'}
+[20.187084] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__builder.hpp\n'}
+[20.187171] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__struct.hpp\n'}
+[20.187280] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__traits.hpp\n'}
+[20.187367] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__type_support.hpp\n'}
+[20.187444] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__builder.hpp\n'}
+[20.187521] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__struct.hpp\n'}
+[20.187620] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__traits.hpp\n'}
+[20.187704] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__type_support.hpp\n'}
+[20.187778] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__builder.hpp\n'}
+[20.193690] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__struct.hpp\n'}
+[20.201886] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__traits.hpp\n'}
+[20.209594] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__type_support.hpp\n'}
+[20.216754] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__builder.hpp\n'}
+[20.217044] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__struct.hpp\n'}
+[20.217278] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__traits.hpp\n'}
+[20.217335] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__type_support.hpp\n'}
+[20.217390] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__builder.hpp\n'}
+[20.217750] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__struct.hpp\n'}
+[20.218280] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__traits.hpp\n'}
+[20.218366] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__type_support.hpp\n'}
+[20.218460] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__builder.hpp\n'}
+[20.218536] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__struct.hpp\n'}
+[20.218638] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__traits.hpp\n'}
+[20.218719] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__type_support.hpp\n'}
+[20.218804] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__builder.hpp\n'}
+[20.218880] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__struct.hpp\n'}
+[20.218979] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__traits.hpp\n'}
+[20.219074] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__type_support.hpp\n'}
+[20.219171] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__builder.hpp\n'}
+[20.219264] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__struct.hpp\n'}
+[20.219342] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__traits.hpp\n'}
+[20.219431] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__type_support.hpp\n'}
+[20.219513] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__builder.hpp\n'}
+[20.219615] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__struct.hpp\n'}
+[20.219699] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__traits.hpp\n'}
+[20.219786] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__type_support.hpp\n'}
+[20.219859] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__builder.hpp\n'}
+[20.219929] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__struct.hpp\n'}
+[20.219998] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__traits.hpp\n'}
+[20.220059] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__type_support.hpp\n'}
+[20.220122] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__builder.hpp\n'}
+[20.220199] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__struct.hpp\n'}
+[20.220259] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__traits.hpp\n'}
+[20.220326] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__type_support.hpp\n'}
+[20.220400] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__builder.hpp\n'}
+[20.228414] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__struct.hpp\n'}
+[20.232012] (-) TimerEvent: {}
+[20.235063] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__traits.hpp\n'}
+[20.242090] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__type_support.hpp\n'}
+[20.249248] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__builder.hpp\n'}
+[20.249402] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__struct.hpp\n'}
+[20.249517] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__traits.hpp\n'}
+[20.249621] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__type_support.hpp\n'}
+[20.249730] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__builder.hpp\n'}
+[20.249784] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__struct.hpp\n'}
+[20.249864] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__traits.hpp\n'}
+[20.249942] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__type_support.hpp\n'}
+[20.249996] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/gimbal_cmd.hpp\n'}
+[20.250051] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/judge_system_data.hpp\n'}
+[20.250105] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/measurement.hpp\n'}
+[20.250159] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/operator_command.hpp\n'}
+[20.250211] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/pipeline_timing.hpp\n'}
+[20.250264] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/point2d.hpp\n'}
+[20.250317] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp\n'}
+[20.250371] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/rune_target.hpp\n'}
+[20.250424] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/serial_receive_data.hpp\n'}
+[20.250477] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/stabilization_target.hpp\n'}
+[20.258207] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/target.hpp\n'}
+[20.258396] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/tracker_diagnostics.hpp\n'}
+[20.258451] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__builder.hpp\n'}
+[20.258504] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__struct.hpp\n'}
+[20.258577] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__traits.hpp\n'}
+[20.258638] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__type_support.hpp\n'}
+[20.258712] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/set_mode.hpp\n'}
+[20.259058] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.259118] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.259173] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.259226] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.259279] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.259331] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.259383] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.267473] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.267826] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.267862] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.267890] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.267920] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.267946] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.267974] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.267998] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.268038] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.278120] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.278242] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.278281] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h\n'}
+[20.278312] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__rosidl_typesupport_fastrtps_cpp.hpp\n'}
+[20.278414] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armor__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.278442] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/armors__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.278511] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/chassis_cmd__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.278535] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armor__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.278562] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_armors__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.278615] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_rune_angle__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.278653] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/debug_stabilization__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.285639] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/gimbal_cmd__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.285840] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/judge_system_data__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.285879] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/measurement__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.285907] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/operator_command__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.285940] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/pipeline_timing__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.285971] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/point2d__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.285995] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/rune_target__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.286019] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/serial_receive_data__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.286043] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/stabilization_target__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.294371] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/target__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.294447] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/msg/detail/tracker_diagnostics__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.294474] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/include/rm_interfaces/rm_interfaces/srv/detail/set_mode__rosidl_typesupport_introspection_cpp.hpp\n'}
+[20.294499] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/environment/pythonpath.sh\n'}
+[20.294550] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/environment/pythonpath.dsv\n'}
+[20.294643] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces-0.0.0-py3.10.egg-info/PKG-INFO\n'}
+[20.294690] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces-0.0.0-py3.10.egg-info/SOURCES.txt\n'}
+[20.294736] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces-0.0.0-py3.10.egg-info/dependency_links.txt\n'}
+[20.294789] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces-0.0.0-py3.10.egg-info/top_level.txt\n'}
+[20.295356] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/__init__.py\n'}
+[20.295391] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/_rm_interfaces_s.ep.rosidl_typesupport_c.c\n'}
+[20.295442] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/_rm_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c\n'}
+[20.295468] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/_rm_interfaces_s.ep.rosidl_typesupport_introspection_c.c\n'}
+[20.295493] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/librm_interfaces__rosidl_generator_py.so\n'}
+[20.295549] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/__init__.py\n'}
+[20.295599] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_armor.py\n'}
+[20.295624] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_armor_s.c\n'}
+[20.295672] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_armors.py\n'}
+[20.295698] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_armors_s.c\n'}
+[20.295748] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_chassis_cmd.py\n'}
+[20.295778] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_chassis_cmd_s.c\n'}
+[20.295824] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_armor.py\n'}
+[20.295867] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_armor_s.c\n'}
+[20.295890] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_armors.py\n'}
+[20.295943] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_armors_s.c\n'}
+[20.295967] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_rune_angle.py\n'}
+[20.296014] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_rune_angle_s.c\n'}
+[20.296037] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_stabilization.py\n'}
+[20.301929] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_stabilization_s.c\n'}
+[20.312222] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_gimbal_cmd.py\n'}
+[20.312389] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_gimbal_cmd_s.c\n'}
+[20.312425] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_judge_system_data.py\n'}
+[20.312450] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_judge_system_data_s.c\n'}
+[20.312501] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_measurement.py\n'}
+[20.312561] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_measurement_s.c\n'}
+[20.312587] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_operator_command.py\n'}
+[20.312610] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_operator_command_s.c\n'}
+[20.312639] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_pipeline_timing.py\n'}
+[20.312664] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_pipeline_timing_s.c\n'}
+[20.312693] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_point2d.py\n'}
+[20.312753] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_point2d_s.c\n'}
+[20.312785] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_rune_target.py\n'}
+[20.312810] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_rune_target_s.c\n'}
+[20.312835] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_serial_receive_data.py\n'}
+[20.312888] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_serial_receive_data_s.c\n'}
+[20.312918] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_stabilization_target.py\n'}
+[20.318736] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_stabilization_target_s.c\n'}
+[20.327479] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_target.py\n'}
+[20.327590] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_target_s.c\n'}
+[20.327639] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_tracker_diagnostics.py\n'}
+[20.327785] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_tracker_diagnostics_s.c\n'}
+[20.327810] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/rm_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[20.327837] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/rm_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[20.327910] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/rm_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[20.328037] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/srv/__init__.py\n'}
+[20.328127] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/srv/_set_mode.py\n'}
+[20.328207] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/srv/_set_mode_s.c\n'}
+[20.328453] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/rm_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so\n'}
+[20.328665] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/rm_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so\n'}
+[20.328856] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/rm_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so\n'}
+[20.329284] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/rust/Cargo.toml\n'}
+[20.329402] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/rust/build.rs\n'}
+[20.329423] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/rust/src/lib.rs\n'}
+[20.329483] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/rust/src/msg.rs\n'}
+[20.329642] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/rust/src/msg/rmw.rs\n'}
+[20.329768] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/rust/src/srv.rs\n'}
+[20.329791] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/rust/src/srv/rmw.rs\n'}
+[20.330071] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/Armor.idl\n'}
+[20.330143] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/Armors.idl\n'}
+[20.330233] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/Target.idl\n'}
+[20.330351] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/RuneTarget.idl\n'}
+[20.330468] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/Point2d.idl\n'}
+[20.330594] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/GimbalCmd.idl\n'}
+[20.330735] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/ChassisCmd.idl\n'}
+[20.330851] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/DebugArmor.idl\n'}
+[20.331038] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/DebugArmors.idl\n'}
+[20.331133] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/StabilizationTarget.idl\n'}
+[20.332119] (-) TimerEvent: {}
+[20.337003] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/DebugStabilization.idl\n'}
+[20.347103] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/TrackerDiagnostics.idl\n'}
+[20.347275] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/PipelineTiming.idl\n'}
+[20.347311] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/DebugRuneAngle.idl\n'}
+[20.347384] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/Measurement.idl\n'}
+[20.347467] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/JudgeSystemData.idl\n'}
+[20.347570] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/OperatorCommand.idl\n'}
+[20.347701] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/SerialReceiveData.idl\n'}
+[20.347816] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/srv/SetMode.idl\n'}
+[20.347926] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/Armor.msg\n'}
+[20.348034] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/Armors.msg\n'}
+[20.348139] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/Target.msg\n'}
+[20.348246] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/RuneTarget.msg\n'}
+[20.348357] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/Point2d.msg\n'}
+[20.348466] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/GimbalCmd.msg\n'}
+[20.348736] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/ChassisCmd.msg\n'}
+[20.348991] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/DebugArmor.msg\n'}
+[20.349043] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/DebugArmors.msg\n'}
+[20.349076] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/StabilizationTarget.msg\n'}
+[20.356010] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/DebugStabilization.msg\n'}
+[20.363390] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/TrackerDiagnostics.msg\n'}
+[20.363516] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/PipelineTiming.msg\n'}
+[20.363546] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/DebugRuneAngle.msg\n'}
+[20.363759] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/Measurement.msg\n'}
+[20.363855] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/JudgeSystemData.msg\n'}
+[20.363883] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/OperatorCommand.msg\n'}
+[20.363953] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/msg/SerialReceiveData.msg\n'}
+[20.364026] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/srv/SetMode.srv\n'}
+[20.364144] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/srv/SetMode_Request.msg\n'}
+[20.364259] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/srv/SetMode_Response.msg\n'}
+[20.364406] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/ament_index/resource_index/package_run_dependencies/rm_interfaces\n'}
+[20.364529] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/ament_index/resource_index/parent_prefix_path/rm_interfaces\n'}
+[20.365002] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/environment/ament_prefix_path.sh\n'}
+[20.365030] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/environment/ament_prefix_path.dsv\n'}
+[20.365055] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/environment/path.sh\n'}
+[20.365102] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/environment/path.dsv\n'}
+[20.365149] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/local_setup.bash\n'}
+[20.365195] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/local_setup.sh\n'}
+[20.365239] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/local_setup.zsh\n'}
+[20.365286] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/local_setup.dsv\n'}
+[20.365332] (rm_interfaces) StdoutLine: {'line': b'-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.dsv\n'}
+[20.373793] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/ament_index/resource_index/packages/rm_interfaces\n'}
+[20.373973] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rosidl_cmake-extras.cmake\n'}
+[20.374007] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/ament_cmake_export_dependencies-extras.cmake\n'}
+[20.374035] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[20.374089] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[20.374115] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/ament_cmake_export_targets-extras.cmake\n'}
+[20.374140] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake\n'}
+[20.374165] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake\n'}
+[20.374232] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rosidl_cmake_aggregate_target-extras.cmake\n'}
+[20.374259] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rm_interfacesConfig.cmake\n'}
+[20.374285] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rm_interfacesConfig-version.cmake\n'}
+[20.374344] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/package.xml\n'}
+[20.374495] (rm_interfaces) StdoutLine: {'line': b'-- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_generator_c.so\n'}
+[20.374828] (rm_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_generator_c.so" to ""\n'}
+[20.374934] (rm_interfaces) StdoutLine: {'line': b'-- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_fastrtps_c.so\n'}
+[20.375143] (rm_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_fastrtps_c.so" to ""\n'}
+[20.375222] (rm_interfaces) StdoutLine: {'line': b'-- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_introspection_c.so\n'}
+[20.375372] (rm_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_introspection_c.so" to ""\n'}
+[20.375423] (rm_interfaces) StdoutLine: {'line': b'-- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_c.so\n'}
+[20.375540] (rm_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_c.so" to ""\n'}
+[20.375602] (rm_interfaces) StdoutLine: {'line': b'-- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_fastrtps_cpp.so\n'}
+[20.375785] (rm_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_fastrtps_cpp.so" to ""\n'}
+[20.375847] (rm_interfaces) StdoutLine: {'line': b'-- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_introspection_cpp.so\n'}
+[20.376032] (rm_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_introspection_cpp.so" to ""\n'}
+[20.376089] (rm_interfaces) StdoutLine: {'line': b'-- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_cpp.so\n'}
+[20.376218] (rm_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_typesupport_cpp.so" to ""\n'}
+[20.429422] (rm_interfaces) StdoutLine: {'line': b"Listing '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces'...\n"}
+[20.429529] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/__init__.py'...\n"}
+[20.429562] (rm_interfaces) StdoutLine: {'line': b"Listing '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg'...\n"}
+[20.429590] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/__init__.py'...\n"}
+[20.429612] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_armor.py'...\n"}
+[20.429632] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_armors.py'...\n"}
+[20.429661] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_chassis_cmd.py'...\n"}
+[20.429684] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_armor.py'...\n"}
+[20.429707] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_armors.py'...\n"}
+[20.429730] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_rune_angle.py'...\n"}
+[20.429756] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_debug_stabilization.py'...\n"}
+[20.429779] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_gimbal_cmd.py'...\n"}
+[20.429797] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_judge_system_data.py'...\n"}
+[20.429816] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_measurement.py'...\n"}
+[20.429839] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_operator_command.py'...\n"}
+[20.429860] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_pipeline_timing.py'...\n"}
+[20.429881] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_point2d.py'...\n"}
+[20.429901] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_rune_target.py'...\n"}
+[20.429921] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_serial_receive_data.py'...\n"}
+[20.429943] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_stabilization_target.py'...\n"}
+[20.429962] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_target.py'...\n"}
+[20.429981] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/msg/_tracker_diagnostics.py'...\n"}
+[20.430000] (rm_interfaces) StdoutLine: {'line': b"Listing '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/srv'...\n"}
+[20.430019] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/srv/__init__.py'...\n"}
+[20.430037] (rm_interfaces) StdoutLine: {'line': b"Compiling '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages/rm_interfaces/srv/_set_mode.py'...\n"}
+[20.432224] (-) TimerEvent: {}
+[20.432801] (rm_interfaces) StdoutLine: {'line': b'-- Installing: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_generator_py.so\n'}
+[20.433287] (rm_interfaces) StdoutLine: {'line': b'-- Set runtime path of "/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib/librm_interfaces__rosidl_generator_py.so" to ""\n'}
+[20.433344] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/export_rm_interfaces__rosidl_generator_cExport.cmake\n'}
+[20.433373] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/export_rm_interfaces__rosidl_generator_cExport-release.cmake\n'}
+[20.433489] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/export_rm_interfaces__rosidl_typesupport_fastrtps_cExport.cmake\n'}
+[20.433535] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/export_rm_interfaces__rosidl_typesupport_fastrtps_cExport-release.cmake\n'}
+[20.433623] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rm_interfaces__rosidl_typesupport_introspection_cExport.cmake\n'}
+[20.433660] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rm_interfaces__rosidl_typesupport_introspection_cExport-release.cmake\n'}
+[20.433856] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rm_interfaces__rosidl_typesupport_cExport.cmake\n'}
+[20.433937] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rm_interfaces__rosidl_typesupport_cExport-release.cmake\n'}
+[20.434123] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/export_rm_interfaces__rosidl_generator_cppExport.cmake\n'}
+[20.434163] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/export_rm_interfaces__rosidl_typesupport_fastrtps_cppExport.cmake\n'}
+[20.434198] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/export_rm_interfaces__rosidl_typesupport_fastrtps_cppExport-release.cmake\n'}
+[20.434231] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rm_interfaces__rosidl_typesupport_introspection_cppExport.cmake\n'}
+[20.434601] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rm_interfaces__rosidl_typesupport_introspection_cppExport-release.cmake\n'}
+[20.434697] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rm_interfaces__rosidl_typesupport_cppExport.cmake\n'}
+[20.434777] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/rm_interfaces__rosidl_typesupport_cppExport-release.cmake\n'}
+[20.434837] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/export_rm_interfaces__rosidl_generator_pyExport.cmake\n'}
+[20.434893] (rm_interfaces) StdoutLine: {'line': b'-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake/export_rm_interfaces__rosidl_generator_pyExport-release.cmake\n'}
+[20.436625] (rm_interfaces) CommandEnded: {'returncode': 0}
+[20.449052] (rm_interfaces) JobEnded: {'identifier': 'rm_interfaces', 'rc': 0}
+[20.449591] (armor_detector) JobStarted: {'identifier': 'armor_detector'}
+[20.457549] (armor_detector) JobProgress: {'identifier': 'armor_detector', 'progress': 'cmake'}
+[20.458284] (armor_detector) JobProgress: {'identifier': 'armor_detector', 'progress': 'build'}
+[20.458550] (armor_detector) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('HTTPS_PROXY', 'http://127.0.0.1:7897/'), ('CMAKE_BUILD_PARALLEL_LEVEL', '2'), ('no_proxy', 'localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,::1,[::1]'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('npm_config_user_agent', 'npm/11.12.1 node/v24.15.0 linux x64 workspaces/false'), ('all_proxy', 'socks://127.0.0.1:7897/'), ('XDG_SESSION_TYPE', 'wayland'), ('npm_node_execpath', '/usr/local/bin/node'), ('SHLVL', '3'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('npm_config_noproxy', ''), ('VIPSHOME', '/target'), ('DSH_SESSION_ID', 'session-e6b2575b-f219-4990-8801-e6f4c7d9d65d'), ('HOME', '/home/z'), ('OLDPWD', '/home/z/桌面/shaobing/shao-bing-zimiao'), ('DESKTOP_SESSION', 'ubuntu'), ('NO_PROXY', 'localhost,127.0.0.1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,::1,[::1]'), ('npm_package_json', '/home/z/Documents/deepseek-work/package.json'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('PAGER', 'cat'), ('npm_config_userconfig', '/home/z/.npmrc'), ('npm_config_local_prefix', '/home/z/Documents/deepseek-work'), ('SYSTEMD_EXEC_PID', '1451'), ('MAKEFLAGS', '-j2'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('COLOR', '1'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('https_proxy', 'http://127.0.0.1:7897/'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'z'), ('ALL_PROXY', 'socks://127.0.0.1:7897/'), ('DSH_WEB_URL', 'http://127.0.0.1:3080'), ('npm_config_npm_version', '11.12.1'), ('npm_config_prefix', '/usr/local'), ('http_proxy', 'http://127.0.0.1:7897/'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('npm_config_cache', '/home/z/.npm'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('npm_config_node_gyp', '/usr/local/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js'), ('PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/usr/bin:/bin:/opt/ros/humble/bin:/home/z/.npm/_npx/1e7f6d9597241db0/node_modules/.bin:/home/z/Documents/deepseek-work/node_modules/.bin:/home/z/Documents/node_modules/.bin:/home/z/node_modules/.bin:/home/node_modules/.bin:/node_modules/.bin:/usr/local/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1195,unix/Ubuntu2:/tmp/.ICE-unix/1195'), ('NODE', '/usr/local/bin/node'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/0fac7c17_c733_4b4b_be86_12154b0a51ef'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('DSH_PROFILE', 'web'), ('NODE_USE_ENV_PROXY', '1'), ('LANG', 'zh_CN.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.1JFDZ3'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('npm_lifecycle_script', '"dsh"'), ('GNOME_TERMINAL_SERVICE', ':1.260'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/opt/ros/humble'), ('DSH_HOME', '/home/z/.dsh'), ('SHELL', '/bin/bash'), ('DSH_SHELL', '1'), ('npm_lifecycle_event', 'npx'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('DSH_PROFILE_DIR', '/home/z/.dsh/profiles/web'), ('npm_config_globalconfig', '/usr/local/etc/npmrc'), ('npm_config_init_module', '/home/z/.npm-init.js'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector'), ('AUTO_AIM_BUILD_TESTING', 'ON'), ('npm_execpath', '/usr/local/lib/node_modules/npm/bin/npm-cli.js'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('npm_config_global_prefix', '/usr/local'), ('npm_command', 'exec'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('HTTP_PROXY', 'http://127.0.0.1:7897/'), ('DSH_INSTALL_DIR', '/home/z/.npm/_npx/1e7f6d9597241db0/node_modules/@deepseek-ai/dsh'), ('COLCON', '1'), ('DSH_NODE_EXECUTABLE', '/usr/local/bin/node'), ('VTE_VERSION', '6800'), ('EDITOR', 'vi'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble'), ('INIT_CWD', '/home/z/Documents/deepseek-work')]), 'shell': False}
+[20.478513] (armor_detector) StdoutLine: {'line': b'-- Found ament_cmake_auto: 1.3.14 (/opt/ros/humble/share/ament_cmake_auto/cmake)\n'}
+[20.532366] (-) TimerEvent: {}
+[20.567626] (armor_detector) StdoutLine: {'line': b'-- Override CMake install command with custom implementation using symlinks instead of copying resources\n'}
+[20.632565] (-) TimerEvent: {}
+[20.635080] (armor_detector) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[20.636337] (armor_detector) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[20.641010] (armor_detector) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[20.646138] (armor_detector) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[20.653297] (armor_detector) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[20.673161] (armor_detector) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[20.673765] (armor_detector) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[20.732619] (-) TimerEvent: {}
+[20.745078] (armor_detector) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[20.832731] (-) TimerEvent: {}
+[20.886836] (armor_detector) StdoutLine: {'line': b'-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)\n'}
+[20.887696] (armor_detector) StdoutLine: {'line': b'-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target\n'}
+[20.898426] (armor_detector) StdoutLine: {'line': b'-- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)\n'}
+[20.898614] (armor_detector) StdoutLine: {'line': b'-- Found ament_cmake_cppcheck: 0.12.15 (/opt/ros/humble/share/ament_cmake_cppcheck/cmake)\n'}
+[20.902608] (armor_detector) StdoutLine: {'line': b"-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built\n"}
+[20.921742] (armor_detector) StderrLine: {'line': b'In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_detector` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.\n'}
+[20.925505] (armor_detector) StdoutLine: {'line': b"-- Added test 'xmllint' to check XML markup files\n"}
+[20.928353] (armor_detector) StdoutLine: {'line': b"-- Added test 'clang_format' to check C / C++ code style\n"}
+[20.929516] (armor_detector) StdoutLine: {'line': b'-- Configuring done\n'}
+[20.932866] (-) TimerEvent: {}
+[21.031885] (armor_detector) StdoutLine: {'line': b'-- Generating done\n'}
+[21.032929] (-) TimerEvent: {}
+[21.064765] (armor_detector) StdoutLine: {'line': b'-- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector\n'}
+[21.092593] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target armor_detector_node\n'}
+[21.102976] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target armor_detector\n'}
+[21.104990] (armor_detector) StdoutLine: {'line': b'[  4%] Built target armor_detector_node\n'}
+[21.115105] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target gtest_main\n'}
+[21.119420] (armor_detector) StdoutLine: {'line': b'[  6%] Building CXX object CMakeFiles/armor_detector.dir/src/angle_rescue.cpp.o\n'}
+[21.126142] (armor_detector) StdoutLine: {'line': b'[ 10%] Built target gtest_main\n'}
+[21.133034] (-) TimerEvent: {}
+[21.136345] (armor_detector) StdoutLine: {'line': b'Consolidate compiler generated dependencies of target gtest\n'}
+[21.147302] (armor_detector) StdoutLine: {'line': b'[ 14%] Built target gtest\n'}
+[21.157420] (armor_detector) StdoutLine: {'line': b'[ 16%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector.cpp.o\n'}
+[21.233171] (-) TimerEvent: {}
+[21.333407] (-) TimerEvent: {}
+[21.433766] (-) TimerEvent: {}
+[21.533957] (-) TimerEvent: {}
+[21.634155] (-) TimerEvent: {}
+[21.734332] (-) TimerEvent: {}
+[21.834514] (-) TimerEvent: {}
+[21.934780] (-) TimerEvent: {}
+[22.034988] (-) TimerEvent: {}
+[22.135274] (-) TimerEvent: {}
+[22.235473] (-) TimerEvent: {}
+[22.335637] (-) TimerEvent: {}
+[22.435856] (-) TimerEvent: {}
+[22.536060] (-) TimerEvent: {}
+[22.636318] (-) TimerEvent: {}
+[22.736503] (-) TimerEvent: {}
+[22.836719] (-) TimerEvent: {}
+[22.937049] (-) TimerEvent: {}
+[23.037346] (-) TimerEvent: {}
+[23.075475] (armor_detector) StdoutLine: {'line': b'[ 18%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o\n'}
+[23.137503] (-) TimerEvent: {}
+[23.238303] (-) TimerEvent: {}
+[23.338517] (-) TimerEvent: {}
+[23.354768] (armor_detector) StdoutLine: {'line': b'[ 20%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_pose_estimator.cpp.o\n'}
+[23.438702] (-) TimerEvent: {}
+[23.538923] (-) TimerEvent: {}
+[23.639218] (-) TimerEvent: {}
+[23.739473] (-) TimerEvent: {}
+[23.839711] (-) TimerEvent: {}
+[23.939957] (-) TimerEvent: {}
+[24.040157] (-) TimerEvent: {}
+[24.140413] (-) TimerEvent: {}
+[24.240631] (-) TimerEvent: {}
+[24.340831] (-) TimerEvent: {}
+[24.441104] (-) TimerEvent: {}
+[24.541331] (-) TimerEvent: {}
+[24.641548] (-) TimerEvent: {}
+[24.741777] (-) TimerEvent: {}
+[24.842014] (-) TimerEvent: {}
+[24.942208] (-) TimerEvent: {}
+[25.042420] (-) TimerEvent: {}
+[25.142640] (-) TimerEvent: {}
+[25.242826] (-) TimerEvent: {}
+[25.343027] (-) TimerEvent: {}
+[25.443262] (-) TimerEvent: {}
+[25.543548] (-) TimerEvent: {}
+[25.643737] (-) TimerEvent: {}
+[25.743916] (-) TimerEvent: {}
+[25.844159] (-) TimerEvent: {}
+[25.944330] (-) TimerEvent: {}
+[26.044501] (-) TimerEvent: {}
+[26.144700] (-) TimerEvent: {}
+[26.244884] (-) TimerEvent: {}
+[26.345099] (-) TimerEvent: {}
+[26.445418] (-) TimerEvent: {}
+[26.545676] (-) TimerEvent: {}
+[26.645867] (-) TimerEvent: {}
+[26.746042] (-) TimerEvent: {}
+[26.837666] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp: In member function \xe2\x80\x98void fyt::auto_aim::ArmorDetectorNode::imageCallback(sensor_msgs::msg::Image_<std::allocator<void> >::ConstSharedPtr)\xe2\x80\x99:\n'}
+[26.837923] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:299:40: error: narrowing conversion of \xe2\x80\x98(sensor_msgs::msg::Image_<std::allocator<void> >::_width_type)((const std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>*)(& img_msg))->std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>::operator->()->sensor_msgs::msg::Image_<std::allocator<void> >::width\xe2\x80\x99 from \xe2\x80\x98sensor_msgs::msg::Image_<std::allocator<void> >::_width_type\xe2\x80\x99 {aka \xe2\x80\x98unsigned int\xe2\x80\x99} to \xe2\x80\x98int\xe2\x80\x99 [-Werror=narrowing]\n'}
+[26.838049] (armor_detector) StderrLine: {'line': b'  299 |       armors, stamp_seconds, {img_msg->width, img_msg->height}, img_msg->header.frame_id);\n'}
+[26.838150] (armor_detector) StderrLine: {'line': b'      |                               ~~~~~~~~~^~~~~\n'}
+[26.838248] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:299:56: error: narrowing conversion of \xe2\x80\x98(sensor_msgs::msg::Image_<std::allocator<void> >::_height_type)((const std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>*)(& img_msg))->std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>::operator->()->sensor_msgs::msg::Image_<std::allocator<void> >::height\xe2\x80\x99 from \xe2\x80\x98sensor_msgs::msg::Image_<std::allocator<void> >::_height_type\xe2\x80\x99 {aka \xe2\x80\x98unsigned int\xe2\x80\x99} to \xe2\x80\x98int\xe2\x80\x99 [-Werror=narrowing]\n'}
+[26.838347] (armor_detector) StderrLine: {'line': b'  299 |       armors, stamp_seconds, {img_msg->width, img_msg->height}, img_msg->header.frame_id);\n'}
+[26.838430] (armor_detector) StderrLine: {'line': b'      |                                               ~~~~~~~~~^~~~~~\n'}
+[26.841788] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:358:30: error: no matching function for call to \xe2\x80\x98fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(std::vector<fyt::auto_aim::Armor>&, std::vector<fyt::auto_aim::CornerGateResult>&, std::vector<bool>&, uint32_t&, uint32_t, uint32_t, const _header_type&)\xe2\x80\x99\n'}
+[26.841926] (armor_detector) StderrLine: {'line': b'  358 |     publishStabilizationDebug(\n'}
+[26.841981] (armor_detector) StderrLine: {'line': b'      |     ~~~~~~~~~~~~~~~~~~~~~~~~~^\n'}
+[26.842032] (armor_detector) StderrLine: {'line': b'  359 |       armors, gate_results, gate_used, continuity_rejected,\n'}
+[26.842085] (armor_detector) StderrLine: {'line': b'      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[26.842137] (armor_detector) StderrLine: {'line': b'  360 |       static_cast<uint32_t>(pose_armors.size()), static_cast<uint32_t>(armors_msg_.armors.size()),\n'}
+[26.842190] (armor_detector) StderrLine: {'line': b'      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[26.842241] (armor_detector) StderrLine: {'line': b'  361 |       img_msg->header);\n'}
+[26.842292] (armor_detector) StderrLine: {'line': b'      |       ~~~~~~~~~~~~~~~~        \n'}
+[26.842343] (armor_detector) StderrLine: {'line': b'In file included from /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:50:\n'}
+[26.842395] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:86:8: note: candidate: \xe2\x80\x98void fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(const std::vector<fyt::auto_aim::Armor>&, const std::vector<fyt::auto_aim::CornerGateResult>&, const std::vector<bool>&, uint32_t, uint32_t, const Header&)\xe2\x80\x99\n'}
+[26.842458] (armor_detector) StderrLine: {'line': b'   86 |   void publishStabilizationDebug(\n'}
+[26.842509] (armor_detector) StderrLine: {'line': b'      |        ^~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[26.842566] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:86:8: note:   candidate expects 6 arguments, 7 provided\n'}
+[26.846115] (-) TimerEvent: {}
+[26.881983] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp: At global scope:\n'}
+[26.882136] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:793:6: error: no declaration matches \xe2\x80\x98void fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(const std::vector<fyt::auto_aim::Armor>&, const std::vector<fyt::auto_aim::CornerGateResult>&, const std::vector<bool>&, uint32_t, uint32_t, uint32_t, const Header&)\xe2\x80\x99\n'}
+[26.882209] (armor_detector) StderrLine: {'line': b'  793 | void ArmorDetectorNode::publishStabilizationDebug(\n'}
+[26.882263] (armor_detector) StderrLine: {'line': b'      |      ^~~~~~~~~~~~~~~~~\n'}
+[26.882316] (armor_detector) StderrLine: {'line': b'In file included from /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:50:\n'}
+[26.882373] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:86:8: note: candidate is: \xe2\x80\x98void fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(const std::vector<fyt::auto_aim::Armor>&, const std::vector<fyt::auto_aim::CornerGateResult>&, const std::vector<bool>&, uint32_t, uint32_t, const Header&)\xe2\x80\x99\n'}
+[26.882428] (armor_detector) StderrLine: {'line': b'   86 |   void publishStabilizationDebug(\n'}
+[26.882482] (armor_detector) StderrLine: {'line': b'      |        ^~~~~~~~~~~~~~~~~~~~~~~~~\n'}
+[26.882547] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:69:7: note: \xe2\x80\x98class fyt::auto_aim::ArmorDetectorNode\xe2\x80\x99 defined here\n'}
+[26.882618] (armor_detector) StderrLine: {'line': b'   69 | class ArmorDetectorNode : public rclcpp::Node\n'}
+[26.882675] (armor_detector) StderrLine: {'line': b'      |       ^~~~~~~~~~~~~~~~~\n'}
+[26.946224] (-) TimerEvent: {}
+[27.046403] (-) TimerEvent: {}
+[27.146621] (-) TimerEvent: {}
+[27.246809] (-) TimerEvent: {}
+[27.346992] (-) TimerEvent: {}
+[27.447195] (-) TimerEvent: {}
+[27.547397] (-) TimerEvent: {}
+[27.647663] (-) TimerEvent: {}
+[27.747834] (-) TimerEvent: {}
+[27.848065] (-) TimerEvent: {}
+[27.948244] (-) TimerEvent: {}
+[28.048452] (-) TimerEvent: {}
+[28.148689] (-) TimerEvent: {}
+[28.248874] (-) TimerEvent: {}
+[28.349115] (-) TimerEvent: {}
+[28.449346] (-) TimerEvent: {}
+[28.549513] (-) TimerEvent: {}
+[28.649705] (-) TimerEvent: {}
+[28.749893] (-) TimerEvent: {}
+[28.850077] (-) TimerEvent: {}
+[28.950256] (-) TimerEvent: {}
+[29.050566] (-) TimerEvent: {}
+[29.150784] (-) TimerEvent: {}
+[29.250995] (-) TimerEvent: {}
+[29.351188] (-) TimerEvent: {}
+[29.451418] (-) TimerEvent: {}
+[29.551635] (-) TimerEvent: {}
+[29.651916] (-) TimerEvent: {}
+[29.752149] (-) TimerEvent: {}
+[29.852390] (-) TimerEvent: {}
+[29.952762] (-) TimerEvent: {}
+[30.053025] (-) TimerEvent: {}
+[30.153260] (-) TimerEvent: {}
+[30.253449] (-) TimerEvent: {}
+[30.353749] (-) TimerEvent: {}
+[30.453982] (-) TimerEvent: {}
+[30.554219] (-) TimerEvent: {}
+[30.654446] (-) TimerEvent: {}
+[30.750180] (armor_detector) StdoutLine: {'line': b'[ 22%] Building CXX object CMakeFiles/armor_detector.dir/src/corner_gate.cpp.o\n'}
+[30.754550] (-) TimerEvent: {}
+[30.854751] (-) TimerEvent: {}
+[30.955019] (-) TimerEvent: {}
+[31.055262] (-) TimerEvent: {}
+[31.155453] (-) TimerEvent: {}
+[31.255652] (-) TimerEvent: {}
+[31.306900] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp: In function \xe2\x80\x98double fyt::auto_aim::{anonymous}::signedArea(const std::array<cv::Point_<float>, 4>&)\xe2\x80\x99:\n'}
+[31.307121] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp:22:14: error: \xe2\x80\x98contourArea\xe2\x80\x99 is not a member of \xe2\x80\x98cv\xe2\x80\x99\n'}
+[31.307207] (armor_detector) StderrLine: {'line': b'   22 |   return cv::contourArea(points, true);\n'}
+[31.307290] (armor_detector) StderrLine: {'line': b'      |              ^~~~~~~~~~~\n'}
+[31.309334] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp: In function \xe2\x80\x98uint32_t fyt::auto_aim::{anonymous}::validateQuad(const std::array<cv::Point_<float>, 4>&, cv::Size, const fyt::auto_aim::CornerGateOptions&)\xe2\x80\x99:\n'}
+[31.309584] (armor_detector) StderrLine: {'line': b'/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp:61:12: error: \xe2\x80\x98isContourConvex\xe2\x80\x99 is not a member of \xe2\x80\x98cv\xe2\x80\x99\n'}
+[31.309679] (armor_detector) StderrLine: {'line': b'   61 |   if (!cv::isContourConvex(points)) return CornerGateReason::NON_CONVEX;\n'}
+[31.309750] (armor_detector) StderrLine: {'line': b'      |            ^~~~~~~~~~~~~~~\n'}
+[31.355775] (-) TimerEvent: {}
+[31.447409] (armor_detector) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/armor_detector.dir/build.make:146\xef\xbc\x9aCMakeFiles/armor_detector.dir/src/corner_gate.cpp.o] \xe9\x94\x99\xe8\xaf\xaf 1\n'}
+[31.447572] (armor_detector) StderrLine: {'line': b'gmake[2]: *** \xe6\xad\xa3\xe5\x9c\xa8\xe7\xad\x89\xe5\xbe\x85\xe6\x9c\xaa\xe5\xae\x8c\xe6\x88\x90\xe7\x9a\x84\xe4\xbb\xbb\xe5\x8a\xa1....\n'}
+[31.455881] (-) TimerEvent: {}
+[31.556106] (-) TimerEvent: {}
+[31.656325] (-) TimerEvent: {}
+[31.756493] (-) TimerEvent: {}
+[31.856758] (-) TimerEvent: {}
+[31.957018] (-) TimerEvent: {}
+[32.057201] (-) TimerEvent: {}
+[32.157400] (-) TimerEvent: {}
+[32.240999] (armor_detector) StderrLine: {'line': b'cc1plus: all warnings being treated as errors\n'}
+[32.257515] (-) TimerEvent: {}
+[32.277370] (armor_detector) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/armor_detector.dir/build.make:104\xef\xbc\x9aCMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o] \xe9\x94\x99\xe8\xaf\xaf 1\n'}
+[32.277679] (armor_detector) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:185\xef\xbc\x9aCMakeFiles/armor_detector.dir/all] \xe9\x94\x99\xe8\xaf\xaf 2\n'}
+[32.277933] (armor_detector) StderrLine: {'line': b'gmake: *** [Makefile:146\xef\xbc\x9aall] \xe9\x94\x99\xe8\xaf\xaf 2\n'}
+[32.279486] (armor_detector) CommandEnded: {'returncode': 2}
+[32.284529] (armor_detector) JobEnded: {'identifier': 'armor_detector', 'rc': 2}
+[32.295083] (armor_solver) JobSkipped: {'identifier': 'armor_solver'}
+[32.295138] (-) EventReactorShutdown: {}

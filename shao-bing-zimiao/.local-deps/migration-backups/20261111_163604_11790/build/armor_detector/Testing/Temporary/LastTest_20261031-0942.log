@@ -1,0 +1,98 @@
+Start testing: Oct 31 17:42 CST
+----------------------------------------------------------
+1/5 Testing: test_detector
+1/5 Test: test_detector
+Command: "/usr/bin/python3" "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/ament_cmake_gtest/test_detector.txt" "--command" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_detector" "--gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml"
+Directory: /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector
+"test_detector" start time: Oct 31 17:42 CST
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector':
+ - /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_detector --gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ArmorDetectorNodeTest
+[ RUN      ] ArmorDetectorNodeTest.NodeStartupTest
+[       OK ] ArmorDetectorNodeTest.NodeStartupTest (40 ms)
+[----------] 1 test from ArmorDetectorNodeTest (40 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (40 ms total)
+[  PASSED  ] 1 test.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'
+-- run_test.py: verify result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'
+<end of output>
+Test time =   0.28 sec
+----------------------------------------------------------
+Test Passed.
+"test_detector" end time: Oct 31 17:42 CST
+"test_detector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: test_pose_estimator
+2/5 Test: test_pose_estimator
+Command: "/usr/bin/python3" "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/ament_cmake_gtest/test_pose_estimator.txt" "--command" "/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_pose_estimator" "--gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml"
+Directory: /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector
+"test_pose_estimator" start time: Oct 31 17:42 CST
+Output:
+----------------------------------------------------------
+-- run_test.py: invoking following command in '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector':
+ - /home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_pose_estimator --gtest_output=xml:/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 16 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 16 tests from ArmorPoseEstimatorTest
+[ RUN      ] ArmorPoseEstimatorTest.DistortedSmallAndLargeArmorDistinguishBothThirtyDegreeSigns
+[       OK ] ArmorPoseEstimatorTest.DistortedSmallAndLargeArmorDistinguishBothThirtyDegreeSigns (9 ms)
+[ RUN      ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection
+[       OK ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection (3 ms)
+[ RUN      ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch
+[       OK ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch (4 ms)
+[ RUN      ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight
+[       OK ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight (2 ms)
+[ RUN      ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose
+[       OK ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose (4 ms)
+[ RUN      ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown
+[       OK ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown (3 ms)
+[ RUN      ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty
+[       OK ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty (2 ms)
+[ RUN      ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect
+[       OK ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect (4 ms)
+[ RUN      ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges
+[       OK ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges (9 ms)
+[ RUN      ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry
+[       OK ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry (4 ms)
+[ RUN      ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected
+[       OK ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected (1 ms)
+[ RUN      ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported
+[       OK ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported (3 ms)
+[ RUN      ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation
+[       OK ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation (0 ms)
+[ RUN      ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection
+[       OK ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection (0 ms)
+[ RUN      ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection
+[       OK ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection (68 ms)
+[ RUN      ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal
+[       OK ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal (12 ms)
+[----------] 16 tests from ArmorPoseEstimatorTest (128 ms total)
+
+[----------] Global test environment tear-down
+[==========] 16 tests from 1 test suite ran. (129 ms total)
+[  PASSED  ] 16 tests.
+-- run_test.py: return code 0
+-- run_test.py: inject classname prefix into gtest result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'
+-- run_test.py: verify result file '/home/wxa/shaobing/shao-bing-zimiao/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"test_pose_estimator" end time: Oct 31 17:42 CST
+"test_pose_estimator" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 31 17:42 CST
+
+gtest =   0.58 sec*proc
+

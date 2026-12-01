@@ -1,0 +1,317 @@
+{
+  "method": "Standalone Release C++17 full Detector sources, system OpenCV4.5.4, cv::getNumThreads()==16 unchanged; sequential baseline/new/new/baseline; each run320 directclassify samples and80 fullnative1440x1080 frames per scenario afterwarmup",
+  "scope": "CPU detector/classifier only, excludes camera/DDS/display/PnP/solver; synthetic rotations of cropped real reference, not live tilt videos; no latencyguarantee",
+  "inputs": "17 referenceangle variants (0,±5,±12,±20,±30,±40,85,95,175,185,265,275) plus24-candidate geometricclutter",
+  "classify_p50_ms": {
+    "baseline": [
+      0.234195,
+      0.242058
+    ],
+    "new": [
+      0.103578,
+      0.107278
+    ]
+  },
+  "classify_p95_ms": {
+    "baseline": [
+      0.311608,
+      0.322106
+    ],
+    "new": [
+      0.135474,
+      0.164778
+    ]
+  },
+  "detect_p50_ms": {
+    "single0": {
+      "baseline": [
+        2.24924,
+        2.36498
+      ],
+      "new": [
+        2.09557,
+        2.18241
+      ]
+    },
+    "single_minus12": {
+      "baseline": [
+        2.29258,
+        2.27755
+      ],
+      "new": [
+        2.12231,
+        2.28104
+      ]
+    },
+    "clutter24": {
+      "baseline": [
+        8.08899,
+        8.10575
+      ],
+      "new": [
+        5.27576,
+        5.24646
+      ]
+    }
+  },
+  "recognition": {
+    "baseline": 13,
+    "new": 17,
+    "total_reference_angles": 17,
+    "improved_angles_deg": [
+      -40,
+      -30,
+      30,
+      40
+    ],
+    "clutter_accepted_each": 1,
+    "note": "Threshold0.85 unchanged; no broad falsepositive-rate claim"
+  },
+  "sha256": {
+    "baseline": {
+      "number_classifier.cpp": "c98ea5c3f1e492cf78ffb5985c43c63bc65b29b64ad372fbac1bd38524c31b5c",
+      "armor_detector.cpp": "dfeeaf95fb52492f3d2c7b5e55222f65215df9348fd69ff4302c1223a2ee07f8",
+      "digit_template_matcher.cpp": "fca890912bcadf20190c00a8e38eb0f1f404d5e46773ee4a655ebf560f9a54ff"
+    },
+    "new": {
+      "number_classifier.cpp": "944fbb348764e6b01a5ef516054e2792f5f5521e52472ef65f5bb094da77c19d",
+      "armor_detector.cpp": "5248410036dd73f4be9dc1a9f2f9ca19e0b9f4b46f8336615dd5973bfc3a494b",
+      "digit_template_matcher.cpp": "fca890912bcadf20190c00a8e38eb0f1f404d5e46773ee4a655ebf560f9a54ff"
+    }
+  },
+  "machine": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "logical_cpus": 16,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "opencv": "4.5.4",
+    "opencv_threads": 16,
+    "system_thread_settings_unchanged": true
+  },
+  "native_crop_recognition": [
+    {
+      "input": "final_sample_digit_crop_0",
+      "baseline": {
+        "stage": "recognition",
+        "input": "final_sample_digit_crop_0",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      },
+      "new": {
+        "stage": "recognition",
+        "input": "final_sample_digit_crop_0",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      }
+    },
+    {
+      "input": "final_sample_digit_crop_-15",
+      "baseline": {
+        "stage": "recognition",
+        "input": "final_sample_digit_crop_-15",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 0.997192,
+        "quarter_turns": 0
+      },
+      "new": {
+        "stage": "recognition",
+        "input": "final_sample_digit_crop_-15",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      }
+    },
+    {
+      "input": "final_sample_digit_crop_-5",
+      "baseline": {
+        "stage": "recognition",
+        "input": "final_sample_digit_crop_-5",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 0.999999,
+        "quarter_turns": 0
+      },
+      "new": {
+        "stage": "recognition",
+        "input": "final_sample_digit_crop_-5",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      }
+    },
+    {
+      "input": "final_sample_digit_crop_5",
+      "baseline": {
+        "stage": "recognition",
+        "input": "final_sample_digit_crop_5",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      },
+      "new": {
+        "stage": "recognition",
+        "input": "final_sample_digit_crop_5",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      }
+    },
+    {
+      "input": "final_sample_digit_crop_15",
+      "baseline": {
+        "stage": "recognition",
+        "input": "final_sample_digit_crop_15",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 0.999954,
+        "quarter_turns": 0
+      },
+      "new": {
+        "stage": "recognition",
+        "input": "final_sample_digit_crop_15",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      }
+    },
+    {
+      "input": "before_focus_final_sample_digit_crop_0",
+      "baseline": {
+        "stage": "recognition",
+        "input": "before_focus_final_sample_digit_crop_0",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      },
+      "new": {
+        "stage": "recognition",
+        "input": "before_focus_final_sample_digit_crop_0",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      }
+    },
+    {
+      "input": "before_focus_final_sample_digit_crop_-15",
+      "baseline": {
+        "stage": "recognition",
+        "input": "before_focus_final_sample_digit_crop_-15",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 0.996472,
+        "quarter_turns": 0
+      },
+      "new": {
+        "stage": "recognition",
+        "input": "before_focus_final_sample_digit_crop_-15",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      }
+    },
+    {
+      "input": "before_focus_final_sample_digit_crop_-5",
+      "baseline": {
+        "stage": "recognition",
+        "input": "before_focus_final_sample_digit_crop_-5",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 0.999998,
+        "quarter_turns": 0
+      },
+      "new": {
+        "stage": "recognition",
+        "input": "before_focus_final_sample_digit_crop_-5",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      }
+    },
+    {
+      "input": "before_focus_final_sample_digit_crop_5",
+      "baseline": {
+        "stage": "recognition",
+        "input": "before_focus_final_sample_digit_crop_5",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      },
+      "new": {
+        "stage": "recognition",
+        "input": "before_focus_final_sample_digit_crop_5",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      }
+    },
+    {
+      "input": "before_focus_final_sample_digit_crop_15",
+      "baseline": {
+        "stage": "recognition",
+        "input": "before_focus_final_sample_digit_crop_15",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 0.999979,
+        "quarter_turns": 0
+      },
+      "new": {
+        "stage": "recognition",
+        "input": "before_focus_final_sample_digit_crop_15",
+        "candidates": 1,
+        "accepted": 1,
+        "confidence": 1,
+        "quarter_turns": 0
+      }
+    }
+  ],
+  "build": "passed",
+  "targeted_checks": {
+    "detector_and_classifier": 12,
+    "geometry": 3,
+    "failures": 0,
+    "format": "passed"
+  },
+  "default_classifier_deskew": true,
+  "live_camera_checked": false,
+  "full_workspace_checks_run": false,
+  "backup_path": "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/readme-backups/before-classifier-deskew-20261114_095338.tar.gz",
+  "note": "Timing executables preceded whitespace/comment-only formatting; current file hashes below.",
+  "final_source_sha256": {
+    "JF_vision/rm_auto_aim/armor_detector/src/number_classifier.cpp": "a83f7aa70bb0bc72b2d275444a5df7268de49a6cdc45a26fe12330b6371945a9",
+    "JF_vision/rm_auto_aim/armor_detector/src/armor_detector.cpp": "5248410036dd73f4be9dc1a9f2f9ca19e0b9f4b46f8336615dd5973bfc3a494b",
+    "JF_vision/rm_auto_aim/armor_detector/include/armor_detector/number_classifier.hpp": "e0c360202169cee8c7f66378e2a7e1f679da0f77c701fe79d7f401ead9daa16f",
+    "JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml": "7a8700c9e858fedc1ead44f2fd614274cc02f37131f12374404fd79f2a544ce1"
+  }
+}

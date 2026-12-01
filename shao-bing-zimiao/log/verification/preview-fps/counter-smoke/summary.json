@@ -1,0 +1,365 @@
+{
+  "duration_seconds": 6.507293106000361,
+  "counters_only": true,
+  "message_counts": {
+    "/armor_detector/armors": 87,
+    "/armor_detector/debug_armors": 79,
+    "/armor_solver/debug_tracking": 87,
+    "/armor_detector/timing": 3,
+    "/armor_detector/preview_timing": 2
+  },
+  "digit_candidates_per_frame": {
+    "0": 79
+  },
+  "classified_digits_per_frame": {
+    "0": 79
+  },
+  "filtered_digits_per_frame": {
+    "0": 79
+  },
+  "stage_totals": {
+    "frames": 79,
+    "candidate_records": 0,
+    "foreground_components": 0,
+    "classified_candidates": 0,
+    "filtered_candidates": 0,
+    "selected_candidates": 0,
+    "pose_outputs": 0
+  },
+  "rejection_reasons": {},
+  "pose_status": {
+    "unavailable_frames": 79
+  },
+  "stage_drop_frames": {
+    "no_foreground": 79
+  },
+  "stage_drop_frames_zh": {
+    "无数字前景": 79
+  },
+  "selection_reasons": {
+    "no_candidates": 79
+  },
+  "selection_reasons_zh": {
+    "无候选": 79
+  },
+  "selection_totals": {
+    "diagnostic_frames": 79,
+    "prediction_used_frames": 0,
+    "resumed_frames": 0,
+    "lock_retained_frames": 0,
+    "valid_candidates": 0,
+    "association_rejections": 0
+  },
+  "tracker_reasons": {
+    "no_input": 87
+  },
+  "tracker_reasons_zh": {
+    "无PnP输入": 87
+  },
+  "tracker_states": {
+    "lost": 87
+  },
+  "tracker_totals": {
+    "frames": 87,
+    "input_armors": 0,
+    "valid_armors": 0,
+    "rejected_type": 0,
+    "rejected_height": 0,
+    "rejected_invalid": 0,
+    "measurement_matched_frames": 0,
+    "resumed_frames": 0,
+    "prediction_only_frames": 0
+  },
+  "tracker_metric_ranges": {
+    "dt": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "since_last_match": {
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "same_stamp_pipeline": {
+    "counts": {
+      "paired_frames": 79
+    },
+    "counts_zh": {
+      "相同图像时间戳配对帧数": 79
+    },
+    "backend_rejection_reasons": {},
+    "unpaired_buffered": {
+      "detector": 0,
+      "tracker": 8
+    },
+    "unpaired_evicted": {},
+    "buffer_capacity_per_source": 128,
+    "note": "仅相同图像时间戳配对；三维已转换为odom，frame_id可与相机不同。未配对或未收到后端消息不代表后端成功。"
+  },
+  "pipeline_timings": {
+    "/armor_detector/timing": {
+      "stage": 2,
+      "sample_count": 23,
+      "window_seconds": 2.005896935999772,
+      "metrics": [
+        {
+          "label": "tf_ms",
+          "label_zh": "TF查询",
+          "mean_ms": 0.03225513043478261,
+          "p95_ms": 0.04764,
+          "max_ms": 0.082479
+        },
+        {
+          "label": "detect_ms",
+          "label_zh": "预处理、分类及二维关联",
+          "mean_ms": 3.0745081304347828,
+          "p95_ms": 3.962886,
+          "max_ms": 4.368676
+        },
+        {
+          "label": "pnp_ms",
+          "label_zh": "PnP",
+          "mean_ms": 0.007548391304347827,
+          "p95_ms": 0.006976,
+          "max_ms": 0.103624
+        },
+        {
+          "label": "armors_publish_ms",
+          "label_zh": "Armors发布调用",
+          "mean_ms": 0.03631134782608696,
+          "p95_ms": 0.04744,
+          "max_ms": 0.058953
+        },
+        {
+          "label": "callback_to_result_ms",
+          "label_zh": "图像回调至结果发布",
+          "mean_ms": 3.1506230000000004,
+          "p95_ms": 4.038596,
+          "max_ms": 4.445603
+        },
+        {
+          "label": "result_frame_age_ms",
+          "label_zh": "结果发布时的图像帧龄",
+          "mean_ms": 5.916785565217392,
+          "p95_ms": 7.664209,
+          "max_ms": 9.130864
+        }
+      ],
+      "replaced_frames": 0,
+      "stamp": {
+        "sec": 1794834648,
+        "nanosec": 215986269
+      },
+      "frame_id": "camera_optical_frame",
+      "errors": [],
+      "source_zh": "检测与结果发布",
+      "received_age_seconds": 0.40502434200061543
+    },
+    "/armor_detector/preview_timing": {
+      "stage": 3,
+      "sample_count": 29,
+      "window_seconds": 2.2325369210002464,
+      "metrics": [
+        {
+          "label": "queue_wait_ms",
+          "label_zh": "预览队列等待",
+          "mean_ms": 0.021674689566586088,
+          "p95_ms": 0.030995000088296365,
+          "max_ms": 0.05696900007023942
+        },
+        {
+          "label": "render_ms",
+          "label_zh": "预览绘制及缩放",
+          "mean_ms": 2.4787236206896552,
+          "p95_ms": 2.994118,
+          "max_ms": 3.355284
+        },
+        {
+          "label": "image_publish_ms",
+          "label_zh": "图像发布调用",
+          "mean_ms": 2.809281172413793,
+          "p95_ms": 4.905884,
+          "max_ms": 5.723341
+        },
+        {
+          "label": "preview_frame_age_ms",
+          "label_zh": "预览发布后的图像帧龄",
+          "mean_ms": 11.585498068965515,
+          "p95_ms": 15.663459000000001,
+          "max_ms": 18.099256
+        }
+      ],
+      "replaced_frames": 0,
+      "stamp": {
+        "sec": 1794834647,
+        "nanosec": 422779266
+      },
+      "frame_id": "camera_optical_frame",
+      "errors": [],
+      "source_zh": "异步预览",
+      "received_age_seconds": 1.194397070999912
+    }
+  },
+  "timing_missing_topics": [
+    "/camera_driver/timing"
+  ],
+  "timing_note": "每个主题只保存最近一个低频汇总窗口；mean/max统计该窗口，P95使用最近最多256个样本。detect_ms包含预处理、数字分类和二维关联，不是单独LeNet耗时。SDK等待含等待下一帧，不等于曝光或传感器传输延迟。当前图像header在像素转换后赋值，result/preview帧龄不含取帧等待、转换和曝光。图像publish耗时包含该发布调用中的编码/传输开销，不含查看器解码和GUI；这些指标不能当作曝光到屏幕的端到端延迟。",
+  "classified_candidate_metric_ranges": {},
+  "structured_diagnostic_frames": 79,
+  "failure_samples": [],
+  "failure_sample_errors": [],
+  "failure_sampling_target_seen": false,
+  "diagnostic_note": "阶段计数来自同帧DebugArmors；拒绝数统计候选，不能直接当作目标漏检率。",
+  "final_armors_per_frame": {
+    "0": 87
+  },
+  "detected_numbers": {},
+  "parameters": {
+    "/armor_detector": {
+      "debug": true,
+      "detect_color": 1,
+      "classifier_threshold": 0.85,
+      "classifier_deskew": true,
+      "target_frame": "odom",
+      "digit.foreground_mode": "white",
+      "digit.value_min": 75,
+      "digit.saturation_max": 90,
+      "digit.allowed_numbers": [
+        "3"
+      ],
+      "digit.min_number_aspect_ratio": 0.2,
+      "digit.max_number_aspect_ratio": 1.88,
+      "digit.min_fill_ratio": 0.15,
+      "digit.max_fill_ratio": 0.9,
+      "digit.min_area": 200,
+      "digit.min_side": 8,
+      "selection.enabled": true,
+      "selection.max_targets": 3,
+      "selection.motion_enabled": true,
+      "selection.prediction_horizon": 0.1,
+      "selection.recovery_timeout": 0.2,
+      "selection.lost_timeout": 0.25,
+      "selection.max_prediction_scale": 2.0,
+      "selection.measurement_noise_px": 2.0,
+      "selection.acceleration_noise": 3000.0,
+      "selection.min_observations": 2,
+      "selection.confirm_time": 0.04,
+      "selection.center_gate_px": 12.0,
+      "selection.center_gate_scale": 0.6
+    },
+    "/armor_solver": {
+      "tracker.lost_time_thres": 1.0,
+      "tracker.tracking_thres": 2,
+      "tracker.max_match_distance": 0.5,
+      "tracker.max_match_yaw_diff": 1.0,
+      "tracker.max_prediction_gap": 0.25
+    }
+  },
+  "images": {},
+  "tf": {},
+  "publishers": {
+    "/armor_detector/armors": [
+      {
+        "node": "armor_detector",
+        "namespace": "/",
+        "type": "rm_interfaces/msg/Armors"
+      }
+    ],
+    "/armor_detector/debug_armors": [
+      {
+        "node": "armor_detector",
+        "namespace": "/",
+        "type": "rm_interfaces/msg/DebugArmors"
+      }
+    ],
+    "/armor_solver/debug_tracking": [
+      {
+        "node": "armor_solver",
+        "namespace": "/",
+        "type": "rm_interfaces/msg/TrackerDiagnostics"
+      }
+    ],
+    "/camera_driver/timing": [],
+    "/armor_detector/timing": [
+      {
+        "node": "armor_detector",
+        "namespace": "/",
+        "type": "rm_interfaces/msg/PipelineTiming"
+      }
+    ],
+    "/armor_detector/preview_timing": [
+      {
+        "node": "armor_detector",
+        "namespace": "/",
+        "type": "rm_interfaces/msg/PipelineTiming"
+      }
+    ]
+  },
+  "image_errors": [],
+  "/armor_detector/debug_armors": {
+    "header": {
+      "stamp": {
+        "sec": 1794834648,
+        "nanosec": 581730590
+      },
+      "frame_id": "camera_optical_frame"
+    },
+    "foreground_components": 0,
+    "rejected_small_area": 0,
+    "rejected_large_area": 0,
+    "rejected_short_side": 0,
+    "rejected_boundary": 0,
+    "rejected_axis_aspect": 0,
+    "rejected_candidate_limit": 0,
+    "rejected_invalid_contour": 0,
+    "classified_candidates": 0,
+    "filtered_candidates": 0,
+    "selected_candidates": 0,
+    "pose_outputs": 0,
+    "pose_available": false,
+    "selection_status": 3,
+    "selection_prediction_used": false,
+    "selection_resumed": false,
+    "selection_lock_retained": false,
+    "selection_age": 0.0,
+    "selection_valid_candidates": 0,
+    "selection_association_rejections": 0,
+    "data": []
+  },
+  "/armor_detector/armors": {
+    "header": {
+      "stamp": {
+        "sec": 1794834648,
+        "nanosec": 581730590
+      },
+      "frame_id": "camera_optical_frame"
+    },
+    "armors": []
+  },
+  "/armor_solver/debug_tracking": {
+    "header": {
+      "stamp": {
+        "sec": 1794834648,
+        "nanosec": 581730590
+      },
+      "frame_id": "camera_optical_frame"
+    },
+    "reason": 0,
+    "state": 0,
+    "input_armors": 0,
+    "valid_armors": 0,
+    "rejected_type": 0,
+    "rejected_height": 0,
+    "rejected_invalid": 0,
+    "measurement_matched": false,
+    "resumed": false,
+    "prediction_only": false,
+    "dt": 0.0,
+    "since_last_match": 0.0,
+    "position_residual": -1.0,
+    "yaw_residual": -1.0
+  },
+  "diagnostic_warnings": [
+    "未采集到部分阶段计时：相机取流；请运行超过2秒并确认新版节点已启动。预览计时需要打开预览订阅者，关闭相机时没有真实相机计时；缺数据不代表耗时为0。"
+  ]
+}

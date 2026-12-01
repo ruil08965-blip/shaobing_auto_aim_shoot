@@ -1,0 +1,28 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from roborts_msgs/msg/referee_system/RobotDamage.msg
+// generated code does not contain a copyright notice
+
+
+module roborts_msgs {
+  module msg {
+    module RobotDamage_Constants {
+      const uint8 ARMOR = 0;
+      const uint8 OFFLINE = 1;
+      const uint8 EXCEED_SHOOT_SPEED = 2;
+      const uint8 EXCEED_SHOOT_HEAT = 3;
+      const uint8 EXCEED_CHASSIS_POWER = 4;
+      const uint8 OBSTACLE_COLLISION = 5;
+      const uint8 FORWARD = 0;
+      const uint8 LEFT = 1;
+      const uint8 BACKWARD = 2;
+      const uint8 RIGHT = 3;
+    };
+    @verbatim (language="comment", text=
+      "robot damage")
+    struct RobotDamage {
+      uint8 damage_type;
+
+      uint8 damage_source;
+    };
+  };
+};

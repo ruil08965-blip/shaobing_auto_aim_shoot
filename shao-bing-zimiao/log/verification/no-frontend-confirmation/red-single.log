@@ -1,0 +1,55 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = SingleFrameSelection.*
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from SingleFrameSelection
+[ RUN      ] SingleFrameSelection.SingleTargetReturnsOriginalFirstMeasurement
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:574: Failure
+Expected equality of these values:
+  output.size()
+    Which is: 0
+  1U
+    Which is: 1
+[  FAILED  ] SingleFrameSelection.SingleTargetReturnsOriginalFirstMeasurement (0 ms)
+[ RUN      ] SingleFrameSelection.MotionAndRecoveryStillUseFreshMeasurements
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:585: Failure
+Expected equality of these values:
+  feed(selector, {measured(200)}, 1.0).size()
+    Which is: 0
+  1U
+    Which is: 1
+[  FAILED  ] SingleFrameSelection.MotionAndRecoveryStillUseFreshMeasurements (0 ms)
+[ RUN      ] SingleFrameSelection.ExpiredOrResetTargetsReturnWithoutAnotherConfirmation
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:599: Failure
+Expected equality of these values:
+  feed(selector, {measured(200)}, 1.0).size()
+    Which is: 0
+  1U
+    Which is: 1
+[  FAILED  ] SingleFrameSelection.ExpiredOrResetTargetsReturnWithoutAnotherConfirmation (0 ms)
+[ RUN      ] SingleFrameSelection.InvalidMeasurementsAndTimestampsStillProduceNothing
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:620: Failure
+Expected equality of these values:
+  feed(selector, {measured()}, 1.001).size()
+    Which is: 0
+  1U
+    Which is: 1
+[  FAILED  ] SingleFrameSelection.InvalidMeasurementsAndTimestampsStillProduceNothing (0 ms)
+[ RUN      ] SingleFrameSelection.ZeroConfirmationTimeIsValidButInvalidTimesAreRejected
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:634: Failure
+Expected: SingleTargetSelector{options} doesn't throw an exception.
+  Actual: it throws.
+[  FAILED  ] SingleFrameSelection.ZeroConfirmationTimeIsValidButInvalidTimesAreRejected (0 ms)
+[----------] 5 tests from SingleFrameSelection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 5 tests, listed below:
+[  FAILED  ] SingleFrameSelection.SingleTargetReturnsOriginalFirstMeasurement
+[  FAILED  ] SingleFrameSelection.MotionAndRecoveryStillUseFreshMeasurements
+[  FAILED  ] SingleFrameSelection.ExpiredOrResetTargetsReturnWithoutAnotherConfirmation
+[  FAILED  ] SingleFrameSelection.InvalidMeasurementsAndTimestampsStillProduceNothing
+[  FAILED  ] SingleFrameSelection.ZeroConfirmationTimeIsValidButInvalidTimesAreRejected
+
+ 5 FAILED TESTS

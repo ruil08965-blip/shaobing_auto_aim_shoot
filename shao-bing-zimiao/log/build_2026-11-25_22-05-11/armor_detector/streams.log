@@ -1,0 +1,81 @@
+[0.010s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+[0.029s] -- Found ament_cmake_auto: 1.3.14 (/opt/ros/humble/share/ament_cmake_auto/cmake)
+[0.118s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.186s] -- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.187s] -- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.192s] -- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.197s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.204s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.224s] -- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[0.224s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[0.296s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.437s] -- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+[0.438s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[0.449s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[0.449s] -- Found ament_cmake_cppcheck: 0.12.15 (/opt/ros/humble/share/ament_cmake_cppcheck/cmake)
+[0.453s] -- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built
+[0.472s] In this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/armor_detector` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.
+[0.476s] -- Added test 'xmllint' to check XML markup files
+[0.479s] -- Added test 'clang_format' to check C / C++ code style
+[0.480s] -- Configuring done
+[0.582s] -- Generating done
+[0.615s] -- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector
+[0.643s] Consolidate compiler generated dependencies of target armor_detector_node
+[0.654s] Consolidate compiler generated dependencies of target armor_detector
+[0.656s] [  4%] Built target armor_detector_node
+[0.666s] Consolidate compiler generated dependencies of target gtest_main
+[0.670s] [  6%] Building CXX object CMakeFiles/armor_detector.dir/src/angle_rescue.cpp.o
+[0.677s] [ 10%] Built target gtest_main
+[0.687s] Consolidate compiler generated dependencies of target gtest
+[0.698s] [ 14%] Built target gtest
+[0.708s] [ 16%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector.cpp.o
+[2.626s] [ 18%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o
+[2.905s] [ 20%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_pose_estimator.cpp.o
+[6.388s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp: In member function ‘void fyt::auto_aim::ArmorDetectorNode::imageCallback(sensor_msgs::msg::Image_<std::allocator<void> >::ConstSharedPtr)’:
+[6.388s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:299:40: error: narrowing conversion of ‘(sensor_msgs::msg::Image_<std::allocator<void> >::_width_type)((const std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>*)(& img_msg))->std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>::operator->()->sensor_msgs::msg::Image_<std::allocator<void> >::width’ from ‘sensor_msgs::msg::Image_<std::allocator<void> >::_width_type’ {aka ‘unsigned int’} to ‘int’ [-Werror=narrowing]
+[6.389s]   299 |       armors, stamp_seconds, {img_msg->width, img_msg->height}, img_msg->header.frame_id);
+[6.389s]       |                               ~~~~~~~~~^~~~~
+[6.389s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:299:56: error: narrowing conversion of ‘(sensor_msgs::msg::Image_<std::allocator<void> >::_height_type)((const std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>*)(& img_msg))->std::__shared_ptr_access<const sensor_msgs::msg::Image_<std::allocator<void> >, __gnu_cxx::_S_atomic, false, false>::operator->()->sensor_msgs::msg::Image_<std::allocator<void> >::height’ from ‘sensor_msgs::msg::Image_<std::allocator<void> >::_height_type’ {aka ‘unsigned int’} to ‘int’ [-Werror=narrowing]
+[6.389s]   299 |       armors, stamp_seconds, {img_msg->width, img_msg->height}, img_msg->header.frame_id);
+[6.389s]       |                                               ~~~~~~~~~^~~~~~
+[6.392s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:358:30: error: no matching function for call to ‘fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(std::vector<fyt::auto_aim::Armor>&, std::vector<fyt::auto_aim::CornerGateResult>&, std::vector<bool>&, uint32_t&, uint32_t, uint32_t, const _header_type&)’
+[6.392s]   358 |     publishStabilizationDebug(
+[6.392s]       |     ~~~~~~~~~~~~~~~~~~~~~~~~~^
+[6.392s]   359 |       armors, gate_results, gate_used, continuity_rejected,
+[6.393s]       |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[6.393s]   360 |       static_cast<uint32_t>(pose_armors.size()), static_cast<uint32_t>(armors_msg_.armors.size()),
+[6.393s]       |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[6.393s]   361 |       img_msg->header);
+[6.393s]       |       ~~~~~~~~~~~~~~~~        
+[6.393s] In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:50:
+[6.393s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:86:8: note: candidate: ‘void fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(const std::vector<fyt::auto_aim::Armor>&, const std::vector<fyt::auto_aim::CornerGateResult>&, const std::vector<bool>&, uint32_t, uint32_t, const Header&)’
+[6.393s]    86 |   void publishStabilizationDebug(
+[6.393s]       |        ^~~~~~~~~~~~~~~~~~~~~~~~~
+[6.393s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:86:8: note:   candidate expects 6 arguments, 7 provided
+[6.433s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp: At global scope:
+[6.433s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:793:6: error: no declaration matches ‘void fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(const std::vector<fyt::auto_aim::Armor>&, const std::vector<fyt::auto_aim::CornerGateResult>&, const std::vector<bool>&, uint32_t, uint32_t, uint32_t, const Header&)’
+[6.433s]   793 | void ArmorDetectorNode::publishStabilizationDebug(
+[6.433s]       |      ^~~~~~~~~~~~~~~~~
+[6.433s] In file included from /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp:50:
+[6.433s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:86:8: note: candidate is: ‘void fyt::auto_aim::ArmorDetectorNode::publishStabilizationDebug(const std::vector<fyt::auto_aim::Armor>&, const std::vector<fyt::auto_aim::CornerGateResult>&, const std::vector<bool>&, uint32_t, uint32_t, const Header&)’
+[6.433s]    86 |   void publishStabilizationDebug(
+[6.433s]       |        ^~~~~~~~~~~~~~~~~~~~~~~~~
+[6.433s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp:69:7: note: ‘class fyt::auto_aim::ArmorDetectorNode’ defined here
+[6.433s]    69 | class ArmorDetectorNode : public rclcpp::Node
+[6.433s]       |       ^~~~~~~~~~~~~~~~~
+[10.301s] [ 22%] Building CXX object CMakeFiles/armor_detector.dir/src/corner_gate.cpp.o
+[10.857s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp: In function ‘double fyt::auto_aim::{anonymous}::signedArea(const std::array<cv::Point_<float>, 4>&)’:
+[10.858s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp:22:14: error: ‘contourArea’ is not a member of ‘cv’
+[10.858s]    22 |   return cv::contourArea(points, true);
+[10.858s]       |              ^~~~~~~~~~~
+[10.860s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp: In function ‘uint32_t fyt::auto_aim::{anonymous}::validateQuad(const std::array<cv::Point_<float>, 4>&, cv::Size, const fyt::auto_aim::CornerGateOptions&)’:
+[10.860s] /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src/corner_gate.cpp:61:12: error: ‘isContourConvex’ is not a member of ‘cv’
+[10.860s]    61 |   if (!cv::isContourConvex(points)) return CornerGateReason::NON_CONVEX;
+[10.860s]       |            ^~~~~~~~~~~~~~~
+[10.998s] gmake[2]: *** [CMakeFiles/armor_detector.dir/build.make:146：CMakeFiles/armor_detector.dir/src/corner_gate.cpp.o] 错误 1
+[10.998s] gmake[2]: *** 正在等待未完成的任务....
+[11.792s] cc1plus: all warnings being treated as errors
+[11.828s] gmake[2]: *** [CMakeFiles/armor_detector.dir/build.make:104：CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o] 错误 1
+[11.828s] gmake[1]: *** [CMakeFiles/Makefile2:185：CMakeFiles/armor_detector.dir/all] 错误 2
+[11.828s] gmake: *** [Makefile:146：all] 错误 2
+[11.830s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector' returned '2': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector

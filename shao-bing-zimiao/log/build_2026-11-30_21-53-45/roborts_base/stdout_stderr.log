@@ -1,0 +1,135 @@
+-- Found glog    (include: /usr/include, library: /usr/lib/x86_64-linux-gnu/libglog.so)
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found tf2_ros: 0.25.24 (/opt/ros/humble/share/tf2_ros/cmake)
+-- Found roborts_msgs: 2.0.0 (/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/share/roborts_msgs/cmake)
+-- Found nav_msgs: 4.9.2 (/opt/ros/humble/share/nav_msgs/cmake)
+-- Found tf2_geometry_msgs: 0.25.24 (/opt/ros/humble/share/tf2_geometry_msgs/cmake)
+-- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found glog    (include: /usr/include, library: /usr/lib/x86_64-linux-gnu/libglog.so)
+-- Found std_srvs: 4.9.2 (/opt/ros/humble/share/std_srvs/cmake)
+-- Found visualization_msgs: 4.9.2 (/opt/ros/humble/share/visualization_msgs/cmake)
+-- Found rm_interfaces: 0.0.0 (/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/share/rm_interfaces/cmake)
+-- Found rm_decision_interfaces: 0.0.0 (/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/share/rm_decision_interfaces/cmake)
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_base
+[35m[1mConsolidate compiler generated dependencies of target roborts_sdk[0m
+[ 41%] Built target roborts_sdk
+[35m[1mConsolidate compiler generated dependencies of target roborts_sdk_sample[0m
+[35m[1mConsolidate compiler generated dependencies of target roborts_base_node[0m
+[ 58%] Built target roborts_sdk_sample
+[ 66%] [32mBuilding CXX object CMakeFiles/roborts_base_node.dir/src/gimbal.cpp.o[0m
+[ 75%] [32mBuilding CXX object CMakeFiles/roborts_base_node.dir/src/roborts_base_node.cpp.o[0m
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/handle.h:23,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/roborts_sdk.h:5,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/include/gimbal.h:21,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/gimbal.cpp:18:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Publisher<Cmd>::Publish(Cmd&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:171:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  171 |     bool ret = GetHandle()->GetProtocol()->SendMessage(GetCommandInfo().get(), &message);
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘roborts_sdk::Client<Cmd, Ack>::SharedFuture roborts_sdk::Client<Cmd, Ack>::AsyncSendRequest(roborts_sdk::Client<Cmd, Ack>::SharedRequest, CallbackType&&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:266:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  266 |     bool ret = GetHandle()->GetProtocol()->SendRequest(GetCommandInfo().get(), request_header.get(), request.get());
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Service<Cmd, Ack>::SendResponse(std::shared_ptr<roborts_sdk::MessageHeader>, std::shared_ptr<_Tp>)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:353:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  353 |     bool ret = GetHandle()->GetProtocol()->SendResponse(GetCommandInfo().get(), request_header.get(), response.get());
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+In file included from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/handle.h:23,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/roborts_sdk.h:5,
+                 from /home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/src/roborts_base_node.cpp:18:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Publisher<Cmd>::Publish(Cmd&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:171:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  171 |     bool ret = GetHandle()->GetProtocol()->SendMessage(GetCommandInfo().get(), &message);
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘roborts_sdk::Client<Cmd, Ack>::SharedFuture roborts_sdk::Client<Cmd, Ack>::AsyncSendRequest(roborts_sdk::Client<Cmd, Ack>::SharedRequest, CallbackType&&)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:266:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  266 |     bool ret = GetHandle()->GetProtocol()->SendRequest(GetCommandInfo().get(), request_header.get(), request.get());
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h: In member function ‘void roborts_sdk::Service<Cmd, Ack>::SendResponse(std::shared_ptr<roborts_sdk::MessageHeader>, std::shared_ptr<_Tp>)’:
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:353:27: warning: invalid use of incomplete type ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+  353 |     bool ret = GetHandle()->GetProtocol()->SendResponse(GetCommandInfo().get(), request_header.get(), response.get());
+      |                           ^~
+/home/z/桌面/shaobing/shao-bing-zimiao/RoboRTS-Base/roborts_base/roborts_sdk/include/dispatch/dispatch.h:33:7: note: forward declaration of ‘using element_type = class roborts_sdk::Handle’ {aka ‘class roborts_sdk::Handle’}
+   33 | class Handle;
+      |       ^~~~~~
+[ 83%] [32m[1mLinking CXX executable roborts_base_node[0m
+[100%] Built target roborts_base_node
+-- Install configuration: "Release"
+-- Execute custom install script
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/lib/roborts_base/roborts_base_node
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/launch/__pycache__/base.launch.cpython-310.pyc
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/launch/base.launch
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/launch/base.launch.py
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/chassis.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/config.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/gimbal.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/module.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/packet.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/referee_system.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/ros_dep.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/utils/bind_this.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/include/utils/factory.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/config/base.yaml
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/CMakeLists.txt
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/cmake_module/FindGlog.cmake
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/dispatch/dispatch.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/dispatch/execution.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/dispatch/handle.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/hardware/hardware_interface.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/hardware/serial_device.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/protocol/protocol.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/protocol_content.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/roborts_sdk.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/utilities/circular_buffer.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/utilities/crc.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/utilities/log.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/include/utilities/memory_pool.h
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/sample/sample.cpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/src/execution.cpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/src/handle.cpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/src/protocol.cpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/roborts_sdk/src/serial_device.cpp
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/ament_index/resource_index/package_run_dependencies/roborts_base
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/ament_index/resource_index/parent_prefix_path/roborts_base
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/environment/ament_prefix_path.sh
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/environment/ament_prefix_path.dsv
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/environment/path.sh
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/environment/path.dsv
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/local_setup.bash
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/local_setup.sh
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/local_setup.zsh
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/local_setup.dsv
+-- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/package.dsv
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/ament_index/resource_index/packages/roborts_base
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/cmake/roborts_baseConfig.cmake
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/cmake/roborts_baseConfig-version.cmake
+-- Up-to-date symlink: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/share/roborts_base/package.xml
+-- Up-to-date: /home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base/lib/roborts_base/libroborts_sdk.so

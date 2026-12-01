@@ -1,0 +1,101 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = DigitContinuation.*:DigitClassification.BatchedCompatibilityModeMatchesSerialNetworkScores:DigitClassification.InvalidDeskewInputClearsPreviousClassification
+[==========] Running 8 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 6 tests from DigitContinuation
+[ RUN      ] DigitContinuation.DefaultDetectorKeepsStrongThresholdForLowScores
+[       OK ] DigitContinuation.DefaultDetectorKeepsStrongThresholdForLowScores (18 ms)
+[ RUN      ] DigitContinuation.EnabledChannelKeepsCurrentCandidatesAtAndAboveFloor
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:165: Failure
+Expected equality of these values:
+  found.size()
+    Which is: 0
+  1U
+    Which is: 1
+Google Test trace:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:160: 0.75
+[  FAILED  ] DigitContinuation.EnabledChannelKeepsCurrentCandidatesAtAndAboveFloor (4 ms)
+[ RUN      ] DigitContinuation.RejectsScoresBelowFloorAndDoesNotRaiseStrongThreshold
+[       OK ] DigitContinuation.RejectsScoresBelowFloorAndDoesNotRaiseStrongThreshold (8 ms)
+[ RUN      ] DigitContinuation.RequiresMarginAgainstEveryClassOnlyForWeakCandidates
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:202: Failure
+Expected equality of these values:
+  d.debug_armors.data[0].rejection_reason
+    Which is: '\x3' (3)
+  11U
+    Which is: 11
+Google Test trace:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:196: 1
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:203: Failure
+Expected equality of these values:
+  d.debug_armors.classified_candidates
+    Which is: 0
+  1U
+    Which is: 1
+Google Test trace:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:196: 1
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:206: Failure
+Expected equality of these values:
+  weak.size()
+    Which is: 0
+  1U
+    Which is: 1
+Google Test trace:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:196: 1
+[  FAILED  ] DigitContinuation.RequiresMarginAgainstEveryClassOnlyForWeakCandidates (6 ms)
+[ RUN      ] DigitContinuation.NonfiniteClassOutputCannotUseWeakChannel
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:223: Failure
+Expected equality of these values:
+  d.debug_armors.data[0].rejection_reason
+    Which is: '\x3' (3)
+  11U
+    Which is: 11
+[  FAILED  ] DigitContinuation.NonfiniteClassOutputCannotUseWeakChannel (2 ms)
+[ RUN      ] DigitContinuation.StillRejectsUnlistedAndInvalidGeometryBackgroundCandidates
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:234: Failure
+Expected equality of these values:
+  d.debug_armors.data[0].rejection_reason
+    Which is: '\x3' (3)
+  Reason::UNLISTED_NUMBER
+    Which is: '\x4' (4)
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:239: Failure
+Expected equality of these values:
+  d.debug_armors.data[0].rejection_reason
+    Which is: '\x3' (3)
+  Reason::ASPECT_TOO_LARGE
+    Which is: '\a' (7)
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:245: Failure
+Expected equality of these values:
+  d.debug_armors.data[0].rejection_reason
+    Which is: '\x3' (3)
+  Reason::FILL_TOO_LARGE
+    Which is: '\t' (9)
+[  FAILED  ] DigitContinuation.StillRejectsUnlistedAndInvalidGeometryBackgroundCandidates (6 ms)
+[----------] 6 tests from DigitContinuation (44 ms total)
+
+[----------] 2 tests from DigitClassification
+[ RUN      ] DigitClassification.BatchedCompatibilityModeMatchesSerialNetworkScores
+[       OK ] DigitClassification.BatchedCompatibilityModeMatchesSerialNetworkScores (6 ms)
+[ RUN      ] DigitClassification.InvalidDeskewInputClearsPreviousClassification
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:477: Failure
+Value of: std::isfinite(candidate.classification_margin)
+  Actual: true
+Expected: false
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp:478: Failure
+Value of: candidate.continuation_only
+  Actual: true
+Expected: false
+[  FAILED  ] DigitClassification.InvalidDeskewInputClearsPreviousClassification (0 ms)
+[----------] 2 tests from DigitClassification (6 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 2 test suites ran. (50 ms total)
+[  PASSED  ] 3 tests.
+[  FAILED  ] 5 tests, listed below:
+[  FAILED  ] DigitContinuation.EnabledChannelKeepsCurrentCandidatesAtAndAboveFloor
+[  FAILED  ] DigitContinuation.RequiresMarginAgainstEveryClassOnlyForWeakCandidates
+[  FAILED  ] DigitContinuation.NonfiniteClassOutputCannotUseWeakChannel
+[  FAILED  ] DigitContinuation.StillRejectsUnlistedAndInvalidGeometryBackgroundCandidates
+[  FAILED  ] DigitClassification.InvalidDeskewInputClearsPreviousClassification
+
+ 5 FAILED TESTS

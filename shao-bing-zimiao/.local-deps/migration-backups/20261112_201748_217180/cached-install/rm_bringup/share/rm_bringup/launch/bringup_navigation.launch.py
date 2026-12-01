@@ -1,0 +1,1 @@
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_bringup/launch/bringup_navigation.launch.py

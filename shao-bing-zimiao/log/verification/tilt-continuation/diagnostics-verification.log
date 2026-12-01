@@ -1,0 +1,25 @@
+$ python3 log/verification/tilt-continuation/test_diagnostic_helpers.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+exit=0
+$ python3 log/verification/tracking-recovery/test_diagnostic_helpers.py
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+exit=0
+$ python3 log/verification/async-preview/test_timing_snapshot.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+exit=0
+$ python3 -m py_compile scripts/diagnose_detection.py log/verification/tilt-continuation/test_diagnostic_helpers.py
+exit=0
+Targeted whitespace scan: README.md:19: trailing whitespace
+Directory-diagram alignment whitespace predates this change.

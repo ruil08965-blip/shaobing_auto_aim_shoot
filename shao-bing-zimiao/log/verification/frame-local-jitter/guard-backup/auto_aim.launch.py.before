@@ -1,0 +1,71 @@
+"""Standalone armor auto-aim, without navigation or behavior tree packages."""
+
+import os
+import shlex
+
+import yaml
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.conditions import IfCondition, UnlessCondition
+from launch.substitutions import Command, FindExecutable, LaunchConfiguration
+from launch_ros.actions import ComposableNodeContainer, Node
+from launch_ros.descriptions import ComposableNode, ParameterValue
+
+
+def generate_launch_description():
+    bringup = get_package_share_directory('rm_bringup')
+    description = get_package_share_directory('rm_robot_description')
+    with open(os.path.join(bringup, 'config', 'launch_params.yaml')) as stream:
+        config = yaml.safe_load(stream)
+
+    def params(name):
+        return os.path.join(bringup, 'config', 'node_params', name + '_params.yaml')
+
+    virtual = LaunchConfiguration('virtual_serial')
+    camera = LaunchConfiguration('camera')
+    # Separate containers allow detector startup without a physical camera.
+    robot_description = ParameterValue(Command([
+        FindExecutable(name='xacro'), ' ',
+        shlex.quote(os.path.join(description, 'urdf', 'auto_aim.urdf.xacro')),
+        ' xyz:="', config['odom2camera']['xyz'].strip('"'), '"',
+        ' rpy:="', config['odom2camera']['rpy'].strip('"'), '"',
+    ]), value_type=str)
+
+    return LaunchDescription([
+        DeclareLaunchArgument('virtual_serial', default_value='true',
+                              description='Use simulated gimbal feedback'),
+        DeclareLaunchArgument('camera', default_value='true',
+                              description='Start the physical Hikvision camera'),
+        DeclareLaunchArgument('roborts_params', default_value=os.path.join(
+            get_package_share_directory('roborts_base'), 'config', 'base.yaml'),
+            description='ROS 2 parameters for the real RoboRTS serial driver'),
+        Node(package='robot_state_publisher', executable='robot_state_publisher',
+             parameters=[{'robot_description': robot_description}], output='screen'),
+        Node(package='rm_serial_driver', executable='virtual_serial_node',
+             name='serial_driver', condition=IfCondition(virtual),
+             parameters=[params('virtual_serial'),
+                         {'has_rune': False, 'child_frame': 'aim_link'}], output='screen'),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(os.path.join(
+                get_package_share_directory('roborts_base'), 'launch', 'base.launch.py')),
+            condition=UnlessCondition(virtual),
+            launch_arguments={'params_file': LaunchConfiguration('roborts_params')}.items()),
+        ComposableNodeContainer(
+            name='armor_detector_container', namespace='',
+            package='rclcpp_components', executable='component_container_mt',
+            composable_node_descriptions=[ComposableNode(
+                package='armor_detector', plugin='fyt::auto_aim::ArmorDetectorNode',
+                name='armor_detector', parameters=[params('armor_detector')])],
+            output='screen'),
+        Node(package='armor_solver', executable='armor_solver_node', name='armor_solver',
+             parameters=[params('armor_solver')], output='screen'),
+        ComposableNodeContainer(
+            name='camera_container', namespace='', condition=IfCondition(camera),
+            package='rclcpp_components', executable='component_container_mt',
+            composable_node_descriptions=[ComposableNode(
+                package='hik_camera', plugin='hik_camera::HikCameraNode',
+                name='camera_driver', parameters=[params('camera_driver')])],
+            output='screen'),
+    ])

@@ -1,0 +1,77 @@
+--- before/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
++++ after/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
+@@ -11,7 +11,7 @@
+     preview:
+       width: 1280
+       height: 720
+-      max_fps: 0.0 # Unlimited preview rate; output locked to 1280x720. Detection stays native.
++      max_fps: 75.0 # 720p preview only; camera capture and detection remain uncapped.
+     digit:
+       foreground_mode: white # white printed digits; color for red/blue emissive digits
+       value_min: 75
+--- before/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp
++++ after/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp
+@@ -170,7 +170,7 @@
+   // Debug information
+   bool debug_;
+   int preview_width_ = 1280, preview_height_ = 720;
+-  double preview_max_fps_ = 0.0;  // No artificial preview limit.
++  double preview_max_fps_ = 75.0;  // Preview only; detection runs independently.
+   std::unique_ptr<LatestFrameWorker<PreviewJob>> preview_worker_;
+   bool timing_enabled_ = true;
+   double timing_interval_ = 2.0;
+--- before/README.md
++++ after/README.md
+@@ -131,7 +131,7 @@
+ 
+ 四点由当前数字前景轮廓的 `minAreaRect` 生成，再按数字自身方向固定为 **P0左下、P1左上、P2右上、P3右下**。默认 `classifier_deskew=true`，将矩形四个朝向直接仿射采样为20×28数字小图，再左右各补4像素，一次批量推理完成原来的四方向分类；不旋转整帧或大ROI，不增加角度搜索。获胜朝向对应的原图四点仅循环移位，不再按屏幕位置重新排序。该框仍表示数字包围区域，未实现真实端点细化；旋正处理平面内歪斜，不等于透视角点校正。
+ 
+-相机恢复原生1440×1080全幅取流，`/image_raw`、`CameraInfo`、检测和PnP使用原始尺寸与坐标；`/armor_detector/result_img` 仅供显示，固定输出1280×720，默认不设人为帧率上限（`preview.max_fps=0`）。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。全幅4:3原图等比缩为960×720，左右各留160像素黑边，保持完整视野和原比例。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务和可选限速；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。查看器右上角实时显示最近1秒的新画面FPS，数字每0.25秒刷新；GUI重复刷新不计帧，断流后显示0。全幅1440×1080标定保留在camera_info.yaml，设备偏移为 `(0,0)`，发布原始K/P/D；不再使用中心720p裁切的主点偏移，预览缩放不影响PnP输入。相机 `frame_rate=0` 与预览 `max_fps=0` 都不施加人为限速，实际帧率由取流、检测和传输决定。
++相机恢复原生1440×1080全幅取流，`/image_raw`、`CameraInfo`、检测和PnP使用原始尺寸与坐标；`/armor_detector/result_img` 仅供显示，固定输出1280×720，预览上限75FPS（`preview.max_fps=75.0`），检测结果先发布且不受预览限速。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。全幅4:3原图等比缩为960×720，左右各留160像素黑边，保持完整视野和原比例。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务和可选限速；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。查看器右上角实时显示最近1秒的新画面FPS，数字每0.25秒刷新；GUI重复刷新不计帧，断流后显示0。全幅1440×1080标定保留在camera_info.yaml，设备偏移为 `(0,0)`，发布原始K/P/D；不再使用中心720p裁切的主点偏移，预览缩放不影响PnP输入。相机 `frame_rate=0` 不施加采集限速，检测也不施加人为限速；预览 `max_fps=75.0` 仅限制调试图像输出。实际检测帧率由取流和计算速度决定，预览在性能允许时接近75FPS。
+ 
+ 分段计时通过`/camera_driver/timing`、`/armor_detector/timing`及`/armor_detector/preview_timing`约每2秒汇总一次，包含样本数、均值、P95、最大值和预览累计替换帧数。相机记录SDK取帧调用等待、像素转换和发布调用；检测端记录TF、检测分类/关联、PnP、Armors发布及结果帧龄；预览记录排队、绘制缩放、图像发布及预览帧龄。均值/最大值覆盖该窗口，P95使用最近最多256个样本。SDK等待包含等待下一帧，图像header当前在像素转换后赋值，结果帧龄不包含取流等待、转换和曝光；图像发布计时包含调用中的编码与传输开销，不含查看器解码和GUI。这些指标用于定位瓶颈，不能当作曝光到屏幕的端到端延迟。检测器与相机均提供启动时读取的`timing.enabled=true`、`timing.interval=2.0`秒参数；关闭计时或修改间隔后需重启对应节点。默认运行时，相机、检测端各输出一条低频汇总日志，打开预览后另有预览汇总。图中的`Result age`在Armors发布后采样，覆盖图像header之后的排队、TF、检测、PnP和结果发布，不包括SDK取帧、像素转换、曝光或查看器显示。
+ 
+--- before/read.md
++++ after/read.md
+@@ -107,7 +107,7 @@
+ python3 scripts/view_image.py /image_raw
+ ```
+ 
+-应弹出720p预览窗口。此时只开启相机，没有装甲板检测框。查看器默认优先订阅 `/image_raw/compressed`，保留最新帧；如果只有原图发布者则自动回退 `/image_raw`。相机恢复原生1440×1080全幅取流，不裁切视野；查看器等比缩为960×720，左右各留160像素黑边，窗口画布仍为1280×720。相机 `frame_rate=0.0` 和预览 `max_fps=0.0` 均不设人为帧率上限。
++应弹出720p预览窗口。此时只开启相机，没有装甲板检测框。查看器默认优先订阅 `/image_raw/compressed`，保留最新帧；如果只有原图发布者则自动回退 `/image_raw`。相机恢复原生1440×1080全幅取流，不裁切视野；查看器等比缩为960×720，左右各留160像素黑边，窗口画布仍为1280×720。相机 `frame_rate=0.0` 不限制取流；本节原图查看器不额外限速，自瞄结果预览另设75FPS上限。
+ 
+ 如果没有画面，在终端 B 按 `Ctrl+C` 退出查看器，再分别检查：
+ 
+@@ -180,7 +180,7 @@
+ 
+ 默认开启 `classifier_deskew`：根据旋转外接矩形直接采样出转正的20×28数字小图，左右各补4像素；四个朝向合为一次批量推理，保留横放、倒置目标的分类能力。没有新增逐角度搜索、等待帧或整图旋转。它针对画面内歪斜，不能消除左右侧转/上下俯仰的透视误差。需要对比时，将YAML中的 `classifier_deskew` 改为 `false` 后重启；这会恢复水平裁切输入，四方向批量推理仍保留。
+ 
+-识别结果和查看器固定输出1280×720，预览不设人为帧率上限（`preview.max_fps: 0.0`），实际帧率取决于相机、检测、压缩传输和机器负载。查看器右上角显示 `FPS: xx.x`，统计最近1秒内成功解码并提交显示的新画面，每0.25秒刷新数字；重复刷新旧画面不计帧，断流约1秒后降至0。原图预览和识别结果预览均支持，关闭并按原命令重新打开预览窗口即可显示FPS。取消输出限速还需重启检测节点。查看器优先使用压缩传输，启动命令保持原样。相机原图固定为1440×1080全幅；检测、四角和PnP使用原图坐标和原始内参，显示才等比缩放到720p。相机 `frame_rate: 0.0` 和预览 `max_fps: 0.0` 均表示不设人为帧率上限，实际FPS取决于设备及处理速度，窗口FPS表示收到并提交显示的新画面，不等于相机硬件帧率。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
++识别结果和查看器固定输出1280×720，预览上限75FPS（`preview.max_fps: 75.0`），相机取流与检测继续不设人为帧率上限，实际帧率取决于相机、检测、压缩传输和机器负载。查看器右上角显示 `FPS: xx.x`，统计最近1秒内成功解码并提交显示的新画面，每0.25秒刷新数字；重复刷新旧画面不计帧，断流约1秒后降至0。原图预览和识别结果预览均支持，关闭并按原命令重新打开预览窗口即可显示FPS。修改预览输出上限需重启检测节点。查看器优先使用压缩传输，启动命令保持原样。相机原图固定为1440×1080全幅；检测、四角和PnP使用原图坐标和原始内参，显示才等比缩放到720p。相机 `frame_rate: 0.0` 不设采集上限，检测不等待预览；`preview.max_fps: 75.0` 只限制结果调试图像的绘制/发布，不限制Armors检测结果。实际预览可能因负载低于75FPS；窗口FPS表示收到并提交显示的新画面，不等于相机硬件帧率。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
+ 
+ 检测器完成PnP后会先发布装甲板结果，再交给独立预览线程绘图、缩放与压缩。预览线程只保留最新待处理帧：最多1帧处理中、1帧等待，新帧替换尚未处理的旧帧，减少窗口拖后；它不会把不同帧的框叠到当前图像。相机、原始坐标、内参和识别门限保持原设置。没有预览订阅者时不创建该帧显示任务；关闭debug或退出节点时会先停止工作线程。
+ 
+@@ -226,7 +226,7 @@
+ | `classifier_deskew` | `true`，数字小图旋正，四方向一次批量推理；修改后重启 |
+ | `digit.min_fill_ratio / max_fill_ratio` | `0.15 / 0.90`，前景面积占旋转包围框比例 |
+ | `digit.min_number_aspect_ratio / max_number_aspect_ratio` | `0.20 / 1.88`，上限按手测数字比例与下限作方向对称近似，减少俯仰压扁后的误过滤；不保证实机视角 |
+-| `preview.width / height / max_fps` | 尺寸固定 `1280 / 720`；`max_fps=0.0` 不限速，只控制显示输出 |
++| `preview.width / height / max_fps` | 尺寸固定 `1280 / 720`；`max_fps=75.0` 将预览限制至最高75FPS，不影响检测；设0可解除预览上限 |
+ | `geometry.number_ids` | `["3"]`，仅3使用本轮手测尺寸做PnP |
+ 
+ 模板图片路径、`reference_corners`、配准门限及旧tracking段参数保留为可选研究分支。模板和旧多目标二维关联两个开关均关闭，其参数不用于默认画框；当前多轨独立确认及运动预测由selection段控制，selection参数均在启动时读取，修改后重启检测器。`tracking.enabled=false` 不会关闭 `selection.motion_enabled=true` 的预测关联。后续启用研究分支时需重新验证模板/几何与时序行为。原有 `armor_solver` 三维跟踪独立于这里的二维开关，继续运行。
+--- before/CHANGELOG.md
++++ after/CHANGELOG.md
+@@ -1,6 +1,12 @@
+ # 本地修改与验证日志
+ 
+ 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
++
++## 2026-11-16：结果预览上限75FPS，检测与采集不限速
++
++- 结果预览固定1280×720，`preview.max_fps`及节点默认值设为75.0；相机仍为1440×1080全幅、`frame_rate=0.0`，检测与Armors先发布且不等待预览线程。
++- 预览线程只处理最新待显示帧，75FPS是上限，性能不足时不会补帧；不修改识别、关联、PnP、相机标定及曝光。按原命令启动即可生效。
++- 编译通过并已重启为一套新版自瞄；参数读回确认相机1440×1080且采集限速关闭、预览1280×720且max_fps=75.0。当前场景7秒采样：取流平均225.9FPS、检测平均108.7FPS、预览输出平均70.7FPS；数值随场景与负载变化，不是识别率保证。记录保存在 `log/verification/preview-75fps/`。
+ 
+ ## 2026-11-16：恢复1080p全幅取流，相机与720p预览均不限速
+ 

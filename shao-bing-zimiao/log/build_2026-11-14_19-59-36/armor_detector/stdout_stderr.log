@@ -1,0 +1,30 @@
+Consolidate compiler generated dependencies of target armor_detector
+[  6%] Built target armor_detector_node
+[ 10%] Building CXX object CMakeFiles/armor_detector.dir/src/armor_detector_node.cpp.o
+[ 16%] Built target gtest_main
+[ 23%] Built target gtest
+[ 26%] Building CXX object CMakeFiles/armor_detector.dir/src/single_target_selector.cpp.o
+[ 30%] Linking CXX shared library libarmor_detector.so
+[ 53%] Built target armor_detector
+[ 56%] Linking CXX executable test_pose_estimator
+[ 60%] Linking CXX executable test_detector
+[ 63%] Built target test_pose_estimator
+[ 66%] Built target test_detector
+[ 70%] Linking CXX executable test_digit_geometry
+[ 73%] Linking CXX executable test_template_matcher
+[ 76%] Built target test_digit_geometry
+[ 80%] Linking CXX executable test_digit_tracker
+[ 83%] Built target test_template_matcher
+[ 86%] Linking CXX executable test_preview_image
+[ 90%] Built target test_digit_tracker
+[ 93%] Built target test_preview_image
+Consolidate compiler generated dependencies of target test_single_target_selector
+[ 96%] Building CXX object CMakeFiles/test_single_target_selector.dir/test/test_single_target_selector.cpp.o
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp: In member function ‘virtual void SingleTargetSelector_TimestampRollbackAndFrameChangeClearEstablishedVelocity_Test::TestBody()’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:472:8: error: suggest explicit braces to avoid ambiguous ‘else’ [-Werror=dangling-else]
+  472 |     if (!change_frame) EXPECT_TRUE(feed(selector, {measured(500)}, 1.0).empty());
+      |        ^
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [CMakeFiles/test_single_target_selector.dir/build.make:76：CMakeFiles/test_single_target_selector.dir/test/test_single_target_selector.cpp.o] 错误 1
+gmake[1]: *** [CMakeFiles/Makefile2:393：CMakeFiles/test_single_target_selector.dir/all] 错误 2
+gmake: *** [Makefile:146：all] 错误 2

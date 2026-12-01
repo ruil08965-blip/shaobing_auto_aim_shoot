@@ -1,0 +1,162 @@
+[0.102s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process
+[0.120s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/CTestConfiguration.ini
+[0.120s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/CTestConfiguration.ini
+[0.120s]    Site: Ubuntu2
+[0.120s]    Build name: (empty)
+[0.127s]  Add coverage exclude regular expressions.
+[0.127s] Create new tag: 20261111-1044 - Experimental
+[0.127s] UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/CTestConfiguration.ini
+[0.127s] Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/CTestConfiguration.ini
+[0.127s] Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver
+[0.127s] Constructing a list of tests
+[0.127s] Done constructing a list of tests
+[0.127s] Updating test list for fixtures
+[0.127s] Added 0 tests to meet fixture requirements
+[0.127s] Checking test dependency graph...
+[0.127s] Checking test dependency graph end
+[0.127s] test 1
+[0.127s]     Start 1: test_small_armor_input
+[0.127s] 
+[0.128s] 1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml" "--package-name" "armor_solver" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/ament_cmake_gtest/test_small_armor_input.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_small_armor_input" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml"
+[0.128s] 1: Test timeout computed to be: 60
+[0.276s] 1: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver':
+[0.276s] 1:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_small_armor_input --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml
+[0.321s] 1: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[0.321s] 1: [==========] Running 3 tests from 1 test suite.
+[0.324s] 1: [----------] Global test environment set-up.
+[0.324s] 1: [----------] 3 tests from SmallArmorInputTest
+[0.326s] 1: [ RUN      ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter
+[1.362s] 1: [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:44:10] : Starting ArmorSolverNode!
+[1.362s] 1: [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-11 18:44:10] : Set Mode to SMALL_RUNE_RED
+[1.362s] 1: [0m[       OK ] SmallArmorInputTest.RejectsUnsupportedTypesAndPreservesHeightFilter (1043 ms)
+[1.362s] 1: [ RUN      ] SmallArmorInputTest.MixedInputTracksSmallOneAndFilteredFramesReachLost
+[2.370s] 1: [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:44:11] : Starting ArmorSolverNode!
+[2.370s] 1: [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-11 18:44:11] : Set Mode to SMALL_RUNE_RED
+[2.371s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:44:11] : Init EKF!
+[2.371s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:11] : Tracker state: TRACKING 1
+[2.371s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:11] : Tracker state: TEMP_LOST 1
+[2.371s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:11] : Tracker state: LOST 1
+[2.371s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:44:11] : Init EKF!
+[2.371s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:11] : Tracker state: TRACKING 1
+[2.371s] 1: [0m[       OK ] SmallArmorInputTest.MixedInputTracksSmallOneAndFilteredFramesReachLost (1008 ms)
+[2.371s] 1: [ RUN      ] SmallArmorInputTest.PreservesNormalFourAndOutpostThreeModels
+[3.379s] 1: [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:44:12] : Starting ArmorSolverNode!
+[3.379s] 1: [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-11 18:44:12] : Set Mode to SMALL_RUNE_RED
+[3.380s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:44:12] : Init EKF!
+[3.380s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: TRACKING 3
+[3.380s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: TEMP_LOST 3
+[3.380s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: LOST 3
+[3.380s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:44:12] : Init EKF!
+[3.380s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: TRACKING 4
+[3.380s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: TEMP_LOST 4
+[3.380s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: LOST 4
+[3.380s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:44:12] : Init EKF!
+[3.380s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: TRACKING 5
+[3.380s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: TEMP_LOST 5
+[3.380s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: LOST 5
+[3.380s] 1: [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-11 18:44:12] : Init EKF!
+[3.381s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: TRACKING outpost
+[3.381s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: TEMP_LOST outpost
+[3.381s] 1: [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-11 18:44:12] : Tracker state: LOST outpost
+[3.381s] 1: [0m[       OK ] SmallArmorInputTest.PreservesNormalFourAndOutpostThreeModels (1009 ms)
+[3.381s] 1: [----------] 3 tests from SmallArmorInputTest (3060 ms total)
+[3.381s] 1: 
+[3.381s] 1: [----------] Global test environment tear-down
+[3.381s] 1: [==========] 3 tests from 1 test suite ran. (3062 ms total)
+[3.381s] 1: [  PASSED  ] 3 tests.
+[3.483s] 1: -- run_test.py: return code 0
+[3.483s] 1: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml'
+[3.483s] 1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/test_small_armor_input.gtest.xml'
+[3.494s] 1/5 Test #1: test_small_armor_input ...........   Passed    3.37 sec
+[3.494s] test 2
+[3.494s]     Start 2: cppcheck
+[3.494s] 
+[3.494s] 2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/cppcheck.xunit.xml" "--package-name" "armor_solver" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/cppcheck.xunit.xml" "--include_dirs" "/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include"
+[3.495s] 2: Test timeout computed to be: 300
+[3.572s] 2: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver':
+[3.572s] 2:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/cppcheck.xunit.xml --include_dirs /home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver/include
+[3.761s] 2: [include/armor_solver/motion_model.hpp:81]: (error: arrayIndexOutOfBounds) Array 'x[4]' accessed at index 6, which is out of bounds.
+[3.761s] 2: [include/armor_solver/motion_model.hpp:81]: (error: arrayIndexOutOfBounds) Array 'x[4]' accessed at index 8, which is out of bounds.
+[3.762s] 2: [include/armor_solver/motion_model.hpp:82]: (error: arrayIndexOutOfBounds) Array 'x[4]' accessed at index 6, which is out of bounds.
+[3.762s] 2: [include/armor_solver/motion_model.hpp:82]: (error: arrayIndexOutOfBounds) Array 'x[4]' accessed at index 8, which is out of bounds.
+[3.762s] 2: [include/armor_solver/motion_model.hpp:83]: (error: arrayIndexOutOfBounds) Array 'x[4]' accessed at index 4, which is out of bounds.
+[3.762s] 2: [include/armor_solver/motion_model.hpp:83]: (error: arrayIndexOutOfBounds) Array 'x[4]' accessed at index 9, which is out of bounds.
+[3.762s] 2: [include/armor_solver/motion_model.hpp:84]: (error: arrayIndexOutOfBounds) Array 'x[4]' accessed at index 6, which is out of bounds.
+[3.762s] 2: [test/test_small_armor_input.cpp:119]: (error: syntaxError) syntax error
+[3.762s] 2: 8 errors
+[3.778s] 2: -- run_test.py: return code 1
+[3.778s] 2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/cppcheck.xunit.xml'
+[3.791s] 2/5 Test #2: cppcheck .........................***Failed    0.30 sec
+[3.791s] test 3
+[3.791s]     Start 3: lint_cmake
+[3.791s] 
+[3.791s] 3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/lint_cmake.xunit.xml" "--package-name" "armor_solver" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/ament_lint_cmake/lint_cmake.txt" "--command" "/opt/ros/humble/bin/ament_lint_cmake" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/lint_cmake.xunit.xml"
+[3.791s] 3: Test timeout computed to be: 60
+[3.869s] 3: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver':
+[3.869s] 3:  - /opt/ros/humble/bin/ament_lint_cmake --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/lint_cmake.xunit.xml
+[3.961s] 3: 
+[3.961s] 3: No problems found
+[3.974s] 3: -- run_test.py: return code 0
+[3.974s] 3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/lint_cmake.xunit.xml'
+[3.988s] 3/5 Test #3: lint_cmake .......................   Passed    0.20 sec
+[3.988s] test 4
+[3.988s]     Start 4: xmllint
+[3.988s] 
+[3.988s] 4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/xmllint.xunit.xml" "--package-name" "armor_solver" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/xmllint.xunit.xml"
+[3.988s] 4: Test timeout computed to be: 60
+[4.070s] 4: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver':
+[4.070s] 4:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/xmllint.xunit.xml
+[5.104s] 4: File 'package.xml' is valid
+[5.104s] 4: 
+[5.104s] 4: No problems found
+[5.117s] 4: -- run_test.py: return code 0
+[5.117s] 4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/xmllint.xunit.xml'
+[5.130s] 4/5 Test #4: xmllint ..........................   Passed    1.14 sec
+[5.130s] test 5
+[5.130s]     Start 5: clang_format
+[5.130s] 
+[5.130s] 5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/clang_format.xunit.xml" "--package-name" "armor_solver" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/ament_clang_format/clang_format.txt" "--command" "/opt/ros/humble/bin/ament_clang_format" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/clang_format.xunit.xml"
+[5.130s] 5: Test timeout computed to be: 60
+[5.209s] 5: -- run_test.py: invoking following command in '/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_solver':
+[5.209s] 5:  - /opt/ros/humble/bin/ament_clang_format --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/clang_format.xunit.xml
+[5.381s] 5: No code style divergence in file 'include/armor_solver/armor_solver.hpp'
+[5.381s] 5: 
+[5.382s] 5: No code style divergence in file 'include/armor_solver/armor_solver_node.hpp'
+[5.382s] 5: 
+[5.382s] 5: No code style divergence in file 'include/armor_solver/armor_tracker.hpp'
+[5.382s] 5: 
+[5.382s] 5: No code style divergence in file 'include/armor_solver/low_pass_filter.hpp'
+[5.382s] 5: 
+[5.382s] 5: No code style divergence in file 'include/armor_solver/motion_model.hpp'
+[5.382s] 5: 
+[5.382s] 5: No code style divergence in file 'src/armor_solver.cpp'
+[5.382s] 5: 
+[5.382s] 5: No code style divergence in file 'src/armor_solver_node.cpp'
+[5.382s] 5: 
+[5.382s] 5: No code style divergence in file 'src/armor_tracker.cpp'
+[5.382s] 5: 
+[5.383s] 5: No code style divergence in file 'test/test_small_armor_input.cpp'
+[5.383s] 5: 
+[5.383s] 5: No problems found
+[5.399s] 5: -- run_test.py: return code 0
+[5.399s] 5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/test_results/armor_solver/clang_format.xunit.xml'
+[5.412s] 5/5 Test #5: clang_format .....................   Passed    0.28 sec
+[5.412s] 
+[5.412s] 80% tests passed, 1 tests failed out of 5
+[5.412s] 
+[5.413s] Label Time Summary:
+[5.413s] clang_format    =   0.28 sec*proc (1 test)
+[5.413s] cppcheck        =   0.30 sec*proc (1 test)
+[5.413s] gtest           =   3.37 sec*proc (1 test)
+[5.413s] lint_cmake      =   0.20 sec*proc (1 test)
+[5.413s] linter          =   1.92 sec*proc (4 tests)
+[5.413s] xmllint         =   1.14 sec*proc (1 test)
+[5.413s] 
+[5.413s] Total Test time (real) =   5.29 sec
+[5.413s] 
+[5.413s] The following tests FAILED:
+[5.413s] 	  2 - cppcheck (Failed)
+[5.416s] Errors while running CTest
+[5.416s] Output from these tests are in: /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver/Testing/Temporary/LastTest.log
+[5.416s] Use "--rerun-failed --output-on-failure" to re-run the failed cases verbosely.
+[5.418s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_solver' returned '8': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:${CMAKE_PREFIX_PATH} LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/ctest -C Release -D ExperimentalTest --no-compress-output -V --force-new-ctest-process

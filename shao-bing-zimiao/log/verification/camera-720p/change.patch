@@ -1,0 +1,483 @@
+--- before/JF_vision/ros2_hik_camera/CMakeLists.txt
++++ after/JF_vision/ros2_hik_camera/CMakeLists.txt
+@@ -51,6 +51,10 @@
+ )
+ 
+ if(BUILD_TESTING)
++  find_package(ament_cmake_gtest REQUIRED)
++  ament_add_gtest(test_camera_geometry test/test_camera_geometry.cpp)
++  target_include_directories(test_camera_geometry PRIVATE include)
++  ament_target_dependencies(test_camera_geometry sensor_msgs)
+   find_package(ament_lint_auto REQUIRED)
+   list(APPEND AMENT_LINT_AUTO_EXCLUDE
+     ament_cmake_copyright
+--- before/JF_vision/ros2_hik_camera/package.xml
++++ after/JF_vision/ros2_hik_camera/package.xml
+@@ -24,6 +24,7 @@
+ 
+   <test_depend>ament_lint_auto</test_depend>
+   <test_depend>ament_lint_common</test_depend>
++  <test_depend>ament_cmake_gtest</test_depend>
+   <export>
+     <build_type>ament_cmake</build_type>
+   </export>
+--- before/JF_vision/ros2_hik_camera/src/hik_camera_node.cpp
++++ after/JF_vision/ros2_hik_camera/src/hik_camera_node.cpp
+@@ -15,11 +15,22 @@
+ #include <sensor_msgs/msg/image.hpp>
+ #include <stdexcept>
+ 
++#include "hik_camera/camera_geometry.hpp"
+ #include "rm_interfaces/msg/pipeline_timing.hpp"
+ #include "rm_utils/performance/stage_timings.hpp"
+ 
+ namespace hik_camera
+ {
++struct CameraCloser
++{
++  void operator()(void * handle) const
++  {
++    MV_CC_StopGrabbing(handle);
++    MV_CC_CloseDevice(handle);
++    MV_CC_DestroyHandle(handle);
++  }
++};
++
+ class HikCameraNode : public rclcpp::Node
+ {
+ public:
+@@ -27,7 +38,7 @@
+   {
+     RCLCPP_INFO(this->get_logger(), "Starting HikCameraNode!");
+ 
+-    MV_CC_DEVICE_INFO_LIST device_list;
++    MV_CC_DEVICE_INFO_LIST device_list{};
+     // enum device
+     nRet = MV_CC_EnumDevices(MV_USB_DEVICE, &device_list);
+     RCLCPP_INFO(this->get_logger(), "Found camera count = %d", device_list.nDeviceNum);
+@@ -39,13 +50,15 @@
+       nRet = MV_CC_EnumDevices(MV_USB_DEVICE, &device_list);
+     }
+ 
+-    MV_CC_CreateHandle(&camera_handle_, device_list.pDeviceInfo[0]);
+-
+-    MV_CC_OpenDevice(camera_handle_);
++    if (!rclcpp::ok()) throw std::runtime_error("Camera startup interrupted");
++    checkSdk(MV_CC_CreateHandle(&camera_handle_, device_list.pDeviceInfo[0]), "CreateHandle");
++    std::unique_ptr<void, CameraCloser> setup_handle(camera_handle_);
++    checkSdk(MV_CC_OpenDevice(camera_handle_), "OpenDevice");
++    configureRoi();
+ 
+     // Get camera infomation
+-    MV_CC_GetImageInfo(camera_handle_, &img_info_);
+-    image_msg_.data.reserve(img_info_.nHeightMax * img_info_.nWidthMax * 3);
++    checkSdk(MV_CC_GetImageInfo(camera_handle_, &img_info_), "GetImageInfo");
++    image_msg_.data.resize(1280 * 720 * 3);
+ 
+     // Init convert param
+     convert_param_.nWidth = img_info_.nWidthValue;
+@@ -72,8 +85,7 @@
+     }
+ 
+     declareParameters();
+-
+-    MV_CC_StartGrabbing(camera_handle_);
++    configureFrameRate();
+ 
+     // Load camera info
+     camera_name_ = this->declare_parameter("camera_name", "narrow_stereo");
+@@ -82,17 +94,25 @@
+     auto camera_info_url =
+       this->declare_parameter("camera_info_url", "package://hik_camera/config/camera_info.yaml");
+     if (camera_info_manager_->validateURL(camera_info_url)) {
+-      camera_info_manager_->loadCameraInfo(camera_info_url);
+-      camera_info_msg_ = camera_info_manager_->getCameraInfo();
++      if (!camera_info_manager_->loadCameraInfo(camera_info_url))
++        throw std::runtime_error("Cannot load full-sensor camera calibration");
++      const auto native_info = camera_info_manager_->getCameraInfo();
++      if (native_info.width != sensor_width_ || native_info.height != sensor_height_)
++        throw std::runtime_error("Camera calibration must match the full sensor, before ROI crop");
++      camera_info_msg_ = cropCameraInfo(native_info, 1280, 720, offset_x_, offset_y_);
++      RCLCPP_INFO(
++        get_logger(), "CameraInfo for 1280x720: fx=%.6f fy=%.6f cx=%.6f cy=%.6f",
++        camera_info_msg_.k[0], camera_info_msg_.k[4], camera_info_msg_.k[2], camera_info_msg_.k[5]);
+     } else {
+-      RCLCPP_WARN(this->get_logger(), "Invalid camera info URL: %s", camera_info_url.c_str());
++      throw std::runtime_error("Invalid camera info URL: " + camera_info_url);
+     }
+ 
+     params_callback_handle_ = this->add_on_set_parameters_callback(
+       std::bind(&HikCameraNode::parametersCallback, this, std::placeholders::_1));
+ 
++    checkSdk(MV_CC_StartGrabbing(camera_handle_), "StartGrabbing");
+     capture_thread_ = std::thread{[this]() -> void {
+-      MV_FRAME_OUT out_frame;
++      MV_FRAME_OUT out_frame{};
+ 
+       RCLCPP_INFO(this->get_logger(), "Publishing image!");
+ 
+@@ -104,6 +124,15 @@
+         nRet = MV_CC_GetImageBuffer(camera_handle_, &out_frame, 1000);
+         const auto wait_end = std::chrono::steady_clock::now();
+         if (MV_OK == nRet) {
++          if (out_frame.stFrameInfo.nWidth != 1280 || out_frame.stFrameInfo.nHeight != 720) {
++            MV_CC_FreeImageBuffer(camera_handle_, &out_frame);
++            RCLCPP_FATAL(
++              get_logger(), "Camera returned an unexpected size; refusing non-720p data");
++            rclcpp::shutdown();
++            break;
++          }
++          convert_param_.nWidth = out_frame.stFrameInfo.nWidth;
++          convert_param_.nHeight = out_frame.stFrameInfo.nHeight;
+           convert_param_.pDstBuffer = image_msg_.data.data();
+           convert_param_.nDstBufferSize = image_msg_.data.size();
+           convert_param_.pSrcData = out_frame.pBufAddr;
+@@ -111,8 +140,14 @@
+           convert_param_.enSrcPixelType = out_frame.stFrameInfo.enPixelType;
+ 
+           const auto convert_start = std::chrono::steady_clock::now();
+-          MV_CC_ConvertPixelType(camera_handle_, &convert_param_);
++          const auto convert_status = MV_CC_ConvertPixelType(camera_handle_, &convert_param_);
+           const auto convert_end = std::chrono::steady_clock::now();
++          if (convert_status != MV_OK) {
++            MV_CC_FreeImageBuffer(camera_handle_, &out_frame);
++            RCLCPP_ERROR_THROTTLE(
++              get_logger(), *get_clock(), 2000, "Pixel conversion failed: 0x%x", convert_status);
++            continue;
++          }
+ 
+           image_msg_.header.stamp = this->now();
+           image_msg_.height = out_frame.stFrameInfo.nHeight;
+@@ -148,6 +183,7 @@
+         }
+       }
+     }};
++    setup_handle.release();
+   }
+ 
+   ~HikCameraNode() override
+@@ -164,6 +200,85 @@
+   }
+ 
+ private:
++  static void checkSdk(int status, const std::string & operation)
++  {
++    if (status != MV_OK)
++      throw std::runtime_error(
++        operation + " failed, SDK status=" + std::to_string(static_cast<unsigned int>(status)));
++  }
++
++  unsigned int readInteger(const char * name)
++  {
++    MVCC_INTVALUE value{};
++    checkSdk(MV_CC_GetIntValue(camera_handle_, name, &value), std::string("Read ") + name);
++    return value.nCurValue;
++  }
++
++  void configureRoi()
++  {
++    rcl_interfaces::msg::ParameterDescriptor descriptor;
++    descriptor.read_only = true;
++    descriptor.description = "Hardware sensor ROI locked to 1280x720; restart required";
++    const auto width = declare_parameter<int64_t>("image_width", 1280, descriptor);
++    const auto height = declare_parameter<int64_t>("image_height", 720, descriptor);
++    if (width != 1280 || height != 720)
++      throw std::invalid_argument("Camera hardware capture is locked to 1280x720");
++    sensor_width_ = readInteger("WidthMax");
++    sensor_height_ = readInteger("HeightMax");
++    if (sensor_width_ < 1280 || sensor_height_ < 720)
++      throw std::runtime_error("Sensor cannot provide a 1280x720 hardware ROI");
++    offset_x_ = (sensor_width_ - 1280) / 2;
++    offset_y_ = (sensor_height_ - 720) / 2;
++    const auto set = [this](const char * name, unsigned int value) {
++      checkSdk(MV_CC_SetIntValue(camera_handle_, name, value), std::string("Set ") + name);
++      if (readInteger(name) != value)
++        throw std::runtime_error(std::string("Camera did not apply ") + name);
++    };
++    set("OffsetX", 0);
++    set("OffsetY", 0);
++    set("Width", 1280);
++    set("Height", 720);
++    set("OffsetX", offset_x_);
++    set("OffsetY", offset_y_);
++    declare_parameter<int64_t>("roi_offset_x", offset_x_, descriptor);
++    declare_parameter<int64_t>("roi_offset_y", offset_y_, descriptor);
++    RCLCPP_INFO(
++      get_logger(), "Hardware ROI 1280x720 at (%u,%u), full sensor %ux%u; no image resize",
++      offset_x_, offset_y_, sensor_width_, sensor_height_);
++  }
++
++  void configureFrameRate()
++  {
++    rcl_interfaces::msg::ParameterDescriptor descriptor;
++    descriptor.read_only = true;
++    descriptor.description = "0 disables camera frame-rate limiting; positive values request a cap";
++    const double rate = declare_parameter("frame_rate", 0.0, descriptor);
++    if (!std::isfinite(rate) || rate < 0)
++      throw std::invalid_argument("frame_rate must be zero or a positive finite value");
++    checkSdk(
++      MV_CC_SetBoolValue(camera_handle_, "AcquisitionFrameRateEnable", rate > 0),
++      "Set AcquisitionFrameRateEnable");
++    if (rate > 0)
++      checkSdk(
++        MV_CC_SetFloatValue(camera_handle_, "AcquisitionFrameRate", rate),
++        "Set AcquisitionFrameRate");
++    bool enabled = false;
++    checkSdk(
++      MV_CC_GetBoolValue(camera_handle_, "AcquisitionFrameRateEnable", &enabled),
++      "Read AcquisitionFrameRateEnable");
++    if (enabled != (rate > 0)) throw std::runtime_error("Camera frame-rate limit was not applied");
++    MVCC_FLOATVALUE resulting{};
++    checkSdk(
++      MV_CC_GetFloatValue(camera_handle_, "ResultingFrameRate", &resulting),
++      "Read ResultingFrameRate");
++    declare_parameter("frame_rate_limit_enabled", enabled, descriptor);
++    declare_parameter("device_resulting_fps", static_cast<double>(resulting.fCurValue), descriptor);
++    RCLCPP_INFO(
++      get_logger(),
++      "Camera frame-rate limiter %s, requested %.1f; device reports %.1f fps capability",
++      enabled ? "enabled" : "disabled", rate, resulting.fCurValue);
++  }
++
+   void recordTimings(const std::vector<double> & values)
+   {
+     const double steady_seconds =
+@@ -252,10 +367,11 @@
+   rclcpp::Publisher<rm_interfaces::msg::PipelineTiming>::SharedPtr timing_pub_;
+ 
+   int nRet = MV_OK;
+-  void * camera_handle_;
+-  MV_IMAGE_BASIC_INFO img_info_;
+-
+-  MV_CC_PIXEL_CONVERT_PARAM convert_param_;
++  void * camera_handle_ = nullptr;
++  MV_IMAGE_BASIC_INFO img_info_{};
++  unsigned int sensor_width_ = 0, sensor_height_ = 0, offset_x_ = 0, offset_y_ = 0;
++
++  MV_CC_PIXEL_CONVERT_PARAM convert_param_{};
+ 
+   std::string camera_name_;
+   std::unique_ptr<camera_info_manager::CameraInfoManager> camera_info_manager_;
+--- before/JF_vision/ros2_hik_camera/config/camera_params.yaml
++++ after/JF_vision/ros2_hik_camera/config/camera_params.yaml
+@@ -1,6 +1,9 @@
+ /hik_camera:
+   ros__parameters:
+     camera_name: narrow_stereo
++    image_width: 1280
++    image_height: 720
++    frame_rate: 0.0 # No artificial camera rate limit; centre ROI adjusts CameraInfo.
+ 
+     exposure_time: 10000.0
+     gain: 8.0
+--- before/JF_vision/rm_bringup/config/node_params/camera_driver_params.yaml
++++ after/JF_vision/rm_bringup/config/node_params/camera_driver_params.yaml
+@@ -1,5 +1,8 @@
+ /**:
+   ros__parameters:
+     camera_info_url: package://rm_bringup/config/camera_info.yaml
++    image_width: 1280 # Sensor ROI; original 1440x1080 calibration is adjusted by the driver.
++    image_height: 720
++    frame_rate: 0.0 # Disable the camera's former 60fps limiter.
+     exposure_time: 1500.0 # microseconds; initial value for white printed digits
+     gain: 8.0 # this MV-CA016-10UC reports a hardware range of 0..17.0166
+--- before/README.md
++++ after/README.md
+@@ -131,7 +131,7 @@
+ 
+ 四点由当前数字前景轮廓的 `minAreaRect` 生成，再按数字自身方向固定为 **P0左下、P1左上、P2右上、P3右下**。默认 `classifier_deskew=true`，将矩形四个朝向直接仿射采样为20×28数字小图，再左右各补4像素，一次批量推理完成原来的四方向分类；不旋转整帧或大ROI，不增加角度搜索。获胜朝向对应的原图四点仅循环移位，不再按屏幕位置重新排序。该框仍表示数字包围区域，未实现真实端点细化；旋正处理平面内歪斜，不等于透视角点校正。
+ 
+-预览与检测采用不同分辨率：`/image_raw` 和 `CameraInfo` 继续为1440×1080，检测、四角、PnP使用原始坐标；`/armor_detector/result_img` 仅供显示，固定输出1280×720，默认不设人为帧率上限（`preview.max_fps=0`）。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。完整4:3图像等比缩为960×720，左右各留160像素黑边。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务和可选限速；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。查看器右上角实时显示最近1秒的新画面FPS，数字每0.25秒刷新；GUI重复刷新不计帧，断流后显示0。720p预览不能作为原始标定图重新送入PnP。
++相机硬件固定取中心1280×720 ROI，`/image_raw`、`CameraInfo`、检测和PnP均对应这张720p原图；`/armor_detector/result_img` 仅供显示，固定输出1280×720，默认不设人为帧率上限（`preview.max_fps=0`）。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。当前海康原图即为16:9的1280×720，不再加两侧黑边；查看其他比例图像时查看器仍等比缩放留边。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务和可选限速；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。查看器右上角实时显示最近1秒的新画面FPS，数字每0.25秒刷新；GUI重复刷新不计帧，断流后显示0。全幅1440×1080标定仍保留在camera_info.yaml，驱动按硬件ROI `(80,180)` 同步修正K/P主点，fx/fy和D不缩放；720p画面会裁掉部分全幅视野。裁切后的CameraInfo不可再次当作全幅标定输入。相机 `frame_rate=0` 与预览 `max_fps=0` 都不施加人为限速，实际帧率由取流、检测和传输决定。
+ 
+ 分段计时通过`/camera_driver/timing`、`/armor_detector/timing`及`/armor_detector/preview_timing`约每2秒汇总一次，包含样本数、均值、P95、最大值和预览累计替换帧数。相机记录SDK取帧调用等待、像素转换和发布调用；检测端记录TF、检测分类/关联、PnP、Armors发布及结果帧龄；预览记录排队、绘制缩放、图像发布及预览帧龄。均值/最大值覆盖该窗口，P95使用最近最多256个样本。SDK等待包含等待下一帧，图像header当前在像素转换后赋值，结果帧龄不包含取流等待、转换和曝光；图像发布计时包含调用中的编码与传输开销，不含查看器解码和GUI。这些指标用于定位瓶颈，不能当作曝光到屏幕的端到端延迟。检测器与相机均提供启动时读取的`timing.enabled=true`、`timing.interval=2.0`秒参数；关闭计时或修改间隔后需重启对应节点。默认运行时，相机、检测端各输出一条低频汇总日志，打开预览后另有预览汇总。图中的`Result age`在Armors发布后采样，覆盖图像header之后的排队、TF、检测、PnP和结果发布，不包括SDK取帧、像素转换、曝光或查看器显示。
+ 
+--- before/read.md
++++ after/read.md
+@@ -86,7 +86,7 @@
+   -p use_sensor_data_qos:=true
+ ```
+ 
+-当前统一入口读取的相机 YAML 中，曝光为 `500.0` 微秒，增益为 `8.0`；实际运行值可用 `ros2 param get /camera_driver exposure_time` 查看。本机MV-CA016-10UC实测增益范围为0～17.0166，原28超出范围，已改为合法值。曝光和增益是浮点参数，在线调整时保留小数点。下面以低照度下将曝光调到 `10000.0` 微秒为例，在已加载环境的另一个终端执行：
++当前统一入口读取的相机 YAML 中，曝光为 `1500.0` 微秒，增益为 `8.0`；实际运行值可用 `ros2 param get /camera_driver exposure_time` 查看。本机MV-CA016-10UC实测增益范围为0～17.0166，原28超出范围，已改为合法值。曝光和增益是浮点参数，在线调整时保留小数点。下面以低照度下将曝光调到 `10000.0` 微秒为例，在已加载环境的另一个终端执行：
+ 
+ ```bash
+ ros2 param set /camera_driver exposure_time 10000.0
+@@ -107,7 +107,7 @@
+ python3 scripts/view_image.py /image_raw
+ ```
+ 
+-应弹出720p预览窗口。此时只开启相机，没有装甲板检测框。查看器默认优先订阅 `/image_raw/compressed`，保留最新帧；如果只有原图发布者则自动回退 `/image_raw`。原始1440×1080画面等比缩为960×720，左右各留160像素黑边，显示画布为1280×720。
++应弹出720p预览窗口。此时只开启相机，没有装甲板检测框。查看器默认优先订阅 `/image_raw/compressed`，保留最新帧；如果只有原图发布者则自动回退 `/image_raw`。相机在硬件端固定取中心1280×720区域，原图和显示均为720p，不再先读取1440×1080后缩小。中心ROI偏移为 `(80,180)`，视野会裁掉左右各80像素、上下各180像素；数字的像素大小保持原值。
+ 
+ 如果没有画面，在终端 B 按 `Ctrl+C` 退出查看器，再分别检查：
+ 
+@@ -180,7 +180,7 @@
+ 
+ 默认开启 `classifier_deskew`：根据旋转外接矩形直接采样出转正的20×28数字小图，左右各补4像素；四个朝向合为一次批量推理，保留横放、倒置目标的分类能力。没有新增逐角度搜索、等待帧或整图旋转。它针对画面内歪斜，不能消除左右侧转/上下俯仰的透视误差。需要对比时，将YAML中的 `classifier_deskew` 改为 `false` 后重启；这会恢复水平裁切输入，四方向批量推理仍保留。
+ 
+-识别结果和查看器固定输出1280×720，预览不设人为帧率上限（`preview.max_fps: 0.0`），实际帧率取决于相机、检测、压缩传输和机器负载。查看器右上角显示 `FPS: xx.x`，统计最近1秒内成功解码并提交显示的新画面，每0.25秒刷新数字；重复刷新旧画面不计帧，断流约1秒后降至0。原图预览和识别结果预览均支持，关闭并按原命令重新打开预览窗口即可显示FPS。取消输出限速还需重启检测节点。查看器优先使用压缩传输，启动命令保持原样。720p只影响显示，完整视野、原始1440×1080图像、内参和检测坐标保持对应。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
++识别结果和查看器固定输出1280×720，预览不设人为帧率上限（`preview.max_fps: 0.0`），实际帧率取决于相机、检测、压缩传输和机器负载。查看器右上角显示 `FPS: xx.x`，统计最近1秒内成功解码并提交显示的新画面，每0.25秒刷新数字；重复刷新旧画面不计帧，断流约1秒后降至0。原图预览和识别结果预览均支持，关闭并按原命令重新打开预览窗口即可显示FPS。取消输出限速还需重启检测节点。查看器优先使用压缩传输，启动命令保持原样。当前相机原图也固定为1280×720；检测、四角和PnP均使用这个ROI坐标，CameraInfo由驱动根据原始标定自动裁切对应。相机 `frame_rate: 0.0` 和预览 `max_fps: 0.0` 均表示不设人为帧率上限，实际FPS仍取决于设备及处理速度。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
+ 
+ 检测器完成PnP后会先发布装甲板结果，再交给独立预览线程绘图、缩放与压缩。预览线程只保留最新待处理帧：最多1帧处理中、1帧等待，新帧替换尚未处理的旧帧，减少窗口拖后；它不会把不同帧的框叠到当前图像。相机、原始坐标、内参和识别门限保持原设置。没有预览订阅者时不创建该帧显示任务；关闭debug或退出节点时会先停止工作线程。
+ 
+@@ -203,7 +203,7 @@
+ 
+ `geometry.number_ids: ["3"]` 表示当前仅对3使用该物理模型输出位姿；其他类别只有加入digit.allowed_numbers白名单后才可能显示二维框。修改几何后重启检测器，不能只把不同物理宽度的字形加入编号列表。当前 `registration.enabled=false`，模板相关参数不参与默认检测。
+ 
+-相机使用 [camera_info.yaml](JF_vision/rm_bringup/config/camera_info.yaml)，标定为1440×1080，K/D保持原值，PnP重投影门限仍为3px。图像尺寸不一致时可保留二维候选诊断，但跳过PnP并提示检查标定。手机照片不能套用这份海康内参。分类器只采样候选数字小图；四点一直保存原图坐标，用原K/D做PnP，不要再次手动去畸变。原图与内参不随分类旋转，相机真实安装方向仍由TF外参表达。
++相机读取 [camera_info.yaml](JF_vision/rm_bringup/config/camera_info.yaml) 中保留的1440×1080全幅标定，驱动为硬件中心ROI自动生成1280×720的CameraInfo：焦距fx/fy和畸变D不变，主点cx减80、cy减180（当前K主点为611.974378、354.778655），投影矩阵P同样扣除裁切偏移。不要把标定文件尺寸直接改成720p，也不要把ROI后的内参再次放回原始标定文件，否则会重复裁切。PnP重投影门限仍为3px。图像与发布的CameraInfo尺寸不一致时可保留二维候选诊断，但跳过PnP并提示检查标定。手机照片不能套用这份海康内参。分类器只采样候选数字小图；四点一直保存当前原图ROI坐标，用同步裁切后的K/D做PnP，不要再次手动去畸变。原图与内参不随分类旋转，相机真实安装方向仍由TF外参表达。
+ 
+ #### 3.4.2 当前路线与保留的研究开关
+ 
+@@ -554,6 +554,6 @@
+ | 导航只有地图、没有位姿 | 雷达/IMU、终端 A 安装 TF、LIO 与定位初始化 |
+ | 有导航速度但底盘不动 | 终端 C 是否启用 chassis、串口/固件及话题接口 |
+ 
+-相机参数在 `JF_vision/rm_bringup/config/node_params/camera_driver_params.yaml`；检测参数在同目录 `armor_detector_params.yaml`；内参在 `JF_vision/rm_bringup/config/camera_info.yaml`。更换镜头、分辨率或安装位置后应重新核对标定。
++相机参数在 `JF_vision/rm_bringup/config/node_params/camera_driver_params.yaml`；检测参数在同目录 `armor_detector_params.yaml`；内参在 `JF_vision/rm_bringup/config/camera_info.yaml`。驱动启动时应用 `image_width: 1280`、`image_height: 720` 的中心硬件ROI，拒绝其他尺寸；`frame_rate: 0.0` 解除相机60FPS限制。可用 `ros2 param get /camera_driver roi_offset_x`、`roi_offset_y`、`frame_rate_limit_enabled`、`device_resulting_fps` 查看设备设置，其中device_resulting_fps是设备报告的能力值，不是实际预览FPS。更换镜头、分辨率或安装位置后应重新核对标定。
+ 
+ ROS 日志默认在 `log/ros`，FYT 日志在 `log/fyt`，软件验收在 `log/verification`。自动检查通过与真实相机精度、下位机动作和场地导航联调是不同的验证范围，具体记录见 CHANGELOG。
+--- before/CHANGELOG.md
++++ after/CHANGELOG.md
+@@ -1,6 +1,14 @@
+ # 本地修改与验证日志
+ 
+ 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
++
++## 2026-11-16：相机硬件720p取流与内参同步
++
++- 相机在SDK端固定设置1280×720中心ROI，MV-CA016-10UC的偏移为(80,180)；直接减少传输和处理的像素量，裁掉部分全幅视野，不通过软件缩放或拉伸凑成720p。
++- 保留1440×1080原始标定文件，发布前按ROI平移K/P主点，焦距和畸变不变；发布Image和CameraInfo均为1280×720，避免尺寸错配和重复裁切。
++- `frame_rate=0.0`关闭设备原先60FPS限制，预览仍不限速；设备报告的ResultingFrameRate仅为能力值，不视为实测帧率。硬件试读确认ROI和限速开关均可设置，并取得5帧真实1280×720 Bayer图像。
++- 像素转换前分配正确目标缓冲区、检查转换返回值，异常尺寸不发布；修复旧首帧仅reserve导致目标长度为0的问题。初始化失败会释放设备句柄。
++- 构建与相机包6项CTest通过（含3项标定几何回归）；实机读回硬件ROI为1280×720、偏移80/180、相机限速关闭，并配对验证原图和CameraInfo的时间戳、K/P/D以及JPEG尺寸。当前无已识别目标场景的8秒采样：取流约383～387FPS、检测约223～256FPS、压缩预览接收约201FPS；不是带目标识别率、GUI刷新率或运动场景验收。已启动一套新版自瞄与720p FPS预览，运行入口保持原命令；记录见 `log/verification/camera-720p/`。
+ 
+ ## 2026-11-16：预览实时FPS与取消输出限速
+ 
+--- /dev/null
++++ after/JF_vision/ros2_hik_camera/test/test_camera_geometry.cpp
+@@ -0,0 +1,73 @@
++// Copyright 2026. Licensed under the Apache License, Version 2.0.
++#include <gtest/gtest.h>
++
++#include <limits>
++
++#include "hik_camera/camera_geometry.hpp"
++
++namespace
++{
++sensor_msgs::msg::CameraInfo nativeInfo()
++{
++  sensor_msgs::msg::CameraInfo info;
++  info.width = 1440;
++  info.height = 1080;
++  info.k = {2583.170104, 0, 691.974378, 0, 2580.434211, 534.778655, 0, 0, 1};
++  info.p = {2551.492188, 0, 690.801723, 0, 0, 2560.367920, 532.818836, 0, 0, 0, 1, 0};
++  info.r = {1, 0, 0, 0, 1, 0, 0, 0, 1};
++  info.d = {-0.158571, 0.109355, -0.004010, -0.000165, 0.623830};
++  info.distortion_model = "plumb_bob";
++  return info;
++}
++}  // namespace
++
++TEST(CameraGeometry, HardwareCropTranslatesPrincipalPointsAndPreservesFocalLengths)
++{
++  const auto original = nativeInfo();
++  const auto cropped = hik_camera::cropCameraInfo(original, 1280, 720, 80, 180);
++  EXPECT_EQ(cropped.width, 1280U);
++  EXPECT_EQ(cropped.height, 720U);
++  EXPECT_DOUBLE_EQ(cropped.k[0], original.k[0]);
++  EXPECT_DOUBLE_EQ(cropped.k[4], original.k[4]);
++  EXPECT_NEAR(cropped.k[2], 611.974378, 1e-9);
++  EXPECT_NEAR(cropped.k[5], 354.778655, 1e-9);
++  EXPECT_NEAR(cropped.p[2], 610.801723, 1e-9);
++  EXPECT_NEAR(cropped.p[6], 352.818836, 1e-9);
++  EXPECT_EQ(cropped.d, original.d);
++  EXPECT_EQ(cropped.r, original.r);
++  EXPECT_EQ(cropped.roi.width, 0U);
++  EXPECT_EQ(cropped.roi.x_offset, 0U);
++  EXPECT_EQ(cropped.binning_x, 1U);
++  EXPECT_DOUBLE_EQ(original.k[2], 691.974378);
++}
++
++TEST(CameraGeometry, NormalizedRaysStayIdenticalAfterCropping)
++{
++  const auto original = nativeInfo();
++  const auto cropped = hik_camera::cropCameraInfo(original, 1280, 720, 80, 180);
++  for (const double x : {100.0, 700.0, 1300.0})
++    for (const double y : {200.0, 500.0, 850.0}) {
++      EXPECT_NEAR(
++        (x - original.k[2]) / original.k[0], (x - 80 - cropped.k[2]) / cropped.k[0], 1e-12);
++      EXPECT_NEAR(
++        (y - original.k[5]) / original.k[4], (y - 180 - cropped.k[5]) / cropped.k[4], 1e-12);
++    }
++}
++
++TEST(CameraGeometry, RejectsInvalidOrAlreadyCroppedCalibration)
++{
++  auto original = nativeInfo();
++  EXPECT_THROW(hik_camera::cropCameraInfo(original, 0, 720, 80, 180), std::invalid_argument);
++  EXPECT_THROW(hik_camera::cropCameraInfo(original, 1280, 720, 161, 180), std::invalid_argument);
++  EXPECT_THROW(hik_camera::cropCameraInfo(original, 1280, 720, 80, 361), std::invalid_argument);
++  EXPECT_THROW(
++    hik_camera::cropCameraInfo(original, 1280, 720, UINT32_MAX, 180), std::invalid_argument);
++  original.binning_x = 2;
++  EXPECT_THROW(hik_camera::cropCameraInfo(original, 1280, 720, 80, 180), std::invalid_argument);
++  original = nativeInfo();
++  original.roi.x_offset = 80;
++  EXPECT_THROW(hik_camera::cropCameraInfo(original, 1280, 720, 80, 180), std::invalid_argument);
++  original = nativeInfo();
++  original.k[0] = std::numeric_limits<double>::quiet_NaN();
++  EXPECT_THROW(hik_camera::cropCameraInfo(original, 1280, 720, 80, 180), std::invalid_argument);
++}
+--- /dev/null
++++ after/JF_vision/ros2_hik_camera/include/hik_camera/camera_geometry.hpp
+@@ -0,0 +1,47 @@
++// Copyright 2026. Licensed under the Apache License, Version 2.0.
++#ifndef HIK_CAMERA_CAMERA_GEOMETRY_HPP_
++#define HIK_CAMERA_CAMERA_GEOMETRY_HPP_
++
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <sensor_msgs/msg/camera_info.hpp>
++#include <stdexcept>
++
++namespace hik_camera
++{
++// Hardware ROI keeps the original pixel pitch. Translate principal points;
++// do not scale focal lengths as if the sensor image had been resized.
++inline sensor_msgs::msg::CameraInfo cropCameraInfo(
++  const sensor_msgs::msg::CameraInfo & source, uint32_t width, uint32_t height, uint32_t offset_x,
++  uint32_t offset_y)
++{
++  if (
++    width == 0 || height == 0 || uint64_t(offset_x) + width > source.width ||
++    uint64_t(offset_y) + height > source.height || source.binning_x > 1 || source.binning_y > 1 ||
++    source.roi.x_offset != 0 || source.roi.y_offset != 0 ||
++    (source.roi.width != 0 && source.roi.width != source.width) ||
++    (source.roi.height != 0 && source.roi.height != source.height) || source.k[0] <= 0 ||
++    source.k[4] <= 0 ||
++    !std::all_of(source.k.begin(), source.k.end(), [](double x) { return std::isfinite(x); }) ||
++    !std::all_of(source.p.begin(), source.p.end(), [](double x) { return std::isfinite(x); }))
++    throw std::invalid_argument("ROI requires valid full-sensor calibration and in-bounds pixels");
++  auto output = source;
++  output.width = width;
++  output.height = height;
++  for (int col = 0; col < 3; ++col) {
++    output.k[col] -= offset_x * source.k[6 + col];
++    output.k[3 + col] -= offset_y * source.k[6 + col];
++  }
++  for (int col = 0; col < 4; ++col) {
++    output.p[col] -= offset_x * source.p[8 + col];
++    output.p[4 + col] -= offset_y * source.p[8 + col];
++  }
++  // K/P now describe the published crop directly. A second ROI/binning hint
++  // would cause downstream image_geometry users to apply the crop twice.
++  output.roi = sensor_msgs::msg::RegionOfInterest{};
++  output.binning_x = output.binning_y = 1;
++  return output;
++}
++}  // namespace hik_camera
++#endif

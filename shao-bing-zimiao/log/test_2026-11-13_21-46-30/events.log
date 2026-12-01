@@ -1,0 +1,396 @@
+[0.000000] (-) TimerEvent: {}
+[0.000139] (armor_detector) JobQueued: {'identifier': 'armor_detector', 'dependencies': OrderedDict([('rm_interfaces', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_interfaces'), ('rm_utils', '/home/z/桌面/shaobing/shao-bing-zimiao/install/rm_utils'), ('armor_detector', '/home/z/桌面/shaobing/shao-bing-zimiao/install/armor_detector')])}
+[0.000346] (armor_detector) JobStarted: {'identifier': 'armor_detector'}
+[0.025044] (armor_detector) Command: {'cmd': ['/usr/bin/ctest', '-C', 'Release', '-D', 'ExperimentalTest', '--no-compress-output', '-V', '--force-new-ctest-process'], 'cwd': '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector', 'env': OrderedDict([('CODEX_TECTONIC_PATH', '/usr/lib/chatgpt/resources/tectonic/tectonic'), ('GJS_DEBUG_TOPICS', 'JS ERROR;JS LOG'), ('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE', '1'), ('CODEX_CI', '1'), ('LANGUAGE', 'zh_CN:zh'), ('USER', 'z'), ('CODEX_INTERNAL_ORIGINATOR_OVERRIDE', 'Codex Desktop'), ('CODEX_SHELL', '1'), ('XDG_SESSION_TYPE', 'wayland'), ('LOG_FORMAT', 'json'), ('SHLVL', '2'), ('LD_LIBRARY_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pointcloud_to_laserscan/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/icp_registration/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/imu_complementary_filter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces/lib:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib'), ('AMENT_CPPCHECK_ALLOW_SLOW_VERSIONS', '1'), ('HOME', '/home/z'), ('CHROME_DESKTOP', 'chatgpt.desktop'), ('DISABLE_AUTO_UPDATE', 'true'), ('DESKTOP_SESSION', 'ubuntu'), ('GIO_LAUNCHED_DESKTOP_FILE', '/usr/share/applications/chatgpt.desktop'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('PAGER', 'cat'), ('MANAGERPID', '1038'), ('CODEX_APP_TOOLS_PIPE_PATH', '/tmp/codex-app-tools/344c2055-c612-4916-82b4-7c81a2c7cb4a.sock'), ('LC_CTYPE', 'C.UTF-8'), ('SYSTEMD_EXEC_PID', '1214'), ('IM_CONFIG_CHECK_ENV', '1'), ('ROS_LOG_DIR', '/home/z/桌面/shaobing/shao-bing-zimiao/log/ros'), ('NO_COLOR', '1'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', ''), ('CODEX_MCP_NODE_PATH', '/usr/lib/chatgpt/resources/cua_node/bin/node'), ('GIO_LAUNCHED_DESKTOP_FILE_PID', '3391'), ('FYT_LOG_DIR', '/home/z/桌面/shaobing/shao-bing-zimiao/log/fyt'), ('IM_CONFIG_PHASE', '1'), ('WAYLAND_DISPLAY', 'wayland-0'), ('COLCON_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install'), ('CODEX_PERMISSION_PROFILE', ':danger-full-access'), ('CODEX_TOOL_CALL_ID', 'exec-78ec8a05-53a0-4766-bbe4-3a6bf9dd2dea'), ('ROS_DISTRO', 'humble'), ('ZSH_TMUX_AUTOSTARTED', 'true'), ('LOGNAME', 'z'), ('JOURNAL_STREAM', '8:14329'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS', '1'), ('RUST_LOG', 'warn'), ('USERNAME', 'z'), ('TERM', 'dumb'), ('GAZEBO_MODEL_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/share/pb_rm_simulation/meshes'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('FC_FONTATIONS', '1'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/sdformat_tools/bin:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/bin:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python/bin:/opt/ros/humble/bin:/home/z/.codex/tmp/arg0-linux/codex-arg0bw6lhz:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/z/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/usr/lib/chatgpt/resources'), ('SESSION_MANAGER', 'local/Ubuntu2:@/tmp/.ICE-unix/1177,unix/Ubuntu2:/tmp/.ICE-unix/1177'), ('CODEX_VERSION', '0.164.0-alpha.11.1'), ('CODEX_SESSION_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('INVOCATION_ID', '776b188963fa4f7eb9f822864fdcafe2'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_SETUP_DISPLAY', ':1'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('IGN_FILE_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description/share/pb2025_robot_description/resource/models'), ('LANG', 'C.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('GH_PAGER', 'cat'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/.mutter-Xwaylandauth.I6TZY3'), ('LS_COLORS', ''), ('BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAVJ3Ojx7IvuL11jmse52O4ljEIBzLsGUUYH31kDdsZhY='), ('XML_CATALOG_FILES', '/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/digit-stability/xml-schema/catalog.xml'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_nav_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_navigation:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/sdformat_tools:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rmoss_gz_resources:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/pointcloud_to_laserscan:/home/z/.cache/shaobing/f8083f5c128d7174/install/point_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller:/home/z/.cache/shaobing/f8083f5c128d7174/install/icp_registration:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation_ros:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation:/home/z/.cache/shaobing/f8083f5c128d7174/install/imu_complementary_filter:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_samples:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/behaviortree_ros2:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('IGN_GAZEBO_RESOURCE_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description/share/pb2025_robot_description/resource/models:/home/z/.cache/shaobing/f8083f5c128d7174/install/rmoss_gz_resources/share/rmoss_gz_resources/resource/models'), ('CODEX_THREAD_ID', '01a1c9b9-742f-7101-8651-d9fe89c79d8b'), ('GJS_DEBUG_OUTPUT', 'stderr'), ('CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY', 'MCowBQYDK2VwAyEAVJ3Ojx7IvuL11jmse52O4ljEIBzLsGUUYH31kDdsZhY='), ('CODEX_APP_RUNTIME_CLI_PATH', '/usr/lib/chatgpt/resources/codex'), ('GIT_PAGER', 'cat'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector'), ('LC_ALL', 'C.UTF-8'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('SDF_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description/share/pb2025_robot_description/resource/models:/home/z/.cache/shaobing/f8083f5c128d7174/install/rmoss_gz_resources/share/rmoss_gz_resources/resource/models'), ('GAZEBO_PLUGIN_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation/lib'), ('ZSH_TMUX_AUTOSTART', 'false'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('MESA_GL_VERSION_OVERRIDE', '3.3'), ('PYTHONPATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/build/sdformat_tools:/home/z/.cache/shaobing/f8083f5c128d7174/install/sdformat_tools/lib/python3.10/site-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces/local/lib/python3.10/dist-packages:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/python:/usr/lib/python3/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('CMAKE_PREFIX_PATH', '/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_utils:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_nav_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_navigation:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner:/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb2025_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_rm_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/ros2_livox_simulation:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_bringup:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_base:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_behavior_tree:/home/z/.cache/shaobing/f8083f5c128d7174/install/roborts_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/rmoss_gz_resources:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_serial_driver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_auto_aim:/home/z/.cache/shaobing/f8083f5c128d7174/install/armor_solver:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_robot_description:/home/z/.cache/shaobing/f8083f5c128d7174/install/rm_decision_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/pointcloud_to_laserscan:/home/z/.cache/shaobing/f8083f5c128d7174/install/point_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/pb_omni_pid_pursuit_controller:/home/z/.cache/shaobing/f8083f5c128d7174/install/icp_registration:/home/z/.cache/shaobing/f8083f5c128d7174/install/fast_lio:/home/z/.cache/shaobing/f8083f5c128d7174/install/livox_ros_driver2:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation_ros:/home/z/.cache/shaobing/f8083f5c128d7174/install/linefit_ground_segmentation:/home/z/.cache/shaobing/f8083f5c128d7174/install/imu_complementary_filter:/home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera:/home/z/.cache/shaobing/f8083f5c128d7174/install/fake_vel_transform:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_samples:/home/z/.cache/shaobing/f8083f5c128d7174/install/btcpp_ros2_interfaces:/home/z/.cache/shaobing/f8083f5c128d7174/install/behaviortree_ros2:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install'), ('ROSDEP_SOURCE_PATH', '/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/rosdep/sources.list.d:/etc/ros/rosdep/sources.list.d')]), 'shell': False}
+[0.033332] (armor_detector) StdoutLine: {'line': b'UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini\n'}
+[0.033691] (armor_detector) StdoutLine: {'line': b'Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini\n'}
+[0.033786] (armor_detector) StdoutLine: {'line': b'   Site: Ubuntu2\n'}
+[0.033847] (armor_detector) StdoutLine: {'line': b'   Build name: (empty)\n'}
+[0.033912] (armor_detector) StdoutLine: {'line': b' Add coverage exclude regular expressions.\n'}
+[0.033978] (armor_detector) StdoutLine: {'line': b'Create new tag: 20261113-1346 - Experimental\n'}
+[0.034039] (armor_detector) StdoutLine: {'line': b'UpdateCTestConfiguration  from :/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini\n'}
+[0.034100] (armor_detector) StdoutLine: {'line': b'Parse Config file:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/CTestConfiguration.ini\n'}
+[0.034159] (armor_detector) StdoutLine: {'line': b'Test project /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector\n'}
+[0.034218] (armor_detector) StdoutLine: {'line': b'Constructing a list of tests\n'}
+[0.034469] (armor_detector) StdoutLine: {'line': b'Done constructing a list of tests\n'}
+[0.034547] (armor_detector) StdoutLine: {'line': b'Updating test list for fixtures\n'}
+[0.034631] (armor_detector) StdoutLine: {'line': b'Added 0 tests to meet fixture requirements\n'}
+[0.034701] (armor_detector) StdoutLine: {'line': b'Checking test dependency graph...\n'}
+[0.034765] (armor_detector) StdoutLine: {'line': b'Checking test dependency graph end\n'}
+[0.034844] (armor_detector) StdoutLine: {'line': b'test 1\n'}
+[0.034922] (armor_detector) StdoutLine: {'line': b'    Start 1: cppcheck\n'}
+[0.034991] (armor_detector) StdoutLine: {'line': b'\n'}
+[0.035057] (armor_detector) StdoutLine: {'line': b'1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cppcheck/cppcheck.txt" "--command" "/opt/ros/humble/bin/ament_cppcheck" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml" "--language" "c++" "--libraries" "googletest" "--include_dirs" "/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include" "/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src"\n'}
+[0.035140] (armor_detector) StdoutLine: {'line': b'1: Test timeout computed to be: 300\n'}
+[0.074609] (armor_detector) StdoutLine: {'line': b"1: -- run_test.py: invoking following command in '/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':\n"}
+[0.074757] (armor_detector) StdoutLine: {'line': b'1:  - /opt/ros/humble/bin/ament_cppcheck --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml --language c++ --libraries googletest --include_dirs /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/include /home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/src\n'}
+[0.099857] (-) TimerEvent: {}
+[0.200082] (-) TimerEvent: {}
+[0.300250] (-) TimerEvent: {}
+[0.400415] (-) TimerEvent: {}
+[0.500578] (-) TimerEvent: {}
+[0.600743] (-) TimerEvent: {}
+[0.700954] (-) TimerEvent: {}
+[0.801165] (-) TimerEvent: {}
+[0.901362] (-) TimerEvent: {}
+[1.001563] (-) TimerEvent: {}
+[1.101727] (-) TimerEvent: {}
+[1.201890] (-) TimerEvent: {}
+[1.302050] (-) TimerEvent: {}
+[1.402215] (-) TimerEvent: {}
+[1.502382] (-) TimerEvent: {}
+[1.602713] (-) TimerEvent: {}
+[1.607619] (armor_detector) StdoutLine: {'line': b'1: No problems found\n'}
+[1.613575] (armor_detector) StdoutLine: {'line': b'1: -- run_test.py: return code 0\n'}
+[1.613719] (armor_detector) StdoutLine: {'line': b"1: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/cppcheck.xunit.xml'\n"}
+[1.619163] (armor_detector) StdoutLine: {'line': b'1/9 Test #1: cppcheck .........................   Passed    1.58 sec\n'}
+[1.619319] (armor_detector) StdoutLine: {'line': b'test 2\n'}
+[1.619374] (armor_detector) StdoutLine: {'line': b'    Start 2: test_detector\n'}
+[1.619423] (armor_detector) StdoutLine: {'line': b'\n'}
+[1.619471] (armor_detector) StdoutLine: {'line': b'2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_detector.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml"\n'}
+[1.619528] (armor_detector) StdoutLine: {'line': b'2: Test timeout computed to be: 60\n'}
+[1.654915] (armor_detector) StdoutLine: {'line': b"2: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[1.655073] (armor_detector) StdoutLine: {'line': b'2:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_detector --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml\n'}
+[1.702856] (-) TimerEvent: {}
+[1.704889] (armor_detector) StdoutLine: {'line': b'2: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[1.705007] (armor_detector) StdoutLine: {'line': b'2: [==========] Running 7 tests from 2 test suites.\n'}
+[1.705062] (armor_detector) StdoutLine: {'line': b'2: [----------] Global test environment set-up.\n'}
+[1.705111] (armor_detector) StdoutLine: {'line': b'2: [----------] 6 tests from DigitDetector\n'}
+[1.705159] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights\n'}
+[1.710183] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights (6 ms)\n'}
+[1.710292] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds\n'}
+[1.724438] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds (14 ms)\n'}
+[1.724614] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners\n'}
+[1.729152] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners (5 ms)\n'}
+[1.729258] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.TemplateCornersRetainPerspectiveAndOriginalRoiCoordinates\n'}
+[1.751841] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.TemplateCornersRetainPerspectiveAndOriginalRoiCoordinates (22 ms)\n'}
+[1.751968] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState\n'}
+[1.758576] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState (7 ms)\n'}
+[1.758716] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters\n'}
+[1.758879] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters (1 ms)\n'}
+[1.758939] (armor_detector) StdoutLine: {'line': b'2: [----------] 6 tests from DigitDetector (55 ms total)\n'}
+[1.758990] (armor_detector) StdoutLine: {'line': b'2: \n'}
+[1.759041] (armor_detector) StdoutLine: {'line': b'2: [----------] 1 test from DigitClassification\n'}
+[1.759090] (armor_detector) StdoutLine: {'line': b'2: [ RUN      ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters\n'}
+[1.760196] (armor_detector) StdoutLine: {'line': b'2: [       OK ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters (1 ms)\n'}
+[1.760259] (armor_detector) StdoutLine: {'line': b'2: [----------] 1 test from DigitClassification (1 ms total)\n'}
+[1.760310] (armor_detector) StdoutLine: {'line': b'2: \n'}
+[1.760364] (armor_detector) StdoutLine: {'line': b'2: [----------] Global test environment tear-down\n'}
+[1.760481] (armor_detector) StdoutLine: {'line': b'2: [==========] 7 tests from 2 test suites ran. (56 ms total)\n'}
+[1.760542] (armor_detector) StdoutLine: {'line': b'2: [  PASSED  ] 7 tests.\n'}
+[1.765388] (armor_detector) StdoutLine: {'line': b'2: -- run_test.py: return code 0\n'}
+[1.765611] (armor_detector) StdoutLine: {'line': b"2: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'\n"}
+[1.769010] (armor_detector) StdoutLine: {'line': b"2: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_detector.gtest.xml'\n"}
+[1.776838] (armor_detector) StdoutLine: {'line': b'2/9 Test #2: test_detector ....................   Passed    0.16 sec\n'}
+[1.776961] (armor_detector) StdoutLine: {'line': b'test 3\n'}
+[1.777012] (armor_detector) StdoutLine: {'line': b'    Start 3: test_pose_estimator\n'}
+[1.777063] (armor_detector) StdoutLine: {'line': b'\n'}
+[1.777114] (armor_detector) StdoutLine: {'line': b'3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_pose_estimator.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml"\n'}
+[1.777183] (armor_detector) StdoutLine: {'line': b'3: Test timeout computed to be: 60\n'}
+[1.802938] (-) TimerEvent: {}
+[1.811989] (armor_detector) StdoutLine: {'line': b"3: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[1.812104] (armor_detector) StdoutLine: {'line': b'3:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_pose_estimator --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml\n'}
+[1.855830] (armor_detector) StdoutLine: {'line': b'3: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[1.855971] (armor_detector) StdoutLine: {'line': b'3: [==========] Running 21 tests from 1 test suite.\n'}
+[1.856026] (armor_detector) StdoutLine: {'line': b'3: [----------] Global test environment set-up.\n'}
+[1.856077] (armor_detector) StdoutLine: {'line': b'3: [----------] 21 tests from ArmorPoseEstimatorTest\n'}
+[1.856125] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.RejectsUnverifiedEnvelopeAndCoastingPrediction\n'}
+[1.856174] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.RejectsUnverifiedEnvelopeAndCoastingPrediction (0 ms)\n'}
+[1.856231] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns\n'}
+[1.857366] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.DistortedSmallArmorDistinguishesBothThirtyDegreeSigns (2 ms)\n'}
+[1.857425] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection\n'}
+[1.858637] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.CameraRollYawAndOffAxisTargetPreserveRelativeDirection (1 ms)\n'}
+[1.858740] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch\n'}
+[1.859805] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.OutpostUsesItsOppositeMountingPitch (1 ms)\n'}
+[1.859898] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight\n'}
+[1.860312] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.FaceOnArmorIsFrontRatherThanForcedLeftOrRight (1 ms)\n'}
+[1.860398] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose\n'}
+[1.861790] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.DisplaySignCanBeCalibratedWithoutChangingPublishedPose (1 ms)\n'}
+[1.861889] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown\n'}
+[1.862601] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.SmallDistantPlateReportsUnknown (1 ms)\n'}
+[1.862673] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty\n'}
+[1.863513] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.UnconstrainedPlanarAmbiguityIsNotGivenFalseCertainty (1 ms)\n'}
+[1.863647] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect\n'}
+[1.864044] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.InvalidLandmarksAreSkippedAndSourceIndicesRemainCorrect (1 ms)\n'}
+[1.864140] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges\n'}
+[1.867090] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.SameNumberPlatesRemainSeparateWhenInputOrderChanges (2 ms)\n'}
+[1.867214] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry\n'}
+[1.867957] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.ExpiredHistoryDoesNotOverrideNewGeometry (2 ms)\n'}
+[1.868041] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected\n'}
+[1.868202] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.InvalidIntrinsicsAndDistortionAreRejected (0 ms)\n'}
+[1.868277] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported\n'}
+[1.869096] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.EmptyDistortionCoefficientsAreSupported (0 ms)\n'}
+[1.869182] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation\n'}
+[1.869239] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.InvalidOptionsAreRejectedBeforeEstimation (1 ms)\n'}
+[1.869293] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection\n'}
+[1.869344] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.DisablingRefinementPreservesPoseWithoutClaimingDirection (0 ms)\n'}
+[1.869395] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection\n'}
+[1.869576] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.OneRefinedCandidateDoesNotImplyResolvedDirection (0 ms)\n'}
+[1.869664] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection\n'}
+[1.888938] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.MildEndpointNoiseDoesNotProduceOppositeConfidentDirection (19 ms)\n'}
+[1.889090] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal\n'}
+[1.891664] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.AmbiguousHistoryAssistanceExpiresWithoutSelfRenewal (3 ms)\n'}
+[1.891755] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.UnconfiguredNumberRequiresExplicitGeometryProfile\n'}
+[1.892218] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.UnconfiguredNumberRequiresExplicitGeometryProfile (1 ms)\n'}
+[1.892352] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.ValidIntrinsicsStillRequireCalibrationDimensions\n'}
+[1.892409] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.ValidIntrinsicsStillRequireCalibrationDimensions (0 ms)\n'}
+[1.892461] (armor_detector) StdoutLine: {'line': b'3: [ RUN      ] ArmorPoseEstimatorTest.ReprojectionLimitAlsoRejectsUnrefinedPose\n'}
+[1.892513] (armor_detector) StdoutLine: {'line': b'3: [       OK ] ArmorPoseEstimatorTest.ReprojectionLimitAlsoRejectsUnrefinedPose (0 ms)\n'}
+[1.892575] (armor_detector) StdoutLine: {'line': b'3: [----------] 21 tests from ArmorPoseEstimatorTest (37 ms total)\n'}
+[1.892642] (armor_detector) StdoutLine: {'line': b'3: \n'}
+[1.892696] (armor_detector) StdoutLine: {'line': b'3: [----------] Global test environment tear-down\n'}
+[1.892749] (armor_detector) StdoutLine: {'line': b'3: [==========] 21 tests from 1 test suite ran. (37 ms total)\n'}
+[1.892799] (armor_detector) StdoutLine: {'line': b'3: [  PASSED  ] 21 tests.\n'}
+[1.895733] (armor_detector) StdoutLine: {'line': b'3: -- run_test.py: return code 0\n'}
+[1.895821] (armor_detector) StdoutLine: {'line': b"3: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'\n"}
+[1.901213] (armor_detector) StdoutLine: {'line': b"3: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_pose_estimator.gtest.xml'\n"}
+[1.903051] (-) TimerEvent: {}
+[1.906596] (armor_detector) StdoutLine: {'line': b'3/9 Test #3: test_pose_estimator ..............   Passed    0.13 sec\n'}
+[1.906706] (armor_detector) StdoutLine: {'line': b'test 4\n'}
+[1.906764] (armor_detector) StdoutLine: {'line': b'    Start 4: test_digit_geometry\n'}
+[1.906814] (armor_detector) StdoutLine: {'line': b'\n'}
+[1.906862] (armor_detector) StdoutLine: {'line': b'4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_digit_geometry.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_geometry" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml"\n'}
+[1.906915] (armor_detector) StdoutLine: {'line': b'4: Test timeout computed to be: 60\n'}
+[1.941798] (armor_detector) StdoutLine: {'line': b"4: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[1.941930] (armor_detector) StdoutLine: {'line': b'4:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_geometry --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml\n'}
+[1.944480] (armor_detector) StdoutLine: {'line': b'4: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[1.944561] (armor_detector) StdoutLine: {'line': b'4: [==========] Running 3 tests from 1 test suite.\n'}
+[1.944625] (armor_detector) StdoutLine: {'line': b'4: [----------] Global test environment set-up.\n'}
+[1.944677] (armor_detector) StdoutLine: {'line': b'4: [----------] 3 tests from DigitGeometry\n'}
+[1.944760] (armor_detector) StdoutLine: {'line': b'4: [ RUN      ] DigitGeometry.KeepsHandMeasurementsWithoutBalancingMargins\n'}
+[1.944811] (armor_detector) StdoutLine: {'line': b'4: [       OK ] DigitGeometry.KeepsHandMeasurementsWithoutBalancingMargins (0 ms)\n'}
+[1.944930] (armor_detector) StdoutLine: {'line': b'4: [ RUN      ] DigitGeometry.RejectsInvalidDimensions\n'}
+[1.944980] (armor_detector) StdoutLine: {'line': b'4: [       OK ] DigitGeometry.RejectsInvalidDimensions (0 ms)\n'}
+[1.945028] (armor_detector) StdoutLine: {'line': b'4: [ RUN      ] DigitGeometry.SidewaysDigitKeepsUprightCornerIdsInOriginalPixels\n'}
+[1.945076] (armor_detector) StdoutLine: {'line': b'4: [       OK ] DigitGeometry.SidewaysDigitKeepsUprightCornerIdsInOriginalPixels (0 ms)\n'}
+[1.945124] (armor_detector) StdoutLine: {'line': b'4: [----------] 3 tests from DigitGeometry (0 ms total)\n'}
+[1.945172] (armor_detector) StdoutLine: {'line': b'4: \n'}
+[1.945220] (armor_detector) StdoutLine: {'line': b'4: [----------] Global test environment tear-down\n'}
+[1.945267] (armor_detector) StdoutLine: {'line': b'4: [==========] 3 tests from 1 test suite ran. (0 ms total)\n'}
+[1.945314] (armor_detector) StdoutLine: {'line': b'4: [  PASSED  ] 3 tests.\n'}
+[1.945362] (armor_detector) StdoutLine: {'line': b'4: -- run_test.py: return code 0\n'}
+[1.945409] (armor_detector) StdoutLine: {'line': b"4: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml'\n"}
+[1.945458] (armor_detector) StdoutLine: {'line': b"4: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_geometry.gtest.xml'\n"}
+[1.949669] (armor_detector) StdoutLine: {'line': b'4/9 Test #4: test_digit_geometry ..............   Passed    0.04 sec\n'}
+[1.949804] (armor_detector) StdoutLine: {'line': b'test 5\n'}
+[1.949862] (armor_detector) StdoutLine: {'line': b'    Start 5: test_template_matcher\n'}
+[1.949927] (armor_detector) StdoutLine: {'line': b'\n'}
+[1.949986] (armor_detector) StdoutLine: {'line': b'5: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_template_matcher.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_template_matcher" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml"\n'}
+[1.950048] (armor_detector) StdoutLine: {'line': b'5: Test timeout computed to be: 60\n'}
+[1.991241] (armor_detector) StdoutLine: {'line': b"5: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[1.991374] (armor_detector) StdoutLine: {'line': b'5:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_template_matcher --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml\n'}
+[2.003175] (-) TimerEvent: {}
+[2.032056] (armor_detector) StdoutLine: {'line': b'5: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[2.032190] (armor_detector) StdoutLine: {'line': b'5: [==========] Running 10 tests from 1 test suite.\n'}
+[2.032249] (armor_detector) StdoutLine: {'line': b'5: [----------] Global test environment set-up.\n'}
+[2.032302] (armor_detector) StdoutLine: {'line': b'5: [----------] 10 tests from DigitTemplateMatcher\n'}
+[2.032353] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.RecoversPerspectiveCornersInFixedTargetOrder\n'}
+[2.047122] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.RecoversPerspectiveCornersInFixedTargetOrder (15 ms)\n'}
+[2.047246] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.QuarterTurnsNeverReorderByScreenPosition\n'}
+[2.076886] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.QuarterTurnsNeverReorderByScreenPosition (29 ms)\n'}
+[2.077013] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.RejectsMirrorsWrongShapesAndHeavyOcclusionWithLowEccGate\n'}
+[2.097107] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.RejectsMirrorsWrongShapesAndHeavyOcclusionWithLowEccGate (19 ms)\n'}
+[2.097272] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.CalibrationRestoresOriginalPixelsAndNonzeroRoiExactlyOnce\n'}
+[2.103238] (-) TimerEvent: {}
+[2.146677] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.CalibrationRestoresOriginalPixelsAndNonzeroRoiExactlyOnce (51 ms)\n'}
+[2.146811] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.RejectsDegenerateInputsWithoutStaleResult\n'}
+[2.151596] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.RejectsDegenerateInputsWithoutStaleResult (5 ms)\n'}
+[2.151719] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.OwnsReferenceWithoutChangingCallersPixels\n'}
+[2.151748] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.OwnsReferenceWithoutChangingCallersPixels (0 ms)\n'}
+[2.151772] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.EmptyDistortionRepresentsPinholeCamera\n'}
+[2.157084] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.EmptyDistortionRepresentsPinholeCamera (5 ms)\n'}
+[2.157164] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.ReferenceRectangleCannotOmitPartOfTheGlyph\n'}
+[2.157190] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.ReferenceRectangleCannotOmitPartOfTheGlyph (0 ms)\n'}
+[2.157211] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.SlightThresholdAndBlurChangesKeepMeasuredCorners\n'}
+[2.162943] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.SlightThresholdAndBlurChangesKeepMeasuredCorners (5 ms)\n'}
+[2.163015] (armor_detector) StdoutLine: {'line': b'5: [ RUN      ] DigitTemplateMatcher.RejectsCroppedExtremitiesInsteadOfDeformingReference\n'}
+[2.203474] (-) TimerEvent: {}
+[2.220783] (armor_detector) StdoutLine: {'line': b'5: [       OK ] DigitTemplateMatcher.RejectsCroppedExtremitiesInsteadOfDeformingReference (58 ms)\n'}
+[2.220937] (armor_detector) StdoutLine: {'line': b'5: [----------] 10 tests from DigitTemplateMatcher (188 ms total)\n'}
+[2.220983] (armor_detector) StdoutLine: {'line': b'5: \n'}
+[2.221016] (armor_detector) StdoutLine: {'line': b'5: [----------] Global test environment tear-down\n'}
+[2.221048] (armor_detector) StdoutLine: {'line': b'5: [==========] 10 tests from 1 test suite ran. (188 ms total)\n'}
+[2.221078] (armor_detector) StdoutLine: {'line': b'5: [  PASSED  ] 10 tests.\n'}
+[2.224746] (armor_detector) StdoutLine: {'line': b'5: -- run_test.py: return code 0\n'}
+[2.224822] (armor_detector) StdoutLine: {'line': b"5: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml'\n"}
+[2.229046] (armor_detector) StdoutLine: {'line': b"5: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_template_matcher.gtest.xml'\n"}
+[2.234723] (armor_detector) StdoutLine: {'line': b'5/9 Test #5: test_template_matcher ............   Passed    0.28 sec\n'}
+[2.234817] (armor_detector) StdoutLine: {'line': b'test 6\n'}
+[2.234846] (armor_detector) StdoutLine: {'line': b'    Start 6: test_digit_tracker\n'}
+[2.234869] (armor_detector) StdoutLine: {'line': b'\n'}
+[2.234893] (armor_detector) StdoutLine: {'line': b'6: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_digit_tracker.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_tracker" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml"\n'}
+[2.234917] (armor_detector) StdoutLine: {'line': b'6: Test timeout computed to be: 60\n'}
+[2.274713] (armor_detector) StdoutLine: {'line': b"6: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[2.274819] (armor_detector) StdoutLine: {'line': b'6:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_digit_tracker --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml\n'}
+[2.303627] (-) TimerEvent: {}
+[2.334931] (armor_detector) StdoutLine: {'line': b'6: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[2.335034] (armor_detector) StdoutLine: {'line': b'6: [==========] Running 18 tests from 1 test suite.\n'}
+[2.335067] (armor_detector) StdoutLine: {'line': b'6: [----------] Global test environment set-up.\n'}
+[2.335094] (armor_detector) StdoutLine: {'line': b'6: [----------] 18 tests from DigitTracker\n'}
+[2.335118] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.RequiresObservationCountAndElapsedTimeBeforePublishing\n'}
+[2.335142] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.RequiresObservationCountAndElapsedTimeBeforePublishing (0 ms)\n'}
+[2.335173] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.TentativeConfirmationRestartsAfterAnyMissedFrame\n'}
+[2.335197] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.TentativeConfirmationRestartsAfterAnyMissedFrame (0 ms)\n'}
+[2.335260] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.SameNumberTargetsKeepIndependentIdsWhenInputOrderChanges\n'}
+[2.335282] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.SameNumberTargetsKeepIndependentIdsWhenInputOrderChanges (0 ms)\n'}
+[2.335303] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.ASeparateSameNumberArrivalCanConfirmBesideAnAlreadyAssignedTrack\n'}
+[2.335324] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.ASeparateSameNumberArrivalCanConfirmBesideAnAlreadyAssignedTrack (0 ms)\n'}
+[2.335345] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.AnExtraRelabelAtTheAssignedLocationCannotSeedADuplicateTrack\n'}
+[2.335366] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.AnExtraRelabelAtTheAssignedLocationCannotSeedADuplicateTrack (0 ms)\n'}
+[2.335386] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.AcceptedObservationsPreserveMeasuredCornersWithoutSmoothing\n'}
+[2.335407] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.AcceptedObservationsPreserveMeasuredCornersWithoutSmoothing (0 ms)\n'}
+[2.335429] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.PredictionsCannotBeMistakenForRegisteredPoseMeasurements\n'}
+[2.335450] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.PredictionsCannotBeMistakenForRegisteredPoseMeasurements (0 ms)\n'}
+[2.335471] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.BlankFramesPublishNothingWhilePredictionsMoveAndExpire\n'}
+[2.335491] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.BlankFramesPublishNothingWhilePredictionsMoveAndExpire (0 ms)\n'}
+[2.335511] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.ShortLossRecoversIdOnlyOnANewMeasurement\n'}
+[2.335535] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.ShortLossRecoversIdOnlyOnANewMeasurement (1 ms)\n'}
+[2.335556] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.SuddenCyclicCornerRelabelIsRejectedWithoutCreatingAnotherTrack\n'}
+[2.335576] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.SuddenCyclicCornerRelabelIsRejectedWithoutCreatingAnotherTrack (0 ms)\n'}
+[2.335600] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.ContinuousRealRollKeepsSemanticCornersThroughAFullTurn\n'}
+[2.335623] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.ContinuousRealRollKeepsSemanticCornersThroughAFullTurn (0 ms)\n'}
+[2.335644] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.AmbiguousSameNumberEncounterRequiresNewIdsAfterFreshConfirmation\n'}
+[2.335663] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.AmbiguousSameNumberEncounterRequiresNewIdsAfterFreshConfirmation (0 ms)\n'}
+[2.335682] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.IrregularTimesUseSecondsRatherThanFrameCountsForMotion\n'}
+[2.335703] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.IrregularTimesUseSecondsRatherThanFrameCountsForMotion (0 ms)\n'}
+[2.335724] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.TinyPositiveTimeIntervalsCannotCreateRunawaySearchPredictions\n'}
+[2.335745] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.TinyPositiveTimeIntervalsCannotCreateRunawaySearchPredictions (0 ms)\n'}
+[2.335765] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.InvalidAndNonincreasingTimestampsClearStateAndEmitNothing\n'}
+[2.335787] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.InvalidAndNonincreasingTimestampsClearStateAndEmitNothing (0 ms)\n'}
+[2.335806] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.SizeFrameAndLargeGapChangesRequireFreshConfirmation\n'}
+[2.335824] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.SizeFrameAndLargeGapChangesRequireFreshConfirmation (0 ms)\n'}
+[2.335844] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.ResetInvalidDimensionsAndInvalidQuadsCannotPublish\n'}
+[2.335862] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.ResetInvalidDimensionsAndInvalidQuadsCannotPublish (0 ms)\n'}
+[2.335880] (armor_detector) StdoutLine: {'line': b'6: [ RUN      ] DigitTracker.InvalidOptionsAreRejectedInsteadOfDisablingGates\n'}
+[2.335898] (armor_detector) StdoutLine: {'line': b'6: [       OK ] DigitTracker.InvalidOptionsAreRejectedInsteadOfDisablingGates (0 ms)\n'}
+[2.335915] (armor_detector) StdoutLine: {'line': b'6: [----------] 18 tests from DigitTracker (1 ms total)\n'}
+[2.335933] (armor_detector) StdoutLine: {'line': b'6: \n'}
+[2.335951] (armor_detector) StdoutLine: {'line': b'6: [----------] Global test environment tear-down\n'}
+[2.335971] (armor_detector) StdoutLine: {'line': b'6: [==========] 18 tests from 1 test suite ran. (1 ms total)\n'}
+[2.335988] (armor_detector) StdoutLine: {'line': b'6: [  PASSED  ] 18 tests.\n'}
+[2.338179] (armor_detector) StdoutLine: {'line': b'6: -- run_test.py: return code 0\n'}
+[2.338302] (armor_detector) StdoutLine: {'line': b"6: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml'\n"}
+[2.338348] (armor_detector) StdoutLine: {'line': b"6: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_digit_tracker.gtest.xml'\n"}
+[2.343357] (armor_detector) StdoutLine: {'line': b'6/9 Test #6: test_digit_tracker ...............   Passed    0.11 sec\n'}
+[2.343443] (armor_detector) StdoutLine: {'line': b'test 7\n'}
+[2.343472] (armor_detector) StdoutLine: {'line': b'    Start 7: test_preview_image\n'}
+[2.343495] (armor_detector) StdoutLine: {'line': b'\n'}
+[2.343517] (armor_detector) StdoutLine: {'line': b'7: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_preview_image.gtest.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_cmake_gtest/test_preview_image.txt" "--command" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_preview_image" "--gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_preview_image.gtest.xml"\n'}
+[2.343557] (armor_detector) StdoutLine: {'line': b'7: Test timeout computed to be: 60\n'}
+[2.377818] (armor_detector) StdoutLine: {'line': b"7: -- run_test.py: invoking following command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector':\n"}
+[2.377921] (armor_detector) StdoutLine: {'line': b'7:  - /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_preview_image --gtest_output=xml:/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_preview_image.gtest.xml\n'}
+[2.381128] (armor_detector) StdoutLine: {'line': b'7: Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc\n'}
+[2.381189] (armor_detector) StdoutLine: {'line': b'7: [==========] Running 4 tests from 2 test suites.\n'}
+[2.381213] (armor_detector) StdoutLine: {'line': b'7: [----------] Global test environment set-up.\n'}
+[2.381234] (armor_detector) StdoutLine: {'line': b'7: [----------] 2 tests from PreviewImage\n'}
+[2.381254] (armor_detector) StdoutLine: {'line': b'7: [ RUN      ] PreviewImage.PreservesWholeNativeFrameIn720pCanvas\n'}
+[2.391846] (armor_detector) StdoutLine: {'line': b'7: [       OK ] PreviewImage.PreservesWholeNativeFrameIn720pCanvas (10 ms)\n'}
+[2.391961] (armor_detector) StdoutLine: {'line': b'7: [ RUN      ] PreviewImage.PreservesPortraitAspectAndRejectsInvalidOutput\n'}
+[2.392497] (armor_detector) StdoutLine: {'line': b'7: [       OK ] PreviewImage.PreservesPortraitAspectAndRejectsInvalidOutput (1 ms)\n'}
+[2.392541] (armor_detector) StdoutLine: {'line': b'7: [----------] 2 tests from PreviewImage (11 ms total)\n'}
+[2.392764] (armor_detector) StdoutLine: {'line': b'7: \n'}
+[2.392801] (armor_detector) StdoutLine: {'line': b'7: [----------] 2 tests from PreviewRate\n'}
+[2.392825] (armor_detector) StdoutLine: {'line': b'7: [ RUN      ] PreviewRate.LimitsSixtyHzSourceToThirtyWithoutDrift\n'}
+[2.392850] (armor_detector) StdoutLine: {'line': b'7: [       OK ] PreviewRate.LimitsSixtyHzSourceToThirtyWithoutDrift (0 ms)\n'}
+[2.392870] (armor_detector) StdoutLine: {'line': b'7: [ RUN      ] PreviewRate.HandlesClockResetAndInvalidTimes\n'}
+[2.392891] (armor_detector) StdoutLine: {'line': b'7: [       OK ] PreviewRate.HandlesClockResetAndInvalidTimes (0 ms)\n'}
+[2.392911] (armor_detector) StdoutLine: {'line': b'7: [----------] 2 tests from PreviewRate (0 ms total)\n'}
+[2.392932] (armor_detector) StdoutLine: {'line': b'7: \n'}
+[2.392952] (armor_detector) StdoutLine: {'line': b'7: [----------] Global test environment tear-down\n'}
+[2.392973] (armor_detector) StdoutLine: {'line': b'7: [==========] 4 tests from 2 test suites ran. (11 ms total)\n'}
+[2.392993] (armor_detector) StdoutLine: {'line': b'7: [  PASSED  ] 4 tests.\n'}
+[2.393583] (armor_detector) StdoutLine: {'line': b'7: -- run_test.py: return code 0\n'}
+[2.393831] (armor_detector) StdoutLine: {'line': b"7: -- run_test.py: inject classname prefix into gtest result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_preview_image.gtest.xml'\n"}
+[2.393860] (armor_detector) StdoutLine: {'line': b"7: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/test_preview_image.gtest.xml'\n"}
+[2.401733] (armor_detector) StdoutLine: {'line': b'7/9 Test #7: test_preview_image ...............   Passed    0.06 sec\n'}
+[2.401793] (armor_detector) StdoutLine: {'line': b'test 8\n'}
+[2.401830] (armor_detector) StdoutLine: {'line': b'    Start 8: xmllint\n'}
+[2.401860] (armor_detector) StdoutLine: {'line': b'\n'}
+[2.401889] (armor_detector) StdoutLine: {'line': b'8: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_xmllint/xmllint.txt" "--command" "/opt/ros/humble/bin/ament_xmllint" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml"\n'}
+[2.401925] (armor_detector) StdoutLine: {'line': b'8: Test timeout computed to be: 60\n'}
+[2.403677] (-) TimerEvent: {}
+[2.437877] (armor_detector) StdoutLine: {'line': b"8: -- run_test.py: invoking following command in '/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':\n"}
+[2.437975] (armor_detector) StdoutLine: {'line': b'8:  - /opt/ros/humble/bin/ament_xmllint --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml\n'}
+[2.484914] (armor_detector) StdoutLine: {'line': b"8: File 'package.xml' is valid\n"}
+[2.485018] (armor_detector) StdoutLine: {'line': b'8: \n'}
+[2.485047] (armor_detector) StdoutLine: {'line': b'8: No problems found\n'}
+[2.491926] (armor_detector) StdoutLine: {'line': b'8: -- run_test.py: return code 0\n'}
+[2.492031] (armor_detector) StdoutLine: {'line': b"8: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/xmllint.xunit.xml'\n"}
+[2.497617] (armor_detector) StdoutLine: {'line': b'8/9 Test #8: xmllint ..........................   Passed    0.10 sec\n'}
+[2.497694] (armor_detector) StdoutLine: {'line': b'test 9\n'}
+[2.497723] (armor_detector) StdoutLine: {'line': b'    Start 9: clang_format\n'}
+[2.497746] (armor_detector) StdoutLine: {'line': b'\n'}
+[2.497771] (armor_detector) StdoutLine: {'line': b'9: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml" "--package-name" "armor_detector" "--output-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/ament_clang_format/clang_format.txt" "--command" "/opt/ros/humble/bin/ament_clang_format" "--xunit-file" "/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml"\n'}
+[2.497802] (armor_detector) StdoutLine: {'line': b'9: Test timeout computed to be: 60\n'}
+[2.503759] (-) TimerEvent: {}
+[2.540091] (armor_detector) StdoutLine: {'line': b"9: -- run_test.py: invoking following command in '/home/z/\xe6\xa1\x8c\xe9\x9d\xa2/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector':\n"}
+[2.540182] (armor_detector) StdoutLine: {'line': b'9:  - /opt/ros/humble/bin/ament_clang_format --xunit-file /home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml\n'}
+[2.603852] (-) TimerEvent: {}
+[2.686090] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/armor_detector.hpp'\n"}
+[2.686196] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686223] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/armor_detector_node.hpp'\n"}
+[2.686245] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686265] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/armor_pose_estimator.hpp'\n"}
+[2.686285] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686305] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/ba_solver.hpp'\n"}
+[2.686326] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686345] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/digit_template_matcher.hpp'\n"}
+[2.686365] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686383] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/digit_tracker.hpp'\n"}
+[2.686402] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686421] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/graph_optimizer.hpp'\n"}
+[2.686440] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686459] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/number_classifier.hpp'\n"}
+[2.686478] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686497] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/preview_image.hpp'\n"}
+[2.686516] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686545] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/target_geometry.hpp'\n"}
+[2.686566] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686586] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'include/armor_detector/types.hpp'\n"}
+[2.686607] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686639] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'src/armor_detector.cpp'\n"}
+[2.686660] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686683] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'src/armor_detector_node.cpp'\n"}
+[2.686713] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686735] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'src/armor_pose_estimator.cpp'\n"}
+[2.686757] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686781] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'src/ba_solver.cpp'\n"}
+[2.686801] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686831] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'src/digit_template_matcher.cpp'\n"}
+[2.686863] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686884] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'src/digit_tracker.cpp'\n"}
+[2.686906] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686926] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'src/graph_optimizer.cpp'\n"}
+[2.686947] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.686969] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'src/number_classifier.cpp'\n"}
+[2.686991] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.687013] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'test/test_detector.cpp'\n"}
+[2.687035] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.687055] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'test/test_digit_geometry.cpp'\n"}
+[2.687081] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.687106] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'test/test_digit_tracker.cpp'\n"}
+[2.687126] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.687147] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'test/test_pose_estimator.cpp'\n"}
+[2.687168] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.687188] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'test/test_preview_image.cpp'\n"}
+[2.687209] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.687230] (armor_detector) StdoutLine: {'line': b"9: No code style divergence in file 'test/test_template_matcher.cpp'\n"}
+[2.687252] (armor_detector) StdoutLine: {'line': b'9: \n'}
+[2.687273] (armor_detector) StdoutLine: {'line': b'9: No problems found\n'}
+[2.692771] (armor_detector) StdoutLine: {'line': b'9: -- run_test.py: return code 0\n'}
+[2.692876] (armor_detector) StdoutLine: {'line': b"9: -- run_test.py: verify result file '/home/z/.cache/shaobing/f8083f5c128d7174/build/armor_detector/test_results/armor_detector/clang_format.xunit.xml'\n"}
+[2.697743] (armor_detector) StdoutLine: {'line': b'9/9 Test #9: clang_format .....................   Passed    0.20 sec\n'}
+[2.697964] (armor_detector) StdoutLine: {'line': b'\n'}
+[2.698020] (armor_detector) StdoutLine: {'line': b'100% tests passed, 0 tests failed out of 9\n'}
+[2.698048] (armor_detector) StdoutLine: {'line': b'\n'}
+[2.698071] (armor_detector) StdoutLine: {'line': b'Label Time Summary:\n'}
+[2.698093] (armor_detector) StdoutLine: {'line': b'clang_format    =   0.20 sec*proc (1 test)\n'}
+[2.698113] (armor_detector) StdoutLine: {'line': b'cppcheck        =   1.58 sec*proc (1 test)\n'}
+[2.698133] (armor_detector) StdoutLine: {'line': b'gtest           =   0.78 sec*proc (6 tests)\n'}
+[2.698153] (armor_detector) StdoutLine: {'line': b'linter          =   1.88 sec*proc (3 tests)\n'}
+[2.698173] (armor_detector) StdoutLine: {'line': b'xmllint         =   0.10 sec*proc (1 test)\n'}
+[2.698193] (armor_detector) StdoutLine: {'line': b'\n'}
+[2.698219] (armor_detector) StdoutLine: {'line': b'Total Test time (real) =   2.66 sec\n'}
+[2.700693] (armor_detector) CommandEnded: {'returncode': 0}
+[2.700907] (armor_detector) JobEnded: {'identifier': 'armor_detector', 'rc': 0}
+[2.701073] (-) EventReactorShutdown: {}

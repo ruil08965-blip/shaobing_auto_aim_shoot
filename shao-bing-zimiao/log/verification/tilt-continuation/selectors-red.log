@@ -1,0 +1,179 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 54 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 42 tests from SingleTargetSelector
+[ RUN      ] SingleTargetSelector.LowConfidenceCannotInitializeOrReinitialize
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:42: Failure
+Value of: feed(selector, {measured(200, 200, 0.80f)}, 1.05).empty()
+  Actual: false
+Expected: true
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:47: Failure
+Value of: feed(selector, {measured(200, 200, 0.80f)}, 1.41).empty()
+  Actual: false
+Expected: true
+[  FAILED  ] SingleTargetSelector.LowConfidenceCannotInitializeOrReinitialize (0 ms)
+[ RUN      ] SingleTargetSelector.RecoveryScoreCannotRenewTheStrongObservationDeadline
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:56: Failure
+Value of: feed(selector, {measured(203, 200, 0.75f)}, 1.16).empty()
+  Actual: false
+Expected: true
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:57: Failure
+Value of: feed(selector, {measured(204, 200, 0.74f)}, 1.17).empty()
+  Actual: false
+Expected: true
+[  FAILED  ] SingleTargetSelector.RecoveryScoreCannotRenewTheStrongObservationDeadline (0 ms)
+[ RUN      ] SingleTargetSelector.ContinuationScoreHasItsOwnBoundedStrongObservationDeadline
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:66: Failure
+Value of: feed(selector, {measured(200, 200, 0.80f)}, 1.31).empty()
+  Actual: false
+Expected: true
+[  FAILED  ] SingleTargetSelector.ContinuationScoreHasItsOwnBoundedStrongObservationDeadline (0 ms)
+[ RUN      ] SingleTargetSelector.SeparatesRotationFromPitchCompressionWithoutChangingPixels
+JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:86: Failure
+Expected equality of these values:
+  output.size()
+    Which is: 0
+  1U
+    Which is: 1
+[  FAILED  ] SingleTargetSelector.SeparatesRotationFromPitchCompressionWithoutChangingPixels (0 ms)
+[ RUN      ] SingleTargetSelector.ChoosesConfidenceInsteadOfLargestAreaFromMultipleCandidates
+[       OK ] SingleTargetSelector.ChoosesConfidenceInsteadOfLargestAreaFromMultipleCandidates (0 ms)
+[ RUN      ] SingleTargetSelector.RequiresCountAndElapsedTimeOfConsecutiveMeasurements
+[       OK ] SingleTargetSelector.RequiresCountAndElapsedTimeOfConsecutiveMeasurements (0 ms)
+[ RUN      ] SingleTargetSelector.PrefersExistingLocationOverFarHigherConfidenceBackground
+[       OK ] SingleTargetSelector.PrefersExistingLocationOverFarHigherConfidenceBackground (0 ms)
+[ RUN      ] SingleTargetSelector.InvalidCandidatesNeverProduceOutput
+[       OK ] SingleTargetSelector.InvalidCandidatesNeverProduceOutput (0 ms)
+[ RUN      ] SingleTargetSelector.BriefLossRetainsLockWithoutPublishingOrRenewingIt
+[       OK ] SingleTargetSelector.BriefLossRetainsLockWithoutPublishingOrRenewingIt (0 ms)
+[ RUN      ] SingleTargetSelector.AnyTentativeMissRestartsConsecutiveConfirmation
+[       OK ] SingleTargetSelector.AnyTentativeMissRestartsConsecutiveConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.TentativeLocationChangeOrAmbiguityRestartsConfirmation
+[       OK ] SingleTargetSelector.TentativeLocationChangeOrAmbiguityRestartsConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.EqualNearbyAssociationsAreRejectedAndDoNotRenewLock
+[       OK ] SingleTargetSelector.EqualNearbyAssociationsAreRejectedAndDoNotRenewLock (0 ms)
+[ RUN      ] SingleTargetSelector.SemanticNumberAndScaleChangesCannotStealLock
+[       OK ] SingleTargetSelector.SemanticNumberAndScaleChangesCannotStealLock (0 ms)
+[ RUN      ] SingleTargetSelector.RejectsSemanticCornerCyclicJumpAndAllowsModestRotation
+[       OK ] SingleTargetSelector.RejectsSemanticCornerCyclicJumpAndAllowsModestRotation (0 ms)
+[ RUN      ] SingleTargetSelector.FreshCoordinatesAndPoseValidityAreCopiedExactly
+[       OK ] SingleTargetSelector.FreshCoordinatesAndPoseValidityAreCopiedExactly (0 ms)
+[ RUN      ] SingleTargetSelector.CandidateWithoutMeasuredPosePointsCannotConfirmOrRefreshLock
+[       OK ] SingleTargetSelector.CandidateWithoutMeasuredPosePointsCannotConfirmOrRefreshLock (0 ms)
+[ RUN      ] SingleTargetSelector.TimestampErrorsResetAndRequireFreshConfirmation
+[       OK ] SingleTargetSelector.TimestampErrorsResetAndRequireFreshConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.NonpositiveInitialStampCannotStartConfirmation
+[       OK ] SingleTargetSelector.NonpositiveInitialStampCannotStartConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.ImageOrFrameChangeResetsAndStartsFreshConfirmation
+[       OK ] SingleTargetSelector.ImageOrFrameChangeResetsAndStartsFreshConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.InvalidOptionsAreRejected
+[       OK ] SingleTargetSelector.InvalidOptionsAreRejected (0 ms)
+[ RUN      ] SingleTargetSelector.EstablishedMotionAssociatesBeyondPreviousPositionGate
+[       OK ] SingleTargetSelector.EstablishedMotionAssociatesBeyondPreviousPositionGate (0 ms)
+[ RUN      ] SingleTargetSelector.ShortMissingFramesReconnectToFreshMovingMeasurement
+[       OK ] SingleTargetSelector.ShortMissingFramesReconnectToFreshMovingMeasurement (0 ms)
+[ RUN      ] SingleTargetSelector.ImageTimeIntervalsDeterminePredictionInBothAxes
+[       OK ] SingleTargetSelector.ImageTimeIntervalsDeterminePredictionInBothAxes (0 ms)
+[ RUN      ] SingleTargetSelector.PredictedLocationWinsOverOldLocationAndFarHighConfidenceBackground
+[       OK ] SingleTargetSelector.PredictedLocationWinsOverOldLocationAndFarHighConfidenceBackground (0 ms)
+[ RUN      ] SingleTargetSelector.MotionPredictionDoesNotRelaxNumberOrSemanticCornerChecks
+[       OK ] SingleTargetSelector.MotionPredictionDoesNotRelaxNumberOrSemanticCornerChecks (0 ms)
+[ RUN      ] SingleTargetSelector.AbruptStopCanReconnectNearLastMeasuredLocation
+[       OK ] SingleTargetSelector.AbruptStopCanReconnectNearLastMeasuredLocation (0 ms)
+[ RUN      ] SingleTargetSelector.AbruptReversalUsesBoundedPreviousPositionFallback
+[       OK ] SingleTargetSelector.AbruptReversalUsesBoundedPreviousPositionFallback (0 ms)
+[ RUN      ] SingleTargetSelector.PredictionIsNotExtrapolatedPastHorizon
+[       OK ] SingleTargetSelector.PredictionIsNotExtrapolatedPastHorizon (0 ms)
+[ RUN      ] SingleTargetSelector.LostTrackDoesNotPublishPredictionsOrExtendItsOwnLifetime
+[       OK ] SingleTargetSelector.LostTrackDoesNotPublishPredictionsOrExtendItsOwnLifetime (0 ms)
+[ RUN      ] SingleTargetSelector.MovingOutputPreservesFreshCornersAndClassificationExactly
+[       OK ] SingleTargetSelector.MovingOutputPreservesFreshCornersAndClassificationExactly (0 ms)
+[ RUN      ] SingleTargetSelector.DisablingMotionRestoresPreviousPositionGate
+[       OK ] SingleTargetSelector.DisablingMotionRestoresPreviousPositionGate (0 ms)
+[ RUN      ] SingleTargetSelector.InitialFastAppearanceCannotSkipStrictConfirmation
+[       OK ] SingleTargetSelector.InitialFastAppearanceCannotSkipStrictConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.ExplicitResetClearsMotionBeforeNewConfirmation
+[       OK ] SingleTargetSelector.ExplicitResetClearsMotionBeforeNewConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.InvalidMotionOptionsAreRejected
+[       OK ] SingleTargetSelector.InvalidMotionOptionsAreRejected (0 ms)
+[ RUN      ] SingleTargetSelector.HighSpeedLongGapCannotAuthorizeUnboundedPrediction
+[       OK ] SingleTargetSelector.HighSpeedLongGapCannotAuthorizeUnboundedPrediction (0 ms)
+[ RUN      ] SingleTargetSelector.AmbiguousPredictedMatchesCannotRefreshLockLifetime
+[       OK ] SingleTargetSelector.AmbiguousPredictedMatchesCannotRefreshLockLifetime (0 ms)
+[ RUN      ] SingleTargetSelector.TimestampRollbackAndFrameChangeClearEstablishedVelocity
+[       OK ] SingleTargetSelector.TimestampRollbackAndFrameChangeClearEstablishedVelocity (0 ms)
+[ RUN      ] SingleTargetSelector.MissingFrameRecoversFreshMeasurementWithinBoundedRecoveryWindow
+[       OK ] SingleTargetSelector.MissingFrameRecoversFreshMeasurementWithinBoundedRecoveryWindow (0 ms)
+[ RUN      ] SingleTargetSelector.RecoveryRejectsMultiplePlausibleCandidatesAndDoesNotExtendLifetime
+[       OK ] SingleTargetSelector.RecoveryRejectsMultiplePlausibleCandidatesAndDoesNotExtendLifetime (0 ms)
+[ RUN      ] SingleTargetSelector.DiagnosticSeparatesInvalidGeometryAssociationAndAmbiguity
+[       OK ] SingleTargetSelector.DiagnosticSeparatesInvalidGeometryAssociationAndAmbiguity (0 ms)
+[ RUN      ] SingleTargetSelector.FrameContextResetIsReportedAndRequiresFreshConfirmation
+[       OK ] SingleTargetSelector.FrameContextResetIsReportedAndRequiresFreshConfirmation (0 ms)
+[ RUN      ] SingleTargetSelector.RecoveryWindowMustFitBetweenPredictionHorizonAndIdentityTimeout
+[       OK ] SingleTargetSelector.RecoveryWindowMustFitBetweenPredictionHorizonAndIdentityTimeout (0 ms)
+[----------] 42 tests from SingleTargetSelector (0 ms total)
+
+[----------] 12 tests from MultiTargetSelector
+[ RUN      ] MultiTargetSelector.WeakCandidatesNeverCreateNewTracks
+JF_vision/rm_auto_aim/armor_detector/test/test_multi_target_selector.cpp:48: Failure
+Value of: feed(selector, weak, 1.05).empty()
+  Actual: false
+Expected: true
+JF_vision/rm_auto_aim/armor_detector/test/test_multi_target_selector.cpp:50: Failure
+Value of: feed(selector, {weak[0], strong, weak[2]}, 1.10).empty()
+  Actual: false
+Expected: true
+JF_vision/rm_auto_aim/armor_detector/test/test_multi_target_selector.cpp:52: Failure
+Expected equality of these values:
+  result.size()
+    Which is: 3
+  1U
+    Which is: 1
+[  FAILED  ] MultiTargetSelector.WeakCandidatesNeverCreateNewTracks (0 ms)
+[ RUN      ] MultiTargetSelector.ThreeWeakContinuationsRemainExclusiveAndExpire
+JF_vision/rm_auto_aim/armor_detector/test/test_multi_target_selector.cpp:62: Failure
+Expected equality of these values:
+  centers(feed(selector, weak, 1.16))
+    Which is: { 150, 450, 750 }
+  (std::vector<float>{450, 750})
+    Which is: { 450, 750 }
+JF_vision/rm_auto_aim/armor_detector/test/test_multi_target_selector.cpp:63: Failure
+Value of: feed(selector, weak, 1.31).empty()
+  Actual: false
+Expected: true
+[  FAILED  ] MultiTargetSelector.ThreeWeakContinuationsRemainExclusiveAndExpire (0 ms)
+[ RUN      ] MultiTargetSelector.ConfirmsThreeIndependentFreshBoards
+[       OK ] MultiTargetSelector.ConfirmsThreeIndependentFreshBoards (0 ms)
+[ RUN      ] MultiTargetSelector.FourthHigherScoreArrivalDoesNotEvictConfirmedTracks
+[       OK ] MultiTargetSelector.FourthHigherScoreArrivalDoesNotEvictConfirmedTracks (0 ms)
+[ RUN      ] MultiTargetSelector.OneCandidateCannotUpdateTwoTracksAtCrossing
+[       OK ] MultiTargetSelector.OneCandidateCannotUpdateTwoTracksAtCrossing (0 ms)
+[ RUN      ] MultiTargetSelector.DuplicateQuadsCannotProduceMultipleBoxes
+[       OK ] MultiTargetSelector.DuplicateQuadsCannotProduceMultipleBoxes (0 ms)
+[ RUN      ] MultiTargetSelector.MissingOneTrackDoesNotHideOtherTwoAndCanResume
+[       OK ] MultiTargetSelector.MissingOneTrackDoesNotHideOtherTwoAndCanResume (0 ms)
+[ RUN      ] MultiTargetSelector.NewNeighborStartsIndependentConfirmationAfterExistingMatch
+[       OK ] MultiTargetSelector.NewNeighborStartsIndependentConfirmationAfterExistingMatch (0 ms)
+[ RUN      ] MultiTargetSelector.MotionAndShortRecoveryKeepFreshSemanticCorners
+[       OK ] MultiTargetSelector.MotionAndShortRecoveryKeepFreshSemanticCorners (0 ms)
+[ RUN      ] MultiTargetSelector.LostTracksExpireAndNewBoardsMustConfirm
+[       OK ] MultiTargetSelector.LostTracksExpireAndNewBoardsMustConfirm (0 ms)
+[ RUN      ] MultiTargetSelector.ContextChangesAndTimestampErrorsClearAllTracks
+[       OK ] MultiTargetSelector.ContextChangesAndTimestampErrorsClearAllTracks (0 ms)
+[ RUN      ] MultiTargetSelector.TargetLimitIsBoundedAndConfigurable
+[       OK ] MultiTargetSelector.TargetLimitIsBoundedAndConfigurable (0 ms)
+[----------] 12 tests from MultiTargetSelector (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 54 tests from 2 test suites ran. (0 ms total)
+[  PASSED  ] 48 tests.
+[  FAILED  ] 6 tests, listed below:
+[  FAILED  ] SingleTargetSelector.LowConfidenceCannotInitializeOrReinitialize
+[  FAILED  ] SingleTargetSelector.RecoveryScoreCannotRenewTheStrongObservationDeadline
+[  FAILED  ] SingleTargetSelector.ContinuationScoreHasItsOwnBoundedStrongObservationDeadline
+[  FAILED  ] SingleTargetSelector.SeparatesRotationFromPitchCompressionWithoutChangingPixels
+[  FAILED  ] MultiTargetSelector.WeakCandidatesNeverCreateNewTracks
+[  FAILED  ] MultiTargetSelector.ThreeWeakContinuationsRemainExclusiveAndExpire
+
+ 6 FAILED TESTS

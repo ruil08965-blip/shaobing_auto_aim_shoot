@@ -1,0 +1,176 @@
+{
+  "output": "/home/wxa/shaobing/shao-bing-zimiao/log/hardware_check_20261031_193232",
+  "control_commands_sent": false,
+  "serial": {
+    "native_usb": {
+      "port": "/dev/serial/by-id/usb-STMicroelectronics_STM32_Virtual_ComPort_208D37625948-if00",
+      "baud": 115200,
+      "duration_seconds": 4,
+      "bytes": 14048,
+      "valid_frames": 585,
+      "commands": {
+        "0x0301": 585
+      },
+      "latest_feedback": {
+        "pitch_deg": -12.2,
+        "yaw_deg": 32.2,
+        "yaw_encoder_deg": -36.1,
+        "sender": 1,
+        "receiver": 3
+      }
+    },
+    "usb_ttl": {
+      "port": "/dev/serial/by-id/usb-FIREPHX_USB_SER_FX2348N-if00",
+      "baud": 921600,
+      "duration_seconds": 4,
+      "bytes": 0,
+      "valid_frames": 0,
+      "commands": {},
+      "latest_feedback": null
+    }
+  },
+  "message_counts": {
+    "/recive_angle_": 1473,
+    "/image_raw": 264,
+    "/armor_detector/armors": 226,
+    "/armor_solver/target": 226,
+    "/armor_solver/cmd_gimbal": 2667,
+    "/armor_detector/result_img": 58
+  },
+  "nodes": [
+    "armor_detector",
+    "armor_detector_container",
+    "armor_solver",
+    "camera_container",
+    "camera_driver",
+    "gimbal",
+    "hardware_readonly_check",
+    "launch_ros_23214",
+    "roborts_base",
+    "robot_state_publisher",
+    "transform_listener_impl_559e217e68e0",
+    "transform_listener_impl_71c218670490"
+  ],
+  "parameters": {
+    "/gimbal": {
+      "enable_control": false
+    },
+    "/camera_driver": {
+      "exposure_time": 5000.0,
+      "gain": 28.0
+    }
+  },
+  "images": {
+    "/image_raw": {
+      "width": 1440,
+      "height": 1080,
+      "encoding": "rgb8",
+      "file": "raw.png"
+    },
+    "/armor_detector/result_img": {
+      "width": 1440,
+      "height": 1080,
+      "encoding": "rgb8",
+      "file": "result.png"
+    }
+  },
+  "tf": {
+    "latest": {
+      "header": {
+        "stamp": {
+          "sec": 1793446368,
+          "nanosec": 720393342
+        },
+        "frame_id": "odom"
+      },
+      "child_frame_id": "camera_optical_frame",
+      "transform": {
+        "translation": {
+          "x": 0.06518093627410601,
+          "y": 0.04088792424496099,
+          "z": 0.25172132050616863
+        },
+        "rotation": {
+          "x": -0.5500884042693839,
+          "y": 0.304291744936421,
+          "z": -0.3764402266024534,
+          "w": 0.6805160080757869
+        }
+      }
+    },
+    "image_stamp": {
+      "header": {
+        "stamp": {
+          "sec": 1793446368,
+          "nanosec": 643797116
+        },
+        "frame_id": "odom"
+      },
+      "child_frame_id": "camera_optical_frame",
+      "transform": {
+        "translation": {
+          "x": 0.06510947414388067,
+          "y": 0.041001624106101864,
+          "z": 0.25172132050616863
+        },
+        "rotation": {
+          "x": -0.5503537394193441,
+          "y": 0.3038115864400725,
+          "z": -0.3758462210923522,
+          "w": 0.6808442549823783
+        }
+      }
+    }
+  },
+  "/recive_angle_": {
+    "roll": 0.0,
+    "pitch": -12.1,
+    "yaw": 32.1
+  },
+  "/armor_solver/target": {
+    "header": {
+      "stamp": {
+        "sec": 1793446368,
+        "nanosec": 590552015
+      },
+      "frame_id": "odom"
+    },
+    "tracking": false,
+    "id": "",
+    "armors_num": 0,
+    "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "velocity": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "yaw": 0.0,
+    "v_yaw": 0.0,
+    "radius_1": 0.0,
+    "radius_2": 0.0,
+    "d_za": 0.0,
+    "d_zc": 0.0,
+    "yaw_diff": 0.0,
+    "position_diff": 0.0
+  },
+  "/armor_solver/cmd_gimbal": {
+    "header": {
+      "stamp": {
+        "sec": 0,
+        "nanosec": 0
+      },
+      "frame_id": ""
+    },
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "yaw_diff": 0.0,
+    "pitch_diff": 0.0,
+    "distance": -1.0,
+    "fire_advice": false
+  },
+  "latest_armor_count": 0
+}

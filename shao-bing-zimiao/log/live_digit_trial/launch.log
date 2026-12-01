@@ -1,0 +1,54 @@
+[INFO] [launch]: All log files can be found below /home/z/桌面/shaobing/shao-bing-zimiao/log/ros/2026-11-12-20-39-06-084440-Ubuntu2-44329
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [44360]
+[INFO] [virtual_serial_node-2]: process started with pid [44362]
+[INFO] [component_container_mt-3]: process started with pid [44364]
+[INFO] [armor_solver_node-4]: process started with pid [44366]
+[INFO] [component_container_mt-5]: process started with pid [44368]
+[robot_state_publisher-1] [INFO] [1794487146.260238902] [robot_state_publisher]: got segment aim_link
+[robot_state_publisher-1] [INFO] [1794487146.260292558] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1794487146.260296758] [robot_state_publisher]: got segment camera_optical_frame
+[component_container_mt-3] [INFO] [1794487146.484837704] [armor_detector_container]: Load Library: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/libarmor_detector.so
+[component_container_mt-5] [INFO] [1794487146.488010521] [camera_container]: Load Library: /home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib/libhik_camera.so
+[component_container_mt-5] [INFO] [1794487146.492741696] [camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<hik_camera::HikCameraNode>
+[component_container_mt-5] [INFO] [1794487146.492782820] [camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<hik_camera::HikCameraNode>
+[component_container_mt-5] [INFO] [1794487146.496356765] [camera_driver]: Starting HikCameraNode!
+[component_container_mt-5] [INFO] [1794487146.499117246] [camera_driver]: Found camera count = 1
+[component_container_mt-3] [INFO] [1794487146.523240040] [armor_detector_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [INFO] [1794487146.523282033] [armor_detector_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/armor_detector' in container '/armor_detector_container'
+[component_container_mt-5] [INFO] [1794487146.763010873] [camera_driver]: Exposure time: 3000.000000
+[component_container_mt-5] [INFO] [1794487146.763698257] [camera_driver]: Gain: 28.000000
+[component_container_mt-5] [INFO] [1794487146.778459400] [camera_driver]: camera calibration URL: package://rm_bringup/config/camera_info.yaml
+[component_container_mt-5] [INFO] [1794487146.778859065] [camera_driver]: Publishing image!
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera_driver' in container '/camera_container'
+[armor_solver_node-4] [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-12 20:39:06] : Starting ArmorSolverNode!
+[armor_solver_node-4] [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-12 20:39:06] : Set Mode to AUTO_AIM_BLUE
+[virtual_serial_node-2] [38;2;255;255;255m[INFO]  [serial_driver]  [2026-11-12 20:39:06] : Starting VirtualSerialNode!
+[component_container_mt-3] [38;2;255;255;255m[INFO]  [armor_detector]  [2026-11-12 20:39:06] : Starting ArmorDetectorNode!
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-12 20:39:06] : Experimental digit-envelope PnP; left/top anchor, hand measurements unchanged
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-12 20:39:06] : Set mode to AUTO_AIM_BLUE
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-12 20:39:36] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-12 20:39:36] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-12 20:39:36] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-12 20:39:36] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-12 20:39:36] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-12 20:39:36] : Tracker state: LOST 3
+[armor_solver_node-4] [0m[38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-12 20:39:39] : Init EKF!
+[armor_solver_node-4] [0m[38;2;128;128;128m[DEBUG]  [armor_solver]  [2026-11-12 20:39:39] : Tracker state: LOST 3
+[component_container_mt-5] terminate called after throwing an instance of 'rclcpp::ParameterTypeException'
+[component_container_mt-5]   what():  expected [integer] got [double]
+[ERROR] [component_container_mt-5]: process has died [pid 44368, exit code -6, cmd '/opt/ros/humble/lib/rclcpp_components/component_container_mt --ros-args -r __node:=camera_container -r __ns:=/'].
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [armor_solver_node-4]: sending signal 'SIGINT' to process[armor_solver_node-4]
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 44360]
+[INFO] [virtual_serial_node-2]: process has finished cleanly [pid 44362]
+[INFO] [armor_solver_node-4]: process has finished cleanly [pid 44366]
+[INFO] [component_container_mt-3]: process has finished cleanly [pid 44364]
+[armor_solver_node-4] [INFO] [1794487312.082057964] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[virtual_serial_node-2] [INFO] [1794487312.082173310] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_mt-3] [INFO] [1794487312.082181876] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1794487312.082195765] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[virtual_serial_node-2] [0m
+[armor_solver_node-4] [0m
+[component_container_mt-3] [0m

@@ -1,0 +1,8 @@
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp: In member function ‘virtual void SingleTargetSelector_TimestampRollbackAndFrameChangeClearEstablishedVelocity_Test::TestBody()’:
+/home/z/桌面/shaobing/shao-bing-zimiao/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp:472:8: error: suggest explicit braces to avoid ambiguous ‘else’ [-Werror=dangling-else]
+  472 |     if (!change_frame) EXPECT_TRUE(feed(selector, {measured(500)}, 1.0).empty());
+      |        ^
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [CMakeFiles/test_single_target_selector.dir/build.make:76：CMakeFiles/test_single_target_selector.dir/test/test_single_target_selector.cpp.o] 错误 1
+gmake[1]: *** [CMakeFiles/Makefile2:393：CMakeFiles/test_single_target_selector.dir/all] 错误 2
+gmake: *** [Makefile:146：all] 错误 2

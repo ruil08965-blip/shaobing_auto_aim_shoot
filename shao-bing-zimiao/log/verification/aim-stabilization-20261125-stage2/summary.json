@@ -1,0 +1,50 @@
+{
+  "round": "aim-stabilization-stage2",
+  "date": "2026-11-25",
+  "goal": [
+    "解算侧 NIS 创新门控（默认观察）",
+    "ArmorJump 跳变守卫",
+    "诊断字段与参数",
+    "回归测试"
+  ],
+  "recognition_chain_changed": false,
+  "motion_model_changed": false,
+  "default_behavior_change": false,
+  "changes": {
+    "rm_utils/extended_kalman_filter.hpp": "新增 updateGated()（NIS 门控，超阈值不写状态）与 posterior() 访问器；update() 未改",
+    "armor_solver/armor_tracker.*": "新增 nis_gate_enabled/nis_threshold/armor_jump_guard/max_armor_jump_yaw；NIS 拒绝按未匹配处理；ArmorJump 需位置与 yaw 双重守卫",
+    "rm_interfaces/TrackerDiagnostics.msg": "追加 INNOVATION_GATE=13 与 nis 字段（不可用为 -1）",
+    "armor_solver_node.cpp": "声明并校验四个 tracker.* 参数",
+    "armor_solver_params.yaml": "增加上述参数（nis 门控默认 false，守卫默认 true）",
+    "test_nis_gate.cpp": "新增 7 个回归用例",
+    "CHANGELOG.md/read.md": "记录参数、诊断字段与开启建议"
+  },
+  "build": {
+    "packages": [
+      "rm_interfaces",
+      "rm_utils",
+      "armor_detector",
+      "armor_solver"
+    ],
+    "result": "pass"
+  },
+  "ctest": {
+    "armor_solver": "100% tests passed, 0 tests failed out of 7",
+    "armor_detector": "100% tests passed, 0 tests failed out of 15",
+    "new_test": "test_nis_gate"
+  },
+  "protected_hashes": {
+    "files": 29,
+    "verification": "pass",
+    "manifest": "protected-sha256.json"
+  },
+  "limitations": [
+    "NIS 门控默认关闭，本轮无实机数据；阈值需用实机日志校准后开启",
+    "未测端到端延迟；NIS 计算为 4x4 固定尺寸求逆，预计微秒级，待阶段5 实测",
+    "阶段1（角点门控）尚未实施；阶段2 与其相互独立"
+  ],
+  "rollback": [
+    "恢复 before-stage2.tar.gz 中的文件并删除 test_nis_gate.cpp 即可；nis_gate_enabled/armor_jump_guard 也可单独在 YAML 关闭"
+  ],
+  "next": "按用户安排继续阶段1（Gate-A 角点质量门 + PnP 连续性）或阶段3/4"
+}

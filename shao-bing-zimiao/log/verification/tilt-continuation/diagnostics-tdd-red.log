@@ -1,0 +1,73 @@
+FFFFFFF
+======================================================================
+FAIL: test_legacy_messages_do_not_fabricate_zero_measurements (__main__.ContinuationReports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 72, in test_legacy_messages_do_not_fabricate_zero_measurements
+    stats = self.diagnostics()
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 47, in diagnostics
+    self.assertIsNotNone(helper, 'continuation diagnostic aggregation is missing')
+AssertionError: unexpectedly None : continuation diagnostic aggregation is missing
+
+======================================================================
+FAIL: test_low_class_margin_has_its_own_rejection_reason (__main__.ContinuationReports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 108, in test_low_class_margin_has_its_own_rejection_reason
+    self.assertEqual(env['REJECTION_REASONS'].get(11), 'low_class_margin')
+AssertionError: None != 'low_class_margin'
+
+======================================================================
+FAIL: test_margin_ranges_exclude_background_missing_and_nonfinite_values (__main__.ContinuationReports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 91, in test_margin_ranges_exclude_background_missing_and_nonfinite_values
+    stats = self.diagnostics()
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 47, in diagnostics
+    self.assertIsNotNone(helper, 'continuation diagnostic aggregation is missing')
+AssertionError: unexpectedly None : continuation diagnostic aggregation is missing
+
+======================================================================
+FAIL: test_mixed_versions_report_each_field_coverage (__main__.ContinuationReports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 81, in test_mixed_versions_report_each_field_coverage
+    stats = self.diagnostics()
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 47, in diagnostics
+    self.assertIsNotNone(helper, 'continuation diagnostic aggregation is missing')
+AssertionError: unexpectedly None : continuation diagnostic aggregation is missing
+
+======================================================================
+FAIL: test_rejections_sum_pairs_without_capping_to_candidate_or_frame_count (__main__.ContinuationReports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 60, in test_rejections_sum_pairs_without_capping_to_candidate_or_frame_count
+    stats = self.diagnostics()
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 47, in diagnostics
+    self.assertIsNotNone(helper, 'continuation diagnostic aggregation is missing')
+AssertionError: unexpectedly None : continuation diagnostic aggregation is missing
+
+======================================================================
+FAIL: test_weak_candidates_and_real_outputs_are_separate_totals (__main__.ContinuationReports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 51, in test_weak_candidates_and_real_outputs_are_separate_totals
+    stats = self.diagnostics()
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 47, in diagnostics
+    self.assertIsNotNone(helper, 'continuation diagnostic aggregation is missing')
+AssertionError: unexpectedly None : continuation diagnostic aggregation is missing
+
+======================================================================
+FAIL: test_weak_selected_output_can_still_be_rejected_by_same_frame_pnp (__main__.ContinuationReports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 111, in test_weak_selected_output_can_still_be_rejected_by_same_frame_pnp
+    stats = self.diagnostics()
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/log/verification/tilt-continuation/test_diagnostic_helpers.py", line 47, in diagnostics
+    self.assertIsNotNone(helper, 'continuation diagnostic aggregation is missing')
+AssertionError: unexpectedly None : continuation diagnostic aggregation is missing
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+FAILED (failures=7)

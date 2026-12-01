@@ -1,0 +1,24 @@
+1794918641.8747680 [INFO] [launch]: All log files can be found below /home/z/桌面/shaobing/shao-bing-zimiao/log/ros/2026-11-17-20-30-41-874190-Ubuntu2-23652
+1794918641.8748565 [INFO] [launch]: Default logging verbosity is set to INFO
+1794918642.0507419 [INFO] [robot_state_publisher-1]: process started with pid [23681]
+1794918642.0508809 [INFO] [virtual_serial_node-2]: process started with pid [23683]
+1794918642.0509291 [INFO] [component_container_mt-3]: process started with pid [23685]
+1794918642.0509641 [INFO] [armor_solver_node-4]: process started with pid [23687]
+1794918642.0509937 [INFO] [component_container_mt-5]: process started with pid [23689]
+1794918642.3508601 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/armor_detector' in container '/armor_detector_container'
+1794918858.6433051 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera_driver' in container '/camera_container'
+1794919275.5051506 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1794919275.5942576 [INFO] [component_container_mt-5]: sending signal 'SIGINT' to process[component_container_mt-5]
+1794919275.5949888 [INFO] [armor_solver_node-4]: sending signal 'SIGINT' to process[armor_solver_node-4]
+1794919275.5954714 [INFO] [component_container_mt-3]: sending signal 'SIGINT' to process[component_container_mt-3]
+1794919275.5958798 [INFO] [virtual_serial_node-2]: sending signal 'SIGINT' to process[virtual_serial_node-2]
+1794919275.5965991 [INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+1794919275.5993640 [ERROR] [robot_state_publisher-1]: process has died [pid 23681, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_tohg4ci0'].
+1794919276.2534089 [INFO] [armor_solver_node-4]: process has finished cleanly [pid 23687]
+1794919276.2623947 [INFO] [virtual_serial_node-2]: process has finished cleanly [pid 23683]
+1794919276.5757072 [INFO] [component_container_mt-3]: process has finished cleanly [pid 23685]
+1794919280.5997102 [ERROR] [component_container_mt-5]: process[component_container_mt-5] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1794919280.6002424 [INFO] [component_container_mt-5]: sending signal 'SIGTERM' to process[component_container_mt-5]
+1794919285.5996649 [ERROR] [component_container_mt-5]: process[component_container_mt-5] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1794919285.6004713 [INFO] [component_container_mt-5]: sending signal 'SIGKILL' to process[component_container_mt-5]
+1794919285.6118286 [ERROR] [component_container_mt-5]: process has died [pid 23689, exit code -9, cmd '/opt/ros/humble/lib/rclcpp_components/component_container_mt --ros-args -r __node:=camera_container -r __ns:=/'].

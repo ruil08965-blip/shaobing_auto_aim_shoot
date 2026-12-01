@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/roborts_msgs/rosidl_typesupport_fastrtps_c/roborts_msgs/msg/detail/game_status__rosidl_typesupport_fastrtps_c.h

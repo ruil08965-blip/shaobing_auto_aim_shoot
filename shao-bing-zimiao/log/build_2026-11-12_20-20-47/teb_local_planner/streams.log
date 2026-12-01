@@ -1,0 +1,152 @@
+[0.012s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/bin:${PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/teb_local_planner/teb_local_planner -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DPython3_EXECUTABLE=/usr/bin/python3 -DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4 -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner
+[0.053s] -- The C compiler identification is GNU 11.4.0
+[0.093s] -- The CXX compiler identification is GNU 11.4.0
+[0.098s] -- Detecting C compiler ABI info
+[0.149s] -- Detecting C compiler ABI info - done
+[0.153s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.153s] -- Detecting C compile features
+[0.153s] -- Detecting C compile features - done
+[0.155s] -- Detecting CXX compiler ABI info
+[0.206s] -- Detecting CXX compiler ABI info - done
+[0.211s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.211s] -- Detecting CXX compile features
+[0.211s] -- Detecting CXX compile features - done
+[0.213s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.308s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.343s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.358s] -- Found costmap_converter: 0.1.2 (/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/share/costmap_converter/cmake)
+[0.384s] -- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.386s] -- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.391s] -- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.398s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.405s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.489s] -- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[0.490s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[0.549s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[0.565s] -- Found FastRTPS: /opt/ros/humble/include  
+[0.587s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.592s] -- Looking for pthread.h
+[0.647s] -- Looking for pthread.h - found
+[0.647s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[0.700s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[0.701s] -- Found Threads: TRUE  
+[0.823s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[0.823s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[0.904s] -- Found dwb_critics: 1.1.20 (/opt/ros/humble/share/dwb_critics/cmake)
+[0.984s] -- Found teb_msgs: 0.0.1 (/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/share/teb_msgs/cmake)
+[0.996s] -- Found tf2_eigen: 0.25.24 (/opt/ros/humble/share/tf2_eigen/cmake)
+[0.998s] -- System: Linux-6.8.0-136-generic
+[0.998s] -- /opt/ros/humble/share/tinyxml2_vendor/cmake/Modules;/opt/ros/humble/share/eigen3_cmake_module/cmake/Modules;/opt/ros/humble/share/fastrtps_cmake_module/cmake/Modules;/home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/teb_local_planner/teb_local_planner/cmake_modules
+[1.000s] -- Found SuiteSparse
+[1.003s] CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindOpenGL.cmake:315 (message):
+[1.003s]   Policy CMP0072 is not set: FindOpenGL prefers GLVND by default when
+[1.003s]   available.  Run "cmake --help-policy CMP0072" for policy details.  Use the
+[1.003s]   cmake_policy command to set the policy and suppress this warning.
+[1.003s] 
+[1.003s]   FindOpenGL found both a legacy GL library:
+[1.003s] 
+[1.003s]     OPENGL_gl_LIBRARY: /usr/lib/x86_64-linux-gnu/libGL.so
+[1.004s] 
+[1.004s]   and GLVND libraries for OpenGL and GLX:
+[1.004s] 
+[1.004s]     OPENGL_opengl_LIBRARY: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+[1.004s]     OPENGL_glx_LIBRARY: /usr/lib/x86_64-linux-gnu/libGLX.so
+[1.004s] 
+[1.004s]   OpenGL_GL_PREFERENCE has not been set to "GLVND" or "LEGACY", so for
+[1.004s]   compatibility with CMake 3.10 and below the legacy GL library will be used.
+[1.004s] Call Stack (most recent call first):
+[1.004s]   /usr/share/cmake-3.22/Modules/CMakeFindDependencyMacro.cmake:47 (find_package)
+[1.004s]   /home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install/lib/cmake/g2o/g2oConfig.cmake:4 (find_dependency)
+[1.004s]   CMakeLists.txt:45 (find_package)
+[1.004s] This warning is for project developers.  Use -Wno-dev to suppress it.
+[1.004s] 
+[1.004s] -- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so   
+[1.008s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0")  
+[1.893s] -- Found ament_cmake_gtest: 1.3.14 (/opt/ros/humble/share/ament_cmake_gtest/cmake)
+[1.932s] -- Configuring done
+[1.969s] -- Generating done
+[1.974s] -- Build files have been written to: /home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner
+[1.982s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/bin:${PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/z/桌面/shaobing/shao-bing-zimiao/pb_sentry/rm_navigation/teb_local_planner/teb_local_planner -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DPython3_EXECUTABLE=/usr/bin/python3 -DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4 -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner
+[1.983s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/bin:${PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner
+[2.023s] [ 10%] Building CXX object CMakeFiles/teb_local_planner.dir/src/optimal_planner.cpp.o
+[2.025s] [ 20%] Building CXX object CMakeFiles/teb_local_planner.dir/src/timed_elastic_band.cpp.o
+[7.196s] [ 30%] Building CXX object CMakeFiles/teb_local_planner.dir/src/obstacles.cpp.o
+[8.730s] [ 40%] Building CXX object CMakeFiles/teb_local_planner.dir/src/visualization.cpp.o
+[18.335s] [ 50%] Building CXX object CMakeFiles/teb_local_planner.dir/src/recovery_behaviors.cpp.o
+[20.041s] [ 60%] Building CXX object CMakeFiles/teb_local_planner.dir/src/teb_config.cpp.o
+[20.414s] [ 70%] Building CXX object CMakeFiles/teb_local_planner.dir/src/homotopy_class_planner.cpp.o
+[25.122s] [ 80%] Building CXX object CMakeFiles/teb_local_planner.dir/src/teb_local_planner_ros.cpp.o
+[31.326s] [ 90%] Building CXX object CMakeFiles/teb_local_planner.dir/src/graph_search.cpp.o
+[46.968s] [100%] Linking CXX shared library libteb_local_planner.so
+[47.292s] [100%] Built target teb_local_planner
+[47.303s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/bin:${PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner
+[47.303s] Invoking command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/bin:${PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner
+[47.308s] -- Install configuration: "Release"
+[47.309s] -- Execute custom install script
+[47.309s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib/libteb_local_planner.so
+[47.315s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/distance_calculations.h
+[47.319s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/equivalence_relations.h
+[47.325s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/base_teb_edges.h
+[47.331s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/edge_acceleration.h
+[47.338s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/edge_dynamic_obstacle.h
+[47.344s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/edge_kinematics.h
+[47.350s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/edge_obstacle.h
+[47.355s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/edge_prefer_rotdir.h
+[47.362s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/edge_shortest_path.h
+[47.369s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/edge_time_optimal.h
+[47.375s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/edge_velocity.h
+[47.380s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/edge_velocity_obstacle_ratio.h
+[47.385s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/edge_via_point.h
+[47.389s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/penalties.h
+[47.395s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/vertex_pose.h
+[47.402s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/g2o_types/vertex_timediff.h
+[47.410s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/graph_search.h
+[47.416s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/h_signature.h
+[47.421s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/homotopy_class_planner.h
+[47.426s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/homotopy_class_planner.hpp
+[47.432s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/misc.h
+[47.436s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/obstacles.h
+[47.442s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/optimal_planner.h
+[47.448s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/planner_interface.h
+[47.454s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/pose_se2.h
+[47.460s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/recovery_behaviors.h
+[47.464s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/robot_footprint_model.h
+[47.471s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/teb_config.h
+[47.476s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/teb_local_planner_ros.h
+[47.483s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/timed_elastic_band.h
+[47.488s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/timed_elastic_band.hpp
+[47.495s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/visualization.h
+[47.500s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/include//teb_local_planner/visualization.hpp
+[47.506s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner_plugin.xml
+[47.514s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib/teb_local_planner/cmd_vel_to_ackermann_drive.py
+[47.518s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib/teb_local_planner/export_to_mat.py
+[47.523s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib/teb_local_planner/export_to_svg.py
+[47.528s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib/teb_local_planner/publish_dynamic_obstacle.py
+[47.535s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib/teb_local_planner/publish_test_obstacles.py
+[47.540s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib/teb_local_planner/publish_viapoints.py
+[47.546s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib/teb_local_planner/visualize_velocity_profile.py
+[47.551s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/lib/teb_local_planner/teb_ros2_compat.py
+[47.558s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/params/teb_params.yaml
+[47.565s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/environment/library_path.sh
+[47.571s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/environment/library_path.dsv
+[47.576s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner//teb_local_planner_plugin.xml
+[47.582s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/ament_index/resource_index/package_run_dependencies/teb_local_planner
+[47.587s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/ament_index/resource_index/parent_prefix_path/teb_local_planner
+[47.595s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/environment/ament_prefix_path.sh
+[47.600s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/environment/ament_prefix_path.dsv
+[47.606s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/environment/path.sh
+[47.612s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/environment/path.dsv
+[47.618s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/local_setup.bash
+[47.624s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/local_setup.sh
+[47.630s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/local_setup.zsh
+[47.635s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/local_setup.dsv
+[47.643s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/package.dsv
+[47.651s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/ament_index/resource_index/packages/teb_local_planner
+[47.657s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/ament_index/resource_index/nav2_core__pluginlib__plugin/teb_local_planner
+[47.662s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/cmake/ament_cmake_export_include_directories-extras.cmake
+[47.667s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/cmake/ament_cmake_export_libraries-extras.cmake
+[47.673s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/cmake/ament_cmake_export_dependencies-extras.cmake
+[47.679s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/cmake/teb_local_plannerConfig.cmake
+[47.684s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/cmake/teb_local_plannerConfig-version.cmake
+[47.690s] -- Symlinking: /home/z/.cache/shaobing/f8083f5c128d7174/install/teb_local_planner/share/teb_local_planner/package.xml
+[47.697s] Invoked command in '/home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner' returned '0': AMENT_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs:/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/install:/opt/ros/humble LD_LIBRARY_PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/lib:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/lib:${LD_LIBRARY_PATH} PATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter/bin:${PATH} PYTHONPATH=/home/z/.cache/shaobing/f8083f5c128d7174/install/teb_msgs/local/lib/python3.10/dist-packages:/home/z/.cache/shaobing/f8083f5c128d7174/install/costmap_converter_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/z/.cache/shaobing/f8083f5c128d7174/build/teb_local_planner

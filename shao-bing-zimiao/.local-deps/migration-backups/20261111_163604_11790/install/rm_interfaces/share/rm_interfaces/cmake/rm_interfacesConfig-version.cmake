@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_interfaces/ament_cmake_core/rm_interfacesConfig-version.cmake

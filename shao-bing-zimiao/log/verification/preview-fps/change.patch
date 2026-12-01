@@ -1,0 +1,290 @@
+--- before/scripts/view_image.py
++++ after/scripts/view_image.py
+@@ -2,6 +2,7 @@
+ """Display a ROS image at 720p, preferring a compressed publisher when available."""
+ 
+ import argparse
++from collections import deque
+ import math
+ import threading
+ import time
+@@ -14,6 +15,46 @@
+ from rclpy.executors import SingleThreadedExecutor
+ from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
+ from sensor_msgs.msg import CompressedImage, Image
++
++
++class PreviewFPS:
++    """One-second rate of new frames submitted to the viewer, using monotonic time."""
++
++    def __init__(self):
++        self.started = None
++        self.frames = deque()
++
++    def record(self, now):
++        if self.started is None:
++            self.started = now
++        self.frames.append(now)
++        self._expire(now)
++
++    def _expire(self, now):
++        while self.frames and self.frames[0] <= now - 1.0:
++            self.frames.popleft()
++
++    def value(self, now):
++        self._expire(now)
++        if self.started is None or now <= self.started:
++            return 0.0
++        elapsed = now - self.started
++        # The first frame establishes the clock; it is not a completed interval.
++        if elapsed < 1.0:
++            return max(0, len(self.frames) - 1) / elapsed
++        return float(len(self.frames))
++
++
++def draw_preview_fps(preview, fps):
++    """Draw in display coordinates, including when the decoded array is read-only."""
++    if not preview.flags.writeable:
++        preview = preview.copy()
++    right = preview.shape[1] - 12
++    left = right - 190
++    cv2.rectangle(preview, (left - 8, 8), (right, 46), (0, 0, 0), -1)
++    cv2.putText(preview, f'FPS: {fps:.1f}', (left, 36),
++                cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2, cv2.LINE_AA)
++    return preview
+ 
+ 
+ def fit_preview(image):
+@@ -134,8 +175,13 @@
+     deadline = time.monotonic() + args.timeout
+     decoded_any = False
+     last_conversion_error = float('-inf')
++    fps_counter = PreviewFPS()
++    display_preview = None
++    displayed_fps = 0.0
++    last_fps_update = float('-inf')
+     try:
+         while rclpy.ok():
++            new_display_frame = False
+             new_image.wait(timeout=0.01)
+             with message_lock:
+                 received = latest_message
+@@ -183,8 +229,18 @@
+                         node.get_logger().info(
+                             f'Displaying {endpoint[0]}: {dimensions}; '
+                             'press Q / Esc or close the window to exit')
+-                    cv2.imshow(title, preview)
++                    display_preview = preview
++                    fps_counter.record(time.monotonic())
++                    new_display_frame = True
+             if window_open:
++                now = time.monotonic()
++                refresh_fps = now - last_fps_update >= 0.25
++                if refresh_fps:
++                    displayed_fps = fps_counter.value(now)
++                    last_fps_update = now
++                if new_display_frame or refresh_fps:
++                    display_preview = draw_preview_fps(display_preview, displayed_fps)
++                    cv2.imshow(title, display_preview)
+                 if cv2.waitKey(1) & 0xFF in (ord('q'), ord('Q'), 27):
+                     break
+                 if not window_is_open(title):
+--- before/read.md
++++ after/read.md
+@@ -180,7 +180,7 @@
+ 
+ 默认开启 `classifier_deskew`：根据旋转外接矩形直接采样出转正的20×28数字小图，左右各补4像素；四个朝向合为一次批量推理，保留横放、倒置目标的分类能力。没有新增逐角度搜索、等待帧或整图旋转。它针对画面内歪斜，不能消除左右侧转/上下俯仰的透视误差。需要对比时，将YAML中的 `classifier_deskew` 改为 `false` 后重启；这会恢复水平裁切输入，四方向批量推理仍保留。
+ 
+-识别结果默认输出1280×720，最高30帧/秒；查看器优先使用压缩传输，启动命令保持原样。720p只影响显示，完整视野、原始1440×1080图像、内参和检测坐标保持对应。30帧/秒是输出上限，实际帧率取决于检测耗时与机器负载。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
++识别结果和查看器固定输出1280×720，预览不设人为帧率上限（`preview.max_fps: 0.0`），实际帧率取决于相机、检测、压缩传输和机器负载。查看器右上角显示 `FPS: xx.x`，统计最近1秒内成功解码并提交显示的新画面，每0.25秒刷新数字；重复刷新旧画面不计帧，断流约1秒后降至0。原图预览和识别结果预览均支持，关闭并按原命令重新打开预览窗口即可显示FPS。取消输出限速还需重启检测节点。查看器优先使用压缩传输，启动命令保持原样。720p只影响显示，完整视野、原始1440×1080图像、内参和检测坐标保持对应。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
+ 
+ 检测器完成PnP后会先发布装甲板结果，再交给独立预览线程绘图、缩放与压缩。预览线程只保留最新待处理帧：最多1帧处理中、1帧等待，新帧替换尚未处理的旧帧，减少窗口拖后；它不会把不同帧的框叠到当前图像。相机、原始坐标、内参和识别门限保持原设置。没有预览订阅者时不创建该帧显示任务；关闭debug或退出节点时会先停止工作线程。
+ 
+@@ -226,7 +226,7 @@
+ | `classifier_deskew` | `true`，数字小图旋正，四方向一次批量推理；修改后重启 |
+ | `digit.min_fill_ratio / max_fill_ratio` | `0.15 / 0.90`，前景面积占旋转包围框比例 |
+ | `digit.min_number_aspect_ratio / max_number_aspect_ratio` | `0.20 / 1.88`，上限按手测数字比例与下限作方向对称近似，减少俯仰压扁后的误过滤；不保证实机视角 |
+-| `preview.width / height / max_fps` | `1280 / 720 / 30.0`，只控制显示输出 |
++| `preview.width / height / max_fps` | 尺寸固定 `1280 / 720`；`max_fps=0.0` 不限速，只控制显示输出 |
+ | `geometry.number_ids` | `["3"]`，仅3使用本轮手测尺寸做PnP |
+ 
+ 模板图片路径、`reference_corners`、配准门限及旧tracking段参数保留为可选研究分支。模板和旧多目标二维关联两个开关均关闭，其参数不用于默认画框；当前多轨独立确认及运动预测由selection段控制，selection参数均在启动时读取，修改后重启检测器。`tracking.enabled=false` 不会关闭 `selection.motion_enabled=true` 的预测关联。后续启用研究分支时需重新验证模板/几何与时序行为。原有 `armor_solver` 三维跟踪独立于这里的二维开关，继续运行。
+--- before/CHANGELOG.md
++++ after/CHANGELOG.md
+@@ -1,6 +1,13 @@
+ # 本地修改与验证日志
+ 
+ 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
++
++## 2026-11-16：预览实时FPS与取消输出限速
++
++- `scripts/view_image.py`在720p画面右上角显示实时FPS，按单调时钟统计最近1秒内成功解码并提交显示的新画面，每0.25秒更新数值。重复刷新旧帧不增加计数，断流后降至0；原图/压缩预览使用同一逻辑。
++- 识别结果与查看器保持1280×720，节点拒绝其他预览尺寸。`preview.max_fps`默认改为0，异步最新帧线程不再受30Hz人为限速；空闲时仍等待新任务，最多保留1个处理中和1个待处理任务。正数仍可显式选择1～120Hz限速。
++- 检测、分类、关联和PnP保持回退后的版本；相机参数、原图及CameraInfo保持原设置。启动命令不变，重启检测节点与预览窗口生效。实际帧率仍受相机、检测和传输速度限制。
++- 构建通过；检测包13项CTest全部通过（含130项C++用例），4项FPS/叠字检查、8项原图/压缩预览回归及隔离ROS域无相机联调通过。联调读回 `preview.max_fps=0.0`，实际JPEG解码为1280×720，并验证debug关闭/恢复和同帧输出。未重启用户自瞄或相机，真实显示帧率由用户实机观察；记录见 `log/verification/preview-fps/`。
+ 
+ ## 2026-11-15：识别结果优先发布与异步最新帧预览
+ 
+--- before/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/latest_frame_worker.hpp
++++ after/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/latest_frame_worker.hpp
+@@ -24,12 +24,17 @@
+ public:
+   using Handler = std::function<void(Job)>;
+ 
+-  explicit LatestFrameWorker(Handler handler, double max_fps = 30) : handler_(std::move(handler))
++  // Zero disables the artificial rate limit; idle workers still wait for jobs.
++  explicit LatestFrameWorker(Handler handler, double max_fps = 0) : handler_(std::move(handler))
+   {
+-    if (!handler_ || !std::isfinite(max_fps) || max_fps < 1 || max_fps > 120)
+-      throw std::invalid_argument("Worker requires a handler and frame rate in [1,120]");
++    if (
++      !handler_ || !std::isfinite(max_fps) || max_fps < 0 || (max_fps > 0 && max_fps < 1) ||
++      max_fps > 120)
++      throw std::invalid_argument("Worker requires a handler and frame rate 0 or [1,120]");
+     period_ =
+-      std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(1 / max_fps));
++      max_fps == 0
++        ? Clock::duration::zero()
++        : std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(1 / max_fps));
+     thread_ = std::thread([this] { run(); });
+   }
+ 
+--- before/JF_vision/rm_auto_aim/armor_detector/test/test_latest_frame_worker.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/test/test_latest_frame_worker.cpp
+@@ -150,9 +150,33 @@
+ TEST(LatestFrameWorker, InvalidHandlerAndFrameRatesAreRejectedBeforeStartingThread)
+ {
+   EXPECT_THROW((LatestFrameWorker<int>({}, 30)), std::invalid_argument);
+-  for (const double fps : {0.0, 0.5, 121.0, std::numeric_limits<double>::quiet_NaN()}) {
++  for (const double fps : {-1.0, 0.5, 121.0, std::numeric_limits<double>::quiet_NaN()}) {
+     EXPECT_THROW((LatestFrameWorker<int>([](int) {}, fps)), std::invalid_argument);
+   }
++}
++
++TEST(LatestFrameWorker, ZeroLimitProcessesSequentialJobsWithoutThirtyFpsCap)
++{
++  std::mutex mutex;
++  std::condition_variable changed;
++  int completed = 0;
++  LatestFrameWorker<int> worker(
++    [&](int job) {
++      std::lock_guard<std::mutex> lock(mutex);
++      completed = job;
++      changed.notify_all();
++    },
++    0);
++  const auto started = std::chrono::steady_clock::now();
++  for (int job = 1; job <= 64; ++job) {
++    EXPECT_TRUE(worker.submit(job));
++    std::unique_lock<std::mutex> lock(mutex);
++    EXPECT_TRUE(changed.wait_for(lock, 1s, [&] { return completed == job; }));
++  }
++  worker.stop();
++  // A 30Hz worker needs over two seconds even for empty callbacks.
++  EXPECT_LT(std::chrono::steady_clock::now() - started, 1s);
++  EXPECT_EQ(worker.replaced(), 0U);
+ }
+ 
+ TEST(LatestFrameWorker, IdleStopIsIdempotentAndSupportsMoveOnlyJobs)
+--- before/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp
++++ after/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/armor_detector_node.hpp
+@@ -170,7 +170,7 @@
+   // Debug information
+   bool debug_;
+   int preview_width_ = 1280, preview_height_ = 720;
+-  double preview_max_fps_ = 30.0;
++  double preview_max_fps_ = 0.0;  // No artificial preview limit.
+   std::unique_ptr<LatestFrameWorker<PreviewJob>> preview_worker_;
+   bool timing_enabled_ = true;
+   double timing_interval_ = 2.0;
+--- before/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
+@@ -549,10 +549,10 @@
+       "result_frame_age_ms"},
+     timing_interval_);
+   if (
+-    preview_width_ < 128 || preview_height_ < 128 || preview_width_ > 3840 ||
+-    preview_height_ > 2160 || !std::isfinite(preview_max_fps_) || preview_max_fps_ < 1 ||
++    preview_width_ != 1280 || preview_height_ != 720 || !std::isfinite(preview_max_fps_) ||
++    preview_max_fps_ < 0 || (preview_max_fps_ > 0 && preview_max_fps_ < 1) ||
+     preview_max_fps_ > 120)
+-    throw std::invalid_argument("Invalid preview dimensions or frame rate");
++    throw std::invalid_argument("Preview must be 1280x720; frame rate must be 0 or [1,120]");
+   const bool registration_enabled = parameter("registration.enabled", false);
+   tracking_enabled_ = parameter("tracking.enabled", false);
+   selection_enabled_ = parameter("selection.enabled", true);
+--- before/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
++++ after/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
+@@ -11,7 +11,7 @@
+     preview:
+       width: 1280
+       height: 720
+-      max_fps: 30.0 # Debug display only. Detection and CameraInfo remain native 1440x1080.
++      max_fps: 0.0 # Unlimited preview rate; output locked to 1280x720. Detection stays native.
+     digit:
+       foreground_mode: white # white printed digits; color for red/blue emissive digits
+       value_min: 75
+--- before/README.md
++++ after/README.md
+@@ -131,7 +131,7 @@
+ 
+ 四点由当前数字前景轮廓的 `minAreaRect` 生成，再按数字自身方向固定为 **P0左下、P1左上、P2右上、P3右下**。默认 `classifier_deskew=true`，将矩形四个朝向直接仿射采样为20×28数字小图，再左右各补4像素，一次批量推理完成原来的四方向分类；不旋转整帧或大ROI，不增加角度搜索。获胜朝向对应的原图四点仅循环移位，不再按屏幕位置重新排序。该框仍表示数字包围区域，未实现真实端点细化；旋正处理平面内歪斜，不等于透视角点校正。
+ 
+-预览与检测采用不同分辨率：`/image_raw` 和 `CameraInfo` 继续为1440×1080，检测、四角、PnP使用原始坐标；`/armor_detector/result_img` 仅供显示，默认输出1280×720、最高30Hz。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。完整4:3图像等比缩为960×720，左右各留160像素黑边。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务与节流；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。720p预览不能作为原始标定图重新送入PnP。
++预览与检测采用不同分辨率：`/image_raw` 和 `CameraInfo` 继续为1440×1080，检测、四角、PnP使用原始坐标；`/armor_detector/result_img` 仅供显示，固定输出1280×720，默认不设人为帧率上限（`preview.max_fps=0`）。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。完整4:3图像等比缩为960×720，左右各留160像素黑边。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务和可选限速；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。查看器右上角实时显示最近1秒的新画面FPS，数字每0.25秒刷新；GUI重复刷新不计帧，断流后显示0。720p预览不能作为原始标定图重新送入PnP。
+ 
+ 分段计时通过`/camera_driver/timing`、`/armor_detector/timing`及`/armor_detector/preview_timing`约每2秒汇总一次，包含样本数、均值、P95、最大值和预览累计替换帧数。相机记录SDK取帧调用等待、像素转换和发布调用；检测端记录TF、检测分类/关联、PnP、Armors发布及结果帧龄；预览记录排队、绘制缩放、图像发布及预览帧龄。均值/最大值覆盖该窗口，P95使用最近最多256个样本。SDK等待包含等待下一帧，图像header当前在像素转换后赋值，结果帧龄不包含取流等待、转换和曝光；图像发布计时包含调用中的编码与传输开销，不含查看器解码和GUI。这些指标用于定位瓶颈，不能当作曝光到屏幕的端到端延迟。检测器与相机均提供启动时读取的`timing.enabled=true`、`timing.interval=2.0`秒参数；关闭计时或修改间隔后需重启对应节点。默认运行时，相机、检测端各输出一条低频汇总日志，打开预览后另有预览汇总。图中的`Result age`在Armors发布后采样，覆盖图像header之后的排队、TF、检测、PnP和结果发布，不包括SDK取帧、像素转换、曝光或查看器显示。
+ 
+--- /dev/null
++++ after/scripts/test_view_image_fps.py
+@@ -0,0 +1,50 @@
++#!/usr/bin/env python3
++"""Checks for preview FPS measurement and its display overlay; no camera or GUI."""
++
++import unittest
++
++import numpy as np
++
++from view_image import PreviewFPS, draw_preview_fps
++
++
++class PreviewFrameRate(unittest.TestCase):
++    def test_thirty_new_frames_per_second(self):
++        counter = PreviewFPS()
++        for index in range(61):
++            counter.record(index / 30)
++        self.assertEqual(counter.value(2.0), 30.0)
++
++    def test_gui_polls_do_not_count_as_frames_and_stall_reaches_zero(self):
++        counter = PreviewFPS()
++        for index in range(31):
++            counter.record(index / 30)
++        initial = counter.value(1.0)
++        for _ in range(100):
++            self.assertEqual(counter.value(1.0), initial)
++        self.assertEqual(initial, 30.0)
++        self.assertEqual(counter.value(1.5), 15.0)
++        self.assertEqual(counter.value(2.01), 0.0)
++        counter.record(2.02)
++        self.assertEqual(counter.value(2.02), 1.0)
++
++    def test_startup_uses_elapsed_intervals(self):
++        counter = PreviewFPS()
++        self.assertEqual(counter.value(10.0), 0.0)
++        counter.record(10.0)
++        self.assertEqual(counter.value(10.0), 0.0)
++        counter.record(10.1)
++        self.assertAlmostEqual(counter.value(10.1), 10.0)
++
++    def test_overlay_stays_in_top_right_and_accepts_read_only_image(self):
++        image = np.full((720, 1280, 3), 40, dtype=np.uint8)
++        image.flags.writeable = False
++        preview = draw_preview_fps(image, 29.8)
++        np.testing.assert_array_equal(image, np.full_like(image, 40))
++        np.testing.assert_array_equal(preview[:, :1070], image[:, :1070])
++        np.testing.assert_array_equal(preview[48:], image[48:])
++        self.assertTrue(np.any(preview[:48, 1070:] != image[:48, 1070:]))
++
++
++if __name__ == '__main__':
++    unittest.main()

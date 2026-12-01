@@ -1,0 +1,52 @@
+{
+  "runtime_problem_fixed": "two launches and three detector publishers cleaned; guard now rejects duplicate launch before node creation",
+  "geometry_jitter_fixed": false,
+  "changes": [
+    "JF_vision/rm_bringup/launch/auto_aim.launch.py",
+    "README.md",
+    "read.md",
+    "CHANGELOG.md",
+    "scripts/test_auto_aim_instance.py"
+  ],
+  "tests": {
+    "guard_tests": 9,
+    "viewer_regression_tests": 4,
+    "passed": true,
+    "log": "tests.log"
+  },
+  "production_geometry_changed": false,
+  "same_frame_batch_preserved": true,
+  "camera_1080p_preserved": true,
+  "preview_720p_75fps_preserved": true,
+  "temporal_smoothing_added": false,
+  "video_review": "210 rendered frames analyzed; width/angle instability visible; root cause not proven from annotated screen recording",
+  "raw_samples": {
+    "count": 54,
+    "usable_digit_foreground_frames": 0
+  },
+  "geometry_probe": "Alternatives rejected due bias/jitter/runtime regressions; see probe/REPORT.md",
+  "live_runtime": {
+    "result_publishers": 1,
+    "raw_publishers": 0,
+    "detector_image_subscriptions": 1,
+    "usb": "Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 003 Device 010: ID 342d:e487 Hangsheng RK2.4G Dongle\nBus 003 Device 003: ID 8087:0033 Intel Corp. \nBus 003 Device 002: ID a8a5:2255 YJX-CHIP USB Receiver\nBus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\n"
+  },
+  "runtime": {
+    "launch_pid": 30440,
+    "pgid": 30440,
+    "stopped": [
+      23652,
+      24326
+    ],
+    "guarded_launch_pid": 32195,
+    "guarded_pgid": 32195,
+    "previous_guarded_launch_pid": 31905,
+    "lock_lifetime": "through process exit, including child teardown"
+  },
+  "backup": "/home/z/桌面/shaobing/shao-bing-zimiao/.local-deps/readme-backups/before-jitter-runtime-fix-20261117_204502.tar.gz",
+  "limitations": [
+    "No real-target geometric jitter acceptance measurement",
+    "Guard does not discover orphaned ROS nodes after force-killing only a launch process",
+    "Requested desktop video path absent; video-directory same-name file inspected"
+  ]
+}

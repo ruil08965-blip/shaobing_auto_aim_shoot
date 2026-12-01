@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/roborts_base/ament_cmake_core/roborts_baseConfig-version.cmake

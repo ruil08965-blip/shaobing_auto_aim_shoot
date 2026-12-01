@@ -1,0 +1,294 @@
+--- before/JF_vision/rm_bringup/launch/auto_aim.launch.py
++++ after/JF_vision/rm_bringup/launch/auto_aim.launch.py
+@@ -1,17 +1,52 @@
+ """Standalone armor auto-aim, without navigation or behavior tree packages."""
+ 
++import atexit
++import errno
+ import os
+ import shlex
++import socket
+ 
+ import yaml
+ from ament_index_python.packages import get_package_share_directory
+ from launch import LaunchDescription
+-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
++from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+ from launch.launch_description_sources import PythonLaunchDescriptionSource
+ from launch.conditions import IfCondition, UnlessCondition
+ from launch.substitutions import Command, FindExecutable, LaunchConfiguration
+ from launch_ros.actions import ComposableNodeContainer, Node
+ from launch_ros.descriptions import ComposableNode, ParameterValue
++
++
++_INSTANCE_LOCK_KEY = 'auto_aim_instance_socket'
++
++
++def _acquire_instance(context):
++    """Keep the globally named nodes unique for this user and ROS domain."""
++    raw_domain = context.environment.get('ROS_DOMAIN_ID', '0')
++    try:
++        domain = int(raw_domain)
++    except ValueError as error:
++        raise RuntimeError('ROS_DOMAIN_ID must be an integer, got {!r}'.format(raw_domain)) from error
++    # Abstract UNIX sockets disappear when their last descriptor closes. Python
++    # sockets are close-on-exec, so launched ROS nodes cannot retain this lock.
++    guard = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
++    try:
++        guard.bind('\0shao-bing-zimiao:auto-aim:{}:{}'.format(os.getuid(), domain))
++    except OSError as error:
++        guard.close()
++        if error.errno == errno.EADDRINUSE:
++            raise RuntimeError(
++                'auto_aim.launch.py is already running for this user in ROS_DOMAIN_ID={}. '
++                'Close the original launch with Ctrl+C before restarting it; '
++                'a separate ROS_DOMAIN_ID is required for a parallel test.'.format(domain)
++            ) from error
++        raise
++    # Globals are exposed through context.locals and survive nested launch scopes.
++    context.extend_globals({_INSTANCE_LOCK_KEY: guard})
++    # OnShutdown begins asynchronous node teardown. Hold the lock until this
++    # launch process exits, including while its child nodes are still stopping.
++    atexit.register(guard.close)
++    return []
+ 
+ 
+ def generate_launch_description():
+@@ -41,6 +76,8 @@
+         DeclareLaunchArgument('roborts_params', default_value=os.path.join(
+             get_package_share_directory('roborts_base'), 'config', 'base.yaml'),
+             description='ROS 2 parameters for the real RoboRTS serial driver'),
++        # Execute only when launching; argument inspection never acquires a lock.
++        OpaqueFunction(function=_acquire_instance),
+         Node(package='robot_state_publisher', executable='robot_state_publisher',
+              parameters=[{'robot_description': robot_description}], output='screen'),
+         Node(package='rm_serial_driver', executable='virtual_serial_node',
+--- before/README.md
++++ after/README.md
+@@ -131,6 +131,8 @@
+ 
+ 四点由当前数字前景轮廓的 `minAreaRect` 生成，再按数字自身方向固定为 **P0左下、P1左上、P2右上、P3右下**。默认 `classifier_deskew=true`，将矩形四个朝向直接仿射采样为20×28数字小图，再左右各补4像素，每个候选保留四方向分类；不旋转整帧或大ROI，不增加角度搜索。获胜朝向对应的原图四点仅循环移位，不再按屏幕位置重新排序。该框仍表示数字包围区域，未实现真实端点细化；旋正处理平面内歪斜，不等于透视角点校正。
+ 
++独立自瞄入口在创建节点前限制同一用户、同一`ROS_DOMAIN_ID`只能运行一套，避免重复组件争用和多个预览发布端交错。互斥不参与每帧处理；停止旧启动终端后按原命令重启，不同ROS域可并行测试。它解决重复运行问题，不能消除轮廓测量本身的几何抖动。
++
+ 分类器通过 `classifyBatch(armors, origins)` 对当前图像的候选小图分组推理，保留候选与原图起点、朝向、置信度及语义四点的对应关系。`NumberClassifier` 构造函数新增可选的第5个参数 `size_t candidate_batch_size`，默认3；节点启动只读参数 `classifier_batch_size: 3` 允许1～3。每组包含1～3个候选、每个候选4个朝向，最多12张小图；本帧不足一组的余项立即执行，完成后在同帧内继续类别/置信度/轮廓过滤，不缓存或等待后续相机帧。它减少 `setInput/forward` 调用开销，保留历史关联，未加入时域平滑或预测绿框保持；轮廓四点、0.85分类门限、64个粗筛候选上限、最多3轨与PnP保持原逻辑。批量推理本身不能消除几何抖动，也不保证端到端零延迟。设为1可对比原逐候选推理，修改YAML后需重启检测节点，启动命令保持原样。
+ 
+ 相机恢复原生1440×1080全幅取流，`/image_raw`、`CameraInfo`、检测和PnP使用原始尺寸与坐标；`/armor_detector/result_img` 仅供显示，固定输出1280×720，预览上限75FPS（`preview.max_fps=75.0`），检测结果先发布且不受预览限速。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。全幅4:3原图等比缩为960×720，左右各留160像素黑边，保持完整视野和原比例。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务和可选限速；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。查看器右上角实时显示最近1秒的新画面FPS，数字每0.25秒刷新；GUI重复刷新不计帧，断流后显示0。全幅1440×1080标定保留在camera_info.yaml，设备偏移为 `(0,0)`，发布原始K/P/D；不再使用中心720p裁切的主点偏移，预览缩放不影响PnP输入。相机 `frame_rate=0` 不施加采集限速，检测也不施加人为限速；预览 `max_fps=75.0` 仅限制调试图像输出。实际检测帧率由取流和计算速度决定，预览在性能允许时接近75FPS。
+--- before/read.md
++++ after/read.md
+@@ -139,6 +139,8 @@
+ | A | 开启整套自瞄节点 | 相机、检测器、解算器、虚拟姿态、模型 |
+ | B | 查看原始画面 | `/image_raw` |
+ | C | 查看识别结果 | `/armor_detector/result_img` |
++
++同一用户、同一ROS域只运行一套自瞄。再次运行启动命令若提示`already running`，先到原启动终端按`Ctrl+C`，等它退出后再启动；预览终端可以单独保留。入口的重复启动检查只执行一次，不增加每帧检测等待。
+ 
+ ### 3.2 终端 A：开启自瞄节点
+ 
+--- before/CHANGELOG.md
++++ after/CHANGELOG.md
+@@ -1,6 +1,12 @@
+ # 本地修改与验证日志
+ 
+ 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
++
++## 2026-11-17：排查框抖动，清理重复启动
++
++- 当前运行时发现两套`auto_aim.launch.py`、3个结果图像发布端和3个原图检测订阅端。已停止重复实例并按原参数只启动一套；多套处理同一图像会增加CPU负担，预览也可能交替收到不同处理时刻的结果。此发现不能证明它是历史录屏中全部几何抖动的原因。
++- 自瞄入口增加同一用户、同一ROS域的启动互斥，在创建节点前拒绝重复运行。互斥只在启动/退出时执行，不进入取流、检测或预览每帧路径；停止原终端后仍用原命令启动。不同ROS域可分别进行离线测试。构建通过，9个互斥测试和4个查看器回归测试通过；实测重复命令在启动节点前退出。清理后结果图像发布端和原图检测订阅端均为1个。互斥持有至启动进程真正退出，覆盖子节点关闭阶段；强制杀死启动进程但留下孤儿节点的情况仍需人工清理。
++- 分析录屏21～25、36～38、48～49秒，框的宽度/角度相对数字有变化，远处小字更明显。单帧轮廓清理和亚像素试验有误差或耗时退化，未直接替换当前四角算法；上轮批量推理不等于几何防抖。当前采到54张原图均没有满足白色阈值的数字，随后USB列表未发现相机，尚无实景几何抖动验收结论。证据见`log/verification/frame-local-jitter/`。
+ 
+ ## 2026-11-17：同帧候选批量分类
+ 
+--- /dev/null
++++ after/scripts/test_auto_aim_instance.py
+@@ -0,0 +1,189 @@
++#!/usr/bin/env python3
++"""Exercise the auto-aim launch guard without starting any ROS nodes."""
++
++import importlib.util
++import os
++from pathlib import Path
++import signal
++import subprocess
++import sys
++import tempfile
++import time
++import unittest
++from unittest.mock import patch
++
++from launch import LaunchContext, LaunchDescription, LaunchService
++from launch.actions import EmitEvent, OpaqueFunction
++from launch.events import Shutdown
++
++
++LAUNCH_PATH = Path(__file__).resolve().parents[1] / 'JF_vision/rm_bringup/launch/auto_aim.launch.py'
++SPEC = importlib.util.spec_from_file_location('auto_aim_launch', LAUNCH_PATH)
++AUTO_AIM = importlib.util.module_from_spec(SPEC)
++SPEC.loader.exec_module(AUTO_AIM)
++
++
++class AutoAimInstance(unittest.TestCase):
++    def setUp(self):
++        self.contexts = []
++        # Isolate test locks from any real auto-aim launch owned by this user.
++        self.test_uid = os.getuid() + 100000 + os.getpid()
++        self.uid_patch = patch.object(AUTO_AIM.os, 'getuid', return_value=self.test_uid)
++        self.uid_patch.start()
++        self.env_patch = patch.dict(os.environ, {'ROS_DOMAIN_ID': '1'})
++        self.env_patch.start()
++
++    def tearDown(self):
++        for context in self.contexts:
++            guard = context.get_locals_as_dict().get(AUTO_AIM._INSTANCE_LOCK_KEY)
++            if guard is not None:
++                guard.close()
++        self.env_patch.stop()
++        self.uid_patch.stop()
++
++    def context(self):
++        context = LaunchContext()
++        self.contexts.append(context)
++        return context
++
++    def test_second_context_rejected_and_release_allows_reacquisition(self):
++        first, second = self.context(), self.context()
++        actions = AUTO_AIM._acquire_instance(first)
++        self.assertEqual(actions, [])
++        self.assertFalse(first.locals.auto_aim_instance_socket.get_inheritable())
++        with self.assertRaisesRegex(RuntimeError, r'already running.*ROS_DOMAIN_ID=1'):
++            AUTO_AIM._acquire_instance(second)
++        first.locals.auto_aim_instance_socket.close()
++        AUTO_AIM._acquire_instance(second)
++
++    def test_different_domain_can_run_in_parallel(self):
++        AUTO_AIM._acquire_instance(self.context())
++        os.environ['ROS_DOMAIN_ID'] = '2'
++        AUTO_AIM._acquire_instance(self.context())
++
++    def test_leading_zero_domain_is_same_domain(self):
++        os.environ['ROS_DOMAIN_ID'] = '01'
++        AUTO_AIM._acquire_instance(self.context())
++        os.environ['ROS_DOMAIN_ID'] = '1'
++        with self.assertRaisesRegex(RuntimeError, 'already running'):
++            AUTO_AIM._acquire_instance(self.context())
++
++    def test_default_domain_matches_explicit_zero(self):
++        os.environ.pop('ROS_DOMAIN_ID', None)
++        AUTO_AIM._acquire_instance(self.context())
++        os.environ['ROS_DOMAIN_ID'] = '0'
++        with self.assertRaisesRegex(RuntimeError, 'already running'):
++            AUTO_AIM._acquire_instance(self.context())
++
++    def test_invalid_domain_fails_clearly(self):
++        os.environ['ROS_DOMAIN_ID'] = 'not-a-domain'
++        with self.assertRaisesRegex(RuntimeError, 'ROS_DOMAIN_ID must be an integer'):
++            AUTO_AIM._acquire_instance(self.context())
++
++    def test_argument_inspection_does_not_acquire_lock(self):
++        description = AUTO_AIM.generate_launch_description()
++        description.get_launch_arguments()
++        guards = [entity for entity in description.entities if isinstance(entity, OpaqueFunction)]
++        self.assertEqual(len(guards), 1)
++        AUTO_AIM._acquire_instance(self.context())
++
++    def test_shutdown_event_keeps_socket_until_process_cleanup(self):
++        service = LaunchService(noninteractive=True)
++        service.include_launch_description(LaunchDescription([
++            OpaqueFunction(function=AUTO_AIM._acquire_instance),
++            EmitEvent(event=Shutdown(reason='instance guard test')),
++        ]))
++        self.assertEqual(service.run(), 0)
++        with self.assertRaisesRegex(RuntimeError, 'already running'):
++            AUTO_AIM._acquire_instance(self.context())
++        service.context.locals.auto_aim_instance_socket.close()
++        AUTO_AIM._acquire_instance(self.context())
++
++    def test_relaunch_rejected_while_launch_children_are_stopping(self):
++        # The child takes time to stop after SIGINT. Launch shutdown must keep
++        # its guard throughout that interval, then release it on process exit.
++        node_code = '''
++import pathlib, signal, sys, time
++directory = pathlib.Path(sys.argv[1])
++def stop(signum, frame):
++    (directory / 'stopping').touch()
++    time.sleep(0.7)
++    sys.exit(0)
++signal.signal(signal.SIGINT, stop)
++(directory / 'ready').touch()
++while True:
++    time.sleep(0.05)
++'''
++        launcher_code = '''
++import importlib.util, sys
++from launch import LaunchDescription, LaunchService
++from launch.actions import ExecuteProcess, OpaqueFunction
++spec = importlib.util.spec_from_file_location('auto_aim_child', sys.argv[1])
++module = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(module)
++module.os.getuid = lambda: int(sys.argv[2])
++service = LaunchService(noninteractive=True)
++service.include_launch_description(LaunchDescription([
++    OpaqueFunction(function=module._acquire_instance),
++    ExecuteProcess(cmd=[sys.executable, '-c', sys.argv[3], sys.argv[4]], output='screen'),
++]))
++sys.exit(service.run())
++'''
++        with tempfile.TemporaryDirectory(prefix='auto-aim-instance-test-') as directory:
++            with subprocess.Popen(
++                [sys.executable, '-c', launcher_code, str(LAUNCH_PATH),
++                 str(self.test_uid), node_code, directory],
++                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
++            ) as child:
++                def wait_for_marker(name):
++                    deadline = time.monotonic() + 8
++                    while not (Path(directory) / name).exists():
++                        if child.poll() is not None or time.monotonic() > deadline:
++                            self.fail('Child launch did not reach {}'.format(name))
++                        time.sleep(0.01)
++                try:
++                    wait_for_marker('ready')
++                    child.send_signal(signal.SIGINT)
++                    wait_for_marker('stopping')
++                    self.assertIsNone(child.poll())
++                    with self.assertRaisesRegex(RuntimeError, 'already running'):
++                        AUTO_AIM._acquire_instance(self.context())
++                    _, errors = child.communicate(timeout=10)
++                    self.assertEqual(child.returncode, 0, errors)
++                finally:
++                    if child.poll() is None:
++                        child.send_signal(signal.SIGINT)
++                        child.communicate(timeout=10)
++        AUTO_AIM._acquire_instance(self.context())
++
++    def test_kernel_releases_lock_after_child_exits_without_cleanup(self):
++        code = '''
++import importlib.util, os, sys
++from launch import LaunchContext
++spec = importlib.util.spec_from_file_location('auto_aim_child', sys.argv[1])
++module = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(module)
++module.os.getuid = lambda: int(sys.argv[2])
++context = LaunchContext()
++module._acquire_instance(context)
++print('acquired', flush=True)
++sys.stdin.readline()
++os._exit(0)
++'''
++        with subprocess.Popen(
++            [sys.executable, '-c', code, str(LAUNCH_PATH), str(self.test_uid)],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++            text=True,
++        ) as child:
++            try:
++                self.assertEqual(child.stdout.readline().strip(), 'acquired')
++                with self.assertRaisesRegex(RuntimeError, 'already running'):
++                    AUTO_AIM._acquire_instance(self.context())
++            finally:
++                _, errors = child.communicate('\n', timeout=10)
++            self.assertEqual(child.returncode, 0, errors)
++        AUTO_AIM._acquire_instance(self.context())
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)

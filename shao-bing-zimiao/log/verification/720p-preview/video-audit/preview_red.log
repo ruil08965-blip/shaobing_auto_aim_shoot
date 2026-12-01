@@ -1,0 +1,45 @@
+FAIL compressed_preferred: [INFO] [1794574341.746054905] [direct_image_viewer]: Waiting for /preview_check_39513/case_0
+OK: /preview_check_39513/case_0, 640x480, mono8 -> BGR, shape=(480, 640, 3)
+
+FAIL raw_only_fallback: [INFO] [1794574342.252491115] [direct_image_viewer]: Waiting for /preview_check_39513/case_1
+OK: /preview_check_39513/case_1, 1440x1080, mono8 -> BGR, shape=(1080, 1440, 3)
+
+FAIL direct_compressed_name: [INFO] [1794574342.844318519] [direct_image_viewer]: Waiting for /preview_check_39513/case_2/compressed
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/scripts/view_image.py", line 125, in <module>
+    main()
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/scripts/view_image.py", line 107, in main
+    raise RuntimeError(f'No image received on {args.topic}; keep the camera launch running')
+RuntimeError: No image received on /preview_check_39513/case_2/compressed; keep the camera launch running
+
+FAIL explicit_compressed_once: usage: view_image.py [-h] [--check] [--timeout TIMEOUT] [topic]
+view_image.py: error: unrecognized arguments: --transport compressed
+
+FAIL raw_forced: usage: view_image.py [-h] [--check] [--timeout TIMEOUT] [topic]
+view_image.py: error: unrecognized arguments: --transport raw
+
+FAIL late_raw_publisher: [INFO] [1794574348.894045770] [direct_image_viewer]: Waiting for /preview_check_39513/case_5
+OK: /preview_check_39513/case_5, 1440x1080, mono8 -> BGR, shape=(1080, 1440, 3)
+
+FAIL late_compressed_upgrade: [INFO] [1794574349.861758925] [direct_image_viewer]: Waiting for /preview_check_39513/case_6
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/scripts/view_image.py", line 125, in <module>
+    main()
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/scripts/view_image.py", line 107, in main
+    raise RuntimeError(f'No image received on {args.topic}; keep the camera launch running')
+RuntimeError: No image received on /preview_check_39513/case_6; keep the camera launch running
+
+FAIL invalid_compressed_timeout: [INFO] [1794574355.303722749] [direct_image_viewer]: Waiting for /preview_check_39513/case_7
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/scripts/view_image.py", line 125, in <module>
+    main()
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/scripts/view_image.py", line 107, in main
+    raise RuntimeError(f'No image received on {args.topic}; keep the camera launch running')
+RuntimeError: No image received on /preview_check_39513/case_7; keep the camera launch running
+
+Traceback (most recent call last):
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/scripts/check_image_preview.py", line 135, in <module>
+    main()
+  File "/home/z/桌面/shaobing/shao-bing-zimiao/scripts/check_image_preview.py", line 127, in main
+    raise RuntimeError(f'{len(failures)} / {len(cases)} image preview cases failed')
+RuntimeError: 8 / 8 image preview cases failed

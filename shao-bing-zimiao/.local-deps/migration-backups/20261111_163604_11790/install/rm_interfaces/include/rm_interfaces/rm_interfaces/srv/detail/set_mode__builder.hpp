@@ -1,0 +1,1 @@
+/home/wxa/shaobing/shao-bing-zimiao/build/rm_interfaces/rosidl_generator_cpp/rm_interfaces/srv/detail/set_mode__builder.hpp

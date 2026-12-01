@@ -1,0 +1,681 @@
+--- before/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
+@@ -49,6 +49,7 @@
+ 
+ #include "armor_detector/armor_detector_node.hpp"
+ #include "armor_detector/ba_solver.hpp"
++#include "armor_detector/preview_overlay.hpp"
+ #include "armor_detector/types.hpp"
+ #include "rm_utils/assert.hpp"
+ #include "rm_utils/common.hpp"
+@@ -369,12 +370,22 @@
+ 
+ void ArmorDetectorNode::renderPreview(PreviewJob job)
+ {
++  if (!job.image || !samePreviewFrame(job.image->header, job.poses.header)) {
++    RCLCPP_WARN_THROTTLE(
++      get_logger(), *get_clock(), 2000, "Skipping preview with mismatched image/result headers");
++    return;
++  }
+   const auto started = SteadyClock::now();
+   const double queue_wait_ms = std::max(0.0, (steadySeconds() - job.enqueued_seconds) * 1000);
++  const PreviewTransform transform(
++    {static_cast<int>(job.image->width), static_cast<int>(job.image->height)},
++    {preview_width_, preview_height_});
+   cv::Mat result, binary, numbers;
+   if (result_img_pub_.getNumSubscribers() > 0) {
+-    result = cv_bridge::toCvCopy(job.image, "rgb8")->image;
+-    Detector::drawResults(result, job.armors);
++    const auto original = cv_bridge::toCvShare(job.image, "rgb8");
++    result = letterboxPreview(original->image, {preview_width_, preview_height_});
++    if (result.data == original->image.data) result = result.clone();
++    drawPreviewResults(result, job.armors, transform);
+     for (const auto & prediction : job.predicted_tracks) {
+       if (
+         !prediction.confirmed ||
+@@ -384,22 +395,26 @@
+         continue;
+       const auto & predicted = prediction.armor;
+       for (int edge = 0; edge < 4; ++edge) {
+-        const auto a = predicted.corners[edge], b = predicted.corners[(edge + 1) % 4];
++        const auto a = transform.map(predicted.corners[edge]);
++        const auto b = transform.map(predicted.corners[(edge + 1) % 4]);
+         const double length = cv::norm(b - a);
+-        for (double distance = 0; length >= 1 && distance < length; distance += 16)
+-          cv::line(
++        for (double distance = 0; length >= 1 && distance < length; distance += 12)
++          drawPreviewLine(
+             result, a + (b - a) * static_cast<float>(distance / length),
+-            a + (b - a) * static_cast<float>(std::min(distance + 8, length) / length),
++            a + (b - a) * static_cast<float>(std::min(distance + 6, length) / length),
+             {255, 200, 0}, 1);
+       }
+       cv::putText(
+-        result, "PREDICTED T" + std::to_string(prediction.track_id), predicted.center,
+-        cv::FONT_HERSHEY_SIMPLEX, 0.55, {255, 200, 0}, 1);
++        result, "PREDICTED T" + std::to_string(prediction.track_id),
++        transform.map(predicted.center), cv::FONT_HERSHEY_SIMPLEX, 0.4, {255, 200, 0}, 1,
++        cv::LINE_AA);
+     }
+-    cv::circle(result, job.camera_center, 5, cv::Scalar(255, 0, 0), 2);
++    drawPreviewCircle(result, transform.map(job.camera_center), 3.5f, {255, 0, 0}, 1);
+     std::ostringstream age;
+     age << "Result age: " << std::fixed << std::setprecision(2) << job.result_age_ms << "ms";
+-    cv::putText(result, age.str(), {10, 30}, cv::FONT_HERSHEY_SIMPLEX, 1.0, {0, 255, 0}, 2);
++    cv::putText(
++      result, age.str(), transform.map({10, 30}), cv::FONT_HERSHEY_SIMPLEX, 0.65, {0, 255, 0}, 1,
++      cv::LINE_AA);
+   }
+   marker_array_.markers.clear();
+   armor_marker_.action = visualization_msgs::msg::Marker::ADD;
+@@ -427,20 +442,20 @@
+             << "m";
+       text_marker_.text += " " + label.str();
+       if (!result.empty() && orientation.source_index < job.armors.size()) {
+-        const auto center = job.armors[orientation.source_index].center;
++        const auto center = transform.map(job.armors[orientation.source_index].center);
+         const cv::Point origin(
+-          std::clamp(static_cast<int>(center.x) - 90, 0, std::max(0, result.cols - 320)),
+-          std::clamp(static_cast<int>(center.y) + 45, 20, std::max(20, result.rows - 5)));
++          std::clamp(static_cast<int>(center.x) - 60, 0, std::max(0, result.cols - 320)),
++          std::clamp(static_cast<int>(center.y) + 30, 20, std::max(20, result.rows - 5)));
+         const cv::Scalar color = orientation.direction == ArmorDirection::UNKNOWN
+                                    ? cv::Scalar(255, 180, 0)
+                                    : cv::Scalar(0, 255, 0);
+-        cv::putText(result, label.str(), origin, cv::FONT_HERSHEY_SIMPLEX, 0.55, color, 2);
++        cv::putText(
++          result, label.str(), origin, cv::FONT_HERSHEY_SIMPLEX, 0.4, color, 1, cv::LINE_AA);
+       }
+     }
+     marker_array_.markers.push_back(armor_marker_);
+     marker_array_.markers.push_back(text_marker_);
+   }
+-  if (!result.empty()) result = letterboxPreview(result, {preview_width_, preview_height_});
+   if (!job.binary.empty() && binary_img_pub_.getNumSubscribers() > 0) binary = job.binary;
+   if (!job.numbers.empty() && number_img_pub_.getNumSubscribers() > 0)
+     cv::vconcat(job.numbers, numbers);
+--- before/JF_vision/rm_auto_aim/armor_detector/test/test_preview_image.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/test/test_preview_image.cpp
+@@ -4,6 +4,7 @@
+ #include <limits>
+ 
+ #include "armor_detector/preview_image.hpp"
++#include "armor_detector/preview_overlay.hpp"
+ using namespace fyt::auto_aim;
+ 
+ TEST(PreviewImage, PreservesWholeNativeFrameIn720pCanvas)
+@@ -31,6 +32,77 @@
+   EXPECT_THROW(letterboxPreview(image, {0, 720}), std::invalid_argument);
+   EXPECT_TRUE(letterboxPreview({}, {1280, 720}).empty());
+ }
++TEST(PreviewOverlay, MapsPixelCentersAndUsesRoundedContentDimensions)
++{
++  const PreviewTransform native({1440, 1080}, {1280, 720});
++  EXPECT_EQ(native.content, cv::Size(960, 720));
++  EXPECT_EQ(native.offset, cv::Point(160, 0));
++  EXPECT_LT(cv::norm(native.map({719.5f, 539.5f}) - cv::Point2f(639.5f, 359.5f)), 1e-4);
++  EXPECT_NEAR(native.map({0, 0}).x, 160 + 1.0 / 3 - 0.5, 1e-4);
++  const PreviewTransform odd({301, 599}, {1280, 720});
++  const auto middle = odd.map({150, 299});
++  EXPECT_NEAR(middle.x, odd.offset.x + (odd.content.width - 1) / 2.0, 1e-4);
++  EXPECT_NEAR(middle.y, odd.offset.y + (odd.content.height - 1) / 2.0, 1e-4);
++  EXPECT_THROW(PreviewTransform({0, 1080}, {1280, 720}), std::invalid_argument);
++}
++TEST(PreviewOverlay, FractionalMotionChangesPixelsWithoutMutatingMeasurements)
++{
++  Armor armor;
++  armor.corners = {{{300, 600}, {300, 300}, {450, 300}, {450, 600}}};
++  armor.center = {375, 450};
++  armor.number = "3";
++  armor.classfication_result = "3:99.0%";
++  const auto before = armor;
++  const PreviewTransform transform({1440, 1080}, {1280, 720});
++  cv::Mat first = cv::Mat::zeros(720, 1280, CV_8UC3), second = first.clone();
++  drawPreviewResults(first, {armor}, transform);
++  for (auto & point : armor.corners) point.x += 0.25f;
++  armor.center.x += 0.25f;
++  drawPreviewResults(second, {armor}, transform);
++  // Both positions used to round to the same original-pixel endpoints.
++  EXPECT_GT(cv::norm(first, second, cv::NORM_L1), 0);
++  EXPECT_EQ(before.corners[0], cv::Point2f(300, 600));
++  EXPECT_EQ(armor.corners[0], cv::Point2f(300.25f, 600));
++  EXPECT_EQ(armor.center, cv::Point2f(375.25f, 450));
++  EXPECT_EQ(armor.number, "3");
++  // Original x300 maps near x360; the source-coordinate x300 must stay empty.
++  EXPECT_EQ(cv::countNonZero(first.colRange(290, 310).reshape(1)), 0);
++  EXPECT_GT(cv::countNonZero(first.colRange(350, 370).reshape(1)), 0);
++}
++TEST(PreviewOverlay, NewFrameHasNoOldBoxOrHistoryAndPreservesSemanticOrder)
++{
++  const PreviewTransform transform({1440, 1080}, {1280, 720});
++  Armor moving;
++  moving.corners = {{{200, 400}, {200, 200}, {300, 200}, {300, 400}}};
++  moving.center = {250, 300};
++  cv::Mat first = cv::Mat::zeros(720, 1280, CV_8UC3);
++  drawPreviewResults(first, {moving}, transform);
++  const auto original = moving.corners;
++  for (auto & point : moving.corners) point.x += 600;
++  moving.center.x += 600;
++  cv::Mat next = cv::Mat::zeros(720, 1280, CV_8UC3);
++  drawPreviewResults(next, {moving}, transform);
++  EXPECT_EQ(cv::countNonZero(next.colRange(200, 500).reshape(1)), 0);
++  EXPECT_GT(cv::countNonZero(next.colRange(650, 900).reshape(1)), 0);
++  for (size_t i = 0; i < original.size(); ++i)
++    EXPECT_EQ(moving.corners[i], original[i] + cv::Point2f(600, 0));
++  cv::Mat empty = cv::Mat::zeros(720, 1280, CV_8UC3);
++  drawPreviewResults(empty, {}, transform);
++  EXPECT_EQ(cv::countNonZero(empty.reshape(1)), 0);
++}
++TEST(PreviewOverlay, RejectsMismatchedFrameIdentityWithoutWaiting)
++{
++  std_msgs::msg::Header image, measured;
++  image.frame_id = measured.frame_id = "camera_optical_frame";
++  image.stamp.sec = measured.stamp.sec = 10;
++  image.stamp.nanosec = measured.stamp.nanosec = 20;
++  EXPECT_TRUE(samePreviewFrame(image, measured));
++  measured.stamp.nanosec = 21;
++  EXPECT_FALSE(samePreviewFrame(image, measured));
++  measured.stamp = image.stamp;
++  measured.frame_id = "another_camera";
++  EXPECT_FALSE(samePreviewFrame(image, measured));
++}
+ TEST(PreviewRate, LimitsSixtyHzSourceToThirtyWithoutDrift)
+ {
+   PreviewRateLimiter limiter;
+--- before/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/preview_image.hpp
++++ after/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/preview_image.hpp
+@@ -8,24 +8,53 @@
+ 
+ namespace fyt::auto_aim
+ {
+-inline cv::Mat letterboxPreview(const cv::Mat & image, cv::Size target)
++inline void validatePreviewSize(cv::Size target)
+ {
+   if (target.width < 1 || target.height < 1 || target.width > 3840 || target.height > 2160)
+     throw std::invalid_argument("Preview dimensions must fit inside 3840x2160");
++}
++struct PreviewTransform
++{
++  cv::Size content;
++  cv::Point offset;
++  double scale_x = 1, scale_y = 1;
++
++  PreviewTransform(cv::Size original, cv::Size target)
++  {
++    validatePreviewSize(target);
++    if (original.width < 1 || original.height < 1)
++      throw std::invalid_argument("Preview source must have positive dimensions");
++    const double scale = std::min(
++      static_cast<double>(target.width) / original.width,
++      static_cast<double>(target.height) / original.height);
++    content = {
++      std::clamp(static_cast<int>(std::lround(original.width * scale)), 1, target.width),
++      std::clamp(static_cast<int>(std::lround(original.height * scale)), 1, target.height)};
++    offset = {(target.width - content.width) / 2, (target.height - content.height) / 2};
++    scale_x = static_cast<double>(content.width) / original.width;
++    scale_y = static_cast<double>(content.height) / original.height;
++  }
++
++  cv::Point2f map(const cv::Point2f & point) const
++  {
++    // Match resize's pixel-center convention, including rounded output sizes.
++    return {
++      static_cast<float>((point.x + 0.5) * scale_x - 0.5 + offset.x),
++      static_cast<float>((point.y + 0.5) * scale_y - 0.5 + offset.y)};
++  }
++};
++inline cv::Mat letterboxPreview(const cv::Mat & image, cv::Size target)
++{
++  validatePreviewSize(target);
+   if (image.empty()) return {};
+   if (image.size() == target) return image;
+-  const double scale = std::min(
+-    static_cast<double>(target.width) / image.cols,
+-    static_cast<double>(target.height) / image.rows);
+-  const cv::Size content(
+-    std::clamp(static_cast<int>(std::lround(image.cols * scale)), 1, target.width),
+-    std::clamp(static_cast<int>(std::lround(image.rows * scale)), 1, target.height));
++  const PreviewTransform transform(image.size(), target);
+   cv::Mat resized;
+-  cv::resize(image, resized, content, 0, 0, scale < 1 ? cv::INTER_AREA : cv::INTER_LINEAR);
++  cv::resize(
++    image, resized, transform.content, 0, 0,
++    transform.scale_x < 1 || transform.scale_y < 1 ? cv::INTER_AREA : cv::INTER_LINEAR);
+   cv::Mat preview = cv::Mat::zeros(target, image.type());
+-  resized.copyTo(preview(cv::Rect(
+-    (target.width - content.width) / 2, (target.height - content.height) / 2, content.width,
+-    content.height)));
++  resized.copyTo(preview(cv::Rect(transform.offset, transform.content)));
+   return preview;
+ }
+ class PreviewRateLimiter
+--- before/scripts/view_image.py
++++ after/scripts/view_image.py
+@@ -43,6 +43,78 @@
+         if elapsed < 1.0:
+             return max(0, len(self.frames) - 1) / elapsed
+         return float(len(self.frames))
++
++
++class PreviewFrameSlot:
++    """One pending image, ordered by integer ROS stamp within a preview epoch.
++
++    Zero stamps have no ordering information and pass in arrival order. A transport
++    change or disjoint nonempty graph publisher-GID set begins a new epoch. Within
++    an epoch, equal/older positive stamps are rejected before replacing the slot.
++
++    A >=1 s backward jump also starts an epoch immediately. Smaller clock resets
++    recover once no positive stamp has been accepted for 1 s (monotonic time).
++    These are metadata-only recovery bounds, never a delay for normal frames.
++    An old packet at either boundary is indistinguishable from a clock reset;
++    ordering is therefore guaranteed within an epoch, not across these resets.
++    """
++
++    BACKWARD_JUMP_NS = 1_000_000_000
++    RESET_AFTER_SECONDS = 1.0
++
++    def __init__(self):
++        self.ready = threading.Event()
++        self._lock = threading.Lock()
++        self._pending = None
++        self._endpoint = None
++        self._publisher_gids = frozenset()
++        self._newest_stamp_ns = None
++        self._last_positive_at = None
++
++    def set_context(self, endpoint, publisher_gids):
++        """Use the graph's whole publisher set, never individual packet GIDs."""
++        publisher_gids = frozenset(publisher_gids)
++        with self._lock:
++            changed = endpoint != self._endpoint
++            restarted = (publisher_gids and self._publisher_gids and
++                         publisher_gids.isdisjoint(self._publisher_gids))
++            if changed or restarted:
++                self._pending = None
++                self.ready.clear()
++                self._newest_stamp_ns = None
++                self._last_positive_at = None
++            if changed or publisher_gids:
++                # Keep the last nonempty set through temporary graph absence.
++                self._publisher_gids = publisher_gids
++            self._endpoint = endpoint
++
++    def offer(self, message, endpoint, now=None):
++        """Accept immediately or discard; retain at most one undecoded image."""
++        if now is None:
++            now = time.monotonic()
++        stamp = message.header.stamp
++        stamp_ns = int(stamp.sec) * 1_000_000_000 + int(stamp.nanosec)
++        with self._lock:
++            if endpoint != self._endpoint:
++                return False
++            if stamp_ns > 0:
++                if self._newest_stamp_ns is not None and stamp_ns <= self._newest_stamp_ns:
++                    jumped_back = self._newest_stamp_ns - stamp_ns >= self.BACKWARD_JUMP_NS
++                    epoch_stalled = now - self._last_positive_at >= self.RESET_AFTER_SECONDS
++                    if not (jumped_back or epoch_stalled):
++                        return False
++                self._newest_stamp_ns = stamp_ns
++                self._last_positive_at = now
++            self._pending = (message, endpoint)
++            self.ready.set()
++            return True
++
++    def take(self):
++        with self._lock:
++            pending = self._pending
++            self._pending = None
++            self.ready.clear()
++            return pending
+ 
+ 
+ def draw_preview_fps(preview, fps):
+@@ -106,9 +178,7 @@
+     rclpy.init()
+     node = rclpy.create_node('direct_image_viewer')
+     bridge = CvBridge()
+-    latest_message = None
+-    message_lock = threading.Lock()
+-    new_image = threading.Event()
++    frame_slot = PreviewFrameSlot()
+     receiver_error = []
+     subscription = None
+     selection = None
+@@ -119,7 +189,7 @@
+                      durability=DurabilityPolicy.VOLATILE)
+ 
+     def select_transport():
+-        nonlocal subscription, selection, latest_message
++        nonlocal subscription, selection
+         if auto_transport:
+             compressed_publishers = node.get_publishers_info_by_topic(compressed_topic)
+             raw_publishers = node.get_publishers_info_by_topic(topic)
+@@ -133,30 +203,36 @@
+         else:
+             endpoint = ((compressed_topic, 'compressed') if direct_compressed or
+                         args.transport == 'compressed' else (topic, 'raw'))
++            if endpoint[1] == 'compressed':
++                compressed_publishers = node.get_publishers_info_by_topic(endpoint[0])
++            else:
++                raw_publishers = node.get_publishers_info_by_topic(endpoint[0])
++        message_type_name = ('sensor_msgs/msg/CompressedImage' if endpoint[1] == 'compressed'
++                             else 'sensor_msgs/msg/Image')
++        publishers = compressed_publishers if endpoint[1] == 'compressed' else raw_publishers
++        publisher_gids = {bytes(info.endpoint_gid) for info in publishers
++                          if info.topic_type == message_type_name and any(info.endpoint_gid)}
++        frame_slot.set_context(endpoint, publisher_gids)
+         if endpoint == selection:
+             return
+         # Graph polling and callbacks share one executor. Destroy before creating
+         # the replacement so auto never keeps both large streams subscribed.
+         if subscription is not None:
+             node.destroy_subscription(subscription)
+-        with message_lock:
+-            latest_message = None
+-            new_image.clear()
+         selection = endpoint
+ 
+         def on_image(message):
+-            nonlocal latest_message
+-            # Retain only the newest packet; decode and GUI stay on the main thread.
+-            with message_lock:
+-                latest_message = (message, endpoint)
+-                new_image.set()
++            # Reject late/duplicate stamps before decode or pending-slot overwrite.
++            # Decoding and all GUI work stay on the main thread.
++            frame_slot.offer(message, endpoint)
+ 
+         message_type = CompressedImage if endpoint[1] == 'compressed' else Image
+         subscription = node.create_subscription(message_type, endpoint[0], on_image, qos)
+         node.get_logger().info(f'Subscribed to {endpoint[0]} ({endpoint[1]})')
+ 
+     select_transport()
+-    discovery_timer = node.create_timer(0.1, select_transport) if auto_transport else None
++    # Forced transports also observe publisher restarts; no extra image subscription.
++    discovery_timer = node.create_timer(0.1, select_transport)
+     executor = SingleThreadedExecutor()
+     executor.add_node(node)
+ 
+@@ -167,7 +243,7 @@
+             pass
+         except Exception as error:
+             receiver_error.append(error)
+-            new_image.set()
++            frame_slot.ready.set()
+ 
+     receiver = threading.Thread(target=receive_images, name='image-receiver', daemon=True)
+     receiver.start()
+@@ -182,11 +258,8 @@
+     try:
+         while rclpy.ok():
+             new_display_frame = False
+-            new_image.wait(timeout=0.01)
+-            with message_lock:
+-                received = latest_message
+-                latest_message = None
+-                new_image.clear()
++            frame_slot.ready.wait(timeout=0.01)
++            received = frame_slot.take()
+             if receiver_error:
+                 raise RuntimeError('Image receiver failed') from receiver_error[0]
+             if received is not None:
+--- before/scripts/test_view_image_fps.py
++++ after/scripts/test_view_image_fps.py
+@@ -1,11 +1,143 @@
+ #!/usr/bin/env python3
+-"""Checks for preview FPS measurement and its display overlay; no camera or GUI."""
++"""Checks for preview ordering, FPS and its overlay; no camera or GUI."""
+ 
++from types import SimpleNamespace
+ import unittest
+ 
+ import numpy as np
+ 
+-from view_image import PreviewFPS, draw_preview_fps
++from view_image import PreviewFPS, PreviewFrameSlot, draw_preview_fps
++
++
++class PreviewFrameOrdering(unittest.TestCase):
++    def setUp(self):
++        self.slot = PreviewFrameSlot()
++        self.endpoint = ('/image_raw', 'raw')
++        self.slot.set_context(self.endpoint, {b'publisher-a'})
++
++    @staticmethod
++    def message(stamp_ns):
++        sec, nanosec = divmod(stamp_ns, 1_000_000_000)
++        return SimpleNamespace(header=SimpleNamespace(
++            stamp=SimpleNamespace(sec=sec, nanosec=nanosec)))
++
++    def test_first_frame_is_available_immediately(self):
++        message = self.message(10_000_000_000)
++        self.assertTrue(self.slot.offer(message, self.endpoint, now=10.0))
++        self.assertTrue(self.slot.ready.is_set())
++        self.assertEqual(self.slot.take(), (message, self.endpoint))
++        self.assertFalse(self.slot.ready.is_set())
++        self.assertIsNone(self.slot.take())
++
++    def test_normal_monotonic_frames_keep_only_latest_pending_image(self):
++        messages = [self.message(10_000_000_000 + index) for index in range(30)]
++        for index, message in enumerate(messages):
++            self.assertTrue(self.slot.offer(message, self.endpoint, now=index / 30))
++        self.assertEqual(self.slot.take(), (messages[-1], self.endpoint))
++        self.assertIsNone(self.slot.take())
++
++    def test_late_and_duplicate_frames_do_not_overwrite_pending_or_consumed_watermark(self):
++        newest = self.message(10_000_000_003)
++        self.assertTrue(self.slot.offer(newest, self.endpoint, now=0.0))
++        self.assertFalse(self.slot.offer(self.message(10_000_000_002), self.endpoint, now=0.01))
++        self.assertFalse(self.slot.offer(self.message(10_000_000_003), self.endpoint, now=0.02))
++        self.assertEqual(self.slot.take(), (newest, self.endpoint))
++        self.assertFalse(self.slot.offer(self.message(10_000_000_003), self.endpoint, now=0.03))
++        self.assertFalse(self.slot.ready.is_set())
++        self.assertIsNone(self.slot.take())
++
++    def test_integer_ros_nanoseconds_do_not_lose_precision_at_wall_clock_epoch(self):
++        stamp_ns = 1_800_000_000_000_000_003
++        self.assertTrue(self.slot.offer(self.message(stamp_ns), self.endpoint, now=0.0))
++        newer = self.message(stamp_ns + 1)
++        self.assertTrue(self.slot.offer(newer, self.endpoint, now=0.01))
++        self.assertFalse(self.slot.offer(self.message(stamp_ns), self.endpoint, now=0.02))
++        self.assertEqual(self.slot.take(), (newer, self.endpoint))
++
++    def test_nanosecond_ordering_across_a_second_boundary(self):
++        self.assertTrue(self.slot.offer(self.message(10_000_000_000), self.endpoint, now=0.0))
++        self.assertFalse(self.slot.offer(self.message(9_999_999_999), self.endpoint, now=0.01))
++
++    def test_zero_stamps_pass_in_arrival_order_without_erasing_positive_watermark(self):
++        self.assertTrue(self.slot.offer(self.message(10_000_000_003), self.endpoint, now=0.0))
++        for now in (0.1, 0.2):
++            zero = self.message(0)
++            self.assertTrue(self.slot.offer(zero, self.endpoint, now=now))
++            self.assertIs(self.slot.take()[0], zero)
++        self.assertFalse(self.slot.offer(self.message(10_000_000_002), self.endpoint, now=0.3))
++        self.assertTrue(self.slot.offer(self.message(10_000_000_004), self.endpoint, now=0.4))
++
++    def test_transport_change_clears_pending_and_accepts_first_new_frame_immediately(self):
++        self.assertTrue(self.slot.offer(self.message(10_000_000_003), self.endpoint, now=0.0))
++        compressed = ('/image_raw/compressed', 'compressed')
++        self.slot.set_context(compressed, {b'publisher-a'})
++        self.assertIsNone(self.slot.take())
++        self.assertFalse(self.slot.offer(self.message(10_000_000_004), self.endpoint, now=0.01))
++        restarted = self.message(10_000_000_001)
++        self.assertTrue(self.slot.offer(restarted, compressed, now=0.01))
++        self.assertEqual(self.slot.take(), (restarted, compressed))
++
++    def test_disjoint_graph_publisher_set_accepts_restart_immediately(self):
++        self.assertTrue(self.slot.offer(self.message(10_000_000_003), self.endpoint, now=0.0))
++        self.slot.set_context(self.endpoint, {b'publisher-b'})
++        self.assertIsNone(self.slot.take())
++        restarted = self.message(10_000_000_001)
++        self.assertTrue(self.slot.offer(restarted, self.endpoint, now=0.01))
++        self.assertEqual(self.slot.take(), (restarted, self.endpoint))
++
++    def test_overlapping_or_stable_graph_sets_do_not_reset_multi_publisher_ordering(self):
++        newest = self.message(10_000_000_003)
++        self.assertTrue(self.slot.offer(newest, self.endpoint, now=0.0))
++        for index, publishers in enumerate(({b'publisher-a', b'publisher-b'},
++                                            {b'publisher-a', b'publisher-b'},
++                                            {b'publisher-b'})):
++            self.slot.set_context(self.endpoint, publishers)
++            self.assertFalse(self.slot.offer(self.message(10_000_000_002), self.endpoint,
++                                             now=0.01 * (index + 1)))
++        self.assertEqual(self.slot.take(), (newest, self.endpoint))
++
++    def test_temporary_empty_graph_retains_epoch_until_a_different_publisher_appears(self):
++        self.assertTrue(self.slot.offer(self.message(10_000_000_003), self.endpoint, now=0.0))
++        self.slot.set_context(self.endpoint, set())
++        self.slot.set_context(self.endpoint, {b'publisher-a'})
++        self.assertFalse(self.slot.offer(self.message(10_000_000_002), self.endpoint, now=0.01))
++        self.slot.set_context(self.endpoint, set())
++        self.slot.set_context(self.endpoint, {b'publisher-b'})
++        self.assertTrue(self.slot.offer(self.message(10_000_000_001), self.endpoint, now=0.02))
++
++    def test_large_backward_clock_jump_recovers_immediately_at_one_second_boundary(self):
++        self.assertTrue(self.slot.offer(self.message(10_000_000_000), self.endpoint, now=0.0))
++        self.assertFalse(self.slot.offer(self.message(9_000_000_001), self.endpoint, now=0.01))
++        restarted = self.message(9_000_000_000)
++        self.assertTrue(self.slot.offer(restarted, self.endpoint, now=0.02))
++        self.assertEqual(self.slot.take(), (restarted, self.endpoint))
++        self.assertTrue(self.slot.offer(self.message(9_000_000_001), self.endpoint, now=0.021))
++
++    def test_short_bag_loop_recovers_after_bounded_positive_stamp_stall(self):
++        self.assertTrue(self.slot.offer(self.message(10_800_000_000), self.endpoint, now=10.0))
++        self.assertFalse(self.slot.offer(self.message(10_100_000_000), self.endpoint, now=10.5))
++        self.assertFalse(self.slot.offer(self.message(10_200_000_000), self.endpoint, now=10.999))
++        restarted = self.message(10_300_000_000)
++        self.assertTrue(self.slot.offer(restarted, self.endpoint, now=11.0))
++        self.assertEqual(self.slot.take(), (restarted, self.endpoint))
++        self.assertTrue(self.slot.offer(self.message(10_300_000_001), self.endpoint, now=11.001))
++
++    def test_zero_stamps_do_not_refresh_positive_epoch_recovery_deadline(self):
++        self.assertTrue(self.slot.offer(self.message(10_800_000_000), self.endpoint, now=0.0))
++        for now in (0.2, 0.7, 0.99):
++            self.assertTrue(self.slot.offer(self.message(0), self.endpoint, now=now))
++        restarted = self.message(10_100_000_000)
++        self.assertTrue(self.slot.offer(restarted, self.endpoint, now=1.0))
++        self.assertEqual(self.slot.take(), (restarted, self.endpoint))
++
++    def test_identical_stamp_after_recovery_boundary_is_deliberately_a_new_epoch(self):
++        # A frozen clock/restarted stream and a delayed duplicate are indistinguishable.
++        repeated = self.message(10_000_000_000)
++        self.assertTrue(self.slot.offer(repeated, self.endpoint, now=0.0))
++        self.slot.take()
++        self.assertFalse(self.slot.offer(repeated, self.endpoint, now=0.999))
++        self.assertTrue(self.slot.offer(repeated, self.endpoint, now=1.0))
++        self.assertEqual(self.slot.take(), (repeated, self.endpoint))
+ 
+ 
+ class PreviewFrameRate(unittest.TestCase):
+--- before/README.md
++++ after/README.md
+@@ -135,7 +135,11 @@
+ 
+ 分类器通过 `classifyBatch(armors, origins)` 对当前图像的候选小图分组推理，保留候选与原图起点、朝向、置信度及语义四点的对应关系。`NumberClassifier` 构造函数新增可选的第5个参数 `size_t candidate_batch_size`，默认3；节点启动只读参数 `classifier_batch_size: 3` 允许1～3。每组包含1～3个候选、每个候选4个朝向，最多12张小图；本帧不足一组的余项立即执行，完成后在同帧内继续类别/置信度/轮廓过滤，不缓存或等待后续相机帧。它减少 `setInput/forward` 调用开销，保留历史关联，未加入时域平滑或预测绿框保持；轮廓四点、0.85分类门限、64个粗筛候选上限、最多3轨与PnP保持原逻辑。批量推理本身不能消除几何抖动，也不保证端到端零延迟。设为1可对比原逐候选推理，修改YAML后需重启检测节点，启动命令保持原样。
+ 
+-相机恢复原生1440×1080全幅取流，`/image_raw`、`CameraInfo`、检测和PnP使用原始尺寸与坐标；`/armor_detector/result_img` 仅供显示，固定输出1280×720，预览上限75FPS（`preview.max_fps=75.0`），检测结果先发布且不受预览限速。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。全幅4:3原图等比缩为960×720，左右各留160像素黑边，保持完整视野和原比例。`preview_image.hpp`负责等比缩放，`latest_frame_worker.hpp`负责最新帧任务和可选限速；`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。查看器右上角实时显示最近1秒的新画面FPS，数字每0.25秒刷新；GUI重复刷新不计帧，断流后显示0。全幅1440×1080标定保留在camera_info.yaml，设备偏移为 `(0,0)`，发布原始K/P/D；不再使用中心720p裁切的主点偏移，预览缩放不影响PnP输入。相机 `frame_rate=0` 不施加采集限速，检测也不施加人为限速；预览 `max_fps=75.0` 仅限制调试图像输出。实际检测帧率由取流和计算速度决定，预览在性能允许时接近75FPS。
++相机恢复原生1440×1080全幅取流，`/image_raw`、`CameraInfo`、检测和PnP使用原始尺寸与坐标；`/armor_detector/result_img` 仅供显示，固定输出1280×720，预览上限75FPS（`preview.max_fps=75.0`），检测结果先发布且不受预览限速。PnP完成后先发布Armors，再把原图与同帧测量快照交给独立预览线程；图像与位姿header的时间戳及`frame_id`必须一致，否则仅跳过该预览任务。绘框、二值图/数字拼图、缩放和图像发布中的压缩编码在预览线程执行；最多保留1个正在处理的任务和1个可替换的待处理任务，新帧覆盖尚未处理的旧帧，不积压显示队列。工作线程仅使用该帧快照，不读取正在更新的检测器或位姿估计器；关闭debug或卸载节点时先停止并等待线程，再销毁发布者。
++
++预览先将1440×1080背景等比缩为960×720，放入1280×720画布、左右各留160像素黑边，再按像素中心映射浮点四角，以`shift=8`定点坐标和`LINE_AA`绘制框线、角点及中心；点号、数字/方向标签和相机中心也映射到预览坐标。`preview_image.hpp`负责背景与坐标变换，`preview_overlay.hpp`负责叠加，`latest_frame_worker.hpp`负责最新帧任务和可选限速。此改动减少绘制取整造成的跳动和迟到帧覆盖，不改变识别/分类、原始四角测量、二维卡尔曼关联、PnP或后端EKF，也不增加时域平滑或旧框保持；测量本身的几何噪声仍会显示，不能保证端到端零延迟。
++
++`scripts/view_image.py`仍优先订阅对应`/compressed`端点、只解码最新一帧，无压缩发布者时回退原图。查看器在解码前按整数ROS纳秒戳丢弃同一源时钟阶段内的迟到/重复正戳，零戳按到达顺序显示且不影响重置计时；传输切换、发布者非空集合不相交、回跳至少1秒或旧戳到达时已连续1秒未接受正戳会重建阶段，因此阶段边界的旧包与时钟重置仍可能混淆。右上角实时显示最近1秒的新画面FPS，数字每0.25秒刷新；GUI重复刷新不计帧，断流后显示0。全幅1440×1080标定保留在camera_info.yaml，设备偏移为 `(0,0)`，发布原始K/P/D；不再使用中心720p裁切的主点偏移，预览缩放不影响PnP输入。相机 `frame_rate=0` 不施加采集限速，检测也不施加人为限速；预览 `max_fps=75.0` 仅限制调试图像输出。相机、识别及跟踪参数保持本轮修改前的设置，启动与预览命令不变；实际检测帧率由取流和计算速度决定，预览在性能允许时接近75FPS。
+ 
+ 分段计时通过`/camera_driver/timing`、`/armor_detector/timing`及`/armor_detector/preview_timing`约每2秒汇总一次，包含样本数、均值、P95、最大值和预览累计替换帧数。相机记录SDK取帧调用等待、像素转换和发布调用；检测端记录TF、检测分类/关联、PnP、Armors发布及结果帧龄；预览记录排队、绘制缩放、图像发布及预览帧龄。均值/最大值覆盖该窗口，P95使用最近最多256个样本。SDK等待包含等待下一帧，图像header当前在像素转换后赋值，结果帧龄不包含取流等待、转换和曝光；图像发布计时包含调用中的编码与传输开销，不含查看器解码和GUI。这些指标用于定位瓶颈，不能当作曝光到屏幕的端到端延迟。检测器与相机均提供启动时读取的`timing.enabled=true`、`timing.interval=2.0`秒参数；关闭计时或修改间隔后需重启对应节点。默认运行时，相机、检测端各输出一条低频汇总日志，打开预览后另有预览汇总。图中的`Result age`在Armors发布后采样，覆盖图像header之后的排队、TF、检测、PnP和结果发布，不包括SDK取帧、像素转换、曝光或查看器显示。
+ 
+--- before/read.md
++++ after/read.md
+@@ -186,7 +186,9 @@
+ 
+ 识别结果和查看器固定输出1280×720，预览上限75FPS（`preview.max_fps: 75.0`），相机取流与检测继续不设人为帧率上限，实际帧率取决于相机、检测、压缩传输和机器负载。查看器右上角显示 `FPS: xx.x`，统计最近1秒内成功解码并提交显示的新画面，每0.25秒刷新数字；重复刷新旧画面不计帧，断流约1秒后降至0。原图预览和识别结果预览均支持，关闭并按原命令重新打开预览窗口即可显示FPS。修改预览输出上限需重启检测节点。查看器优先使用压缩传输，启动命令保持原样。相机原图固定为1440×1080全幅；检测、四角和PnP使用原图坐标和原始内参，显示才等比缩放到720p。相机 `frame_rate: 0.0` 不设采集上限，检测不等待预览；`preview.max_fps: 75.0` 只限制结果调试图像的绘制/发布，不限制Armors检测结果。实际预览可能因负载低于75FPS；窗口FPS表示收到并提交显示的新画面，不等于相机硬件帧率。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
+ 
+-检测器完成PnP后会先发布装甲板结果，再交给独立预览线程绘图、缩放与压缩。预览线程只保留最新待处理帧：最多1帧处理中、1帧等待，新帧替换尚未处理的旧帧，减少窗口拖后；它不会把不同帧的框叠到当前图像。相机、原始坐标、内参和识别门限保持原设置。没有预览订阅者时不创建该帧显示任务；关闭debug或退出节点时会先停止工作线程。
++检测器完成PnP后先发布装甲板结果，再交给独立预览线程；图像与位姿header的时间戳和`frame_id`不一致时只跳过该预览任务。显示时先把1440×1080背景等比缩为960×720、放入1280×720画布并左右各留160像素黑边，再按像素中心映射浮点四角，以`shift=8`定点坐标和`LINE_AA`叠加框线、角点与中心；点号、数字/方向标签和相机中心也随之映射。预览最多1帧处理中、1帧待处理，新帧替换尚未处理的旧帧；没有预览订阅者时不创建该帧任务，关闭debug或退出节点时先停止工作线程。
++
++查看器在解码前按整数ROS纳秒戳拒绝同一源时钟阶段内的迟到/重复正戳，零戳按到达顺序显示且不影响重置计时；传输切换、发布者非空集合不相交、回跳至少1秒或旧戳到达时已连续1秒未接受正戳会重建阶段，阶段边界的旧包与时钟重置仍可能混淆。此轮只减少绘制量化和迟到帧覆盖，识别/分类、原始四角测量、二维卡尔曼关联、PnP、后端EKF及相机/检测参数保持原设置，不增加时域平滑、等待队列或旧框保持；它不能消除测量几何噪声，也不保证端到端零延迟。启动与预览命令、相机/检测不限速及75FPS预览上限保持原样。
+ 
+ 当前最多同时显示三个绿色框，均来自本帧有效轮廓。`selection.max_targets=3`，允许设置为1～3；设为1可对比原来的单框限制。每个框独立保持确认与运动状态，候选一对一分配，同一候选不能重复占用多个框；有歧义时允许少于三个框。每条新轨迹首次至少连续2帧且满足0.04秒确认；获得连续观测后，使用图像中心位置/速度卡尔曼及相机时间戳预测匹配位置，保留数字、尺度、语义角点和歧义检查，急停/反向时可在原位置门限内保守续接。预测外推最多0.10秒、偏移最多为上次框对角线的2倍；已锁定且确有漏帧时，距上次实测0.10～0.20秒内可在受限区域接受唯一有效候选，直接续接身份，此时匹配中心停在最多0.10秒的预测位置，不再向远处外推。短时漏检保留身份但不刷新最后观测时间，0.25秒未接回后重新严格确认。当前类别白名单仍只允许数字3；三个框可以是三块数字3装甲板，不会自动开放其他数字。全图检测仍每帧一次，同帧候选合并分类推理；最多三个框分别进入PnP，实际耗时仍需比较。后端仍只选择一个目标瞄准。预测只用于关联，不补画旧绿框、不显示预测框、不把预测四点送入PnP；旧多目标二维跟踪分支仍关闭。`/armor_detector/armors` 仍可能因PnP误差门限而为空；下游 `/armor_solver/target` 的 `tracking=true` 仍可能来自短时预测，应结合后端诊断中的 `measurement_matched` 判断这一帧是否获得了真实测量。
+ 
+--- before/CHANGELOG.md
++++ after/CHANGELOG.md
+@@ -1,6 +1,15 @@
+ # 本地修改与验证日志
+ 
+ 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
++
++## 2026-11-17：同帧720p预览与亚像素绘制
++
++- 先把1440×1080背景等比缩为960×720、放入1280×720画布并左右各留160像素黑边，再按像素中心映射浮点四角，以`shift=8`定点坐标和`LINE_AA`绘制框线、角点与中心；点号、数字/方向标签和相机中心同样映射到预览坐标，减少先取整绘框再缩图造成的量化跳动。
++- 显示任务要求图像与位姿header的时间戳及`frame_id`一致，不一致时仅跳过该预览任务；查看器在解码前按整数ROS纳秒戳拒绝同一源时钟阶段内的迟到/重复正戳，零戳按到达顺序显示且不影响重置计时，传输切换、发布者非空集合不相交、回跳至少1秒或旧戳到达时已连续1秒未接受正戳会重建阶段，阶段边界的旧包与时钟重置仍可能混淆。
++- 识别/分类、原始四角测量、二维卡尔曼关联、PnP及后端EKF保持原逻辑和参数；相机仍1440×1080全幅不限速，检测不限速，最新帧预览上限仍75FPS，原启动与预览命令不变。不新增时域平滑、等待队列或旧框保持。
++- 构建及检测包13项检查全部通过（138个GTest），查看器18个测试通过；隔离ROS域的虚拟全链路输出装甲板、后端`tracking=true`和1280×720预览，并核对预览头属于对应输入帧。原图与压缩图的查看器解码检查均通过。源码/配置逐文件哈希及节点预览方法外文本比较确认识别、二维卡尔曼、PnP和整个后端解算包保持原样；自瞄已按原参数重启，当前没有相机取流，实景效果未验证。
++- 离线预览分配/缩放/绘制基准：单目标中位数1.789→1.533ms、P95为2.359→2.039ms；三目标中位数1.859→1.566ms、P95为2.417→2.093ms。系统OpenCV4.5.4默认16线程，40次预热及500组随机配对；不包含JPEG编码、检测或相机到显示完整链路。0.25原图像素位移时，旧绘制结果逐字节相同，新绘制像素随之变化，证明减少取整损失，不能据此认定实景抖动已消除。见 [预览基准](log/verification/preview-subpixel/benchmark/REPORT.md)。
++- 本轮针对绘制量化和迟到帧覆盖，不能消除测量本身的几何噪声，也不保证端到端零延迟。检查记录位于`log/verification/preview-subpixel/`，实景运动效果仍需验证。
+ 
+ ## 2026-11-17：排查框抖动，清理重复启动
+ 
+--- /dev/null
++++ after/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/preview_overlay.hpp
+@@ -0,0 +1,63 @@
++// Copyright 2026. Licensed under the Apache License, Version 2.0.
++#ifndef ARMOR_DETECTOR_PREVIEW_OVERLAY_HPP_
++#define ARMOR_DETECTOR_PREVIEW_OVERLAY_HPP_
++
++#include <std_msgs/msg/header.hpp>
++
++#include "armor_detector/preview_image.hpp"
++#include "armor_detector/types.hpp"
++
++namespace fyt::auto_aim
++{
++inline bool samePreviewFrame(
++  const std_msgs::msg::Header & image, const std_msgs::msg::Header & measurement)
++{
++  return image.frame_id == measurement.frame_id && image.stamp.sec == measurement.stamp.sec &&
++         image.stamp.nanosec == measurement.stamp.nanosec;
++}
++constexpr int PREVIEW_SUBPIXEL_SHIFT = 8;
++inline cv::Point previewSubpixelPoint(const cv::Point2f & point)
++{
++  constexpr int units = 1 << PREVIEW_SUBPIXEL_SHIFT;
++  return {cvRound(point.x * units), cvRound(point.y * units)};
++}
++inline void drawPreviewLine(
++  cv::Mat & image, const cv::Point2f & a, const cv::Point2f & b, const cv::Scalar & color,
++  int thickness = 1)
++{
++  cv::line(
++    image, previewSubpixelPoint(a), previewSubpixelPoint(b), color, thickness, cv::LINE_AA,
++    PREVIEW_SUBPIXEL_SHIFT);
++}
++inline void drawPreviewCircle(
++  cv::Mat & image, const cv::Point2f & center, float radius, const cv::Scalar & color,
++  int thickness = -1)
++{
++  cv::circle(
++    image, previewSubpixelPoint(center), cvRound(radius * (1 << PREVIEW_SUBPIXEL_SHIFT)), color,
++    thickness, cv::LINE_AA, PREVIEW_SUBPIXEL_SHIFT);
++}
++inline void drawPreviewResults(
++  cv::Mat & image, const std::vector<Armor> & observations, const PreviewTransform & transform)
++{
++  // Drawing-only mapping: recognition, association and PnP keep original pixels.
++  for (const auto & armor : observations) {
++    std::array<cv::Point2f, 4> points;
++    for (size_t i = 0; i < points.size(); ++i) points[i] = transform.map(armor.corners[i]);
++    for (size_t i = 0; i < points.size(); ++i) {
++      drawPreviewLine(image, points[i], points[(i + 1) % 4], {0, 255, 0});
++      drawPreviewCircle(image, points[i], 2.5f, {255, 160, 0});
++      cv::putText(
++        image, "P" + std::to_string(i), points[i] + cv::Point2f(4, -4), cv::FONT_HERSHEY_SIMPLEX,
++        0.35, {255, 200, 0}, 1, cv::LINE_AA);
++    }
++    const auto center = transform.map(armor.center);
++    drawPreviewLine(image, center - cv::Point2f(5, 0), center + cv::Point2f(5, 0), {255, 255, 0});
++    drawPreviewLine(image, center - cv::Point2f(0, 5), center + cv::Point2f(0, 5), {255, 255, 0});
++    cv::putText(
++      image, "digit " + armor.classfication_result, center + cv::Point2f(-43, -17),
++      cv::FONT_HERSHEY_SIMPLEX, 0.45, {0, 255, 0}, 1, cv::LINE_AA);
++  }
++}
++}  // namespace fyt::auto_aim
++#endif

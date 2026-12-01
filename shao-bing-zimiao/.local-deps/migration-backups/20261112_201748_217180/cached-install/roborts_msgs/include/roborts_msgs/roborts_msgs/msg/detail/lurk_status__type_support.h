@@ -1,0 +1,1 @@
+/home/z/.cache/shaobing/f8083f5c128d7174/build/roborts_msgs/rosidl_generator_c/roborts_msgs/msg/detail/lurk_status__type_support.h

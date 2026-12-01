@@ -1,0 +1,1892 @@
+--- before/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/single_target_selector.hpp
++++ after/JF_vision/rm_auto_aim/armor_detector/include/armor_detector/single_target_selector.hpp
+@@ -2,6 +2,7 @@
+ #ifndef ARMOR_DETECTOR_SINGLE_TARGET_SELECTOR_HPP_
+ #define ARMOR_DETECTOR_SINGLE_TARGET_SELECTOR_HPP_
+ 
++#include <cstdint>
+ #include <string>
+ #include <vector>
+ 
+@@ -20,10 +21,32 @@
+   double ambiguity_margin = 0.10;
+   bool motion_enabled = true;
+   double prediction_horizon = 0.10;   // Seconds since the last real observation.
++  double recovery_timeout = 0.20;     // Bounded reacquisition after an observed missed frame.
+   double max_prediction_scale = 2.0;  // Maximum prediction displacement in quad diagonals.
+   double measurement_noise_px = 2.0;
+   double acceleration_noise = 3000.0;  // Acceleration standard deviation, pixels/s^2.
+   void validate() const;
++};
++
++struct SelectionDiagnostic
++{
++  enum Status : uint8_t {
++    BYPASSED = 0,
++    SELECTED = 1,
++    CONFIRMING = 2,
++    NO_CANDIDATES = 3,
++    INVALID_CANDIDATES = 4,
++    ASSOCIATION_REJECTED = 5,
++    AMBIGUOUS = 6,
++    INVALID_CONTEXT = 7,
++  };
++  Status status = BYPASSED;
++  bool prediction_used = false;
++  bool resumed = false;
++  bool lock_retained = false;
++  double age = 0;
++  uint32_t valid_candidates = 0;
++  uint32_t association_rejections = 0;
+ };
+ 
+ // Selects zero or one fresh observation. A retained lock never generates pixels.
+@@ -35,6 +58,7 @@
+     const std::vector<Armor> & fresh_candidates, double stamp_seconds, cv::Size image_size,
+     const std::string & frame_id);
+   void reset();
++  const SelectionDiagnostic & diagnostic() const { return diagnostic_; }
+ 
+ private:
+   void updateMotion(const Armor & measured, double stamp_seconds, bool new_target);
+@@ -56,6 +80,8 @@
+   cv::Vec4d motion_state_ = cv::Vec4d::all(0);
+   cv::Matx22d motion_covariance_ = cv::Matx22d::eye();
+   bool velocity_initialized_ = false;
++  bool missed_since_last_measurement_ = false;
++  SelectionDiagnostic diagnostic_;
+ };
+ }  // namespace fyt::auto_aim
+ #endif
+--- before/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/src/armor_detector_node.cpp
+@@ -435,6 +435,7 @@
+   selection.motion_enabled = parameter("selection.motion_enabled", selection.motion_enabled);
+   selection.prediction_horizon =
+     parameter("selection.prediction_horizon", selection.prediction_horizon);
++  selection.recovery_timeout = parameter("selection.recovery_timeout", selection.recovery_timeout);
+   selection.max_prediction_scale =
+     parameter("selection.max_prediction_scale", selection.max_prediction_scale);
+   selection.measurement_noise_px =
+@@ -577,9 +578,19 @@
+       armors.back().classfication_result += " T" + std::to_string(track.track_id);
+     }
+   }
+-  if (selection_enabled_)
++  if (selection_enabled_) {
+     armors = target_selector_->select(
+       armors, rclcpp::Time(img_msg->header.stamp).seconds(), img.size(), img_msg->header.frame_id);
++    const auto & selection = target_selector_->diagnostic();
++    auto & diagnostic = detector_->debug_armors;
++    diagnostic.selection_status = selection.status;
++    diagnostic.selection_prediction_used = selection.prediction_used;
++    diagnostic.selection_resumed = selection.resumed;
++    diagnostic.selection_lock_retained = selection.lock_retained;
++    diagnostic.selection_age = selection.age;
++    diagnostic.selection_valid_candidates = selection.valid_candidates;
++    diagnostic.selection_association_rejections = selection.association_rejections;
++  }
+   debug_result_image_.release();
+ 
+   auto final_time = this->now();
+--- before/JF_vision/rm_auto_aim/armor_detector/src/single_target_selector.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/src/single_target_selector.cpp
+@@ -35,7 +35,8 @@
+ 
+ double associationCost(
+   const Armor & candidate, const Armor & previous, const SingleTargetOptions & options,
+-  const cv::Point2d & predicted_center, double predicted_sigma, bool use_prediction)
++  const cv::Point2d & predicted_center, double predicted_sigma, bool use_prediction,
++  bool recovering)
+ {
+   const double infinity = std::numeric_limits<double>::infinity();
+   if (candidate.number != previous.number || candidate.type != previous.type) return infinity;
+@@ -55,7 +56,7 @@
+     if (displacement > options.max_prediction_scale * previous_size + gate) return infinity;
+     if (predicted_error <= predicted_gate) {
+       position_cost = predicted_error / predicted_gate;
+-    } else if (displacement <= gate) {
++    } else if (!recovering && displacement <= gate) {
+       // An abrupt stop/reversal may invalidate the velocity. Keep the original
+       // local gate as a fallback, ranked below every valid predicted match.
+       position_cost = 2.0 + std::log(options.max_scale_ratio) + displacement / gate;
+@@ -105,15 +106,15 @@
+ {
+   for (const double value :
+        {confirm_time, lost_timeout, center_gate_scale, center_gate_px, max_scale_ratio,
+-        ambiguity_margin, prediction_horizon, max_prediction_scale, measurement_noise_px,
+-        acceleration_noise})
++        ambiguity_margin, prediction_horizon, recovery_timeout, max_prediction_scale,
++        measurement_noise_px, acceleration_noise})
+     if (!std::isfinite(value) || value <= 0)
+       throw std::invalid_argument("Single-target thresholds must be finite and positive");
+   if (
+     min_observations < 2 || min_observations > 1000 || max_scale_ratio <= 1 ||
+-    ambiguity_margin >= 1 || confirm_time > lost_timeout || prediction_horizon > lost_timeout ||
+-    prediction_horizon > 1 || max_prediction_scale > 10 || measurement_noise_px > 1000 ||
+-    acceleration_noise > 1e6)
++    ambiguity_margin >= 1 || confirm_time > lost_timeout || recovery_timeout > lost_timeout ||
++    prediction_horizon > recovery_timeout || prediction_horizon > 1 || max_prediction_scale > 10 ||
++    measurement_noise_px > 1000 || acceleration_noise > 1e6)
+     throw std::invalid_argument("Inconsistent single-target thresholds");
+ }
+ 
+@@ -187,34 +188,46 @@
+   const std::vector<Armor> & fresh_candidates, double stamp_seconds, cv::Size image_size,
+   const std::string & frame_id)
+ {
++  diagnostic_ = {};
+   if (
+     !std::isfinite(stamp_seconds) || stamp_seconds <= 0 ||
+     (has_context_ && stamp_seconds <= last_stamp_) || image_size.width <= 0 ||
+     image_size.height <= 0) {
+     reset();
++    diagnostic_.status = SelectionDiagnostic::INVALID_CONTEXT;
+     return {};
+   }
+-  if (has_context_ && (image_size != image_size_ || frame_id != frame_id_)) reset();
++  const bool context_changed = has_context_ && (image_size != image_size_ || frame_id != frame_id_);
++  if (context_changed) reset();
+   has_context_ = true;
+   last_stamp_ = stamp_seconds;
+   image_size_ = image_size;
+   frame_id_ = frame_id;
++  diagnostic_.age = has_target_ ? stamp_seconds - last_seen_ : 0;
+   if (has_target_ && stamp_seconds - last_seen_ > options_.lost_timeout) {
+     has_target_ = false;
+     locked_ = false;
+     observations_ = 0;
+     velocity_initialized_ = false;
++    missed_since_last_measurement_ = false;
+   }
+ 
+   cv::Point2d predicted_center(last_measured_.center);
+   double predicted_sigma = 0;
+   const double age = stamp_seconds - last_seen_;
++  const bool recovering = missed_since_last_measurement_ &&
++                          age > options_.prediction_horizon + 1e-9 &&
++                          age <= options_.recovery_timeout + 1e-9;
+   const bool use_prediction = options_.motion_enabled && locked_ && velocity_initialized_ &&
+-                              age <= options_.prediction_horizon + 1e-9;
++                              (age <= options_.prediction_horizon + 1e-9 || recovering);
++  diagnostic_.prediction_used = use_prediction;
++  diagnostic_.lock_retained = locked_;
+   if (use_prediction) {
+     cv::Vec4d prior;
+     cv::Matx22d covariance;
+-    predictMotion(age, prior, covariance);
++    // Recovery reuses the bounded horizon endpoint; it never extrapolates
++    // farther just because several frames were missed.
++    predictMotion(std::min(age, options_.prediction_horizon), prior, covariance);
+     cv::Point2d displacement = cv::Point2d(prior[0], prior[1]) - predicted_center;
+     const double distance = cv::norm(displacement);
+     const double limit = options_.max_prediction_scale * diagonal(last_measured_);
+@@ -224,7 +237,8 @@
+   }
+   const auto costFor = [&](const Armor & candidate) {
+     return associationCost(
+-      candidate, last_measured_, options_, predicted_center, predicted_sigma, use_prediction);
++      candidate, last_measured_, options_, predicted_center, predicted_sigma, use_prediction,
++      recovering);
+   };
+ 
+   const Armor * selected = nullptr;
+@@ -233,7 +247,9 @@
+     double best = std::numeric_limits<double>::infinity(), second = best;
+     for (const auto & candidate : fresh_candidates) {
+       if (!validMeasurement(candidate)) continue;
++      ++diagnostic_.valid_candidates;
+       const double cost = costFor(candidate);
++      if (!std::isfinite(cost)) ++diagnostic_.association_rejections;
+       if (cost < best) {
+         second = best;
+         best = cost;
+@@ -244,14 +260,33 @@
+     }
+     // Neither missing nor ambiguous frames refresh last_seen_. Keep the lock
+     // until timeout and publish nothing rather than jumping to another object.
+-    if (!selected || second - best <= options_.ambiguity_margin) return {};
++    if (!selected) {
++      diagnostic_.status = fresh_candidates.empty() ? SelectionDiagnostic::NO_CANDIDATES
++                           : diagnostic_.valid_candidates == 0
++                             ? SelectionDiagnostic::INVALID_CANDIDATES
++                             : SelectionDiagnostic::ASSOCIATION_REJECTED;
++      missed_since_last_measurement_ = true;
++      return {};
++    }
++    if (
++      second - best <= options_.ambiguity_margin ||
++      (recovering && use_prediction && std::isfinite(second))) {
++      diagnostic_.status = SelectionDiagnostic::AMBIGUOUS;
++      missed_since_last_measurement_ = true;
++      return {};
++    }
+   } else {
+-    for (const auto & candidate : fresh_candidates)
+-      if (validMeasurement(candidate) && (!selected || preferred(candidate, *selected, image_size)))
+-        selected = &candidate;
++    for (const auto & candidate : fresh_candidates) {
++      if (!validMeasurement(candidate)) continue;
++      ++diagnostic_.valid_candidates;
++      if (!selected || preferred(candidate, *selected, image_size)) selected = &candidate;
++    }
+     if (!selected) {
+       has_target_ = false;
+       observations_ = 0;
++      missed_since_last_measurement_ = false;
++      diagnostic_.status = fresh_candidates.empty() ? SelectionDiagnostic::NO_CANDIDATES
++                                                    : SelectionDiagnostic::INVALID_CANDIDATES;
+       return {};
+     }
+     if (has_target_) {
+@@ -259,6 +294,7 @@
+       for (const auto & candidate : fresh_candidates) {
+         if (!validMeasurement(candidate)) continue;
+         const double cost = costFor(candidate);
++        if (!std::isfinite(cost)) ++diagnostic_.association_rejections;
+         if (cost < best) {
+           second = best;
+           best = cost;
+@@ -269,6 +305,8 @@
+       if (std::isfinite(best) && second - best <= options_.ambiguity_margin) {
+         has_target_ = false;
+         observations_ = 0;
++        missed_since_last_measurement_ = false;
++        diagnostic_.status = SelectionDiagnostic::AMBIGUOUS;
+         return {};
+       }
+     }
+@@ -278,13 +316,18 @@
+       new_target = true;
+     }
+   }
++  diagnostic_.resumed = locked_ && missed_since_last_measurement_;
+   updateMotion(*selected, stamp_seconds, new_target);
++  missed_since_last_measurement_ = false;
+   has_target_ = true;
+   last_measured_ = *selected;
+   last_seen_ = stamp_seconds;
+   observations_ = std::min(observations_ + 1, options_.min_observations);
+   locked_ = locked_ || (observations_ >= options_.min_observations &&
+                         stamp_seconds - first_seen_ >= options_.confirm_time);
++  diagnostic_.lock_retained = locked_;
++  diagnostic_.status = locked_ ? SelectionDiagnostic::SELECTED : SelectionDiagnostic::CONFIRMING;
++  if (context_changed) diagnostic_.status = SelectionDiagnostic::INVALID_CONTEXT;
+   return locked_ ? std::vector<Armor>{*selected} : std::vector<Armor>{};
+ }
+ 
+@@ -303,5 +346,7 @@
+   motion_state_ = cv::Vec4d::all(0);
+   motion_covariance_ = cv::Matx22d::eye();
+   velocity_initialized_ = false;
++  missed_since_last_measurement_ = false;
++  diagnostic_ = {};
+ }
+ }  // namespace fyt::auto_aim
+--- before/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp
++++ after/JF_vision/rm_auto_aim/armor_detector/test/test_single_target_selector.cpp
+@@ -480,3 +480,80 @@
+     EXPECT_EQ(output[0].center, measured(500).center);
+   }
+ }
++
++TEST(SingleTargetSelector, MissingFrameRecoversFreshMeasurementWithinBoundedRecoveryWindow)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1).empty());
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::CONFIRMING);
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  EXPECT_TRUE(feed(selector, {}, 1.10).empty());
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::NO_CANDIDATES);
++  EXPECT_TRUE(selector.diagnostic().lock_retained);
++  // At 800px/s the current target is x=360. The recovery center stops at
++  // x=320 (100ms horizon), while the retained identity is 150ms old.
++  const auto fresh = measured(360);
++  const auto output = feed(selector, {fresh}, 1.20);
++  ASSERT_EQ(output.size(), 1U);
++  EXPECT_EQ(output[0].corners, fresh.corners);
++  EXPECT_TRUE(output[0].pose_points_valid);
++  EXPECT_TRUE(selector.diagnostic().resumed);
++  EXPECT_TRUE(selector.diagnostic().prediction_used);
++  EXPECT_NEAR(selector.diagnostic().age, 0.15, 1e-9);
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::SELECTED);
++}
++
++TEST(SingleTargetSelector, RecoveryRejectsMultiplePlausibleCandidatesAndDoesNotExtendLifetime)
++{
++  SingleTargetSelector selector;
++  EXPECT_TRUE(feed(selector, {measured(200)}, 1).empty());
++  ASSERT_EQ(feed(selector, {measured(240)}, 1.05).size(), 1U);
++  EXPECT_TRUE(feed(selector, {}, 1.10).empty());
++  EXPECT_TRUE(feed(selector, {measured(320), measured(360)}, 1.20).empty());
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::AMBIGUOUS);
++  EXPECT_FALSE(selector.diagnostic().resumed);
++  EXPECT_TRUE(feed(selector, {measured(416)}, 1.27).empty());
++  EXPECT_FALSE(selector.diagnostic().prediction_used);
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::ASSOCIATION_REJECTED);
++  EXPECT_TRUE(feed(selector, {measured(440)}, 1.31).empty());
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::CONFIRMING);
++  EXPECT_EQ(feed(selector, {measured(440)}, 1.36).size(), 1U);
++  EXPECT_FALSE(selector.diagnostic().resumed);
++}
++
++TEST(SingleTargetSelector, DiagnosticSeparatesInvalidGeometryAssociationAndAmbiguity)
++{
++  SingleTargetSelector selector;
++  confirm(selector);
++  auto invalid = measured();
++  invalid.pose_points_valid = false;
++  EXPECT_TRUE(feed(selector, {invalid}, 1.08).empty());
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::INVALID_CANDIDATES);
++  EXPECT_EQ(selector.diagnostic().valid_candidates, 0U);
++  EXPECT_TRUE(feed(selector, {measured(600)}, 1.10).empty());
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::ASSOCIATION_REJECTED);
++  EXPECT_EQ(selector.diagnostic().association_rejections, 1U);
++  EXPECT_TRUE(feed(selector, {measured(198), measured(202)}, 1.12).empty());
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::AMBIGUOUS);
++  EXPECT_TRUE(feed(selector, {measured()}, 1.12).empty());
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::INVALID_CONTEXT);
++}
++
++TEST(SingleTargetSelector, FrameContextResetIsReportedAndRequiresFreshConfirmation)
++{
++  SingleTargetSelector selector;
++  confirm(selector);
++  EXPECT_TRUE(selector.select({measured()}, 1.10, image_size, "another_camera").empty());
++  EXPECT_EQ(selector.diagnostic().status, SelectionDiagnostic::INVALID_CONTEXT);
++  EXPECT_FALSE(selector.diagnostic().lock_retained);
++  EXPECT_EQ(selector.select({measured()}, 1.15, image_size, "another_camera").size(), 1U);
++}
++
++TEST(SingleTargetSelector, RecoveryWindowMustFitBetweenPredictionHorizonAndIdentityTimeout)
++{
++  for (const double window : {0.0, 0.05, 0.30, std::numeric_limits<double>::quiet_NaN()}) {
++    SingleTargetOptions options;
++    options.recovery_timeout = window;
++    EXPECT_THROW(SingleTargetSelector{options}, std::invalid_argument);
++  }
++}
+--- before/JF_vision/rm_auto_aim/armor_solver/CMakeLists.txt
++++ after/JF_vision/rm_auto_aim/armor_solver/CMakeLists.txt
+@@ -54,6 +54,8 @@
+   find_package(ament_cmake_gtest REQUIRED)
+   ament_add_gtest(test_small_armor_input test/test_small_armor_input.cpp TIMEOUT 60)
+   target_link_libraries(test_small_armor_input ${PROJECT_NAME})
++  ament_add_gtest(test_tracking_recovery test/test_tracking_recovery.cpp TIMEOUT 60)
++  target_link_libraries(test_tracking_recovery ${PROJECT_NAME})
+ 
+ endif()
+ 
+--- before/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_solver_node.hpp
++++ after/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_solver_node.hpp
+@@ -30,6 +30,7 @@
+ #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+ #include <visualization_msgs/msg/marker_array.hpp>
+ // std
++#include <chrono>
+ #include <memory>
+ #include <string>
+ #include <vector>
+@@ -72,8 +73,7 @@
+   HeartBeatPublisher::SharedPtr heartbeat_;
+ 
+   // The time when the last message was received
+-  rclcpp::Time last_time_;
+-  double dt_;
++  std::chrono::steady_clock::time_point last_match_wall_ = std::chrono::steady_clock::now();
+ 
+   // Armor tracker
+   double s2qx_, s2qy_, s2qz_, s2qyaw_, s2qr_, s2qd_zc_;
+@@ -96,6 +96,7 @@
+ 
+   // Measurement publisher
+   rclcpp::Publisher<rm_interfaces::msg::Measurement>::SharedPtr measure_pub_;
++  rclcpp::Publisher<rm_interfaces::msg::TrackerDiagnostics>::SharedPtr diagnostic_pub_;
+ 
+   // Publisher
+   rclcpp::Publisher<rm_interfaces::msg::Target>::SharedPtr target_pub_;
+--- before/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_tracker.hpp
++++ after/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/armor_tracker.hpp
+@@ -32,6 +32,7 @@
+ #include "armor_solver/motion_model.hpp"
+ #include "rm_interfaces/msg/armors.hpp"
+ #include "rm_interfaces/msg/target.hpp"
++#include "rm_interfaces/msg/tracker_diagnostics.hpp"
+ #include "rm_utils/math/extended_kalman_filter.hpp"
+ 
+ namespace fyt::auto_aim
+@@ -50,6 +51,9 @@
+   void init(const Armors::SharedPtr & armors_msg) noexcept;
+ 
+   void update(const Armors::SharedPtr & armors_msg) noexcept;
++  void reset() noexcept;
++  double prediction_dt() const noexcept { return dt_; }
++  rm_interfaces::msg::TrackerDiagnostics diagnostic;
+ 
+   enum State {
+     LOST,
+@@ -60,8 +64,9 @@
+ 
+   std::unique_ptr<RobotStateEKF> ekf;
+ 
+-  int tracking_thres;  // frame
+-  int lost_thres;      // second
++  int tracking_thres = 5;            // Consecutive matches during initial confirmation.
++  double lost_time_thres = 0.3;      // Seconds since the last successful measurement.
++  double max_prediction_gap = 0.25;  // Reset after a long interruption.
+ 
+   Armor tracked_armor;
+   std::string tracked_id;
+@@ -88,7 +93,9 @@
+   double max_match_yaw_diff_;
+ 
+   int detect_count_;
+-  int lost_count_;
++  double last_update_stamp_ = -1;
++  double last_match_stamp_ = -1;
++  double dt_ = 0.005;
+ 
+   double last_yaw_;
+ };
+--- before/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/motion_model.hpp
++++ after/JF_vision/rm_auto_aim/armor_solver/include/armor_solver/motion_model.hpp
+@@ -31,6 +31,25 @@
+ 
+ // X_N: state dimension, Z_N: measurement dimension
+ constexpr int X_N = 10, Z_N = 4;
++
++inline Eigen::Matrix<double, X_N, X_N> processNoise(
++  double dt, double x, double y, double z, double yaw, double radius, double height)
++{
++  Eigen::Matrix<double, X_N, X_N> q = Eigen::Matrix<double, X_N, X_N>::Zero();
++  const double dt2 = dt * dt;
++  const auto block = [&](int index, double variance) {
++    q(index, index) = dt2 * dt2 * variance / 4;
++    q(index, index + 1) = q(index + 1, index) = dt2 * dt * variance / 2;
++    q(index + 1, index + 1) = dt2 * variance;
++  };
++  block(0, x);
++  block(2, y);
++  block(4, z);
++  block(6, yaw);
++  q(8, 8) = dt2 * dt2 * radius / 4;
++  q(9, 9) = dt2 * dt2 * height / 4;
++  return q;
++}
+ 
+ struct Predict
+ {
+--- before/JF_vision/rm_auto_aim/armor_solver/src/armor_solver_node.cpp
++++ after/JF_vision/rm_auto_aim/armor_solver/src/armor_solver_node.cpp
+@@ -19,7 +19,9 @@
+ #include "armor_solver/armor_solver_node.hpp"
+ 
+ // std
++#include <cmath>
+ #include <memory>
++#include <stdexcept>
+ #include <vector>
+ // project
+ #include "armor_solver/motion_model.hpp"
+@@ -43,6 +45,14 @@
+   tracker_ = std::make_unique<Tracker>(max_match_distance, max_match_yaw_diff);
+   tracker_->tracking_thres = this->declare_parameter("tracker.tracking_thres", 5);
+   lost_time_thres_ = this->declare_parameter("tracker.lost_time_thres", 0.3);
++  tracker_->lost_time_thres = lost_time_thres_;
++  tracker_->max_prediction_gap = declare_parameter("tracker.max_prediction_gap", 0.25);
++  if (
++    !std::isfinite(lost_time_thres_) || lost_time_thres_ <= 0 ||
++    !std::isfinite(tracker_->max_prediction_gap) || tracker_->max_prediction_gap <= 0 ||
++    tracker_->tracking_thres < 0 || !std::isfinite(max_match_distance) || max_match_distance <= 0 ||
++    !std::isfinite(max_match_yaw_diff) || max_match_yaw_diff <= 0)
++    throw std::invalid_argument("Invalid armor tracker thresholds");
+ 
+   // EKF
+   // xa = x_armor, xc = x_robot_center
+@@ -61,30 +71,7 @@
+   s2qd_zc_ = declare_parameter("ekf.sigma2_q_d_zc", 800.0);
+ 
+   auto u_q = [this]() {
+-    Eigen::Matrix<double, X_N, X_N> q;
+-    double t = dt_, x = s2qx_, y = s2qy_, z = s2qz_, yaw = s2qyaw_, r = s2qr_, d_zc = s2qd_zc_;
+-    double q_x_x = pow(t, 4) / 4 * x, q_x_vx = pow(t, 3) / 2 * x, q_vx_vx = pow(t, 2) * x;
+-    double q_y_y = pow(t, 4) / 4 * y, q_y_vy = pow(t, 3) / 2 * y, q_vy_vy = pow(t, 2) * y;
+-    double q_z_z = pow(t, 4) / 4 * x, q_z_vz = pow(t, 3) / 2 * x, q_vz_vz = pow(t, 2) * z;
+-    double q_yaw_yaw = pow(t, 4) / 4 * yaw, q_yaw_vyaw = pow(t, 3) / 2 * x,
+-           q_vyaw_vyaw = pow(t, 2) * yaw;
+-    double q_r = pow(t, 4) / 4 * r;
+-    double q_d_zc = pow(t, 4) / 4 * d_zc;
+-    // clang-format off
+-    //    xc      v_xc    yc      v_yc    zc      v_zc    yaw         v_yaw       r       d_za
+-    q <<  q_x_x,  q_x_vx, 0,      0,      0,      0,      0,          0,          0,      0,
+-          q_x_vx, q_vx_vx,0,      0,      0,      0,      0,          0,          0,      0,
+-          0,      0,      q_y_y,  q_y_vy, 0,      0,      0,          0,          0,      0,
+-          0,      0,      q_y_vy, q_vy_vy,0,      0,      0,          0,          0,      0,
+-          0,      0,      0,      0,      q_z_z,  q_z_vz, 0,          0,          0,      0,
+-          0,      0,      0,      0,      q_z_vz, q_vz_vz,0,          0,          0,      0,
+-          0,      0,      0,      0,      0,      0,      q_yaw_yaw,  q_yaw_vyaw, 0,      0,
+-          0,      0,      0,      0,      0,      0,      q_yaw_vyaw, q_vyaw_vyaw,0,      0,
+-          0,      0,      0,      0,      0,      0,      0,          0,          q_r,    0,
+-          0,      0,      0,      0,      0,      0,      0,          0,          0,      q_d_zc;
+-
+-    // clang-format on
+-    return q;
++    return processNoise(tracker_->prediction_dt(), s2qx_, s2qy_, s2qz_, s2qyaw_, s2qr_, s2qd_zc_);
+   };
+   // update_R - measurement noise covariance matrix
+   r_x_ = declare_parameter("ekf.r_x", 0.05);
+@@ -94,13 +81,19 @@
+   auto u_r = [this](const Eigen::Matrix<double, Z_N, 1> & z) {
+     Eigen::Matrix<double, Z_N, Z_N> r;
+     // clang-format off
+-    r << r_x_ * std::abs(z[0]), 0, 0, 0,
+-         0, r_y_ * std::abs(z[1]), 0, 0,
+-         0, 0, r_z_ * std::abs(z[2]), 0,
++    r << std::max(1e-9, r_x_ * std::abs(z[0])), 0, 0, 0,
++         0, std::max(1e-9, r_y_ * std::abs(z[1])), 0, 0,
++         0, 0, std::max(1e-9, r_z_ * std::abs(z[2])), 0,
+          0, 0, 0, r_yaw_;
+     // clang-format on
+     return r;
+   };
++  for (const double noise : {s2qx_, s2qy_, s2qz_, s2qyaw_, s2qr_, s2qd_zc_})
++    if (!std::isfinite(noise) || noise < 0)
++      throw std::invalid_argument("Process noise must be finite and nonnegative");
++  for (const double noise : {r_x_, r_y_, r_z_, r_yaw_})
++    if (!std::isfinite(noise) || noise <= 0)
++      throw std::invalid_argument("Measurement noise must be finite and positive");
+   // P - error estimate covariance matrix
+   Eigen::DiagonalMatrix<double, X_N> p0;
+   p0.setIdentity();
+@@ -133,6 +126,9 @@
+   measure_pub_ = this->create_publisher<rm_interfaces::msg::Measurement>(
+     "armor_solver/measurement", rclcpp::SensorDataQoS());
+ 
++  diagnostic_pub_ = this->create_publisher<rm_interfaces::msg::TrackerDiagnostics>(
++    "armor_solver/debug_tracking", rclcpp::SensorDataQoS());
++
+   // Publisher
+   target_pub_ = this->create_publisher<rm_interfaces::msg::Target>(
+     "armor_solver/target", rclcpp::SensorDataQoS());
+@@ -167,6 +163,15 @@
+ 
+   if (!enable_) {
+     return;
++  }
++
++  // Stop extrapolating if images stop arriving altogether.
++  if (
++    armor_target_.tracking &&
++    std::chrono::duration<double>(std::chrono::steady_clock::now() - last_match_wall_).count() >
++      lost_time_thres_) {
++    armor_target_.tracking = false;
++    target_pub_->publish(armor_target_);
+   }
+ 
+   // Init message
+@@ -339,21 +344,33 @@
+ 
+ void ArmorSolverNode::armorsCallback(const rm_interfaces::msg::Armors::SharedPtr armors_msg)
+ {
+-  // Lazy initialize solver owing to weak_from_this() can't be called in constructor
+-  if (solver_ == nullptr) {
+-    solver_ = std::make_unique<Solver>(weak_from_this());
+-  }
+-
+-  // Reject unsupported input from old bags or other publishers before tracking.
+-  // Keep processing empty frames so the tracker can advance its lost state.
+-  armors_msg->armors.erase(
++  using Diagnostic = rm_interfaces::msg::TrackerDiagnostics;
++  if (solver_ == nullptr) solver_ = std::make_unique<Solver>(weak_from_this());
++  Diagnostic input;
++  input.header = armors_msg->header;
++  input.input_armors = armors_msg->armors.size();
++  auto & armors = armors_msg->armors;
++  armors.erase(
+     std::remove_if(
+-      armors_msg->armors.begin(), armors_msg->armors.end(),
+-      [](const rm_interfaces::msg::Armor & armor) { return armor.type != "small"; }),
+-    armors_msg->armors.end());
+-
+-  // Tranform armor position from image frame to world coordinate
+-  for (auto & armor : armors_msg->armors) {
++      armors.begin(), armors.end(),
++      [&](const auto & armor) {
++        if (armor.type != "small") {
++          ++input.rejected_type;
++          return true;
++        }
++        const auto & p = armor.pose.position;
++        const auto & q = armor.pose.orientation;
++        const double norm = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
++        if (
++          !std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z) ||
++          !std::isfinite(norm) || norm <= 1e-12 || armor.number.empty()) {
++          ++input.rejected_invalid;
++          return true;
++        }
++        return false;
++      }),
++    armors.end());
++  for (auto & armor : armors) {
+     geometry_msgs::msg::PoseStamped ps;
+     ps.header = armors_msg->header;
+     ps.pose = armor.pose;
+@@ -361,74 +378,71 @@
+       armor.pose = tf2_buffer_->transform(ps, target_frame_).pose;
+     } catch (const tf2::TransformException & ex) {
+       FYT_ERROR("armor_solver", "Transform error: {}", ex.what());
++      input.reason = Diagnostic::TF_ERROR;
++      input.state = tracker_->tracker_state;
++      input.position_residual = input.yaw_residual = -1;
++      if (diagnostic_pub_->get_subscription_count()) diagnostic_pub_->publish(input);
+       return;
+     }
+   }
+-
+-  // Filter abnormal armors
+-  armors_msg->armors.erase(
++  armors.erase(
+     std::remove_if(
+-      armors_msg->armors.begin(), armors_msg->armors.end(),
+-      [](const rm_interfaces::msg::Armor & armor) { return abs(armor.pose.position.z) > 2; }),
+-    armors_msg->armors.end());
+-
+-  // Init message
+-  rm_interfaces::msg::Measurement measure_msg;
+-  rm_interfaces::msg::Target target_msg;
+-  rclcpp::Time time = armors_msg->header.stamp;
+-  target_msg.header.stamp = time;
+-  target_msg.header.frame_id = target_frame_;
+-
+-  // Update tracker
+-  if (tracker_->tracker_state == Tracker::LOST) {
++      armors.begin(), armors.end(),
++      [&](const auto & armor) {
++        if (std::abs(armor.pose.position.z) > 2) {
++          ++input.rejected_height;
++          return true;
++        }
++        return false;
++      }),
++    armors.end());
++  input.valid_armors = armors.size();
++  if (tracker_->tracker_state == Tracker::LOST)
+     tracker_->init(armors_msg);
+-    target_msg.tracking = false;
+-  } else {
+-    dt_ = (time - last_time_).seconds();
+-    tracker_->lost_thres = std::abs(static_cast<int>(lost_time_thres_ / dt_));
+-    if (tracker_->tracked_id == "outpost") {
+-      tracker_->ekf->setPredictFunc(Predict{dt_, MotionModel::CONSTANT_ROTATION});
+-    } else {
+-      tracker_->ekf->setPredictFunc(Predict{dt_, MotionModel::CONSTANT_VEL_ROT});
+-    }
++  else
+     tracker_->update(armors_msg);
+-    // Publish measurement
+-    measure_msg.x = tracker_->measurement(0);
+-    measure_msg.y = tracker_->measurement(1);
+-    measure_msg.z = tracker_->measurement(2);
+-    measure_msg.yaw = tracker_->measurement(3);
+-    measure_pub_->publish(measure_msg);
+-
+-    if (tracker_->tracker_state == Tracker::DETECTING) {
+-      target_msg.tracking = false;
+-    } else if (
+-      tracker_->tracker_state == Tracker::TRACKING ||
+-      tracker_->tracker_state == Tracker::TEMP_LOST) {
+-      target_msg.tracking = true;
+-      // Fill target message
+-      const auto & state = tracker_->target_state;
+-      target_msg.id = tracker_->tracked_id;
+-      target_msg.armors_num = static_cast<int>(tracker_->tracked_armors_num);
+-      target_msg.position.x = state(0);
+-      target_msg.velocity.x = state(1);
+-      target_msg.position.y = state(2);
+-      target_msg.velocity.y = state(3);
+-      target_msg.position.z = state(4);
+-      target_msg.velocity.z = state(5);
+-      target_msg.yaw = state(6);
+-      target_msg.v_yaw = state(7);
+-      target_msg.radius_1 = state(8);
+-      target_msg.radius_2 = tracker_->another_r;
+-      target_msg.d_zc = state(9);
+-      target_msg.d_za = tracker_->d_za;
+-    }
+-  }
+-
+-  // Store and Publish the target_msg
+-  armor_target_ = target_msg;
+-  target_pub_->publish(target_msg);
+-
+-  last_time_ = time;
++  auto diagnostic = tracker_->diagnostic;
++  diagnostic.input_armors = input.input_armors;
++  diagnostic.valid_armors = input.valid_armors;
++  diagnostic.rejected_type = input.rejected_type;
++  diagnostic.rejected_height = input.rejected_height;
++  diagnostic.rejected_invalid = input.rejected_invalid;
++  if (diagnostic.reason == Diagnostic::NO_INPUT && input.input_armors > 0 && !input.valid_armors)
++    diagnostic.reason = Diagnostic::INPUT_FILTERED;
++  if (diagnostic.measurement_matched) {
++    last_match_wall_ = std::chrono::steady_clock::now();
++    rm_interfaces::msg::Measurement measure;
++    measure.x = tracker_->measurement(0);
++    measure.y = tracker_->measurement(1);
++    measure.z = tracker_->measurement(2);
++    measure.yaw = tracker_->measurement(3);
++    measure_pub_->publish(measure);
++  }
++  rm_interfaces::msg::Target target;
++  target.header.stamp = armors_msg->header.stamp;
++  target.header.frame_id = target_frame_;
++  target.tracking =
++    tracker_->tracker_state == Tracker::TRACKING || tracker_->tracker_state == Tracker::TEMP_LOST;
++  if (target.tracking) {
++    const auto & state = tracker_->target_state;
++    target.id = tracker_->tracked_id;
++    target.armors_num = static_cast<int>(tracker_->tracked_armors_num);
++    target.position.x = state(0);
++    target.velocity.x = state(1);
++    target.position.y = state(2);
++    target.velocity.y = state(3);
++    target.position.z = state(4);
++    target.velocity.z = state(5);
++    target.yaw = state(6);
++    target.v_yaw = state(7);
++    target.radius_1 = state(8);
++    target.radius_2 = tracker_->another_r;
++    target.d_zc = state(9);
++    target.d_za = tracker_->d_za;
++  }
++  armor_target_ = target;
++  target_pub_->publish(target);
++  if (diagnostic_pub_->get_subscription_count()) diagnostic_pub_->publish(diagnostic);
+ }
+ 
+ void ArmorSolverNode::publishMarkers(
+--- before/JF_vision/rm_auto_aim/armor_solver/src/armor_tracker.cpp
++++ after/JF_vision/rm_auto_aim/armor_solver/src/armor_tracker.cpp
+@@ -18,7 +18,9 @@
+ 
+ #include "armor_solver/armor_tracker.hpp"
+ // std
++#include <algorithm>
+ #include <cfloat>
++#include <cmath>
+ #include <memory>
+ #include <string>
+ // ros2
+@@ -34,153 +36,188 @@
+ 
+ namespace fyt::auto_aim
+ {
++namespace
++{
++using Diagnostic = rm_interfaces::msg::TrackerDiagnostics;
++double stampSeconds(const std_msgs::msg::Header & header)
++{
++  return static_cast<double>(header.stamp.sec) + header.stamp.nanosec * 1e-9;
++}
++bool finiteArmor(const Tracker::Armor & armor)
++{
++  const auto & p = armor.pose.position;
++  const auto & q = armor.pose.orientation;
++  const double norm = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
++  return !armor.number.empty() && std::isfinite(p.x) && std::isfinite(p.y) && std::isfinite(p.z) &&
++         std::isfinite(norm) && norm > 1e-12;
++}
++double yawNear(const geometry_msgs::msg::Quaternion & q, double reference)
++{
++  tf2::Quaternion value(q.x, q.y, q.z, q.w);
++  value.normalize();
++  double roll, pitch, yaw;
++  tf2::Matrix3x3(value).getRPY(roll, pitch, yaw);
++  return reference + angles::shortest_angular_distance(reference, yaw);
++}
++}  // namespace
++
+ Tracker::Tracker(double max_match_distance, double max_match_yaw_diff)
+ : tracker_state(LOST),
+-  tracked_id(std::string("")),
+-  measurement(Eigen::VectorXd::Zero(4)),
+-  target_state(Eigen::VectorXd::Zero(9)),
++  tracked_id(""),
++  tracked_armors_num(ArmorsNum::NORMAL_4),
++  measurement(Eigen::VectorXd::Zero(Z_N)),
++  target_state(Eigen::VectorXd::Zero(X_N)),
++  d_za(0),
++  another_r(0.26),
++  d_zc(0),
+   max_match_distance_(max_match_distance),
+   max_match_yaw_diff_(max_match_yaw_diff),
+   detect_count_(0),
+-  lost_count_(0),
+   last_yaw_(0)
+ {
+ }
+ 
++void Tracker::reset() noexcept
++{
++  tracker_state = LOST;
++  tracked_id.clear();
++  tracked_armors_num = ArmorsNum::NORMAL_4;
++  tracked_armor = Armor{};
++  target_state = Eigen::VectorXd::Zero(X_N);
++  measurement = Eigen::VectorXd::Zero(Z_N);
++  detect_count_ = 0;
++  last_update_stamp_ = last_match_stamp_ = -1;
++  last_yaw_ = 0;
++  d_za = d_zc = 0;
++  another_r = 0.26;
++  dt_ = 0.005;
++  if (ekf) ekf->reset(target_state);
++}
++
+ void Tracker::init(const Armors::SharedPtr & armors_msg) noexcept
+ {
+-  if (armors_msg->armors.empty()) {
++  reset();
++  diagnostic = Diagnostic{};
++  diagnostic.header = armors_msg->header;
++  diagnostic.position_residual = diagnostic.yaw_residual = -1;
++  const double stamp = stampSeconds(armors_msg->header);
++  if (!std::isfinite(stamp) || stamp <= 0) {
++    diagnostic.reason = Diagnostic::INVALID_TIME;
+     return;
+   }
+-
+-  // Simply choose the armor that is closest to image center
+-  double min_distance = DBL_MAX;
+-  tracked_armor = armors_msg->armors[0];
++  const Armor * best = nullptr;
+   for (const auto & armor : armors_msg->armors) {
+-    if (armor.distance_to_image_center < min_distance) {
+-      min_distance = armor.distance_to_image_center;
+-      tracked_armor = armor;
++    if (!finiteArmor(armor)) continue;
++    if (!best || armor.distance_to_image_center < best->distance_to_image_center) best = &armor;
++  }
++  if (!best) {
++    diagnostic.reason = Diagnostic::NO_INPUT;
++    return;
++  }
++  tracked_armor = *best;
++  initEKF(tracked_armor);
++  tracked_id = tracked_armor.number;
++  tracked_armors_num = tracked_id == "outpost" ? ArmorsNum::OUTPOST_3 : ArmorsNum::NORMAL_4;
++  tracker_state = DETECTING;
++  last_update_stamp_ = last_match_stamp_ = stamp;
++  diagnostic.reason = Diagnostic::INITIALIZING;
++  diagnostic.state = tracker_state;
++}
++
++void Tracker::update(const Armors::SharedPtr & armors_msg) noexcept
++{
++  diagnostic = Diagnostic{};
++  diagnostic.header = armors_msg->header;
++  diagnostic.position_residual = diagnostic.yaw_residual = -1;
++  const double stamp = stampSeconds(armors_msg->header);
++  const double elapsed = stamp - last_update_stamp_;
++  if (!std::isfinite(stamp) || stamp <= 0 || !std::isfinite(elapsed) || elapsed <= 0) {
++    reset();
++    diagnostic.reason = Diagnostic::INVALID_TIME;
++    diagnostic.state = tracker_state;
++    return;
++  }
++  const double age = stamp - last_match_stamp_;
++  if (elapsed > max_prediction_gap || age > lost_time_thres) {
++    const auto reason = elapsed > max_prediction_gap ? Diagnostic::GAP_RESET : Diagnostic::TIMEOUT;
++    init(armors_msg);
++    diagnostic.reason = reason;
++    return;
++  }
++  dt_ = elapsed;
++  diagnostic.dt = dt_;
++  diagnostic.since_last_match = age;
++  ekf->setPredictFunc(Predict{
++    dt_, tracked_id == "outpost" ? MotionModel::CONSTANT_ROTATION : MotionModel::CONSTANT_VEL_ROT});
++  target_state = ekf->predict();
++  const auto predicted_position = getArmorPositionFromState(target_state);
++  const Armor * selected = nullptr;
++  double min_position_diff = DBL_MAX, selected_yaw = 0, yaw_diff = DBL_MAX;
++  int same_id_count = 0;
++  for (const auto & armor : armors_msg->armors) {
++    if (armor.number != tracked_id || !finiteArmor(armor)) continue;
++    ++same_id_count;
++    const auto & p = armor.pose.position;
++    const double error = (predicted_position - Eigen::Vector3d(p.x, p.y, p.z)).norm();
++    if (error < min_position_diff) {
++      selected = &armor;
++      min_position_diff = error;
++      selected_yaw = yawNear(armor.pose.orientation, target_state(6));
++      yaw_diff = std::abs(selected_yaw - target_state(6));
+     }
+   }
+-
+-  initEKF(tracked_armor);
+-  FYT_INFO("armor_solver", "Init EKF!");
+-
+-  tracked_id = tracked_armor.number;
+-  tracker_state = DETECTING;
+-
+-  if (tracked_id == "outpost") {
+-    tracked_armors_num = ArmorsNum::OUTPOST_3;
+-  } else {
+-    tracked_armors_num = ArmorsNum::NORMAL_4;
+-  }
+-}
+-
+-void Tracker::update(const Armors::SharedPtr & armors_msg) noexcept
+-{
+-  // KF predict
+-  Eigen::VectorXd ekf_prediction = ekf->predict();
+-
++  diagnostic.reason = armors_msg->armors.empty() ? Diagnostic::NO_INPUT : Diagnostic::NO_SAME_ID;
+   bool matched = false;
+-  // Use KF prediction as default target state if no matched armor is found
+-  target_state = ekf_prediction;
+-
+-  if (!armors_msg->armors.empty()) {
+-    // Find the closest armor with the same id
+-    Armor same_id_armor;
+-    int same_id_armors_count = 0;
+-    auto predicted_position = getArmorPositionFromState(ekf_prediction);
+-    double min_position_diff = DBL_MAX;
+-    double yaw_diff = DBL_MAX;
+-    for (const auto & armor : armors_msg->armors) {
+-      // Only consider armors with the same id
+-      if (armor.number == tracked_id) {
+-        same_id_armor = armor;
+-        same_id_armors_count++;
+-        // Calculate the difference between the predicted position and the
+-        // current armor position
+-        auto p = armor.pose.position;
+-        Eigen::Vector3d position_vec(p.x, p.y, p.z);
+-        double position_diff = (predicted_position - position_vec).norm();
+-        if (position_diff < min_position_diff) {
+-          // Find the closest armor
+-          min_position_diff = position_diff;
+-          yaw_diff = abs(orientationToYaw(armor.pose.orientation) - ekf_prediction(6));
+-          tracked_armor = armor;
+-          // Update tracked armor type
+-          if (tracked_id == "outpost") {
+-            tracked_armors_num = ArmorsNum::OUTPOST_3;
+-          } else {
+-            tracked_armors_num = ArmorsNum::NORMAL_4;
+-          }
+-        }
+-      }
++  if (selected) {
++    diagnostic.position_residual = min_position_diff;
++    diagnostic.yaw_residual = yaw_diff;
++    if (min_position_diff < max_match_distance_ && yaw_diff < max_match_yaw_diff_) {
++      tracked_armor = *selected;
++      last_yaw_ = selected_yaw;
++      const auto & p = selected->pose.position;
++      measurement = Eigen::Vector4d(p.x, p.y, p.z, selected_yaw);
++      target_state = ekf->update(measurement);
++      matched = true;
++      diagnostic.reason = Diagnostic::MATCHED;
++    } else if (same_id_count == 1 && yaw_diff > max_match_yaw_diff_) {
++      tracked_armor = *selected;
++      handleArmorJump(*selected);
++      diagnostic.reason = Diagnostic::ARMOR_JUMP;
++    } else {
++      diagnostic.reason =
++        min_position_diff >= max_match_distance_ ? Diagnostic::POSITION_GATE : Diagnostic::YAW_GATE;
+     }
+-
+-    // Check if the distance and yaw difference of closest armor are within the
+-    // threshold
+-    if (min_position_diff < max_match_distance_ && yaw_diff < max_match_yaw_diff_) {
+-      // Matched armor found
+-      matched = true;
+-      auto p = tracked_armor.pose.position;
+-      // Update EKF
+-      double measured_yaw = orientationToYaw(tracked_armor.pose.orientation);
+-      measurement = Eigen::Vector4d(p.x, p.y, p.z, measured_yaw);
+-      target_state = ekf->update(measurement);
+-    } else if (same_id_armors_count == 1 && yaw_diff > max_match_yaw_diff_) {
+-      // Matched armor not found, but there is only one armor with the same id
+-      // and yaw has jumped, take this case as the target is spinning and armor
+-      // jumped
+-      handleArmorJump(same_id_armor);
+-    } else {
+-      // No matched armor found
+-      FYT_WARN("armor_solver", "No matched armor found!");
+-    }
+-  }
+-
+-  // Prevent radius from spreading
+-  if (target_state(8) < 0.12) {
+-    target_state(8) = 0.12;
++  }
++  if (target_state(8) < 0.12 || target_state(8) > 0.4) {
++    target_state(8) = std::clamp(target_state(8), 0.12, 0.4);
+     ekf->setState(target_state);
+-  } else if (target_state(8) > 0.4) {
+-    target_state(8) = 0.4;
+-    ekf->setState(target_state);
+-  }
+-
+-  // Tracking state machine
+-  if (tracker_state == DETECTING) {
+-    if (matched) {
+-      detect_count_++;
++  }
++  const bool was_temporarily_lost = tracker_state == TEMP_LOST;
++  if (matched) {
++    last_match_stamp_ = stamp;
++    diagnostic.since_last_match = 0;
++    if (tracker_state == DETECTING) {
++      ++detect_count_;
+       if (detect_count_ > tracking_thres) {
++        tracker_state = TRACKING;
+         detect_count_ = 0;
+-        tracker_state = TRACKING;
+-        FYT_DEBUG("armor_solver", "Tracker state: TRACKING {}", tracked_id);
+-      }
+-    } else {
+-      detect_count_ = 0;
+-      tracker_state = LOST;
+-      FYT_DEBUG("armor_solver", "Tracker state: LOST {}", tracked_id);
+-    }
+-  } else if (tracker_state == TRACKING) {
+-    if (!matched) {
+-      tracker_state = TEMP_LOST;
+-      lost_count_++;
+-      FYT_DEBUG("armor_solver", "Tracker state: TEMP_LOST {}", tracked_id);
+-    }
+-  } else if (tracker_state == TEMP_LOST) {
+-    if (!matched) {
+-      lost_count_++;
+-      if (lost_count_ > lost_thres) {
+-        lost_count_ = 0;
+-        tracker_state = LOST;
+-        FYT_DEBUG("armor_solver", "Tracker state: LOST {}", tracked_id);
++      } else {
++        diagnostic.reason = Diagnostic::CONFIRMING;
+       }
+     } else {
+       tracker_state = TRACKING;
+-      lost_count_ = 0;
+-      FYT_DEBUG("armor_solver", "Tracker state: TRACKING {}", tracked_id);
+     }
+-  }
++  } else if (tracker_state == DETECTING) {
++    reset();
++  } else {
++    tracker_state = TEMP_LOST;
++  }
++  diagnostic.measurement_matched = matched;
++  diagnostic.resumed = matched && was_temporarily_lost;
++  diagnostic.prediction_only =
++    !matched && tracker_state == TEMP_LOST && diagnostic.reason != Diagnostic::ARMOR_JUMP;
++  diagnostic.state = tracker_state;
++  if (tracker_state != LOST) last_update_stamp_ = stamp;
+ }
+ 
+ void Tracker::initEKF(const Armor & a) noexcept
+@@ -200,7 +237,7 @@
+   d_za = 0, d_zc = 0, another_r = r;
+   target_state << xc, 0, yc, 0, zc, 0, yaw, 0, r, d_zc;
+ 
+-  ekf->setState(target_state);
++  ekf->reset(target_state);
+ }
+ 
+ void Tracker::handleArmorJump(const Armor & current_armor) noexcept
+--- before/JF_vision/rm_interfaces/CMakeLists.txt
++++ after/JF_vision/rm_interfaces/CMakeLists.txt
+@@ -21,6 +21,7 @@
+   "msg/ChassisCmd.msg"
+   "msg/DebugArmor.msg"
+   "msg/DebugArmors.msg"
++  "msg/TrackerDiagnostics.msg"
+   "msg/DebugRuneAngle.msg"
+   "msg/Measurement.msg"
+   "msg/JudgeSystemData.msg"
+--- before/JF_vision/rm_interfaces/msg/DebugArmors.msg
++++ after/JF_vision/rm_interfaces/msg/DebugArmors.msg
+@@ -16,4 +16,20 @@
+ uint32 selected_candidates
+ uint32 pose_outputs
+ bool pose_available
++# Per-frame single-target selection outcome; retained predictions are not measurements.
++uint8 SELECTION_BYPASSED=0
++uint8 SELECTION_SELECTED=1
++uint8 SELECTION_CONFIRMING=2
++uint8 SELECTION_NO_CANDIDATES=3
++uint8 SELECTION_INVALID_CANDIDATES=4
++uint8 SELECTION_ASSOCIATION_REJECTED=5
++uint8 SELECTION_AMBIGUOUS=6
++uint8 SELECTION_INVALID_CONTEXT=7
++uint8 selection_status
++bool selection_prediction_used
++bool selection_resumed
++bool selection_lock_retained
++float64 selection_age
++uint32 selection_valid_candidates
++uint32 selection_association_rejections
+ DebugArmor[] data
+--- before/JF_vision/rm_utils/include/rm_utils/math/extended_kalman_filter.hpp
++++ after/JF_vision/rm_utils/include/rm_utils/math/extended_kalman_filter.hpp
+@@ -27,7 +27,8 @@
+ // ceres
+ #include <ceres/jet.h>
+ 
+-namespace fyt {
++namespace fyt
++{
+ 
+ // Extended Kalman Filter with auto differentiation
+ // N_X: state vector dimension
+@@ -35,7 +36,8 @@
+ // PredicFunc: process nonlinear vector function
+ // MeasureFunc: observation nonlinear vector function
+ template <int N_X, int N_Z, class PredicFunc, class MeasureFunc>
+-class ExtendedKalmanFilter {
++class ExtendedKalmanFilter
++{
+ public:
+   ExtendedKalmanFilter() = default;
+ 
+@@ -47,27 +49,41 @@
+   using MatrixZ1 = Eigen::Matrix<double, N_Z, 1>;
+ 
+   using UpdateQFunc = std::function<MatrixXX()>;
+-  using UpdateRFunc = std::function<MatrixZZ(const MatrixZ1 &z)>;
++  using UpdateRFunc = std::function<MatrixZZ(const MatrixZ1 & z)>;
+ 
+-  explicit ExtendedKalmanFilter(const PredicFunc &f,
+-                                const MeasureFunc &h,
+-                                const UpdateQFunc &u_q,
+-                                const UpdateRFunc &u_r,
+-                                const MatrixXX &P0) noexcept
+-  : f(f), h(h), update_Q(u_q), update_R(u_r), P_post(P0) {
++  explicit ExtendedKalmanFilter(
++    const PredicFunc & f, const MeasureFunc & h, const UpdateQFunc & u_q, const UpdateRFunc & u_r,
++    const MatrixXX & P0) noexcept
++  : f(f), h(h), update_Q(u_q), update_R(u_r), P_pri(P0), P_post(P0), P_initial(P0)
++  {
+     F = MatrixXX::Zero();
+     H = MatrixZX::Zero();
+   }
+ 
+   // Set the initial state
+-  void setState(const MatrixX1 &x0) noexcept { x_post = x0; }
++  void setState(const MatrixX1 & x0) noexcept
++  {
++    x_post = x0;
++    x_pri = x0;
++  }
+ 
+-  void setPredictFunc(const PredicFunc &f) noexcept { this->f = f; }
++  // A new target starts with its own uncertainty, not the preceding target's.
++  void reset(const MatrixX1 & x0) noexcept
++  {
++    setState(x0);
++    P_post = P_initial;
++    P_pri = P_initial;
++  }
+ 
+-  void setMeasureFunc(const MeasureFunc &h) noexcept { this->h = h; }
++  const MatrixXX & covariance() const noexcept { return P_post; }
++
++  void setPredictFunc(const PredicFunc & f) noexcept { this->f = f; }
++
++  void setMeasureFunc(const MeasureFunc & h) noexcept { this->h = h; }
+ 
+   // Compute a predicted state
+-  MatrixX1 predict() noexcept {
++  MatrixX1 predict() noexcept
++  {
+     ceres::Jet<double, N_X> x_e_jet[N_X];
+     for (int i = 0; i < N_X; ++i) {
+       x_e_jet[i].a = x_post[i];
+@@ -85,12 +101,14 @@
+     Q = update_Q();
+     P_pri = F * P_post * F.transpose() + Q;
+     x_post = x_pri;
++    P_post = P_pri;
+ 
+     return x_pri;
+   }
+ 
+   // Update the estimated state based on measurement
+-  MatrixX1 update(const MatrixZ1 &z) noexcept {
++  MatrixX1 update(const MatrixZ1 & z) noexcept
++  {
+     ceres::Jet<double, N_X> x_p_jet[N_X];
+     for (int i = 0; i < N_X; i++) {
+       x_p_jet[i].a = x_pri[i];
+@@ -107,8 +125,9 @@
+ 
+     R = update_R(z);
+     K = P_pri * H.transpose() * (H * P_pri * H.transpose() + R).inverse();
+-    x_post = x_post + K * (z - z_pri);
+-    P_post = (MatrixXX::Identity() - K * H) * P_pri;
++    x_post = x_pri + K * (z - z_pri);
++    const MatrixXX correction = MatrixXX::Identity() - K * H;
++    P_post = correction * P_pri * correction.transpose() + K * R * K.transpose();
+     return x_post;
+   }
+ 
+@@ -130,6 +149,7 @@
+   MatrixXX P_pri;
+   // Posteriori error estimate covariance matrix
+   MatrixXX P_post;
++  MatrixXX P_initial;
+ 
+   // Kalman gain
+   MatrixXZ K;
+--- before/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
++++ after/JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml
+@@ -57,6 +57,7 @@
+       enabled: true # Keep multiple candidates; publish/draw at most one verified current target.
+       motion_enabled: true # Lightweight image-plane Kalman association; old tracking stays off.
+       prediction_horizon: 0.10 # Seconds since the last accepted real observation.
++      recovery_timeout: 0.20 # After a missed frame: unique match near the bounded horizon endpoint.
+       max_prediction_scale: 2.0 # Maximum predicted displacement in previous quad diagonals.
+       measurement_noise_px: 2.0 # Center measurement standard deviation, pixels.
+       acceleration_noise: 3000.0 # Image-plane acceleration standard deviation, pixels/s^2.
+--- before/JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml
++++ after/JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml
+@@ -21,7 +21,8 @@
+       max_match_yaw_diff: 1.0
+ 
+       tracking_thres: 2
+-      lost_time_thres: 1.0
++      lost_time_thres: 1.0 # Seconds since the last matched measurement.
++      max_prediction_gap: 0.25 # Reinitialize after a long image-stream interruption.
+     
+     solver:
+       prediction_delay: 0.0
+--- before/scripts/diagnose_detection.py
++++ after/scripts/diagnose_detection.py
+@@ -14,6 +14,11 @@
+ from rclpy.qos import qos_profile_sensor_data
+ from rm_interfaces.msg import Armors, DebugArmors
+ from rosidl_runtime_py.convert import message_to_ordereddict
++
++try:
++    from rm_interfaces.msg import TrackerDiagnostics
++except ImportError:
++    TrackerDiagnostics = None
+ 
+ 
+ REJECTION_REASONS = {
+@@ -36,6 +41,57 @@
+     'foreground_components', 'classified_candidates', 'filtered_candidates',
+     'selected_candidates', 'pose_outputs',
+ )
++SELECTION_REASONS = {
++    0: 'bypassed', 1: 'selected', 2: 'confirming', 3: 'no_candidates',
++    4: 'invalid_candidates', 5: 'association_rejected', 6: 'ambiguous',
++    7: 'invalid_context',
++}
++SELECTION_LABELS = {
++    'bypassed': '选择器关闭', 'selected': '本帧目标已输出', 'confirming': '首次确认中',
++    'no_candidates': '无候选', 'invalid_candidates': '候选坐标或类型无效',
++    'association_rejected': '位置、尺度或角点关联拒绝', 'ambiguous': '候选歧义',
++    'invalid_context': '时间戳或图像上下文异常',
++}
++TRACKER_REASONS = {
++    0: 'no_input', 1: 'initializing', 2: 'confirming', 3: 'matched',
++    4: 'no_same_id', 5: 'position_gate', 6: 'yaw_gate', 7: 'armor_jump',
++    8: 'invalid_time', 9: 'gap_reset', 10: 'tf_error', 11: 'input_filtered',
++    12: 'timeout',
++}
++TRACKER_STATES = {0: 'lost', 1: 'detecting', 2: 'tracking', 3: 'temporary_loss'}
++STAGE_LABELS = {
++    'no_foreground': '无数字前景', 'coarse_filters': '连通域粗筛拒绝',
++    'classification': '数字分类未通过', 'candidate_filters': '类别或轮廓过滤拒绝',
++    'temporal_confirmation': '首次连续确认中',
++    'association_rejected': '二维位置、尺度或角点关联拒绝',
++    'association_ambiguous': '二维候选歧义',
++    'selection_invalid_candidates': '二维候选无效',
++    'selection_invalid_context': '二维时间戳或图像上下文异常',
++    'selection_no_candidates': '二维无可关联候选',
++    'temporal_confirmation_or_association': '旧版二维确认或关联未输出',
++    'pose_unavailable': '标定或尺寸条件导致PnP不可用',
++    'pose_filtering': '二维已有框，但PnP未输出位姿', 'pose_output': 'PnP已有位姿',
++}
++TRACKER_LABELS = {
++    'no_input': '无PnP输入', 'initializing': '三维初始化',
++    'confirming': '三维首次确认中', 'matched': '三维测量匹配',
++    'no_same_id': '三维目标编号不匹配', 'position_gate': '三维位置门限拒绝',
++    'yaw_gate': '三维角度门限拒绝', 'armor_jump': '换板状态调整',
++    'invalid_time': '时间戳异常', 'gap_reset': '长时间间隔重置',
++    'tf_error': '坐标转换失败', 'input_filtered': '三维输入类型、高度或数值过滤',
++    'timeout': '三维跟踪超时',
++}
++PAIR_LABELS = {
++    'paired_frames': '相同图像时间戳配对帧数',
++    '2d_selected_but_pnp_filtered': '二维已输出但PnP拒绝',
++    '2d_selected_but_pose_unavailable': '二维已输出但PnP不可用',
++    'pnp_output_backend_matched': 'PnP已有位姿且三维匹配成功',
++    'pnp_output_backend_initializing_or_confirming': 'PnP已有位姿且三维正在首次确认',
++    'pnp_output_backend_armor_jump': 'PnP已有位姿且三维处理换板',
++    'pnp_output_but_backend_rejected': 'PnP已有位姿但三维未匹配',
++    'backend_prediction_only': '三维仅预测、没有本帧测量更新',
++    'backend_resumed': '三维短时丢失后已续接',
++}
+ 
+ 
+ def parameter_value(value):
+@@ -62,10 +118,79 @@
+     if msg.filtered_candidates == 0:
+         return 'candidate_filters'
+     if msg.selected_candidates == 0:
+-        return 'temporal_confirmation_or_association'
++        return {
++            2: 'temporal_confirmation', 3: 'selection_no_candidates',
++            4: 'selection_invalid_candidates', 5: 'association_rejected',
++            6: 'association_ambiguous', 7: 'selection_invalid_context',
++        }.get(getattr(msg, 'selection_status', None), 'temporal_confirmation_or_association')
+     if not msg.pose_available:
+         return 'pose_unavailable'
+     return 'pose_filtering' if msg.pose_outputs == 0 else 'pose_output'
++
++
++class TrackingPairs:
++    """Pair scalar summaries by image stamp, with bounded out-of-order storage."""
++
++    def __init__(self, capacity=128):
++        self.capacity = capacity
++        self.detector = OrderedDict()
++        self.tracker = OrderedDict()
++        self.completed = OrderedDict()
++        self.counts = Counter()
++        self.backend_rejections = Counter()
++        self.evicted = Counter()
++
++    def add(self, source, msg):
++        stamp = msg.header.stamp
++        key = (stamp.sec, stamp.nanosec)
++        if key in self.completed:
++            return
++        pending = self.detector if source == 'detector' else self.tracker
++        if source == 'detector':
++            pending[key] = (msg.selected_candidates, msg.pose_outputs, msg.pose_available)
++        else:
++            pending[key] = (msg.reason, msg.state, msg.measurement_matched,
++                            msg.resumed, msg.prediction_only)
++        while len(pending) > self.capacity:
++            pending.popitem(last=False)
++            self.evicted[source] += 1
++        if key not in self.detector or key not in self.tracker:
++            return
++        selected, poses, pose_available = self.detector.pop(key)
++        reason, state, matched, resumed, predicted = self.tracker.pop(key)
++        self.completed[key] = True
++        while len(self.completed) > self.capacity:
++            self.completed.popitem(last=False)
++        self.counts['paired_frames'] += 1
++        if selected and not poses:
++            self.counts['2d_selected_but_pnp_filtered' if pose_available else
++                        '2d_selected_but_pose_unavailable'] += 1
++        if poses:
++            if matched:
++                self.counts['pnp_output_backend_matched'] += 1
++            elif reason in (1, 2, 9, 12) and state in (0, 1):
++                self.counts['pnp_output_backend_initializing_or_confirming'] += 1
++            elif reason == 7:
++                self.counts['pnp_output_backend_armor_jump'] += 1
++            else:
++                self.counts['pnp_output_but_backend_rejected'] += 1
++                self.backend_rejections[TRACKER_REASONS.get(reason, 'unknown')] += 1
++        if predicted:
++            self.counts['backend_prediction_only'] += 1
++        if resumed:
++            self.counts['backend_resumed'] += 1
++
++    def report(self):
++        return {
++            'counts': dict(self.counts),
++            'counts_zh': {PAIR_LABELS.get(key, key): value for key, value in self.counts.items()},
++            'backend_rejection_reasons': dict(self.backend_rejections),
++            'unpaired_buffered': {'detector': len(self.detector), 'tracker': len(self.tracker)},
++            'unpaired_evicted': dict(self.evicted),
++            'buffer_capacity_per_source': self.capacity,
++            'note': '仅相同图像时间戳配对；三维已转换为odom，frame_id可与相机不同。'
++                    '未配对或未收到后端消息不代表后端成功。',
++        }
+ 
+ 
+ class FailureSamples:
+@@ -172,6 +297,10 @@
+     failure_samples = FailureSamples(args.failure_samples, bridge)
+     counts, candidates, classified, accepted, detected = [Counter() for _ in range(5)]
+     stage_totals, rejection_reasons, pose_status, stage_drop_frames = [Counter() for _ in range(4)]
++    selection_reasons, selection_totals = Counter(), Counter()
++    tracker_reasons, tracker_states, tracker_totals = Counter(), Counter(), Counter()
++    tracker_ranges = {}
++    tracking_pairs = TrackingPairs()
+     structured_frames = 0
+     metric_ranges = {}
+     numbers = Counter()
+@@ -188,6 +317,16 @@
+             'digit.allowed_numbers', 'digit.min_number_aspect_ratio',
+             'digit.max_number_aspect_ratio', 'digit.min_fill_ratio', 'digit.max_fill_ratio',
+             'digit.min_area', 'digit.min_side',
++            'selection.enabled', 'selection.motion_enabled', 'selection.prediction_horizon',
++            'selection.recovery_timeout', 'selection.lost_timeout',
++            'selection.max_prediction_scale', 'selection.measurement_noise_px',
++            'selection.acceleration_noise', 'selection.min_observations',
++            'selection.confirm_time', 'selection.center_gate_px', 'selection.center_gate_scale',
++        ],
++        '/armor_solver': [
++            'tracker.lost_time_thres', 'tracker.tracking_thres',
++            'tracker.max_match_distance', 'tracker.max_match_yaw_diff',
++            'tracker.max_prediction_gap',
+         ],
+     }
+     if not args.counters_only:
+@@ -216,6 +355,15 @@
+                     rejection_reasons['coarse_' + reason] += getattr(msg, 'rejected_' + reason, 0)
+                 pose_status['available_frames' if msg.pose_available else 'unavailable_frames'] += 1
+                 stage_drop_frames[frame_stage(msg)] += 1
++                tracking_pairs.add('detector', msg)
++                if hasattr(msg, 'selection_status'):
++                    selection_reasons[SELECTION_REASONS.get(msg.selection_status, 'unknown')] += 1
++                    selection_totals['diagnostic_frames'] += 1
++                    for field in ('prediction_used', 'resumed', 'lock_retained'):
++                        selection_totals[field + '_frames'] += bool(
++                            getattr(msg, 'selection_' + field, False))
++                    for field in ('valid_candidates', 'association_rejections'):
++                        selection_totals[field] += getattr(msg, 'selection_' + field, 0)
+             else:
+                 stage_totals['filtered_candidates'] += filtered_count
+             for item in msg.data:
+@@ -236,6 +384,22 @@
+         elif topic == '/armor_detector/armors':
+             detected[len(msg.armors)] += 1
+             numbers.update(item.number for item in msg.armors)
++        elif topic == '/armor_solver/debug_tracking':
++            tracker_reasons[TRACKER_REASONS.get(msg.reason, 'unknown')] += 1
++            tracker_states[TRACKER_STATES.get(msg.state, 'unknown')] += 1
++            tracker_totals['frames'] += 1
++            for field in ('input_armors', 'valid_armors', 'rejected_type',
++                          'rejected_height', 'rejected_invalid'):
++                tracker_totals[field] += getattr(msg, field)
++            for field in ('measurement_matched', 'resumed', 'prediction_only'):
++                tracker_totals[field + '_frames'] += bool(getattr(msg, field))
++            for field in ('dt', 'since_last_match', 'position_residual', 'yaw_residual'):
++                value = getattr(msg, field)
++                if math.isfinite(value) and value >= 0:
++                    bounds = tracker_ranges.setdefault(field, {'min': value, 'max': value})
++                    bounds['min'] = min(bounds['min'], value)
++                    bounds['max'] = max(bounds['max'], value)
++            tracking_pairs.add('tracker', msg)
+         elif topic == '/image_raw' and time.monotonic() - last_image_sample >= 0.15:
+             last_image_sample = time.monotonic()
+             try:
+@@ -256,6 +420,8 @@
+         '/armor_detector/armors': Armors,
+         '/armor_detector/debug_armors': DebugArmors,
+     }
++    if TrackerDiagnostics is not None:
++        topics['/armor_solver/debug_tracking'] = TrackerDiagnostics
+     if not args.counters_only:
+         topics.update({
+             '/image_raw': Image,
+@@ -288,6 +454,19 @@
+         'rejection_reasons': {name: count for name, count in rejection_reasons.items() if count},
+         'pose_status': dict(pose_status),
+         'stage_drop_frames': dict(stage_drop_frames),
++        'stage_drop_frames_zh': {STAGE_LABELS.get(key, key): value
++                                 for key, value in stage_drop_frames.items()},
++        'selection_reasons': dict(selection_reasons),
++        'selection_reasons_zh': {SELECTION_LABELS.get(key, key): value
++                                  for key, value in selection_reasons.items()},
++        'selection_totals': dict(selection_totals),
++        'tracker_reasons': dict(tracker_reasons),
++        'tracker_reasons_zh': {TRACKER_LABELS.get(key, key): value
++                              for key, value in tracker_reasons.items()},
++        'tracker_states': dict(tracker_states),
++        'tracker_totals': dict(tracker_totals),
++        'tracker_metric_ranges': tracker_ranges,
++        'same_stamp_pipeline': tracking_pairs.report(),
+         'classified_candidate_metric_ranges': metric_ranges,
+         'structured_diagnostic_frames': structured_frames,
+         'failure_samples': failure_samples.records,
+@@ -347,24 +526,45 @@
+                     'odom', raw.header.frame_id, stamp))
+             except Exception as error:
+                 report['tf'][label] = {'error': str(error)}
+-    publisher_topics = (list(topics) if args.counters_only else
+-                        ['/image_raw', '/armor_detector/result_img', '/recive_angle_'])
++    publisher_topics = list(topics)
++    # Query the graph even if the local environment lacks the new message type.
++    if '/armor_solver/debug_tracking' not in publisher_topics:
++        publisher_topics.append('/armor_solver/debug_tracking')
+     for topic in publisher_topics:
+         report['publishers'][topic] = [
+             {'node': endpoint.node_name, 'namespace': endpoint.node_namespace,
+              'type': endpoint.topic_type}
+             for endpoint in node.get_publishers_info_by_topic(topic)
+         ]
+-    for topic in ['/recive_angle_', '/armor_detector/debug_armors', '/armor_detector/armors']:
++    for topic in ['/recive_angle_', '/armor_detector/debug_armors', '/armor_detector/armors',
++                  '/armor_solver/debug_tracking']:
+         if topic in latest:
+             report[topic] = message_to_ordereddict(latest[topic])
++    warnings = []
++    if not selection_totals['diagnostic_frames']:
++        warnings.append('未收到新版二维关联原因字段；可能是旧节点尚未重启、debug关闭或无数据。')
++    if TrackerDiagnostics is None:
++        warnings.append('当前环境未安装TrackerDiagnostics；请编译rm_interfaces并重新加载环境。')
++    elif not tracker_totals['frames']:
++        warnings.append('未收到三维跟踪诊断；请检查后端节点、debug_tracking发布者及是否已重启新版。'
++                        '不能据此判断三维全部通过。')
++    if not tracking_pairs.counts['paired_frames']:
++        warnings.append('没有相同时间戳的前后端诊断配对，暂不能判定PnP之后的具体丢失原因。')
++    report['diagnostic_warnings'] = warnings
+     (output / 'summary.json').write_text(json.dumps(report, indent=2, ensure_ascii=False))
+     print('收到消息：', dict(counts))
+     print('每帧通过分类的数字：', dict(classified))
+     print('每帧通过轮廓过滤的数字：', dict(accepted))
+     print('各阶段总数：', dict(stage_totals))
+     print('拒绝原因（候选计数）：', report['rejection_reasons'])
+-    print('各帧停止阶段：', report['stage_drop_frames'])
++    print('各帧停止阶段：', report['stage_drop_frames_zh'])
++    print('二维确认/关联原因（帧）：', report['selection_reasons_zh'])
++    print('二维预测参与/短时续接（帧）：', report['selection_totals'])
++    print('三维跟踪原因（帧）：', report['tracker_reasons_zh'])
++    print('三维测量匹配/纯预测/续接（帧）：', report['tracker_totals'])
++    print('同时间戳前后端配对：', report['same_stamp_pipeline']['counts_zh'])
++    for warning in warnings:
++        print('诊断提示：', warning)
+     if args.failure_samples:
+         print('已保存同帧失败图：', [item['image'] for item in failure_samples.records])
+         if failure_samples.reference is None:
+--- before/README.md
++++ after/README.md
+@@ -132,9 +132,11 @@
+ 
+ 预览与检测采用不同分辨率：`/image_raw` 和 `CameraInfo` 继续为1440×1080，检测、四角、PnP使用原始坐标；`/armor_detector/result_img` 仅供显示，默认输出1280×720、最高30Hz。完整4:3图像等比缩为960×720，左右各留160像素黑边。`preview_image.hpp` 负责等比缩放和输出节流；`scripts/view_image.py` 默认优先订阅对应 `/compressed` 端点、只解码最新一帧，无压缩发布者时回退原图。720p预览不能作为原始标定图重新送入PnP。
+ 
+-背景过滤默认只放行 `digit.allowed_numbers: ["3"]`，分类阈值为0.85；检查前景面积占旋转包围框的比例0.15～0.90，数字转正后的宽高比0.20～1.88。上限从1.10改为1.88：以实物比例6.25/10.2和原下限0.20作弱透视近似，减小左右侧转与上下俯仰的过滤不对称；它不是实机可视角度保证，也不能修复梯形形变、分割断笔或分类失败。候选仍保留最多64个供筛选。轻量选择器首次至少连续2帧并满足0.04秒确认；已有连续观测后维护图像中心横纵位置和速度，用相机时间戳预测下一帧的匹配位置，结合有上限的不确定性扩门，保留数字、尺度、语义角点及歧义检查。预测匹配优先，原位置门限作为急停/反向的保守兜底。外推最多0.10秒，预测偏移最多为上次框对角线的2倍；漏检不刷新最后观测时间，0.25秒未接回后重新确认。全图检测和分类推理次数不变，预测只参与现有候选关联，输出四点始终来自当前帧；缺失或歧义时不画旧框或预测框，不向PnP补造位姿。实际快速运动续接、背景抑制和远处召回仍需现场比较。
+-
+-`DebugArmors` 包含原图时间戳、粗筛拒绝计数、分类通过数、轮廓过滤通过数、二维确认/选择后数量和PnP输出数量；每个候选带拒绝原因、宽高比和前景占比。前景面积复用连通域已有计数，默认轮廓路径每候选只评估一次；没有调试订阅者时不发布该消息，不逐帧打印日志。`scripts/diagnose_detection.py --counters-only` 只收集结构化计数，不订阅图像或TF。
++背景过滤默认只放行 `digit.allowed_numbers: ["3"]`，分类阈值为0.85；检查前景面积占旋转包围框的比例0.15～0.90，数字转正后的宽高比0.20～1.88。上限从1.10改为1.88：以实物比例6.25/10.2和原下限0.20作弱透视近似，减小左右侧转与上下俯仰的过滤不对称；它不是实机可视角度保证，也不能修复梯形形变、分割断笔或分类失败。候选仍保留最多64个供筛选。轻量选择器首次至少连续2帧并满足0.04秒确认；已有连续观测后维护图像中心横纵位置和速度，用相机时间戳预测下一帧的匹配位置，结合有上限的不确定性扩门，保留数字、尺度、语义角点及歧义检查。预测匹配优先，原位置门限作为急停/反向的保守兜底。外推最多0.10秒，预测偏移最多为上次框对角线的2倍；已锁定且确有漏帧时，距上次实测0.10～0.20秒内可在受限区域接受唯一有效候选，直接续接身份。此时匹配中心固定在最多0.10秒的预测位置，不再向远处外推；数字、尺度、语义角点检查继续生效。漏检不刷新最后观测时间，0.25秒未接回后重新确认。全图检测和分类推理次数不变，预测只参与现有候选关联，输出四点始终来自当前帧；缺失或歧义时不画旧框或预测框，不向PnP补造位姿。实际快速运动续接、背景抑制和远处召回仍需现场比较。
++
++`DebugArmors` 包含原图时间戳、粗筛/分类/轮廓/二维选择/PnP计数，新增选择状态可区分首次确认、无候选、无效候选、关联拒绝、歧义和上下文异常，并记录是否使用预测、保留身份或成功续接。`/armor_solver/debug_tracking` 则报告三维输入过滤、位置/角度关联拒绝、测量匹配、纯预测、续接及时间异常。`scripts/diagnose_detection.py --counters-only` 只收集轻量计数，按原图时间戳有界配对前后端，区分“已有二维但无PnP”和“PnP已有位姿但三维未接受”；不订阅图像或TF，不逐帧打印。没有调试订阅者时节点不发布对应诊断消息；主题没有数据会明确提示，不能算作全部通过。
++
++后端EKF按有效图像时间间隔推进，并累计连续漏测期间的不确定性；重新捕获时同时重置状态和初始协方差，Q中z/yaw系数按各自配置构造。丢失按距最后成功测量的实际时间判断，短时丢失状态 `TEMP_LOST` 匹配到有效观测后直接恢复 `TRACKING`；重复、倒序或长停顿输入分别拒绝或重置，避免沿用过期速度。原有车体匀速/自旋模型保留，急加速和图像模糊的实机效果仍需比较。
+ 
+ 诊断命令加 `--failure-samples 8` 可保存有界数量的失败阶段原图，与同时间戳、同光学frame的DebugArmors配对，避免只保留到容易识别的首帧/亮帧。先观察有效数字，再保留1秒内位置/面积接近它的失败候选；每阶段最多2张，排除无前景和正常输出帧。仅显式采样时启用，不改变正常检测路径。候选失败不等于真实目标失败，配对图片仍需人工判断。
+ 
+--- before/read.md
++++ after/read.md
+@@ -182,9 +182,9 @@
+ 
+ 识别结果默认输出1280×720，最高30帧/秒；查看器优先使用压缩传输，启动命令保持原样。720p只影响显示，完整视野、原始1440×1080图像、内参和检测坐标保持对应。30帧/秒是输出上限，实际帧率取决于检测耗时与机器负载。修改代码后先停止旧自瞄和旧预览，再执行终端A/C的原命令；只启动一套自瞄。
+ 
+-当前最多显示一个绿色框，来自本帧有效轮廓。独立轻量选择器首次至少连续2帧且满足0.04秒确认；获得连续观测后，使用图像中心位置/速度卡尔曼及相机时间戳预测匹配位置，保留数字、尺度、语义角点和歧义检查，急停/反向时可在原位置门限内保守续接。预测外推最多0.10秒、偏移最多为上次框对角线的2倍；短时漏检保留身份但不刷新最后观测时间，0.25秒未接回后重新严格确认。全图检测和分类推理次数保持不变。预测只用于关联，不补画旧绿框、不显示预测框、不把预测四点送入PnP；旧多目标二维跟踪分支仍关闭。`/armor_detector/armors` 仍可能因PnP误差门限而为空；下游 `/armor_solver/target` 的 `tracking=true` 仍可能来自其原有短时预测，本轮未修改三维EKF。
+-
+-本轮二维修改用于改善快速移动时的同目标续接，真实快速运动效果仍需实机比较，不能据此认定背景误识别或距离漏检已经解决。轮廓包围框是虚拟四角，斜视时存在透视近似误差；先观察完整数字、点号和框的变化，再用已知距离检查测距。
++当前最多显示一个绿色框，来自本帧有效轮廓。独立轻量选择器首次至少连续2帧且满足0.04秒确认；获得连续观测后，使用图像中心位置/速度卡尔曼及相机时间戳预测匹配位置，保留数字、尺度、语义角点和歧义检查，急停/反向时可在原位置门限内保守续接。预测外推最多0.10秒、偏移最多为上次框对角线的2倍；已锁定且确有漏帧时，距上次实测0.10～0.20秒内可在受限区域接受唯一有效候选，直接续接身份，此时匹配中心停在最多0.10秒的预测位置，不再向远处外推。短时漏检保留身份但不刷新最后观测时间，0.25秒未接回后重新严格确认。全图检测和分类推理次数保持不变。预测只用于关联，不补画旧绿框、不显示预测框、不把预测四点送入PnP；旧多目标二维跟踪分支仍关闭。`/armor_detector/armors` 仍可能因PnP误差门限而为空；下游 `/armor_solver/target` 的 `tracking=true` 仍可能来自短时预测，应结合后端诊断中的 `measurement_matched` 判断这一帧是否获得了真实测量。
++
++后端EKF已补充连续漏测协方差传播、重新捕获时的协方差重置、Q轴系数及时间间隔处理。`TEMP_LOST` 在有效测量接回后直接恢复跟踪，丢失按实际经过时间判断；过期或长停顿后重新初始化。修改完成后仍须退出旧实例，按原命令重启整套自瞄，前后端和新诊断消息才能一起生效。真实快速运动效果仍需实机比较，不能据此认定背景误识别或距离漏检已经解决。轮廓包围框是虚拟四角，斜视时存在透视近似误差；先观察完整数字、点号和框的变化，再用已知距离检查测距。
+ 
+ #### 3.4.1 本轮尺寸和标定
+ 
+@@ -214,6 +214,7 @@
+ | `selection.enabled` | `true`：过滤后最多输出一个本帧目标；至少2帧、0.04秒确认，丢失超时0.25秒 |
+ | `selection.motion_enabled` | `true`：单目标选择器内启用二维位置/速度卡尔曼预测关联；改为false可对比原位置关联 |
+ | `selection.prediction_horizon` | `0.10`秒：允许运动外推的最长观测间隔 |
++| `selection.recovery_timeout` | `0.20`秒：已锁定目标确有漏帧后的受限续接窗口；超过0.10秒不继续向外推中心，只接受唯一有效候选 |
+ | `selection.max_prediction_scale` | `2.0`：预测中心偏移的上限，单位为上次框的对角线长度 |
+ | `selection.measurement_noise_px` | `2.0`像素：二维中心测量噪声起点 |
+ | `selection.acceleration_noise` | `3000.0`像素/秒²：二维运动模型的加速度噪声起点 |
+@@ -227,6 +228,8 @@
+ 
+ 模板图片路径、`reference_corners`、配准门限及旧tracking段参数保留为可选研究分支。模板和旧多目标二维关联两个开关均关闭，其参数不用于默认画框；当前单目标确认及运动预测由selection段独立控制，selection参数均在启动时读取，修改后重启检测器。`tracking.enabled=false` 不会关闭 `selection.motion_enabled=true` 的预测关联。后续启用研究分支时需重新验证模板/几何与时序行为。原有 `armor_solver` 三维跟踪独立于这里的二维开关，继续运行。
+ 
++后端时间参数位于 [armor_solver_params.yaml](JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml)：`tracker.lost_time_thres=1.0`秒按最后一次成功测量计时；`tracker.max_prediction_gap=0.25`秒限制相邻输入的中断长度。连续收到空帧时保留短时预测，有效测量接回后直接恢复TRACKING；相邻输入中断超过0.25秒或跟踪超时，则清空旧状态和协方差、重新确认。整个图像流停止时，定时器也会在丢失超时后停止沿旧目标外推。这两个后端参数与二维的0.10/0.20/0.25秒窗口分别控制不同阶段，修改后需重启整套自瞄。
++
+ <a id="orientation"></a>
+ 结果中的 LEFT/RIGHT/FRONT/UNKNOWN 是板面朝向诊断，`q` 是质量分数。默认关闭固定俯仰BA时，方向标签会保守显示UNKNOWN、q=0，但仍可输出PnP位姿和距离；这不等于环境错误。方向参数在 [armor_detector_params.yaml](JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml) 的 `pose` 段，修改后重启节点。更详细的算法脉络见 README。
+ 
+@@ -490,7 +493,7 @@
+ python3 scripts/diagnose_detection.py --seconds 12 --counters-only
+ ```
+ 
+-让数字3从正视逐渐向上、向下倾斜。该模式不订阅、解码或保存图像，也不监听TF；只汇总同帧检测阶段和拒绝原因，结果保存在 `log/detection_时间/summary.json`。保持 `debug=true`。修改本轮代码后先关闭旧自瞄，再用原启动命令重启，新调试消息格式才能生效。
++让完整数字3先静止识别，再快速横移、上下移动或短暂遮挡后放回。该模式不订阅、解码或保存图像，也不监听TF；汇总 `/armor_detector/debug_armors` 与 `/armor_solver/debug_tracking`，按原图时间戳有界配对，结果保存在 `log/detection_时间/summary.json`。保持 `debug=true`。修改本轮代码后先关闭旧自瞄，再按原命令重启整套节点，新接口才能一致。若后端主题没有数据，报告会提示检查旧实例或数据流，不能解释为后端没有拒绝。
+ 
+ | 报告字段/原因 | 含义及下一步 |
+ | --- | --- |
+@@ -498,8 +501,11 @@
+ | `classifier_rejected / low_confidence` | 分类器未接受或分数不足；放宽宽高比不能解决 |
+ | `aspect_too_small / aspect_too_large` | 已通过分类，但数字宽高比被过滤；报告会保存比例范围 |
+ | `fill_too_small / fill_too_large` | 前景占比异常，检查断笔、反光或与背景粘连 |
+-| `stage_drop_frames.temporal_confirmation_or_association` | 轮廓过滤通过，二维确认/关联尚未输出；不是分类器漏检 |
++| 二维选择状态：确认 / 无候选 / 无效候选 / 关联拒绝 / 歧义 | 先看分类和轮廓是否通过，再区分首次确认、运动匹配失败或多个目标难以区分；不是统一归为分类器漏检 |
+ | `stage_drop_frames.pose_unavailable / pose_filtering` | 已有二维输出，检查标定、尺寸、几何编号及PnP误差 |
++| 后端位置 / 角度 / 同号匹配拒绝 | 已有位姿输入但三维关联未接受；与二维无框分开分析 |
++| 后端 `prediction_only / measurement_matched / resumed` | 分别为短时纯预测、本帧有效测量更新、漏测后的恢复；预测不能计为新识别 |
++| 后端时间异常 / 长停顿重置 / 超时 | 检查图像时间戳和输入间隔，不能靠放宽分类置信度解决 |
+ 
+ 计数包含所有前景候选，不能直接当作目标漏检率。上限1.88只放宽了俯仰方向的几何过滤，没有新增透视恢复、模型训练或推理次数。需要完整图像和TF快照时使用原命令：
+ 
+@@ -515,7 +521,7 @@
+ 
+ 这会额外保存最多8张失败阶段原图及同一时间戳、同一光学frame的候选统计，每阶段最多2张；先观察到有效数字，随后仅保留1秒内位置和面积仍接近该目标的失败候选。无前景的黑图和正常输出帧不占名额。`summary.json` 的 `failure_samples` 给出图片、阶段及配对数据。它只在手动诊断时解码并保留少量图像，不改变检测节点；不能与 `--counters-only` 同用。失败阶段可能由背景候选引起，仍需看图确认目标，不能直接把样本当作训练标签。
+ 
+-让数字3清晰留在画面内，结果保存在 `log/detection_时间/`。先看原图、内参、图像尺寸和TF，再看数字候选、通过分类的数量以及最终位姿数量。当前默认轮廓路线有框但无位姿时，检查几何编号、轮廓四点完整性、标定和3px重投影门限。`temporal_confirmation_or_association` 表示候选已通过分类/轮廓过滤，但当前单目标确认或关联没有输出；模板配准及旧tracking分支仅在对应开关开启后参与。分类成功不代表二维关联或PnP已经通过。
++让数字3清晰留在画面内，结果保存在 `log/detection_时间/`。先看原图、内参、图像尺寸和TF，再看数字候选、通过分类的数量以及最终位姿数量。当前默认轮廓路线有框但无位姿时，检查几何编号、轮廓四点完整性、标定和3px重投影门限。新版报告把二维确认、关联拒绝和歧义分开，并记录短时续接次数；兼容旧消息时才保留 `temporal_confirmation_or_association` 这一合并名称。按时间戳配对后，PnP已有位姿但后端未接受的帧会单列，避免把不同帧拼成一个失败。模板配准及旧tracking分支仅在对应开关开启后参与。分类成功不代表二维关联、PnP或三维测量更新已经通过。
+ 
+ | 现象 | 先检查什么 |
+ | --- | --- |
+--- before/CHANGELOG.md
++++ after/CHANGELOG.md
+@@ -1,6 +1,13 @@
+ # 本地修改与验证日志
+ 
+ 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
++
++## 2026-11-15：前后端丢失诊断、EKF修复与短时续接
++
++- 细分二维选择的首次确认、无候选、无效候选、关联拒绝、歧义与上下文重置状态，记录预测参与、身份保留和实测续接；新增后端 `/armor_solver/debug_tracking`，区分输入过滤、三维位置/角度关联拒绝、有效测量、纯预测、恢复及时间异常。诊断脚本沿用原命令和计数模式，按图像时间戳有界配对前后端，避免把不同帧误判为同一次丢失；候选与阶段计数仍不是真实目标召回率。
++- 补齐已锁定目标实际漏帧后的受限恢复：`selection.recovery_timeout=0.20`秒，超过正常0.10秒外推时限后，匹配中心停在最多0.10秒的预测位置，只接受唯一且通过原数字/尺度/语义角点检查的候选；预测偏移仍最多2个框对角线，0.25秒身份过期。恢复立即输出本帧实测四角，无测量时不补画绿框或制造PnP输入。
++- 修复后端EKF连续漏测协方差传播、重新捕获协方差重置及Q中z/yaw轴系数引用；补充时间戳校验、长停顿重置和按最后有效测量实际时间判丢失。短时丢失后匹配成功直接恢复跟踪，避免重复初次确认或带着过期速度重新捕获。保留原有运动模型，不把任意手持急加速等同于车体匀速/自旋。
++- 原数字小图旋正、1.88比例上限、手测尺寸、相机内参、固定角点顺序和720p预览保持；现有启动命令不变，修改后需要停止旧实例并重启整套自瞄。rm_interfaces、rm_utils、armor_detector和armor_solver编译通过；检测器及解算器整包CTest全部通过（121项C++功能用例，另含格式/静态检查），9项诊断汇总检查通过。无相机、虚拟串口的ROS链路验证新参数、10帧前后端诊断配对，实际计数脚本获得6帧配对且无消息缺失提示；计数模式没有图像或TF采集。检查进程已退出，未启动真实相机，真实快速移动效果仍待实机比较。修改前备份路径记录在 `log/verification/tracking-recovery/backup.json`。
+ 
+ ## 2026-11-14：二维单目标运动预测关联
+ 
+--- /dev/null
++++ after/JF_vision/rm_interfaces/msg/TrackerDiagnostics.msg
+@@ -0,0 +1,31 @@
++# One solver update, timestamped with the original Armors measurement time.
++std_msgs/Header header
++uint8 NO_INPUT=0
++uint8 INITIALIZING=1
++uint8 CONFIRMING=2
++uint8 MATCHED=3
++uint8 NO_SAME_ID=4
++uint8 POSITION_GATE=5
++uint8 YAW_GATE=6
++uint8 ARMOR_JUMP=7
++uint8 INVALID_TIME=8
++uint8 GAP_RESET=9
++uint8 TF_ERROR=10
++uint8 INPUT_FILTERED=11
++uint8 TIMEOUT=12
++uint8 reason
++# Tracker state: LOST=0, DETECTING=1, TRACKING=2, TEMP_LOST=3.
++uint8 state
++uint32 input_armors
++uint32 valid_armors
++uint32 rejected_type
++uint32 rejected_height
++uint32 rejected_invalid
++bool measurement_matched
++bool resumed
++bool prediction_only
++# Residual/age fields use -1 when unavailable, never NaN or infinity.
++float64 dt
++float64 since_last_match
++float64 position_residual
++float64 yaw_residual
+--- /dev/null
++++ after/JF_vision/rm_auto_aim/armor_solver/test/test_tracking_recovery.cpp
+@@ -0,0 +1,194 @@
++// Copyright 2026. Licensed under the Apache License, Version 2.0.
++#include <gtest/gtest.h>
++
++#include <cmath>
++#include <filesystem>
++#include <limits>
++
++#include "armor_solver/armor_tracker.hpp"
++#include "rm_utils/logger/log.hpp"
++
++namespace fyt::auto_aim
++{
++namespace
++{
++std::unique_ptr<RobotStateEKF> makeFilter(std::function<double()> dt)
++{
++  return std::make_unique<RobotStateEKF>(
++    Predict{0.01}, Measure{}, [dt]() { return processNoise(dt(), 1, 2, 3, 4, 5, 6); },
++    [](const auto &) { return (Eigen::Matrix4d::Identity() * 0.01).eval(); },
++    Eigen::Matrix<double, X_N, X_N>::Identity());
++}
++std::unique_ptr<Tracker> makeTracker()
++{
++  auto tracker = std::make_unique<Tracker>(0.5, 1.0);
++  tracker->tracking_thres = 0;
++  tracker->lost_time_thres = 0.12;
++  auto * ptr = tracker.get();
++  tracker->ekf = makeFilter([ptr]() { return ptr->prediction_dt(); });
++  return tracker;
++}
++Tracker::Armors::SharedPtr frame(double stamp, bool visible = true, double x = 3)
++{
++  auto msg = std::make_shared<Tracker::Armors>();
++  msg->header.frame_id = "odom";
++  const auto ns = static_cast<int64_t>(std::llround(stamp * 1e9));
++  msg->header.stamp.sec = ns / 1000000000;
++  msg->header.stamp.nanosec = ns % 1000000000;
++  if (visible) {
++    Tracker::Armor armor;
++    armor.type = "small";
++    armor.number = "3";
++    armor.pose.position.x = x;
++    armor.pose.position.y = 0.2;
++    armor.pose.position.z = 0.3;
++    armor.pose.orientation.w = 1;
++    msg->armors.push_back(armor);
++  }
++  return msg;
++}
++void establish(Tracker & tracker)
++{
++  tracker.init(frame(1));
++  tracker.update(frame(1.01));
++  ASSERT_EQ(tracker.tracker_state, Tracker::TRACKING);
++}
++}  // namespace
++
++TEST(TrackingRecovery, ConsecutivePredictionsAccumulateCovariance)
++{
++  auto filter = makeFilter([] { return 0.01; });
++  Eigen::Matrix<double, X_N, 1> state = Eigen::Matrix<double, X_N, 1>::Zero();
++  state(1) = 1;
++  state(8) = 0.26;
++  filter->reset(state);
++  filter->predict();
++  const auto first = filter->covariance();
++  filter->predict();
++  const auto second = filter->covariance();
++  EXPECT_GT(second(0, 0), first(0, 0));
++  EXPECT_GT(second(1, 1), first(1, 1));
++  EXPECT_NEAR(second(0, 1), 2 * 0.01 + 2.0e-6, 1e-8);
++}
++
++TEST(TrackingRecovery, NewTargetResetsCovarianceButStateCorrectionPreservesIt)
++{
++  auto filter = makeFilter([] { return 0.01; });
++  auto state = Eigen::Matrix<double, X_N, 1>::Zero().eval();
++  state(8) = 0.26;
++  filter->reset(state);
++  for (int i = 0; i < 6; ++i) {
++    filter->predict();
++    filter->update(Eigen::Vector4d(-0.26, 0, 0, 0));
++  }
++  const auto posterior = filter->covariance();
++  EXPECT_LT(posterior(0, 0), 1);
++  state(0) = 5;
++  filter->setState(state);
++  EXPECT_TRUE(filter->covariance().isApprox(posterior));
++  filter->reset(state);
++  EXPECT_TRUE(filter->covariance().isIdentity());
++  EXPECT_TRUE(filter->predict().isApprox(state));
++}
++
++TEST(TrackingRecovery, ProcessNoiseUsesIndependentAxisCoefficients)
++{
++  const auto q = processNoise(0.2, 1, 2, 7, 11, 5, 6);
++  EXPECT_NEAR(q(4, 4), 0.0028, 1e-12);
++  EXPECT_NEAR(q(4, 5), 0.028, 1e-12);
++  EXPECT_NEAR(q(6, 7), 0.044, 1e-12);
++  EXPECT_NEAR(q(7, 7), 0.44, 1e-12);
++  EXPECT_TRUE(q.isApprox(q.transpose()));
++}
++
++TEST(TrackingRecovery, ShortMissingFramesResumeWithoutInitialConfirmation)
++{
++  auto tracker = makeTracker();
++  establish(*tracker);
++  tracker->update(frame(1.03, false));
++  ASSERT_EQ(tracker->tracker_state, Tracker::TEMP_LOST);
++  EXPECT_TRUE(tracker->diagnostic.prediction_only);
++  EXPECT_FALSE(tracker->diagnostic.measurement_matched);
++  tracker->update(frame(1.08, false));
++  tracker->update(frame(1.10, true, 3.04));
++  EXPECT_EQ(tracker->tracker_state, Tracker::TRACKING);
++  EXPECT_TRUE(tracker->diagnostic.measurement_matched);
++  EXPECT_TRUE(tracker->diagnostic.resumed);
++}
++
++TEST(TrackingRecovery, TimeoutDependsOnElapsedTimeRatherThanFrameCount)
++{
++  for (const auto & stamps :
++       {std::vector<double>{1.02, 1.04, 1.08, 1.14}, std::vector<double>{1.10, 1.14}}) {
++    auto tracker = makeTracker();
++    establish(*tracker);
++    for (const double stamp : stamps) tracker->update(frame(stamp, false));
++    EXPECT_EQ(tracker->tracker_state, Tracker::LOST);
++    EXPECT_EQ(tracker->diagnostic.reason, rm_interfaces::msg::TrackerDiagnostics::TIMEOUT);
++  }
++}
++
++TEST(TrackingRecovery, LateMeasurementStartsFreshConfirmationAndClearsVelocity)
++{
++  auto tracker = makeTracker();
++  establish(*tracker);
++  tracker->target_state(1) = 10;
++  tracker->ekf->setState(tracker->target_state);
++  tracker->update(frame(1.15, true, 4));
++  EXPECT_EQ(tracker->tracker_state, Tracker::DETECTING);
++  EXPECT_EQ(tracker->diagnostic.reason, rm_interfaces::msg::TrackerDiagnostics::TIMEOUT);
++  EXPECT_DOUBLE_EQ(tracker->target_state(1), 0);
++  EXPECT_TRUE(tracker->ekf->covariance().isIdentity());
++  EXPECT_FALSE(tracker->diagnostic.resumed);
++}
++
++TEST(TrackingRecovery, InvalidTimestampsClearTrackingAndLongGapReinitializes)
++{
++  for (const double stamp : {1.01, 1.0, 0.0}) {
++    auto tracker = makeTracker();
++    establish(*tracker);
++    tracker->update(frame(stamp));
++    EXPECT_EQ(tracker->tracker_state, Tracker::LOST);
++    EXPECT_EQ(tracker->diagnostic.reason, rm_interfaces::msg::TrackerDiagnostics::INVALID_TIME);
++    EXPECT_FALSE(tracker->diagnostic.measurement_matched);
++  }
++  auto tracker = makeTracker();
++  establish(*tracker);
++  tracker->lost_time_thres = 1;
++  tracker->update(frame(1.4));
++  EXPECT_EQ(tracker->tracker_state, Tracker::DETECTING);
++  EXPECT_EQ(tracker->diagnostic.reason, rm_interfaces::msg::TrackerDiagnostics::GAP_RESET);
++  EXPECT_TRUE(tracker->ekf->covariance().isIdentity());
++}
++
++TEST(TrackingRecovery, InvalidMeasurementsDoNotPoisonFilterOrRefreshTrack)
++{
++  auto tracker = makeTracker();
++  establish(*tracker);
++  auto msg = frame(1.03);
++  msg->armors[0].pose.position.x = std::numeric_limits<double>::quiet_NaN();
++  tracker->update(msg);
++  EXPECT_EQ(tracker->tracker_state, Tracker::TEMP_LOST);
++  EXPECT_FALSE(tracker->diagnostic.measurement_matched);
++  EXPECT_TRUE(tracker->target_state.allFinite());
++  tracker->update(frame(1.04));
++  EXPECT_TRUE(tracker->diagnostic.resumed);
++  EXPECT_TRUE(tracker->ekf->covariance().allFinite());
++}
++
++TEST(TrackingRecovery, ArmorJumpCorrectionIsNotReportedAsPurePrediction)
++{
++  logger::LoggerPool::registerLogger(
++    "armor_solver", (std::filesystem::temp_directory_path() / "tracking_recovery_test").string(),
++    logger::LogLevel::ERROR);
++  auto tracker = makeTracker();
++  establish(*tracker);
++  auto msg = frame(1.03);
++  msg->armors[0].pose.orientation.z = std::sin(0.6);
++  msg->armors[0].pose.orientation.w = std::cos(0.6);
++  tracker->update(msg);
++  EXPECT_EQ(tracker->diagnostic.reason, rm_interfaces::msg::TrackerDiagnostics::ARMOR_JUMP);
++  EXPECT_FALSE(tracker->diagnostic.measurement_matched);
++  EXPECT_FALSE(tracker->diagnostic.prediction_only);
++}
++}  // namespace fyt::auto_aim

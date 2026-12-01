@@ -1,0 +1,24 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 6 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from DigitDetector
+[ RUN      ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights
+[       OK ] DigitDetector.FindsPhotoDigitWithoutAnyPairOfLights (10 ms)
+[ RUN      ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds
+[       OK ] DigitDetector.AllQuarterTurnsKeepOriginalPixelCoordinatesAndUprightIds (24 ms)
+[ RUN      ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners
+[       OK ] DigitDetector.AddingBlueStreaksDoesNotChangeDigitCorners (10 ms)
+[ RUN      ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState
+[       OK ] DigitDetector.MultipleDigitsRemainSeparateAndEmptyFramesClearState (12 ms)
+[ RUN      ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters
+[       OK ] DigitDetector.ColorSegmentationHonorsEnemyColorAndValidatesParameters (0 ms)
+[----------] 5 tests from DigitDetector (56 ms total)
+
+[----------] 1 test from DigitClassification
+[ RUN      ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters
+[       OK ] DigitClassification.AllowsIdsAndPreservesThresholdIgnoreAndBaseFilters (0 ms)
+[----------] 1 test from DigitClassification (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 2 test suites ran. (56 ms total)
+[  PASSED  ] 6 tests.

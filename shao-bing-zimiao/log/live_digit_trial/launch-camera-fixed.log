@@ -1,0 +1,42 @@
+[INFO] [launch]: All log files can be found below /home/z/桌面/shaobing/shao-bing-zimiao/log/ros/2026-11-12-20-42-19-080288-Ubuntu2-44891
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [44922]
+[INFO] [virtual_serial_node-2]: process started with pid [44924]
+[INFO] [component_container_mt-3]: process started with pid [44926]
+[INFO] [armor_solver_node-4]: process started with pid [44928]
+[INFO] [component_container_mt-5]: process started with pid [44930]
+[robot_state_publisher-1] [INFO] [1794487339.268734127] [robot_state_publisher]: got segment aim_link
+[robot_state_publisher-1] [INFO] [1794487339.268828250] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1794487339.268840489] [robot_state_publisher]: got segment camera_optical_frame
+[component_container_mt-3] [INFO] [1794487339.488851312] [armor_detector_container]: Load Library: /home/z/.cache/shaobing/f8083f5c128d7174/install/armor_detector/lib/libarmor_detector.so
+[component_container_mt-5] [INFO] [1794487339.490958367] [camera_container]: Load Library: /home/z/.cache/shaobing/f8083f5c128d7174/install/hik_camera/lib/libhik_camera.so
+[component_container_mt-5] [INFO] [1794487339.495298788] [camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<hik_camera::HikCameraNode>
+[component_container_mt-5] [INFO] [1794487339.495339874] [camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<hik_camera::HikCameraNode>
+[component_container_mt-5] [INFO] [1794487339.498012228] [camera_driver]: Starting HikCameraNode!
+[component_container_mt-5] [INFO] [1794487339.500423524] [camera_driver]: Found camera count = 1
+[component_container_mt-3] [INFO] [1794487339.537947123] [armor_detector_container]: Found class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[component_container_mt-3] [INFO] [1794487339.537990118] [armor_detector_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<fyt::auto_aim::ArmorDetectorNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/armor_detector' in container '/armor_detector_container'
+[component_container_mt-5] [INFO] [1794487340.771328185] [camera_driver]: Exposure time: 3000.000000
+[component_container_mt-5] [ERROR] [1794487340.773589142] [camera_container]: Component constructor threw an exception: parameter 'gain' could not be set: Parameter {gain} doesn't comply with floating point range.
+[ERROR] [launch_ros.actions.load_composable_nodes]: Failed to load node 'camera_driver' of type 'hik_camera::HikCameraNode' in container '/camera_container': Component constructor threw an exception: parameter 'gain' could not be set: Parameter {gain} doesn't comply with floating point range.
+[virtual_serial_node-2] [38;2;255;255;255m[INFO]  [serial_driver]  [2026-11-12 20:42:19] : Starting VirtualSerialNode!
+[component_container_mt-3] [38;2;255;255;255m[INFO]  [armor_detector]  [2026-11-12 20:42:19] : Starting ArmorDetectorNode!
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-12 20:42:19] : Experimental digit-envelope PnP; left/top anchor, hand measurements unchanged
+[component_container_mt-3] [0m[38;2;255;255;000m[WARN]  [armor_detector]  [2026-11-12 20:42:19] : Set mode to AUTO_AIM_BLUE
+[armor_solver_node-4] [38;2;255;255;255m[INFO]  [armor_solver]  [2026-11-12 20:42:19] : Starting ArmorSolverNode!
+[armor_solver_node-4] [0m[38;2;255;255;000m[WARN]  [armor_solver]  [2026-11-12 20:42:19] : Set Mode to AUTO_AIM_BLUE
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container_mt-3] [INFO] [1794487396.140075427] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 44922]
+[INFO] [component_container_mt-5]: process has finished cleanly [pid 44930]
+[INFO] [virtual_serial_node-2]: process has finished cleanly [pid 44924]
+[INFO] [armor_solver_node-4]: process has finished cleanly [pid 44928]
+[INFO] [component_container_mt-3]: process has finished cleanly [pid 44926]
+[robot_state_publisher-1] [INFO] [1794487396.140138433] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_mt-5] [INFO] [1794487396.140141234] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[virtual_serial_node-2] [INFO] [1794487396.140130041] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[armor_solver_node-4] [INFO] [1794487396.140313675] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[virtual_serial_node-2] [0m
+[armor_solver_node-4] [0m
+[component_container_mt-3] [0m
