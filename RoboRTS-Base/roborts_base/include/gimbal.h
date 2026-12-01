@@ -165,6 +165,9 @@ class Gimbal: public Module {
   double pitch_cmd_offset_deg_ = 0.0;
   bool gate_distance_by_fire_advice_ = false;
   bool unwrap_yaw_to_feedback_ = false;
+  bool yaw_limit_enabled_ = false;
+  double min_yaw_deg_ = -45.0;
+  double max_yaw_deg_ = 45.0;
   double max_cmd_age_s_ = 0.25;
   std::atomic<bool> has_yaw_feedback_{false};
   std::atomic<double> last_yaw_gyro_deg_{0.0};

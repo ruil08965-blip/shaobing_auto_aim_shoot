@@ -84,6 +84,7 @@ private:
   double min_armor_distance_{0.25};
   double max_armor_distance_{10.0};
   double lost_time_thres_;
+  bool hold_on_temp_lost_{false};
   bool target_is_temp_lost_{false};
   std::unique_ptr<Tracker> tracker_;
 
@@ -115,6 +116,7 @@ private:
   // Enable/Disable Armor Solver
   bool enable_;
   rclcpp::Service<rm_interfaces::srv::SetMode>::SharedPtr set_mode_srv_;
+  rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr node_param_cb_handle_;
 
   // Visualization marker publisher
   visualization_msgs::msg::Marker position_marker_;

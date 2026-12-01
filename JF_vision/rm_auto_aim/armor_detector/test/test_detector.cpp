@@ -1105,3 +1105,150 @@ TEST(DigitDetector, SteepPitchTaperedThreeStaysStrictlyUpright)
   const double tilt_deg = std::abs(std::atan2(up_edge.x, -up_edge.y) * 180.0 / CV_PI);
   EXPECT_NEAR(tilt_deg, 0.0, 0.05);
 }
+
+TEST(DigitDetector, LedPhysicalCheckAcceptsBlackBoardAndRejectsBrightScreen)
+{
+  const auto root = utils::URLResolver::getResolvedPath("package://armor_detector/model");
+  auto glyph3 =
+    cv::imread((root.parent_path() / "docs/led_3_mask.png").string(), cv::IMREAD_GRAYSCALE);
+  ASSERT_FALSE(glyph3.empty());
+  cv::resize(glyph3, glyph3, {72, 144});
+  cv::threshold(glyph3, glyph3, 100, 255, cv::THRESH_BINARY);
+
+  auto makeParams = [](bool check_enabled) {
+    DigitParams params;
+    params.foreground_mode = "color";
+    params.value_min = 158;
+    params.color_difference_min = 25;
+    params.color_close_kernel = 7;
+    params.color_seed_ratio = 0.78;
+    params.gravity_aligned_box = true;
+    params.led_physical_check_enabled = check_enabled;
+    params.led_core_diff_p75_min = 55;
+    params.led_border_v_median_max = 115;
+    params.led_min_contrast = 55;
+    return params;
+  };
+  auto makeLedDetector = [&](const DigitParams & params, EnemyColor color) {
+    Detector d(params, color);
+    d.classifier = std::make_unique<NumberClassifier>(
+      (root / "lenet_led.onnx").string(), (root / "label_led.txt").string(), 0.82,
+      std::vector<std::string>{"negative"});
+    d.classifier_upright_only = true;
+    d.angle_rescue_enabled = true;
+    d.setImageUp({0.0f, -1.0f});
+    return d;
+  };
+
+  // 1) True blue LED digit 3 on dark 160x160mm board must pass.
+  cv::Mat dark_blue(320, 320, CV_8UC3, cv::Scalar(18, 20, 22));
+  for (int y = 0; y < glyph3.rows; ++y)
+    for (int x = 0; x < glyph3.cols; ++x)
+      if (glyph3.at<unsigned char>(y, x)) dark_blue.at<cv::Vec3b>(y + 88, x + 124) = {25, 75, 220};
+  {
+    auto d = makeLedDetector(makeParams(true), EnemyColor::BLUE);
+    const auto found = d.detect(dark_blue);
+    ASSERT_EQ(found.size(), 1U);
+    EXPECT_EQ(found[0].number, "3");
+  }
+
+  // 2) Same blue shape on bright monitor/wall background must be rejected when enabled.
+  cv::Mat bright_blue(320, 320, CV_8UC3, cv::Scalar(185, 185, 185));
+  for (int y = 0; y < glyph3.rows; ++y)
+    for (int x = 0; x < glyph3.cols; ++x)
+      if (glyph3.at<unsigned char>(y, x))
+        bright_blue.at<cv::Vec3b>(y + 88, x + 124) = {25, 75, 220};
+  {
+    auto d_off = makeLedDetector(makeParams(false), EnemyColor::BLUE);
+    ASSERT_EQ(d_off.detect(bright_blue).size(), 1U);
+    auto d_on = makeLedDetector(makeParams(true), EnemyColor::BLUE);
+    EXPECT_TRUE(d_on.detect(bright_blue).empty());
+  }
+
+  // 3) Red LED on dark board passes; red shape on bright background is rejected.
+  cv::Mat dark_red(320, 320, CV_8UC3, cv::Scalar(22, 18, 18));
+  cv::Mat bright_red(320, 320, CV_8UC3, cv::Scalar(190, 190, 190));
+  for (int y = 0; y < glyph3.rows; ++y)
+    for (int x = 0; x < glyph3.cols; ++x)
+      if (glyph3.at<unsigned char>(y, x)) {
+        dark_red.at<cv::Vec3b>(y + 88, x + 124) = {225, 65, 25};
+        bright_red.at<cv::Vec3b>(y + 88, x + 124) = {225, 65, 25};
+      }
+  {
+    auto d = makeLedDetector(makeParams(true), EnemyColor::RED);
+    ASSERT_EQ(d.detect(dark_red).size(), 1U);
+    EXPECT_TRUE(d.detect(bright_red).empty());
+  }
+}
+
+TEST(DigitDetector, LedPhysicalCheckRejectsWeakReflectionAndLowContrastField)
+{
+  const auto root = utils::URLResolver::getResolvedPath("package://armor_detector/model");
+  auto glyph1 =
+    cv::imread((root.parent_path() / "docs/led_1_mask.png").string(), cv::IMREAD_GRAYSCALE);
+  ASSERT_FALSE(glyph1.empty());
+  cv::resize(glyph1, glyph1, {52, 144});
+  cv::threshold(glyph1, glyph1, 100, 255, cv::THRESH_BINARY);
+
+  auto makeParams = [](bool check_enabled) {
+    DigitParams params;
+    params.foreground_mode = "color";
+    params.value_min = 158;
+    params.color_difference_min = 25;
+    params.color_close_kernel = 7;
+    params.color_seed_ratio = 0.78;
+    params.gravity_aligned_box = true;
+    params.led_physical_check_enabled = check_enabled;
+    params.led_core_diff_p75_min = 55;
+    params.led_border_v_median_max = 115;
+    params.led_min_contrast = 55;
+    return params;
+  };
+  auto makeLedDetector = [&](const DigitParams & params) {
+    Detector d(params, EnemyColor::BLUE);
+    d.classifier = std::make_unique<NumberClassifier>(
+      (root / "lenet_led.onnx").string(), (root / "label_led.txt").string(), 0.82,
+      std::vector<std::string>{"negative"});
+    d.classifier_upright_only = true;
+    d.angle_rescue_enabled = true;
+    d.setImageUp({0.0f, -1.0f});
+    return d;
+  };
+
+  // Weak blue reflection (diff = 185 - 140 = 45 > 36, but < led_core_diff_p75_min=55).
+  cv::Mat weak_reflection(320, 320, CV_8UC3, cv::Scalar(15, 15, 15));
+  for (int y = 0; y < glyph1.rows; ++y)
+    for (int x = 0; x < glyph1.cols; ++x)
+      if (glyph1.at<unsigned char>(y, x))
+        weak_reflection.at<cv::Vec3b>(y + 88, x + 134) = {135, 140, 185};
+  {
+    auto d_off = makeLedDetector(makeParams(false));
+    ASSERT_EQ(d_off.detect(weak_reflection).size(), 1U);
+    auto d_on = makeLedDetector(makeParams(true));
+    EXPECT_TRUE(d_on.detect(weak_reflection).empty());
+  }
+
+  // Mid-bright uniform background with insufficient contrast (core V=195, border V=150).
+  cv::Mat low_contrast(320, 320, CV_8UC3, cv::Scalar(145, 150, 150));
+  for (int y = 0; y < glyph1.rows; ++y)
+    for (int x = 0; x < glyph1.cols; ++x)
+      if (glyph1.at<unsigned char>(y, x))
+        low_contrast.at<cv::Vec3b>(y + 88, x + 134) = {20, 60, 195};
+  {
+    auto d_off = makeLedDetector(makeParams(false));
+    ASSERT_EQ(d_off.detect(low_contrast).size(), 1U);
+    auto d_on = makeLedDetector(makeParams(true));
+    EXPECT_TRUE(d_on.detect(low_contrast).empty());
+  }
+
+  // Parameter range validation.
+  DigitParams invalid = makeParams(true);
+  invalid.led_core_diff_p75_min = -1;
+  EXPECT_THROW(invalid.validate(), std::invalid_argument);
+  invalid = makeParams(true);
+  invalid.led_border_v_median_max = 256;
+  EXPECT_THROW(invalid.validate(), std::invalid_argument);
+  invalid = makeParams(true);
+  invalid.led_min_contrast = -5;
+  EXPECT_THROW(invalid.validate(), std::invalid_argument);
+}

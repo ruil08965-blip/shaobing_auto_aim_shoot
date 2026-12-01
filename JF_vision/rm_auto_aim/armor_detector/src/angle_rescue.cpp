@@ -51,9 +51,10 @@ bool possibleGeometry(Armor armor, int area, const DigitParams & params, bool up
 }  // namespace
 
 void Detector::rescueAngleCandidates(
-  const cv::Mat & labels, const cv::Mat & stats, cv::Point image_offset, cv::Point region_offset,
-  cv::Size region_size, size_t frame_pixels, const std::vector<Armor> & prepared,
-  const std::vector<cv::Point> & origins, const std::vector<int> & areas)
+  const cv::Mat & input, const cv::Mat & labels, const cv::Mat & stats, cv::Point image_offset,
+  cv::Point region_offset, cv::Size region_size, size_t frame_pixels,
+  const std::vector<Armor> & prepared, const std::vector<cv::Point> & origins,
+  const std::vector<int> & areas)
 {
   const bool upright_only = classifier && classifier->upright_only;
   std::vector<Armor> candidates;
@@ -158,10 +159,15 @@ void Detector::rescueAngleCandidates(
                             armor.confidence >= classifier->threshold &&
                             armor.number != "negative" && armor.number != "base";
     using Reason = rm_interfaces::msg::DebugArmor;
-    if (classified)
+    if (classified) {
       ++debug_armors.classified_candidates;
-    else
+      if (
+        evaluation.accepted() && !passesLedPhysicalCheck(input, armor, candidate_origins[index])) {
+        evaluation.rejection_reason = Reason::CLASSIFIER_REJECTED;
+      }
+    } else {
       evaluation.rejection_reason = Reason::LOW_CONFIDENCE;
+    }
     armor.pose_points_valid = evaluation.accepted();
     rm_interfaces::msg::DebugArmor debug;
     debug.center_x = static_cast<int>(armor.center.x);

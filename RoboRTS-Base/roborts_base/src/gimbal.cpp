@@ -147,6 +147,16 @@ namespace roborts_base
         this->declare_parameter("gate_distance_by_fire_advice", false);
     unwrap_yaw_to_feedback_ =
         this->declare_parameter("unwrap_yaw_to_feedback", false);
+    yaw_limit_enabled_ = this->declare_parameter("yaw_limit_enabled", false);
+    min_yaw_deg_ = this->declare_parameter("min_yaw_deg", -45.0);
+    max_yaw_deg_ = this->declare_parameter("max_yaw_deg", 45.0);
+    if (!std::isfinite(min_yaw_deg_) || !std::isfinite(max_yaw_deg_) ||
+        min_yaw_deg_ < -180.0 || max_yaw_deg_ > 180.0 || min_yaw_deg_ >= max_yaw_deg_) {
+      RCLCPP_WARN(get_logger(), "Invalid yaw limits [%.2f, %.2f]; falling back to [-45, 45]",
+                  min_yaw_deg_, max_yaw_deg_);
+      min_yaw_deg_ = -45.0;
+      max_yaw_deg_ = 45.0;
+    }
     max_cmd_age_s_ = this->declare_parameter("max_cmd_age_s", 0.25);
     if (!std::isfinite(max_cmd_age_s_) || max_cmd_age_s_ <= 0.0) {
       max_cmd_age_s_ = 0.25;
@@ -156,6 +166,33 @@ namespace roborts_base
         [this](const std::vector<rclcpp::Parameter> &params) {
           rcl_interfaces::msg::SetParametersResult result;
           result.successful = true;
+          bool next_yaw_limit_enabled = yaw_limit_enabled_;
+          double next_min_yaw_deg = min_yaw_deg_;
+          double next_max_yaw_deg = max_yaw_deg_;
+          for (const auto &p : params) {
+            const auto &name = p.get_name();
+            if (name == "yaw_limit_enabled" &&
+                p.get_type() == rclcpp::ParameterType::PARAMETER_BOOL) {
+              next_yaw_limit_enabled = p.as_bool();
+            } else if (name == "min_yaw_deg" &&
+                       p.get_type() == rclcpp::ParameterType::PARAMETER_DOUBLE &&
+                       std::isfinite(p.as_double())) {
+              next_min_yaw_deg = p.as_double();
+            } else if (name == "max_yaw_deg" &&
+                       p.get_type() == rclcpp::ParameterType::PARAMETER_DOUBLE &&
+                       std::isfinite(p.as_double())) {
+              next_max_yaw_deg = p.as_double();
+            }
+          }
+          if (next_min_yaw_deg < -180.0 || next_max_yaw_deg > 180.0 ||
+              next_min_yaw_deg >= next_max_yaw_deg) {
+            result.successful = false;
+            result.reason = "yaw limits must satisfy -180 <= min_yaw_deg < max_yaw_deg <= 180";
+            return result;
+          }
+          yaw_limit_enabled_ = next_yaw_limit_enabled;
+          min_yaw_deg_ = next_min_yaw_deg;
+          max_yaw_deg_ = next_max_yaw_deg;
           for (const auto &p : params) {
             const auto &name = p.get_name();
             if (name == "enable_control" &&
@@ -206,14 +243,17 @@ namespace roborts_base
     RCLCPP_INFO(
         get_logger(),
         "Control transmission: %s (pitch_sign=%.0f, pitch_zero=%.2f, pitch_cmd_sign=%.0f, "
-        "pitch_cmd_offset=%.2f, gate_fire=%s, unwrap_yaw=%s)",
+        "pitch_cmd_offset=%.2f, gate_fire=%s, unwrap_yaw=%s, yaw_limit=%s[%.1f, %.1f])",
         enable_control_ ? "enabled" : "disabled (feedback only)",
         pitch_feedback_sign_,
         pitch_zero_offset_deg_,
         pitch_cmd_sign_,
         pitch_cmd_offset_deg_,
         gate_distance_by_fire_advice_ ? "true" : "false",
-        unwrap_yaw_to_feedback_ ? "true" : "false");
+        unwrap_yaw_to_feedback_ ? "true" : "false",
+        yaw_limit_enabled_ ? "on" : "off",
+        min_yaw_deg_,
+        max_yaw_deg_);
 
     tf_broadcaster_ = std::make_shared<tf2_ros::TransformBroadcaster>(this);
     // Services
@@ -360,6 +400,21 @@ namespace roborts_base
       return true;
     };
     double yaw_out_deg = wrapDeg(msg->yaw);
+    double yaw_diff_out_deg = msg->yaw_diff;
+    bool fire_advice_out = msg->fire_advice;
+    if (yaw_limit_enabled_ && min_yaw_deg_ < max_yaw_deg_) {
+      const double clamped_yaw = std::max(min_yaw_deg_, std::min(max_yaw_deg_, yaw_out_deg));
+      if (clamped_yaw != yaw_out_deg) {
+        yaw_out_deg = clamped_yaw;
+        fire_advice_out = false;
+        if (has_yaw_feedback_.load(std::memory_order_relaxed)) {
+          const double fb_yaw_deg = last_yaw_gyro_deg_.load(std::memory_order_relaxed);
+          if (std::isfinite(fb_yaw_deg)) {
+            yaw_diff_out_deg = wrapDeg(yaw_out_deg - fb_yaw_deg);
+          }
+        }
+      }
+    }
     if (unwrap_yaw_to_feedback_ && has_yaw_feedback_.load(std::memory_order_relaxed)) {
       const double fb_yaw_deg = last_yaw_gyro_deg_.load(std::memory_order_relaxed);
       if (std::isfinite(fb_yaw_deg)) {
@@ -371,17 +426,17 @@ namespace roborts_base
         std::max(-90.0, std::min(90.0, pitch_cmd_sign_ * msg->pitch + pitch_cmd_offset_deg_));
     const double pitch_diff_out_deg = pitch_cmd_sign_ * msg->pitch_diff;
     const double distance_out =
-        (gate_distance_by_fire_advice_ && !msg->fire_advice) ? -1.0 : msg->distance;
+        (gate_distance_by_fire_advice_ && !fire_advice_out) ? -1.0 : msg->distance;
     if (!convert(pitch_out_deg, 10.0, gimbal_cmd.pitch) ||
         !convert(yaw_out_deg, 10.0, gimbal_cmd.yaw) ||
         !convert(pitch_diff_out_deg, 10.0, gimbal_cmd.pitch_diff) ||
-        !convert(msg->yaw_diff, 10.0, gimbal_cmd.yaw_diff) ||
+        !convert(yaw_diff_out_deg, 10.0, gimbal_cmd.yaw_diff) ||
         !convert(distance_out, 1000.0, gimbal_cmd.distance)) {
       RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
                           "Ignoring non-finite or out-of-range gimbal command");
       return;
     }
-    gimbal_cmd.fire_advice = msg->fire_advice;
+    gimbal_cmd.fire_advice = fire_advice_out;
 
     // 0x0306 carries fire_advice already. Do not synthesize extra 0x0305 commands.
     gimbal_cmd_pub_->Publish(gimbal_cmd);

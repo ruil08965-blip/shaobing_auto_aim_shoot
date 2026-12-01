@@ -19,6 +19,7 @@
 #include "armor_detector/armor_detector.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 #include <opencv2/imgproc.hpp>
@@ -50,7 +51,9 @@ void DigitParams::validate() const
     !std::isfinite(min_number_1_aspect_ratio) || min_number_1_aspect_ratio <= 0 ||
     min_number_1_aspect_ratio >= max_number_aspect_ratio ||
     !std::isfinite(max_number_7_aspect_ratio) ||
-    max_number_7_aspect_ratio <= min_number_aspect_ratio)
+    max_number_7_aspect_ratio <= min_number_aspect_ratio || led_core_diff_p75_min < 0 ||
+    led_core_diff_p75_min > 255 || led_border_v_median_max < 0 || led_border_v_median_max > 255 ||
+    led_min_contrast < 0 || led_min_contrast > 255)
     throw std::invalid_argument("Invalid digit whitelist or contour thresholds");
 }
 CandidateEvaluation DigitParams::evaluateCandidate(const Armor & armor, int foreground_area) const
@@ -224,6 +227,163 @@ cv::Size2f Detector::assignBoxCorners(Armor & armor, const std::vector<cv::Point
   armor.center =
     0.25f * (armor.corners[0] + armor.corners[1] + armor.corners[2] + armor.corners[3]);
   return {bounds[1] - bounds[0], bounds[3] - bounds[2]};
+}
+
+bool Detector::passesLedPhysicalCheck(
+  const cv::Mat & input, const Armor & armor, cv::Point component_origin) const
+{
+  if (!digit_params.led_physical_check_enabled || digit_params.foreground_mode != "color") {
+    return true;
+  }
+  if (input.empty() || input.type() != CV_8UC3) {
+    return true;
+  }
+  if (armor.component_mask.empty() || armor.component_mask.type() != CV_8UC1) {
+    return false;
+  }
+
+  const int rows = input.rows;
+  const int cols = input.cols;
+  const int selected = detect_color == EnemyColor::RED ? 0 : 2;
+  const int opposite = selected == 0 ? 2 : 0;
+
+  // 1) 候选数字内部稀疏指针采样（<=128点，栈上零堆分配），校验自发光 LED 的核心色纯度。
+  constexpr size_t kMaxCoreSamples = 128;
+  std::array<int, kMaxCoreSamples> core_diffs{};
+  std::array<int, kMaxCoreSamples> core_vs{};
+  size_t core_count = 0;
+
+  const int mw = armor.component_mask.cols;
+  const int mh = armor.component_mask.rows;
+  const int coarse_step =
+    std::max(1, static_cast<int>(std::ceil(std::sqrt(static_cast<double>(mw) * mh / 96.0))));
+
+  auto sampleCore = [&](int step, size_t limit) {
+    core_count = 0;
+    for (int my = 0; my < mh && core_count < limit; my += step) {
+      const int py = component_origin.y + my;
+      if (py < 0 || py >= rows) continue;
+      const uint8_t * mrow = armor.component_mask.ptr<uint8_t>(my);
+      const uint8_t * irow = input.ptr<uint8_t>(py);
+      for (int mx = 0; mx < mw && core_count < limit; mx += step) {
+        if (!mrow[mx]) continue;
+        const int px = component_origin.x + mx;
+        if (px < 0 || px >= cols) continue;
+        const uint8_t * p = irow + 3 * px;
+        const int sel = p[selected];
+        const int other = std::max(p[1], p[opposite]);
+        core_diffs[core_count] = sel - other;
+        core_vs[core_count] = std::max({p[0], p[1], p[2]});
+        ++core_count;
+      }
+    }
+  };
+
+  sampleCore(coarse_step, kMaxCoreSamples);
+  if (coarse_step > 1 && core_count < 12U) {
+    sampleCore(1, 64U);
+  }
+  if (core_count == 0U) {
+    return false;
+  }
+
+  const size_t p75_idx = std::min(core_count - 1U, (core_count * 3U) / 4U);
+  std::nth_element(
+    core_diffs.begin(), core_diffs.begin() + p75_idx, core_diffs.begin() + core_count);
+  const int core_diff_p75 = core_diffs[p75_idx];
+  if (core_diff_p75 < digit_params.led_core_diff_p75_min) {
+    return false;
+  }
+
+  if (digit_params.led_border_v_median_max >= 255 && digit_params.led_min_contrast <= 0) {
+    return true;
+  }
+
+  std::nth_element(core_vs.begin(), core_vs.begin() + p75_idx, core_vs.begin() + core_count);
+  const int core_v_p75 = core_vs[p75_idx];
+
+  // 2) 沿 160x160mm 黑色面板的左右安全区稀疏采样（24点），排除亮屏/白墙/大面积同色反光。
+  const auto & bl = armor.corners[0];
+  const auto & tl = armor.corners[1];
+  const auto & tr = armor.corners[2];
+  const auto & br = armor.corners[3];
+  for (const auto & pt : armor.corners) {
+    if (!std::isfinite(pt.x) || !std::isfinite(pt.y)) {
+      return true;
+    }
+  }
+  const double width_px = 0.5 * (cv::norm(tr - tl) + cv::norm(br - bl));
+  const double height_px = 0.5 * (cv::norm(bl - tl) + cv::norm(br - tr));
+  if (!std::isfinite(width_px) || !std::isfinite(height_px) || width_px < 4.0 || height_px < 4.0) {
+    return true;
+  }
+
+  // 与 armor_detector_params.yaml 中 160x160mm 实体面板左右黑底边距严格对齐。
+  double left_margin_ratio = 38.0 / 72.0;
+  double right_margin_ratio = 50.0 / 72.0;
+  if (armor.number == "1") {
+    left_margin_ratio = 37.9 / 52.1;
+    right_margin_ratio = 70.0 / 52.1;
+  } else if (armor.number == "7") {
+    left_margin_ratio = 30.0 / 92.0;
+    right_margin_ratio = 38.0 / 92.0;
+  }
+
+  const double left_outer = 0.76 * left_margin_ratio;
+  const double right_outer = 0.76 * right_margin_ratio;
+  const bool sample_left = left_outer * width_px >= 3.5;
+  const bool sample_right = right_outer * width_px >= 3.5;
+  if (!sample_left && !sample_right) {
+    return true;
+  }
+  const double left_inner =
+    std::min(left_outer, std::max(0.42 * left_margin_ratio, 3.0 / width_px));
+  const double right_inner =
+    std::min(right_outer, std::max(0.42 * right_margin_ratio, 3.0 / width_px));
+
+  constexpr std::array<float, 6> kVCoords = {0.12f, 0.27f, 0.42f, 0.58f, 0.73f, 0.88f};
+  std::array<float, 4> u_coords{};
+  size_t u_count = 0;
+  if (sample_left) {
+    u_coords[u_count++] = static_cast<float>(-left_outer);
+    u_coords[u_count++] = static_cast<float>(-left_inner);
+  }
+  if (sample_right) {
+    u_coords[u_count++] = static_cast<float>(1.0 + right_inner);
+    u_coords[u_count++] = static_cast<float>(1.0 + right_outer);
+  }
+
+  std::array<int, 24> border_vs{};
+  size_t border_count = 0;
+  for (const float v : kVCoords) {
+    const cv::Point2f left_edge = (1.0f - v) * tl + v * bl;
+    const cv::Point2f right_edge = (1.0f - v) * tr + v * br;
+    const cv::Point2f span = right_edge - left_edge;
+    for (size_t ui = 0; ui < u_count; ++ui) {
+      const cv::Point2f pt = left_edge + u_coords[ui] * span;
+      const int px = static_cast<int>(std::lround(pt.x));
+      const int py = static_cast<int>(std::lround(pt.y));
+      if (px < 0 || px >= cols || py < 0 || py >= rows) continue;
+      const uint8_t * p = input.ptr<uint8_t>(py) + 3 * px;
+      border_vs[border_count++] = std::max({p[0], p[1], p[2]});
+    }
+  }
+
+  if (border_count < 6U) {
+    return true;
+  }
+  const size_t median_idx = border_count / 2U;
+  std::nth_element(
+    border_vs.begin(), border_vs.begin() + median_idx, border_vs.begin() + border_count);
+  const int border_v_median = border_vs[median_idx];
+
+  if (border_v_median > digit_params.led_border_v_median_max) {
+    return false;
+  }
+  if (core_v_p75 - border_v_median < digit_params.led_min_contrast) {
+    return false;
+  }
+  return true;
 }
 
 cv::Mat Detector::preprocessImage(const cv::Mat & input) const
@@ -667,6 +827,8 @@ std::vector<Armor> Detector::detect(
       rejection = Reason::CLASSIFIER_REJECTED;
     else if (!classified)
       rejection = Reason::LOW_CONFIDENCE;
+    else if (rejection == Reason::ACCEPTED && !passesLedPhysicalCheck(input, armor, origin))
+      rejection = Reason::CLASSIFIER_REJECTED;
     if (!template_matcher) armor.pose_points_valid = rejection == Reason::ACCEPTED;
     if (
       template_matcher && rejection == Reason::ACCEPTED && armor.number == template_number &&
@@ -743,8 +905,8 @@ std::vector<Armor> Detector::detect(
   }
   if (angle_rescue_enabled && armors_.empty() && classifier && !template_matcher)
     rescueAngleCandidates(
-      labels, stats, region.tl() + active_roi.tl(), active_roi.tl(), region.size(), input.total(),
-      prepared, origins, areas);
+      input, labels, stats, region.tl() + active_roi.tl(), active_roi.tl(), region.size(),
+      input.total(), prepared, origins, areas);
   return armors_;
 }
 cv::Mat Detector::getAllNumbersImage() const

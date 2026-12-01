@@ -675,6 +675,12 @@ std::unique_ptr<Detector> ArmorDetectorNode::initDetector()
     declare_parameter("digit.max_number_aspect_ratio", params.max_number_aspect_ratio);
   params.max_number_7_aspect_ratio =
     declare_parameter("digit.max_number_7_aspect_ratio", params.max_number_7_aspect_ratio);
+  params.led_physical_check_enabled = declare_parameter("digit.led_physical_check_enabled", true);
+  params.led_core_diff_p75_min =
+    declare_parameter("digit.led_core_diff_p75_min", params.led_core_diff_p75_min);
+  params.led_border_v_median_max =
+    declare_parameter("digit.led_border_v_median_max", params.led_border_v_median_max);
+  params.led_min_contrast = declare_parameter("digit.led_min_contrast", params.led_min_contrast);
   const int color = declare_parameter("detect_color", 1);
   auto detector =
     std::make_unique<Detector>(params, color == 0 ? EnemyColor::RED : EnemyColor::BLUE);
@@ -1149,6 +1155,14 @@ rcl_interfaces::msg::SetParametersResult ArmorDetectorNode::onSetParameters(
         updated.max_number_aspect_ratio = param.as_double();
       else if (name == "digit.max_number_7_aspect_ratio")
         updated.max_number_7_aspect_ratio = param.as_double();
+      else if (name == "digit.led_physical_check_enabled")
+        updated.led_physical_check_enabled = param.as_bool();
+      else if (name == "digit.led_core_diff_p75_min")
+        updated.led_core_diff_p75_min = checkedInteger(param);
+      else if (name == "digit.led_border_v_median_max")
+        updated.led_border_v_median_max = checkedInteger(param);
+      else if (name == "digit.led_min_contrast")
+        updated.led_min_contrast = checkedInteger(param);
     }
     updated.validate();
     if (!std::isfinite(threshold) || threshold < 0 || threshold > 1)

@@ -2,6 +2,44 @@
 
 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
 
+## 2026-12-01：恢复 360° 全向锁敌 + 丢失瞬间原地刹停（彻底消除切板/失锁甩飞）
+
+- **背景与目标**：固定 `[-45°, +45°]` 绝对限位会阻挡 90° 等侧向真实目标锁定；用户明确需要**不影响 360° 任意方向识别锁敌，同时在目标丢失瞬间原地刹停，不沿预测速度向一侧甩飞**。
+- **核心改动（零新增追瞄延迟、不改电控即刻生效）**：
+  - `JF_vision/rm_auto_aim/armor_solver/{include/armor_solver/armor_solver_node.hpp,src/armor_solver_node.cpp}`：
+    - 新增 `tracker.hold_on_temp_lost` 参数（支持 `ros2 param set` 运行时热调；代码默认 `false` 保历史单测兼容，生产 YAML 开启 `true`）：当进入 `TEMP_LOST` 丢失瞬间，250 Hz 控制循环在 `<= 4 ms` 内直接下发当前真实姿态保持（`distance = -1.0, fire_advice = false`）并调用 `solver_->set_interrupted()` 原地刹停，彻底杜绝失锁滑行甩飞，同时保留内部短时重锁窗口以便目标闪回秒速接上；
+    - 顺带修复 `armorsCallback` 中目标退出 `tracking` 时若 `4 ms` 定时器尚未跑过导致旧滤波状态残留的时序边界：在 `!target.tracking` 时立即调用 `solver_->set_interrupted()`，确保跨大角度重锁首帧一步直达。
+  - `JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml` & `RoboRTS-Base/roborts_base/config/base.yaml`：
+    - 关闭固定 `[-45°, +45°]` 绝对限位（`yaw_limit_enabled: false`），恢复 360° 全向任意角度锁敌（可配置限位代码仍保留以便按需开启）；
+    - 开启 `tracker.hold_on_temp_lost: true`，收紧 `tracker.lost_time_thres: 0.35 → 0.20`、`tracker.max_linear_velocity: 6.0 → 3.5`（贴合实车移速、压制板侧转离开前的假平动速度并加速下一块板重锁）。
+  - `JF_vision/rm_auto_aim/armor_solver/test/test_small_armor_input.cpp`：扩展 `HoldsGimbalAttitudeOnLostAndSuppressesFireDuringTempLost`，验证 `+90°` 全向正常锁敌、丢失瞬间立刻 `distance < 0 / fire_advice = false` 保持 `+90°` 不甩飞，以及目标闪回无缝恢复追踪。
+- **验证**：`armor_solver` 编译通过，`armor_solver` CTest **8/8 通过**，`armor_detector` CTest **19/19 通过**，`scripts/check_virtual_launch.py` 通过（`"passed": true`）。
+
+## 2026-11-30：Yaw 轴 ±45° 双重可配置限位（防止旋转靶车切板/外推转飞）
+
+- **背景与原因**：旋转靶车单板快转离视野进入 `TEMP_LOST` 滑行时，EKF 外推叠加原全向 `±180°` 无绝对限位会把云台朝单侧拖飞。
+- **核心改动（零新增延迟、可动态热调/一键开关）**：
+  - `JF_vision/rm_auto_aim/armor_solver/{include/armor_solver/armor_solver.hpp,src/armor_solver.cpp}` & `JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml`：新增 `solver.yaw_limit_enabled`（代码默认 `false` 保持单测全向兼容，生产 YAML 开启 `true`）、`solver.min_yaw_deg: -45.0`、`solver.max_yaw_deg: 45.0`。在进低通滤波前及限速输出后双重平滑钳位到 `[-45°, +45°]`，超界时同步复位滤波器内部状态、置 `fire_advice = false` 并按限位后角度重算 `yaw_diff`；保留 `max_aim_yaw_error_deg: 90.0` 确保 `-45°` 至 `+45°` 之间跨侧直达不卡顿。
+  - `RoboRTS-Base/roborts_base/{include/gimbal.h,src/gimbal.cpp,config/base.yaml}`：串口发送端增加同规格底层硬限位兜底（`yaw_limit_enabled: true`、`min_yaw_deg: -45.0`、`max_yaw_deg: 45.0`，C++14 `std::max`/`std::min`，支持运行时 `ros2 param set` 热调）。
+  - `JF_vision/rm_auto_aim/armor_solver/test/test_solver_wrap.cpp`：新增 `YawLimitClampsSpinningOvershootAndSuppressesFireAtBoundary` 覆盖区间内直通、正/负超界钳位禁开火、动态参数合法性校验及关闭限位恢复全向。
+- **验证**：`armor_solver` 与 `roborts_base` 编译通过，`armor_solver` CTest **8/8 通过**，`armor_detector` CTest **19/19 通过**，`scripts/check_virtual_launch.py` 通过（`"passed": true`）。
+
+## 2026-11-30：保曝光防频闪前提下的背景误检治理（分类后轻量 LED 物理复核，零新增延迟）
+
+- **约束与根因**：
+  - 现场 LED 点阵屏存在 PWM/动态扫描刷新，曝光时间不能盲目压低（保持 `exposure_time: 5000.0`、`gain: 2.0` 不动）；实车截图抽测显示 2.5m 真蓝色 LED `3` 蓝通道中位数 `186~202`、边缘 `161~173`，且 `color_difference_min` 拉高至 `36` 会在部分实拍帧切弱 LED 笔画导致漏检，因此保持 `digit.value_min: 158`、`digit.color_difference_min: 25` 原始分割不变。
+  - 背景误检根因在于 LeNet 仅接收拉伸后的 `20×28` 二值掩码，任何偏蓝/偏红长条反光都会以高置信度撞脸 `1/3/7`，且原流程未校验数字周围 `160×160 mm` 黑色底板与核心色纯度。
+- **核心改动（零新增延迟、零干扰其他功能）**：
+  - `JF_vision/rm_auto_aim/armor_detector/{include/armor_detector/armor_detector.hpp,src/armor_detector.cpp,src/angle_rescue.cpp,src/armor_detector_node.cpp}`：
+    - 新增 `Detector::passesLedPhysicalCheck()`，**仅对通过 LeNet 分类的 1~3 个候选**执行固定点数稀疏指针采样（核心 ≤128 点 + 沿 `160×160 mm` 面板左右黑底边距的 24 点，栈上定长数组零堆分配，覆盖主路径与 `angle_rescue`）：
+      1. 核心色纯度校验：`led_core_diff_p75_min: 55`（实测真 LED 核心 P75 色差 `100~121`，拦弱反光且不削轮廓）；
+      2. 黑底面板外环校验：`led_border_v_median_max: 115`（实测真 LED 左右面板中位亮度 `16~20`，拦亮屏/白墙/日光灯）；
+      3. 相对对比度校验：`led_min_contrast: 55`（核心 P75 亮度减去面板中位亮度，拦大面积同色亮块/蓝红海报/灯带）。
+    - `DigitParams` 默认 `led_physical_check_enabled: false` 保证所有历史单测与白底模式 100% 兼容；ROS 节点与生产 YAML 启用，并支持 `ros2 param set` 运行时热调。
+  - `JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml`：开启 `led_physical_check_enabled: true`（`55/115/55`），温和收紧 `classifier_threshold: 0.75 → 0.82`、`pose.max_distance_m: 15.0 → 10.0`（与 `armor_solver` 的 `max_armor_distance: 10.0` 对齐）；**未改动**曝光、增益、多帧确认、跟踪、EKF 或串口配置。
+  - `JF_vision/rm_auto_aim/armor_detector/test/test_detector.cpp`：新增 2 组专项单测覆盖黑底蓝/红真目标通过、亮屏/弱反光/低对比度背景拦截及参数范围校验。
+- **验证**：`armor_detector` 增量构建通过，CTest **19/19 通过**（含 `cppcheck`/`xmllint`/`clang_format`），`armor_solver` CTest **8/8 通过**，`scripts/check_virtual_launch.py` 通过（`"passed": true`）；实车历史帧回放 6/6 有目标帧 100% 召回（置信度 `98.9%~100%`），平均单帧耗时对比旧版持平（`2.55 ms` vs `2.55 ms`）。
+
 ## 2026-11-29：Pitch 轴全链路延迟诊断与 EKF 竖直跟手度优化（砍掉约 335 ms 软件滞后）
 
 - **全链路延迟拆解（基于 `16:42` 运行日志与实车串口记录）**：

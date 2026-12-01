@@ -102,6 +102,9 @@ private:
   double max_acquire_yaw_step_deg_{90.0};
   double max_yaw_rate_deg_s_{540.0};
   double max_pitch_rate_deg_s_{360.0};
+  bool yaw_limit_enabled_{false};
+  double min_yaw_deg_{-45.0};
+  double max_yaw_deg_{45.0};
 
   bool has_last_cmd_{false};
   double last_cmd_yaw_deg_{0.0};

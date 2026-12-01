@@ -57,6 +57,14 @@ struct DigitParams
   double max_number_7_aspect_ratio = 2.40;
   // 1 is 52.1mm wide versus 3's 72mm: retain a similar relative yaw tolerance.
   double min_number_1_aspect_ratio = 0.145;
+  // Post-classification physical verification for self-luminous 160x160mm
+  // black-board LED digits. Runs only on 1..3 classified candidates (sparse
+  // pointer sampling, zero heap allocation). Disabled by default for legacy
+  // white-mode callers and unit tests; enabled in production color YAML.
+  bool led_physical_check_enabled = false;
+  int led_core_diff_p75_min = 55;
+  int led_border_v_median_max = 115;
+  int led_min_contrast = 55;
   CandidateEvaluation evaluateCandidate(const Armor & armor, int foreground_area = -1) const;
   std::pair<double, double> allowedAspectBounds() const;
   bool acceptsCandidate(const Armor & armor) const;
@@ -90,10 +98,13 @@ public:
 private:
   cv::Mat preprocessImageWithBounds(const cv::Mat & input, cv::Rect & active_roi) const;
   cv::Size2f assignBoxCorners(Armor & armor, const std::vector<cv::Point> & pixels) const;
+  bool passesLedPhysicalCheck(
+    const cv::Mat & input, const Armor & armor, cv::Point component_origin) const;
   void rescueAngleCandidates(
-    const cv::Mat & labels, const cv::Mat & stats, cv::Point image_offset, cv::Point region_offset,
-    cv::Size region_size, size_t frame_pixels, const std::vector<Armor> & prepared,
-    const std::vector<cv::Point> & origins, const std::vector<int> & areas);
+    const cv::Mat & input, const cv::Mat & labels, const cv::Mat & stats, cv::Point image_offset,
+    cv::Point region_offset, cv::Size region_size, size_t frame_pixels,
+    const std::vector<Armor> & prepared, const std::vector<cv::Point> & origins,
+    const std::vector<int> & areas);
   cv::Point2f image_up_{0.0f, -1.0f};
   std::vector<Armor> armors_;
 };

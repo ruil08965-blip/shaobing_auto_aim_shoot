@@ -248,6 +248,51 @@ TEST(SolverSafetyTest, ZenithCrossingFirstFrameAcquireAndGimbalLockNeverFlip180)
   EXPECT_THROW(solver.solve(makeStaticTarget(t0, 10.0, 2.5), t0, lock_buffer), std::runtime_error);
 }
 
+TEST(SolverSafetyTest, YawLimitClampsSpinningOvershootAndSuppressesFireAtBoundary)
+{
+  rclcpp::NodeOptions options;
+  options.parameter_overrides({
+    rclcpp::Parameter("solver.gravity", 0.0),
+    rclcpp::Parameter("solver.yaw_limit_enabled", true),
+    rclcpp::Parameter("solver.min_yaw_deg", -45.0),
+    rclcpp::Parameter("solver.max_yaw_deg", 45.0),
+    rclcpp::Parameter("filter.alpha", 1.0),
+  });
+  auto node = std::make_shared<rclcpp::Node>("test_solver_yaw_limit_node", options);
+  Solver solver(node);
+  const auto t0 = node->now();
+  auto buffer_zero = makeGimbalBuffer(node->get_clock(), 0.0, 0.0);
+
+  // Within [-45, +45]: normal tracking without artificial clipping.
+  solver.set_interrupted();
+  const auto inside_cmd = solver.solve(makeStaticTarget(t0, 32.0, 3.0), t0, buffer_zero);
+  EXPECT_NEAR(inside_cmd.yaw, 32.0, 0.05);
+  EXPECT_NEAR(inside_cmd.yaw_diff, 32.0, 0.05);
+
+  // Target flies past +45 deg (+70 deg while gimbal is at +30 deg): clamp to +45, suppress fire.
+  auto buffer_pos = makeGimbalBuffer(node->get_clock(), 30.0, 0.0);
+  solver.set_interrupted();
+  const auto pos_clamped = solver.solve(makeStaticTarget(t0, 70.0, 3.0), t0, buffer_pos);
+  EXPECT_NEAR(pos_clamped.yaw, 45.0, 0.05);
+  EXPECT_NEAR(pos_clamped.yaw_diff, 15.0, 0.05);
+  EXPECT_FALSE(pos_clamped.fire_advice);
+
+  // Target flies past -45 deg (-75 deg while gimbal is at -30 deg): clamp to -45, suppress fire.
+  auto buffer_neg = makeGimbalBuffer(node->get_clock(), -30.0, 0.0);
+  solver.set_interrupted();
+  const auto neg_clamped = solver.solve(makeStaticTarget(t0, -75.0, 3.0), t0, buffer_neg);
+  EXPECT_NEAR(neg_clamped.yaw, -45.0, 0.05);
+  EXPECT_NEAR(neg_clamped.yaw_diff, -15.0, 0.05);
+  EXPECT_FALSE(neg_clamped.fire_advice);
+
+  // Dynamic parameter validation rejects inverted bounds min_yaw_deg >= max_yaw_deg.
+  EXPECT_FALSE(node->set_parameter(rclcpp::Parameter("solver.min_yaw_deg", 60.0)).successful);
+  EXPECT_TRUE(node->set_parameter(rclcpp::Parameter("solver.yaw_limit_enabled", false)).successful);
+  solver.set_interrupted();
+  const auto unlimited = solver.solve(makeStaticTarget(t0, 70.0, 3.0), t0, buffer_pos);
+  EXPECT_NEAR(unlimited.yaw, 70.0, 0.05);
+}
+
 }  // namespace
 }  // namespace fyt::auto_aim
 

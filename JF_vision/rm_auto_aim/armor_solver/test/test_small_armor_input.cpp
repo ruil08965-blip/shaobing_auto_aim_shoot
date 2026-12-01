@@ -284,6 +284,60 @@ TEST_F(SmallArmorInputTest, HoldsGimbalAttitudeOnLostAndSuppressesFireDuringTemp
     return !cmds.empty();
   }));
   EXPECT_FALSE(cmds.back().fire_advice);
+
+  // Enable instant brake on TEMP_LOST and verify full-360 (+90 deg) tracking still works
+  // while missing a frame immediately stops extrapolating (distance < 0, holds +90 deg).
+  ASSERT_TRUE(
+    solver_->set_parameter(rclcpp::Parameter("tracker.hold_on_temp_lost", true)).successful);
+  // Advance message stamp past lost_time_thres (0.03s) and clear old track with an empty frame.
+  stamp_ns_ += 100000000;
+  ASSERT_TRUE(send({}));
+  ASSERT_FALSE(targets_.back().tracking);
+
+  auto side_target = armor("small", "3");
+  tf2::Quaternion q_side;
+  q_side.setRPY(0.0, 0.0, M_PI / 2.0);
+  side_target.pose.orientation.x = q_side.x();
+  side_target.pose.orientation.y = q_side.y();
+  side_target.pose.orientation.z = q_side.z();
+  side_target.pose.orientation.w = q_side.w();
+  for (int i = 0; i < 4; ++i) {
+    // Move slightly sideways at ~1.5 m/s so EKF builds non-zero velocity before disappearing.
+    side_target.pose.position.x = -0.015 * i;
+    side_target.pose.position.y = 3.0;
+    side_target.pose.position.z = 0.0;
+    publishGimbalTf(90.0, 0.0);
+    ASSERT_TRUE(send({side_target}));
+  }
+  ASSERT_TRUE(targets_.back().tracking);
+  cmds.clear();
+  ASSERT_TRUE(waitFor([&] {
+    publishGimbalTf(90.0, 0.0);
+    return !cmds.empty() && cmds.back().distance > 0.0;
+  }));
+  EXPECT_NEAR(cmds.back().yaw, 90.0, 5.0);
+
+  // Drop detection -> TEMP_LOST must brake immediately (distance < 0, no overshoot past 90 deg).
+  ASSERT_TRUE(send({}));
+  ASSERT_TRUE(targets_.back().tracking);
+  cmds.clear();
+  ASSERT_TRUE(waitFor([&] {
+    publishGimbalTf(90.0, 0.0);
+    return !cmds.empty();
+  }));
+  EXPECT_LT(cmds.back().distance, 0.0);
+  EXPECT_FALSE(cmds.back().fire_advice);
+  EXPECT_NEAR(cmds.back().yaw, 90.0, 0.5);
+
+  // Target reappears immediately -> resumes tracking at +90 deg without losing lock.
+  publishGimbalTf(90.0, 0.0);
+  ASSERT_TRUE(send({side_target}));
+  cmds.clear();
+  ASSERT_TRUE(waitFor([&] {
+    publishGimbalTf(90.0, 0.0);
+    return !cmds.empty() && cmds.back().distance > 0.0;
+  }));
+  EXPECT_NEAR(cmds.back().yaw, 90.0, 5.0);
 }
 }  // namespace
 }  // namespace fyt::auto_aim

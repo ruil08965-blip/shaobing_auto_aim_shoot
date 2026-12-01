@@ -48,6 +48,18 @@ Solver::Solver(std::weak_ptr<rclcpp::Node> n) : node_(n)
   max_acquire_yaw_step_deg_ = node->declare_parameter("solver.max_acquire_yaw_step_deg", 90.0);
   max_yaw_rate_deg_s_ = node->declare_parameter("solver.max_yaw_rate_deg_s", 540.0);
   max_pitch_rate_deg_s_ = node->declare_parameter("solver.max_pitch_rate_deg_s", 360.0);
+  yaw_limit_enabled_ = node->declare_parameter("solver.yaw_limit_enabled", false);
+  min_yaw_deg_ = node->declare_parameter("solver.min_yaw_deg", -45.0);
+  max_yaw_deg_ = node->declare_parameter("solver.max_yaw_deg", 45.0);
+  if (
+    !std::isfinite(min_yaw_deg_) || !std::isfinite(max_yaw_deg_) || min_yaw_deg_ < -180.0 ||
+    max_yaw_deg_ > 180.0 || min_yaw_deg_ >= max_yaw_deg_) {
+    FYT_WARN(
+      "armor_solver", "Invalid solver yaw limits [%.2f, %.2f]; falling back to [-45, 45]",
+      min_yaw_deg_, max_yaw_deg_);
+    min_yaw_deg_ = -45.0;
+    max_yaw_deg_ = 45.0;
+  }
 
   std::string compenstator_type = node->declare_parameter("solver.compensator_type", "ideal");
   trajectory_compensator_ = CompensatorFactory::createCompensator(compenstator_type);
@@ -68,7 +80,17 @@ Solver::Solver(std::weak_ptr<rclcpp::Node> n) : node_(n)
     node->add_on_set_parameters_callback([this](const std::vector<rclcpp::Parameter> & params) {
       rcl_interfaces::msg::SetParametersResult result;
       result.successful = true;
+      bool next_yaw_limit_enabled = yaw_limit_enabled_;
+      double next_min_yaw_deg = min_yaw_deg_;
+      double next_max_yaw_deg = max_yaw_deg_;
       for (const auto & p : params) {
+        const auto & name = p.get_name();
+        if (
+          name == "solver.yaw_limit_enabled" &&
+          p.get_type() == rclcpp::ParameterType::PARAMETER_BOOL) {
+          next_yaw_limit_enabled = p.as_bool();
+          continue;
+        }
         if (p.get_type() != rclcpp::ParameterType::PARAMETER_DOUBLE) continue;
         const double v = p.as_double();
         if (!std::isfinite(v)) {
@@ -76,6 +98,25 @@ Solver::Solver(std::weak_ptr<rclcpp::Node> n) : node_(n)
           result.reason = "Solver parameters must be finite";
           return result;
         }
+        if (name == "solver.min_yaw_deg")
+          next_min_yaw_deg = v;
+        else if (name == "solver.max_yaw_deg")
+          next_max_yaw_deg = v;
+      }
+      if (
+        next_min_yaw_deg < -180.0 || next_max_yaw_deg > 180.0 ||
+        next_min_yaw_deg >= next_max_yaw_deg) {
+        result.successful = false;
+        result.reason = "solver yaw limits must satisfy -180 <= min_yaw_deg < max_yaw_deg <= 180";
+        return result;
+      }
+      yaw_limit_enabled_ = next_yaw_limit_enabled;
+      min_yaw_deg_ = next_min_yaw_deg;
+      max_yaw_deg_ = next_max_yaw_deg;
+
+      for (const auto & p : params) {
+        if (p.get_type() != rclcpp::ParameterType::PARAMETER_DOUBLE) continue;
+        const double v = p.as_double();
         const auto & name = p.get_name();
         if (name == "solver.max_tracking_v_yaw")
           max_tracking_v_yaw_ = v;
@@ -271,6 +312,17 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
   gimbal_cmd.yaw = cmd_yaw * 180.0 / M_PI;
   gimbal_cmd.pitch = cmd_pitch * 180.0 / M_PI;
 
+  // 绝对偏航角软限位：在进低通滤波之前先钳位目标，防止旋转靶车切板/外推把云台拖飞，
+  // 同时避免超界后在边界盲打或滤波器跨 ±180° 反向回拉。
+  if (yaw_limit_enabled_ && min_yaw_deg_ < max_yaw_deg_) {
+    const double wrapped_yaw_deg = LowPassFilter::wrapDegrees(static_cast<float>(gimbal_cmd.yaw));
+    const double clamped_yaw_deg = std::clamp(wrapped_yaw_deg, min_yaw_deg_, max_yaw_deg_);
+    if (clamped_yaw_deg != wrapped_yaw_deg) {
+      gimbal_cmd.yaw = clamped_yaw_deg;
+      gimbal_cmd.fire_advice = false;
+    }
+  }
+
   if (!has_last_cmd_) {
     // 重锁/恢复首帧以当前云台真实朝向 rpy_[2] 为锚点：前半球(±90°)内零延迟一步到位，超出部分限幅拦截。
     const float cur_yaw_deg =
@@ -312,6 +364,16 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
         low_pass_filter->initialize(
           static_cast<float>(filtered_yaw), static_cast<float>(filtered_pitch));
       }
+    }
+  }
+  if (yaw_limit_enabled_ && min_yaw_deg_ < max_yaw_deg_) {
+    const double wrapped_out = LowPassFilter::wrapDegrees(static_cast<float>(filtered_yaw));
+    const double clamped_out = std::clamp(wrapped_out, min_yaw_deg_, max_yaw_deg_);
+    if (clamped_out != wrapped_out) {
+      filtered_yaw = clamped_out;
+      gimbal_cmd.fire_advice = false;
+      low_pass_filter->initialize(
+        static_cast<float>(filtered_yaw), static_cast<float>(filtered_pitch));
     }
   }
   has_last_cmd_ = true;

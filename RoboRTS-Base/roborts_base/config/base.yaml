@@ -24,6 +24,10 @@ gimbal:
     gate_distance_by_fire_advice: false
     # 下位机 yaw_gyro_angle 为 [-180°, 180°] 陀螺仪角度且走 YAW_FASTEST，保持 false 发送标准 [-180°, 180°)。
     unwrap_yaw_to_feedback: false
+    # 串口发送端 Yaw 绝对角度限位（默认关闭以保持 360° 全向锁敌；需要限制固定扇区时改 true）。
+    yaw_limit_enabled: false
+    min_yaw_deg: -45.0
+    max_yaw_deg: 45.0
     # 忽略超过该时间（秒）的陈旧控制指令。
     max_cmd_age_s: 0.25
 

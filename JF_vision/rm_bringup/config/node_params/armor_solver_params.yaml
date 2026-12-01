@@ -23,13 +23,14 @@
       max_match_yaw_diff: 1.0
 
       tracking_thres: 2
-      lost_time_thres: 0.35 # 丢目标短时滑行上限（秒），避免盲飞过久穿过原点甩头
+      lost_time_thres: 0.20 # 内部短时重锁保持窗口（秒），防 EKF 预测中心飘远阻塞下一块板重锁
+      hold_on_temp_lost: true # 丢失瞬间立刻原地刹停(distance=-1, fire_advice=false)，绝不向一侧甩飞，不影响360°识别
       max_prediction_gap: 0.25 # Reinitialize after a long image-stream interruption.
       nis_gate_enabled: true # 配合地板方差开启 4 维 NIS 创新门控，拦截离群 PnP 跳点
       nis_threshold: 20.0 # 4 维 chi-square 宽松门限，防误拒同时拦大跳点
       armor_jump_guard: true # 换板跳变需同时满足位置残差与 yaw 跳变上限。
       max_armor_jump_yaw: 2.8274 # 162 度；真实换板跳变应小于该值。
-      max_linear_velocity: 6.0 # EKF 水平线速度限幅 (m/s)
+      max_linear_velocity: 3.5 # EKF 水平线速度限幅 (m/s)，贴合实车极限移速并压制板侧转离开前的假速度甩头
       max_z_velocity: 0.40 # EKF 竖直线速度限幅 (m/s)，兼顾上下快速跟手与拦截 TEMP_LOST 飞天盲推
       max_angular_velocity: 15.0 # EKF 旋转角速度限幅 (rad/s)
 
@@ -53,6 +54,9 @@
       max_acquire_yaw_step_deg: 90.0 # 重锁/恢复首帧允许的最大一步捕获偏航角(度)，90°以内零延迟直达、超限防甩头
       max_yaw_rate_deg_s: 540.0 # 连续追踪单步防异常瞬跳限速（度/秒）
       max_pitch_rate_deg_s: 360.0
+      yaw_limit_enabled: false # 保持关闭以支持 360° 全向任意角度锁敌；仅在需要限制固定扇区时改 true
+      min_yaw_deg: -45.0
+      max_yaw_deg: 45.0
       # 实弹标定后取消注释并填入 6 列偏移: "距离下限 距离上限 高度下限 高度上限 pitch偏移(度) yaw偏移(度)"
       # angle_offset: [
       #   "5.0 6.0 -1.0 0.4 0.0 0.0",

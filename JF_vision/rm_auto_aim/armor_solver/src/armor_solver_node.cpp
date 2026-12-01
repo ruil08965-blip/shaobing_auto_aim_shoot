@@ -45,6 +45,7 @@ ArmorSolverNode::ArmorSolverNode(const rclcpp::NodeOptions & options)
   tracker_ = std::make_unique<Tracker>(max_match_distance, max_match_yaw_diff);
   tracker_->tracking_thres = this->declare_parameter("tracker.tracking_thres", 5);
   lost_time_thres_ = this->declare_parameter("tracker.lost_time_thres", 0.3);
+  hold_on_temp_lost_ = this->declare_parameter("tracker.hold_on_temp_lost", false);
   tracker_->lost_time_thres = lost_time_thres_;
   tracker_->max_prediction_gap = declare_parameter("tracker.max_prediction_gap", 0.25);
   tracker_->nis_gate_enabled = declare_parameter("tracker.nis_gate_enabled", false);
@@ -160,6 +161,19 @@ ArmorSolverNode::ArmorSolverNode(const rclcpp::NodeOptions & options)
 
   // Enable/Disable Armor Solver
   enable_ = true;
+  node_param_cb_handle_ =
+    this->add_on_set_parameters_callback([this](const std::vector<rclcpp::Parameter> & params) {
+      rcl_interfaces::msg::SetParametersResult result;
+      result.successful = true;
+      for (const auto & p : params) {
+        if (
+          p.get_name() == "tracker.hold_on_temp_lost" &&
+          p.get_type() == rclcpp::ParameterType::PARAMETER_BOOL) {
+          hold_on_temp_lost_ = p.as_bool();
+        }
+      }
+      return result;
+    });
   set_mode_srv_ = this->create_service<rm_interfaces::srv::SetMode>(
     "armor_solver/set_mode",
     std::bind(
@@ -279,10 +293,17 @@ void ArmorSolverNode::timerCallback()
   try {
     // 判断目标状态并解决
     if (armor_target_.tracking) {
-      control_msg = solver_->solve(armor_target_, this->now(), tf2_buffer_);
-      // TEMP_LOST 纯预测滑行期绝不盲目开火。
-      if (target_is_temp_lost_) {
-        control_msg.fire_advice = false;
+      if (hold_on_temp_lost_ && target_is_temp_lost_) {
+        // 目标丢失瞬间立刻原地刹停（下发当前真实姿态 + distance=-1 + fire_advice=false），
+        // 绝不再按 EKF 速度外推把云台向一侧甩飞；内部仍保留短暂 TEMP_LOST 窗口供目标闪回秒速重锁。
+        fillHoldGimbalCmd(control_msg);
+        solver_->set_interrupted();
+      } else {
+        control_msg = solver_->solve(armor_target_, this->now(), tf2_buffer_);
+        // TEMP_LOST 纯预测滑行期绝不盲目开火。
+        if (target_is_temp_lost_) {
+          control_msg.fire_advice = false;
+        }
       }
     } else if (another_target_.tracking) {
       control_msg = solver_->solve(another_target_, this->now(), tf2_buffer_);
@@ -481,6 +502,9 @@ void ArmorSolverNode::armorsCallback(const rm_interfaces::msg::Armors::SharedPtr
     target.radius_2 = tracker_->another_r;
     target.d_zc = state(9);
     target.d_za = tracker_->d_za;
+  }
+  if (!target.tracking && solver_ != nullptr) {
+    solver_->set_interrupted();
   }
   armor_target_ = target;
   target_pub_->publish(target);
