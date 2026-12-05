@@ -38,6 +38,10 @@ struct CornerStabilizerOptions
   // 额外触发快速跟随（各自经过低时间常数滤波，避免噪声误触发）。
   double rot_ref_rad_s = 1.5;
   double scale_ref_per_s = 1.0;
+  // 3D 偏航透视缩宽感知：灯板绕竖直轴转动时高度几乎不变、仅宽度按 cos(yaw) 收缩/展开，
+  // 2D 相似变换角速度为 0 且整体缩放率被竖长高宽比稀释。用对数宽高比变化率驱动形状通道
+  // 快速跟随（仅作用于 tau_shape_ms，不扰动中心通道；0=关闭）。
+  double aspect_ref_per_s = 1.5;
   double motion_filter_tau_ms = 100.0;
   // 死区保持：原始四角相对上次输出最大偏差不超过该值时冻结输出（0=关闭）。
   // 用于消除静态下的低频“呼吸/扭动”，真实运动超过阈值或触发快速跟随时自动解除。
@@ -93,9 +97,12 @@ private:
     cv::Point2f center{};
     double diagonal = 0;
     double stamp = 0;
-    // 旋转/缩放变化率的低通值，用于自适应触发快速跟随。
+    // 旋转/缩放/宽高比变化率的低通值，用于自适应触发快速跟随。
     double rotation_rate = 0;
     double scale_rate = 0;
+    double aspect_rate = 0;
+    double log_aspect = 0;
+    bool has_log_aspect = false;
     bool has_rotation = false;
     cv::Matx33d r_world_cam = cv::Matx33d::eye();
   };
@@ -108,7 +115,8 @@ private:
   void remember(
     int index, const Armor & armor, double stamp_seconds, bool use_corners,
     const CameraRotationContext & camera_rotation, double rotation_rate = 0.0,
-    double scale_rate = 0.0);
+    double scale_rate = 0.0, double aspect_rate = 0.0, double raw_log_aspect = 0.0,
+    bool has_log_aspect = false);
 
   CornerStabilizerOptions options_;
   std::vector<Track> tracks_;

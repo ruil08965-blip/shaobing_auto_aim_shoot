@@ -339,5 +339,72 @@ TEST_F(SmallArmorInputTest, HoldsGimbalAttitudeOnLostAndSuppressesFireDuringTemp
   }));
   EXPECT_NEAR(cmds.back().yaw, 90.0, 5.0);
 }
+
+TEST_F(SmallArmorInputTest, ImmediateSolvePublishesOnFrameArrivalWithoutDoubleBurstAndFallsBack)
+{
+  auto mode_client = client_->create_client<rm_interfaces::srv::SetMode>("armor_solver/set_mode");
+  ASSERT_TRUE(mode_client->wait_for_service(3s));
+  auto mode_req = std::make_shared<rm_interfaces::srv::SetMode::Request>();
+  mode_req->mode = 0;
+  auto mode_future = mode_client->async_send_request(mode_req);
+  ASSERT_TRUE(waitFor([&] { return mode_future.wait_for(0s) == std::future_status::ready; }));
+  ASSERT_TRUE(mode_future.get()->success);
+
+  std::vector<rm_interfaces::msg::GimbalCmd> cmds;
+  auto cmd_sub = client_->create_subscription<rm_interfaces::msg::GimbalCmd>(
+    "armor_solver/cmd_gimbal", rclcpp::SensorDataQoS(),
+    [&](rm_interfaces::msg::GimbalCmd::ConstSharedPtr msg) { cmds.push_back(*msg); });
+  ASSERT_TRUE(waitFor([&] { return cmd_sub->get_publisher_count() > 0; }));
+  tf2_ros::TransformBroadcaster broadcaster(client_);
+  auto publishGimbalTf = [&](double yaw_deg, double pitch_deg) {
+    geometry_msgs::msg::TransformStamped tf;
+    tf.header.stamp = client_->now();
+    tf.header.frame_id = "odom";
+    tf.child_frame_id = "aim_link";
+    tf2::Quaternion q;
+    q.setRPY(0.0, -pitch_deg * M_PI / 180.0, yaw_deg * M_PI / 180.0);
+    tf.transform.rotation.x = q.x();
+    tf.transform.rotation.y = q.y();
+    tf.transform.rotation.z = q.z();
+    tf.transform.rotation.w = q.w();
+    broadcaster.sendTransform(tf);
+  };
+
+  auto target_armor = armor("small", "3");
+  target_armor.pose.position.x = 3.0;
+  target_armor.pose.position.y = 0.0;
+  target_armor.pose.position.z = 0.0;
+  for (int i = 0; i < 4; ++i) {
+    publishGimbalTf(0.0, 0.0);
+    ASSERT_TRUE(send({target_armor}));
+  }
+  ASSERT_TRUE(targets_.back().tracking);
+
+  // Send 5 frames at ~215Hz (4.6ms spacing): each armorsCallback must publish immediately
+  // without timer double-bursting (total published cmds should be ~1 per frame, not 2x).
+  cmds.clear();
+  for (int i = 0; i < 5; ++i) {
+    publishGimbalTf(0.0, 0.0);
+    ASSERT_TRUE(send({target_armor}));
+    std::this_thread::sleep_for(4ms);
+  }
+  EXPECT_GE(cmds.size(), 5U);
+  EXPECT_LE(cmds.size(), 7U) << "215Hz 流式输入不应被 4ms 定时器触发贴脸双连发";
+  EXPECT_GT(cmds.back().distance, 0.0);
+
+  // Stop sending frames: 4ms timer must seamlessly take over after the 6ms holdoff
+  // and eventually transition to hold (distance < 0) past lost_time_thres (30ms).
+  cmds.clear();
+  ASSERT_TRUE(waitFor([&] {
+    publishGimbalTf(0.0, 0.0);
+    return !cmds.empty() && cmds.back().distance < 0.0;
+  }));
+  EXPECT_FALSE(cmds.back().fire_advice);
+
+  // Dynamic parameter toggle back to pure timer mode must succeed cleanly.
+  EXPECT_TRUE(
+    solver_->set_parameter(rclcpp::Parameter("solver.immediate_solve_on_measurement", false))
+      .successful);
+}
 }  // namespace
 }  // namespace fyt::auto_aim

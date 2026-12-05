@@ -69,6 +69,8 @@ private:
 
   void fillHoldGimbalCmd(rm_interfaces::msg::GimbalCmd & cmd) noexcept;
 
+  void publishGimbalControl(bool from_measurement);
+
   bool debug_mode_;
 
   // Heartbeat
@@ -90,6 +92,9 @@ private:
 
   // Armor Solver
   std::unique_ptr<Solver> solver_;
+  bool immediate_solve_on_measurement_{true};
+  bool has_measurement_pub_{false};
+  std::chrono::steady_clock::time_point last_measurement_pub_wall_{};
   double last_hold_yaw_deg_{0.0};
   double last_hold_pitch_deg_{0.0};
 

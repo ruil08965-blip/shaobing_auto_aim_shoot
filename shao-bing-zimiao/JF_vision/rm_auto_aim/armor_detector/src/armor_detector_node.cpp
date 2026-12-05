@@ -883,6 +883,7 @@ void ArmorDetectorNode::initStabilization()
   filter.max_lag_ratio = parameter("filter_max_lag_ratio", filter.max_lag_ratio);
   filter.rot_ref_rad_s = parameter("filter_rot_ref_rad_s", filter.rot_ref_rad_s);
   filter.scale_ref_per_s = parameter("filter_scale_ref_per_s", filter.scale_ref_per_s);
+  filter.aspect_ref_per_s = parameter("filter_aspect_ref_per_s", filter.aspect_ref_per_s);
   filter.motion_filter_tau_ms =
     parameter("filter_motion_filter_tau_ms", filter.motion_filter_tau_ms);
   filter.hold_px = parameter("filter_hold_px", filter.hold_px);

@@ -46,6 +46,8 @@ ArmorSolverNode::ArmorSolverNode(const rclcpp::NodeOptions & options)
   tracker_->tracking_thres = this->declare_parameter("tracker.tracking_thres", 5);
   lost_time_thres_ = this->declare_parameter("tracker.lost_time_thres", 0.3);
   hold_on_temp_lost_ = this->declare_parameter("tracker.hold_on_temp_lost", false);
+  immediate_solve_on_measurement_ =
+    this->declare_parameter("solver.immediate_solve_on_measurement", true);
   tracker_->lost_time_thres = lost_time_thres_;
   tracker_->max_prediction_gap = declare_parameter("tracker.max_prediction_gap", 0.25);
   tracker_->nis_gate_enabled = declare_parameter("tracker.nis_gate_enabled", false);
@@ -170,6 +172,10 @@ ArmorSolverNode::ArmorSolverNode(const rclcpp::NodeOptions & options)
           p.get_name() == "tracker.hold_on_temp_lost" &&
           p.get_type() == rclcpp::ParameterType::PARAMETER_BOOL) {
           hold_on_temp_lost_ = p.as_bool();
+        } else if (
+          p.get_name() == "solver.immediate_solve_on_measurement" &&
+          p.get_type() == rclcpp::ParameterType::PARAMETER_BOOL) {
+          immediate_solve_on_measurement_ = p.as_bool();
         }
       }
       return result;
@@ -230,11 +236,7 @@ void ArmorSolverNode::fillHoldGimbalCmd(rm_interfaces::msg::GimbalCmd & cmd) noe
 
 void ArmorSolverNode::timerCallback()
 {
-  if (solver_ == nullptr) {
-    return;
-  }
-
-  if (!enable_) {
+  if (solver_ == nullptr || !enable_) {
     return;
   }
 
@@ -245,7 +247,32 @@ void ArmorSolverNode::timerCallback()
       lost_time_thres_) {
     armor_target_.tracking = false;
     target_is_temp_lost_ = false;
+    solver_->set_interrupted();
     target_pub_->publish(armor_target_);
+    publishGimbalControl(false);
+    return;
+  }
+
+  // 视觉帧正常流式到达时（~215Hz / 4.65ms），已由 armorsCallback 零等待直发控制包；
+  // 距离上次视觉直发不足 6ms 时跳过本拍定时器，杜绝 0.65ms 贴脸双连发给串口加压。
+  // 一旦相机降帧、掉帧或断流超过 6ms，250Hz 定时器自动无缝接管外推与超时刹停。
+  static constexpr double kTimerHoldoffAfterMeasurementSec = 0.006;
+  if (immediate_solve_on_measurement_ && has_measurement_pub_) {
+    const double since_meas_s =
+      std::chrono::duration<double>(std::chrono::steady_clock::now() - last_measurement_pub_wall_)
+        .count();
+    if (since_meas_s >= 0.0 && since_meas_s < kTimerHoldoffAfterMeasurementSec) {
+      return;
+    }
+  }
+
+  publishGimbalControl(false);
+}
+
+void ArmorSolverNode::publishGimbalControl(bool from_measurement)
+{
+  if (solver_ == nullptr || !enable_) {
+    return;
   }
 
   // Init message
@@ -256,6 +283,10 @@ void ArmorSolverNode::timerCallback()
     fillHoldGimbalCmd(control_msg);
     gimbal_pub_->publish(control_msg);
     solver_->set_interrupted();
+    if (from_measurement) {
+      last_measurement_pub_wall_ = std::chrono::steady_clock::now();
+      has_measurement_pub_ = true;
+    }
     return;
   }
   /*
@@ -326,8 +357,12 @@ void ArmorSolverNode::timerCallback()
 
   // 发布控制消息
   gimbal_pub_->publish(control_msg);
+  if (from_measurement) {
+    last_measurement_pub_wall_ = std::chrono::steady_clock::now();
+    has_measurement_pub_ = true;
+  }
 
-  if (debug_mode_) {
+  if (debug_mode_ && marker_pub_ && marker_pub_->get_subscription_count() > 0) {
     publishMarkers(armor_target_, control_msg);
   }
 }
@@ -508,6 +543,9 @@ void ArmorSolverNode::armorsCallback(const rm_interfaces::msg::Armors::SharedPtr
   }
   armor_target_ = target;
   target_pub_->publish(target);
+  if (immediate_solve_on_measurement_) {
+    publishGimbalControl(true);
+  }
   if (diagnostic_pub_->get_subscription_count()) diagnostic_pub_->publish(diagnostic);
 }
 

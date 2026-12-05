@@ -12,6 +12,9 @@ private:
   bool interrupted = false;  // 中断状态标志
 
 public:
+  // 原 250Hz 标定步长（4ms），用于按真实时间间隔 dt 折算保持等效物理时间常数。
+  static constexpr double kNominalDtSec = 0.004;
+
   // 将角度规范到 [-180, 180) 度，避免在 ±180 度边界处跨 0 度甩头
   static float wrapDegrees(float deg) noexcept
   {
@@ -26,8 +29,8 @@ public:
   {
   }
 
-  // 更新滤波器（yaw 沿最短角路径滤波，pitch 线性滤波）
-  void update(float new_yaw, float new_pitch)
+  // 更新滤波器（yaw 沿最短角路径滤波，pitch 线性滤波；dt_sec 有效时按原 250Hz 物理时间常数折算 alpha）
+  void update(float new_yaw, float new_pitch, double dt_sec = kNominalDtSec)
   {
     const float wrapped_yaw = wrapDegrees(new_yaw);
     if (interrupted) {
@@ -36,9 +39,21 @@ public:
       pitch_filtered = new_pitch;
       interrupted = false;  // 自动退出中断状态
     } else {
+      float effective_alpha = alpha;
+      if (std::isfinite(dt_sec) && dt_sec > 1e-4 && dt_sec < 0.25 && alpha > 0.0f && alpha < 1.0f) {
+        effective_alpha = static_cast<float>(
+          1.0 - std::pow(1.0 - static_cast<double>(alpha), dt_sec / kNominalDtSec));
+        if (!std::isfinite(effective_alpha)) {
+          effective_alpha = alpha;
+        } else if (effective_alpha < 0.0f) {
+          effective_alpha = 0.0f;
+        } else if (effective_alpha > 1.0f) {
+          effective_alpha = 1.0f;
+        }
+      }
       const float yaw_delta = wrapDegrees(wrapped_yaw - yaw_filtered);
-      yaw_filtered = wrapDegrees(yaw_filtered + alpha * yaw_delta);
-      pitch_filtered = alpha * new_pitch + (1.0f - alpha) * pitch_filtered;
+      yaw_filtered = wrapDegrees(yaw_filtered + effective_alpha * yaw_delta);
+      pitch_filtered = effective_alpha * new_pitch + (1.0f - effective_alpha) * pitch_filtered;
     }
   }
 

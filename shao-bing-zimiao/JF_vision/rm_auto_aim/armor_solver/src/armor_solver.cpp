@@ -336,34 +336,41 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
     }
   }
 
-  low_pass_filter->update(gimbal_cmd.yaw, gimbal_cmd.pitch);
+  double cmd_dt = LowPassFilter::kNominalDtSec;
+  bool has_valid_dt = false;
+  if (has_last_cmd_ && current_time.get_clock_type() == last_cmd_time_.get_clock_type()) {
+    const double measured_dt = (current_time - last_cmd_time_).seconds();
+    if (std::isfinite(measured_dt) && measured_dt > 1e-4 && measured_dt < 0.25) {
+      cmd_dt = measured_dt;
+      has_valid_dt = true;
+    }
+  }
+
+  low_pass_filter->update(gimbal_cmd.yaw, gimbal_cmd.pitch, cmd_dt);
   double filtered_yaw = low_pass_filter->getFilteredYaw();
   double filtered_pitch = low_pass_filter->getFilteredPitch();
 
   // 连续追踪单步角速度护栏：物理级拦截单帧大角度异常瞬跳甩头。
-  if (has_last_cmd_ && current_time.get_clock_type() == last_cmd_time_.get_clock_type()) {
-    const double cmd_dt = (current_time - last_cmd_time_).seconds();
-    if (cmd_dt > 1e-4 && cmd_dt < 0.25) {
-      const double max_yaw_step = max_yaw_rate_deg_s_ * cmd_dt;
-      const double max_pitch_step = max_pitch_rate_deg_s_ * cmd_dt;
-      const double yaw_step =
-        LowPassFilter::wrapDegrees(static_cast<float>(filtered_yaw - last_cmd_yaw_deg_));
-      const double pitch_step = filtered_pitch - last_cmd_pitch_deg_;
-      bool rate_clamped = false;
-      if (std::abs(yaw_step) > max_yaw_step) {
-        filtered_yaw = LowPassFilter::wrapDegrees(static_cast<float>(
-          last_cmd_yaw_deg_ + std::clamp(yaw_step, -max_yaw_step, max_yaw_step)));
-        rate_clamped = true;
-      }
-      if (std::abs(pitch_step) > max_pitch_step) {
-        filtered_pitch =
-          last_cmd_pitch_deg_ + std::clamp(pitch_step, -max_pitch_step, max_pitch_step);
-        rate_clamped = true;
-      }
-      if (rate_clamped) {
-        low_pass_filter->initialize(
-          static_cast<float>(filtered_yaw), static_cast<float>(filtered_pitch));
-      }
+  if (has_valid_dt) {
+    const double max_yaw_step = max_yaw_rate_deg_s_ * cmd_dt;
+    const double max_pitch_step = max_pitch_rate_deg_s_ * cmd_dt;
+    const double yaw_step =
+      LowPassFilter::wrapDegrees(static_cast<float>(filtered_yaw - last_cmd_yaw_deg_));
+    const double pitch_step = filtered_pitch - last_cmd_pitch_deg_;
+    bool rate_clamped = false;
+    if (std::abs(yaw_step) > max_yaw_step) {
+      filtered_yaw = LowPassFilter::wrapDegrees(
+        static_cast<float>(last_cmd_yaw_deg_ + std::clamp(yaw_step, -max_yaw_step, max_yaw_step)));
+      rate_clamped = true;
+    }
+    if (std::abs(pitch_step) > max_pitch_step) {
+      filtered_pitch =
+        last_cmd_pitch_deg_ + std::clamp(pitch_step, -max_pitch_step, max_pitch_step);
+      rate_clamped = true;
+    }
+    if (rate_clamped) {
+      low_pass_filter->initialize(
+        static_cast<float>(filtered_yaw), static_cast<float>(filtered_pitch));
     }
   }
   if (yaw_limit_enabled_ && min_yaw_deg_ < max_yaw_deg_) {

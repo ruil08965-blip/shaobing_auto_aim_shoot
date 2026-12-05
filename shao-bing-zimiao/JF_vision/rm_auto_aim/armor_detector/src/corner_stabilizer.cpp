@@ -43,6 +43,20 @@ SimilarityMotion fitMotion(
   motion.scale = variance > 1e-9 ? std::hypot(dot, cross) / variance : 1.0;
   return motion;
 }
+
+bool computeLogAspect(const std::array<cv::Point2f, 4> & corners, double & log_aspect)
+{
+  // Semantic upright order: 0=BL, 1=TL, 2=TR, 3=BR.
+  const double width =
+    0.5 * (cv::norm(corners[2] - corners[1]) + cv::norm(corners[3] - corners[0]));
+  const double height =
+    0.5 * (cv::norm(corners[0] - corners[1]) + cv::norm(corners[3] - corners[2]));
+  if (!std::isfinite(width) || !std::isfinite(height) || width <= 1e-3 || height <= 1e-3) {
+    return false;
+  }
+  log_aspect = std::log(width / height);
+  return std::isfinite(log_aspect);
+}
 }  // namespace
 
 void CornerStabilizerOptions::validate() const
@@ -69,6 +83,8 @@ void CornerStabilizerOptions::validate() const
   for (const double value : {rot_ref_rad_s, scale_ref_per_s, motion_filter_tau_ms})
     if (!std::isfinite(value) || value <= 0)
       throw std::invalid_argument("Corner filter rotation/scale triggers must be positive");
+  if (!std::isfinite(aspect_ref_per_s) || aspect_ref_per_s < 0)
+    throw std::invalid_argument("Corner filter aspect_ref_per_s must be finite and non-negative");
   if (!std::isfinite(hold_px) || hold_px < 0)
     throw std::invalid_argument("Corner filter hold_px must be finite and non-negative");
 }
@@ -152,7 +168,8 @@ int CornerStabilizer::match(
 
 void CornerStabilizer::remember(
   int index, const Armor & armor, double stamp_seconds, bool use_corners,
-  const CameraRotationContext & camera_rotation, double rotation_rate, double scale_rate)
+  const CameraRotationContext & camera_rotation, double rotation_rate, double scale_rate,
+  double aspect_rate, double raw_log_aspect, bool has_log_aspect)
 {
   Track track;
   track.number = armor.number;
@@ -162,6 +179,13 @@ void CornerStabilizer::remember(
   track.stamp = stamp_seconds;
   track.rotation_rate = rotation_rate;
   track.scale_rate = scale_rate;
+  track.aspect_rate = aspect_rate;
+  if (has_log_aspect) {
+    track.log_aspect = raw_log_aspect;
+    track.has_log_aspect = true;
+  } else {
+    track.has_log_aspect = computeLogAspect(armor.corners, track.log_aspect);
+  }
   track.has_rotation = camera_rotation.valid;
   track.r_world_cam = camera_rotation.r_world_cam;
   if (index >= 0 && static_cast<size_t>(index) < tracks_.size())
@@ -335,14 +359,35 @@ std::vector<StabilizedArmor> CornerStabilizer::update(
       std::clamp(std::abs(filtered_rotation) / options_.rot_ref_rad_s, 0.0, 1.0);
     const double scale_blend =
       std::clamp(std::abs(filtered_scale) / options_.scale_ref_per_s, 0.0, 1.0);
+    double raw_log_aspect = 0.0;
+    const bool has_raw_aspect = computeLogAspect(raw.corners, raw_log_aspect);
+    double filtered_aspect = track.aspect_rate;
+    if (has_raw_aspect && track.has_log_aspect) {
+      const double signed_aspect_rate = (raw_log_aspect - track.log_aspect) / dt;
+      filtered_aspect =
+        motion_alpha * signed_aspect_rate + (1.0 - motion_alpha) * track.aspect_rate;
+    } else {
+      filtered_aspect *= (1.0 - motion_alpha);
+    }
+    double aspect_blend = 0.0;
+    if (options_.aspect_ref_per_s > 0.0) {
+      const double aspect_low = 0.35 * options_.aspect_ref_per_s;
+      const double aspect_span = options_.aspect_ref_per_s - aspect_low;
+      aspect_blend =
+        aspect_span > 1e-9
+          ? std::clamp((std::abs(filtered_aspect) - aspect_low) / aspect_span, 0.0, 1.0)
+          : 0.0;
+    }
     const double blend = std::max({speed_blend, rotation_blend, scale_blend});
+    const double shape_blend = std::max(blend, aspect_blend);
     const double tau_center_ms =
       options_.tau_static_ms + (options_.tau_fast_ms - options_.tau_static_ms) * blend;
     const double shape_static_ms =
       options_.tau_shape_static_ms > 0.0 ? options_.tau_shape_static_ms : options_.tau_static_ms;
-    const double tau_shape_ms = shape_static_ms + (options_.tau_fast_ms - shape_static_ms) * blend;
+    const double tau_shape_ms =
+      shape_static_ms + (options_.tau_fast_ms - shape_static_ms) * shape_blend;
     // 死区保持：无快速触发且原始四角相对旋转补偿后的上次输出偏差很小时冻结输出。
-    if (options_.hold_px > 0.0 && blend < 0.5) {
+    if (options_.hold_px > 0.0 && shape_blend < 0.5) {
       double max_delta = 0.0;
       for (size_t corner = 0; corner < 4; ++corner)
         max_delta = std::max(
@@ -360,7 +405,7 @@ std::vector<StabilizedArmor> CornerStabilizer::update(
         ++diagnostic_.filtered;
         remember(
           track_index, held, stamp_seconds, true, camera_rotation, filtered_rotation,
-          filtered_scale);
+          filtered_scale, filtered_aspect, raw_log_aspect, has_raw_aspect);
         continue;
       }
     }
@@ -401,7 +446,7 @@ std::vector<StabilizedArmor> CornerStabilizer::update(
     ++diagnostic_.filtered;
     remember(
       track_index, filtered_armor, stamp_seconds, true, camera_rotation, filtered_rotation,
-      filtered_scale);
+      filtered_scale, filtered_aspect, raw_log_aspect, has_raw_aspect);
   }
   // 空帧返回空结果，不下发历史；保持"当前帧无测量则输出空"的既有语义。
   return outputs;

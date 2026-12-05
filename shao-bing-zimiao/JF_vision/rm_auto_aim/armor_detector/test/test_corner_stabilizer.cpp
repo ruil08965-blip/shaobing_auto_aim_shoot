@@ -400,3 +400,61 @@ TEST(CornerStabilizer, DecoupledCenterAndShapeFilterKeepsCenterLowLatencyAndShap
   EXPECT_LT(steady_center_lag, 2.0) << "中心通道低时间常数应保持极小跟踪滞后";
   EXPECT_LT(stdOf(filtered_width), 0.2 * stdOf(raw_width)) << "形状通道应显著压制高频框宽抖动";
 }
+
+TEST(CornerStabilizer, YawForeshorteningTriggersFastShapeFollowingWithoutStaticNarrowJitter)
+{
+  CornerStabilizerOptions with_aspect;
+  with_aspect.tau_static_ms = 18.0;
+  with_aspect.tau_shape_static_ms = 55.0;
+  with_aspect.tau_fast_ms = 4.0;
+  with_aspect.aspect_ref_per_s = 1.5;
+
+  CornerStabilizerOptions without_aspect = with_aspect;
+  without_aspect.aspect_ref_per_s = 0.0;
+
+  CornerStabilizer fast_shape(with_aspect);
+  CornerStabilizer legacy_shape(without_aspect);
+
+  // 1) In-place 3D yaw rotation (15 deg -> 68 deg over 0.25 s at 200 FPS, center fixed):
+  // height stays 160 px while width foreshortens as cos(yaw).
+  const double dt = 0.005;
+  double fast_width_lag = 0.0;
+  double legacy_width_lag = 0.0;
+  for (int frame = 0; frame <= 50; ++frame) {
+    const double yaw_deg = 15.0 + (53.0 / 50.0) * static_cast<double>(frame);
+    const float half_width =
+      static_cast<float>(40.0 * std::cos(yaw_deg * 3.14159265358979323846 / 180.0));
+    const Armor raw = makeArmor(500.0f, 300.0f, half_width, 80.0f, "3");
+    const auto out_fast = step(fast_shape, {raw}, 1.0 + frame * dt);
+    const auto out_legacy = step(legacy_shape, {raw}, 1.0 + frame * dt);
+    ASSERT_EQ(out_fast.size(), 1U);
+    ASSERT_EQ(out_legacy.size(), 1U);
+    const double raw_w = cv::norm(raw.corners[2] - raw.corners[1]);
+    const double fast_w =
+      cv::norm(out_fast.front().armor.corners[2] - out_fast.front().armor.corners[1]);
+    const double legacy_w =
+      cv::norm(out_legacy.front().armor.corners[2] - out_legacy.front().armor.corners[1]);
+    fast_width_lag = std::abs(fast_w - raw_w);
+    legacy_width_lag = std::abs(legacy_w - raw_w);
+  }
+  EXPECT_LT(fast_width_lag, 2.5) << "3D 偏航缩宽应切入快速形状通道，避免 55ms 滞后";
+  EXPECT_LT(fast_width_lag, 0.45 * legacy_width_lag) << "相比未开启宽高比感知应显著降低宽度滞后";
+
+  // 2) Far-range narrow digit "1" (width ~16 px, height ~44 px) with ±0.8 px static breathing:
+  // must NOT falsely trigger fast shape channel or degrade static width smoothing.
+  CornerStabilizer narrow_static(with_aspect);
+  std::vector<double> raw_narrow_w, filt_narrow_w;
+  for (int frame = 0; frame < 80; ++frame) {
+    const float jitter = ((frame % 4 < 2) ? 0.4f : -0.4f);  // ±0.8 px total width flicker
+    const Armor raw = makeArmor(500.0f, 300.0f, 8.0f + jitter, 22.0f, "1");
+    const auto out = step(narrow_static, {raw}, 2.0 + frame * dt);
+    ASSERT_EQ(out.size(), 1U);
+    if (frame >= 20) {
+      raw_narrow_w.push_back(cv::norm(raw.corners[2] - raw.corners[1]));
+      const double filt_w = cv::norm(out.front().armor.corners[2] - out.front().armor.corners[1]);
+      filt_narrow_w.push_back(filt_w);
+    }
+  }
+  EXPECT_LT(stdOf(filt_narrow_w), 0.35 * stdOf(raw_narrow_w))
+    << "远距离窄数字 1 静态 ±0.8px 边缘呼吸不应误触发快速通道";
+}

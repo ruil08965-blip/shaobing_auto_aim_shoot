@@ -2,6 +2,28 @@
 
 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
 
+## 2026-12-05：`armor_solver` 视觉帧到达零等待直发 + `6 ms` 防双包门限 + `LowPassFilter` 真实 `dt` 折算
+
+- **背景与目标**：此前 `armorsCallback` 更新完 EKF 与 `armor_target_` 后仅写入内存，须等待下一次异步 `4 ms`（`250 Hz`）定时器回调才解算下发 `/armor_solver/cmd_gimbal`，在 `~215 Hz` 相机流下给每帧引入 `0 ~ 4 ms`（平均 `2 ms`）纯排队等待延迟。
+- **核心改动（零串口双包负担、零低通手感变化、支持动态开关）**：
+  - `JF_vision/rm_auto_aim/armor_solver/{include/armor_solver/armor_solver_node.hpp,src/armor_solver_node.cpp}` & `JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml`：
+    - 抽离共用函数 `publishGimbalControl(bool from_measurement)`，新增动态可调参数 `solver.immediate_solve_on_measurement: true`：`armorsCallback` 更新 `armor_target_` 后立即解算并发布 `/armor_solver/cmd_gimbal`（砍掉 `0 ~ 4 ms` 排队延迟，同时仅在 RViz 订阅时发布调试 `MarkerArray`）；
+    - `4 ms` 定时器 `timerCallback` 保留全部断流超时检查（超时当拍立即刹停不延迟），并对距上次视觉直发不足 `6.0 ms` 的节拍做静默跳过，避免 `4.65 ms` 相机流与 `4.0 ms` 定时器叠加出 `0.65 ms` 贴脸双连发；一旦降帧、掉帧或断流超过 `6.0 ms`，`250 Hz` 定时器无缝接管外推与刹停。
+  - `JF_vision/rm_auto_aim/armor_solver/{include/armor_solver/low_pass_filter.hpp,src/armor_solver.cpp}`：
+    - `LowPassFilter::update` 支持传入真实 `cmd_dt`，按原 `250 Hz`（`4 ms`）时间常数自动折算等效权重 $\alpha_{\text{eff}} = 1 - (1 - \alpha)^{\Delta t / 0.004}$；在 `4 ms` 与异常/同戳 `dt` 下与原版逐位等价，在不同帧率或偶发短间隔下保持物理低通平滑度完全不变。
+  - `JF_vision/rm_auto_aim/armor_solver/test/{test_solver_wrap.cpp,test_small_armor_input.cpp}`：新增 `DtAwareScalingPreservesPhysicalTimeConstantAcrossRates`（验证 `250 / 500 / 1000 Hz` 阶跃响应完全一致）与 `ImmediateSolvePublishesOnFrameArrivalWithoutDoubleBurstAndFallsBack`（验证 `~215 Hz` 直发不双连发、断流后定时器无缝接管刹停及动态热调开关）。
+- **验证**：`armor_solver` 编译通过，`armor_solver` CTest **8/8 通过**（含 `clang_format`、`cppcheck`、`lint_cmake`、`xmllint`），`armor_detector` CTest **19/19 通过**，`scripts/check_virtual_launch.py` 通过（`"passed": true`）。
+
+## 2026-12-05：CornerStabilizer 3D 偏航透视缩宽/展宽快速形状跟随（零静态抖动、零新增延迟）
+
+- **背景与目标**：`CornerStabilizer` 原先仅用中心速度与 2D 相似变换（平面 roll 角速度 + 同比例缩放率）触发快速通道；当竖长条 LED 数字靶（`1/3/7`）绕竖直轴做 3D 偏航转动且中心像素位移不大时，高度不变、仅宽度按 $\cos\theta$ 收缩/展开，2D 旋转角为 `0` 且整体缩放率被竖长高宽比稀释 `5~16` 倍，导致形状通道滞留在 `55 ms` 慢滤波上。
+- **核心改动（仅作用于形状通道、不影响静态窄靶稳态）**：
+  - `JF_vision/rm_auto_aim/armor_detector/{include/armor_detector/corner_stabilizer.hpp,src/corner_stabilizer.cpp,src/armor_detector_node.cpp}` & `JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml`：
+    - 新增 `filter_aspect_ref_per_s: 1.5`（`CornerStabilizerOptions::aspect_ref_per_s`，设为 `0.0` 可一键关闭）：基于相邻原始观测的对数宽高比变化率 $\frac{d}{dt}\ln(w/h)$（避免用滤波后宽度做差分把单像素残差重复累加），经同一 `motion_filter_tau_ms: 100.0` 有符号低通与 `35%` 死区门限（`[0.525, 1.5] /s`）生成 `aspect_blend`；
+    - **仅将 `aspect_blend` 并入形状通道 `tau_shape_ms`**（不扰动中心通道 `tau_center_ms`），使原地/慢速/大侧角 3D 偏航转板平滑切入 `4 ms` 快通道，同时远距离窄数字 `1` 静态 `±0.8 px` 边缘呼吸完全落入低通抵消与死区内，保持 `55 ms` 静态平滑不退化。
+  - `JF_vision/rm_auto_aim/armor_detector/test/test_corner_stabilizer.cpp`：新增 `YawForeshorteningTriggersFastShapeFollowingWithoutStaticNarrowJitter`，同时验证原地 `15°→68°` 3D 偏航缩宽滞后下降 `> 55%`（`< 2.5 px`）与远距窄数字 `1` 静态呼吸噪声压制（`< 35%` 原始标准差）。
+- **验证**：`armor_detector` 编译通过，`armor_detector` CTest **19/19 通过**（含 `clang_format`、`cppcheck`、`xmllint`），`armor_solver` CTest **8/8 通过**，`scripts/check_virtual_launch.py` 通过（`"passed": true`）。
+
 ## 2026-12-01：恢复 360° 全向锁敌 + 丢失瞬间原地刹停（彻底消除切板/失锁甩飞）
 
 - **背景与目标**：固定 `[-45°, +45°]` 绝对限位会阻挡 90° 等侧向真实目标锁定；用户明确需要**不影响 360° 任意方向识别锁敌，同时在目标丢失瞬间原地刹停，不沿预测速度向一侧甩飞**。
@@ -11,7 +33,8 @@
     - 顺带修复 `armorsCallback` 中目标退出 `tracking` 时若 `4 ms` 定时器尚未跑过导致旧滤波状态残留的时序边界：在 `!target.tracking` 时立即调用 `solver_->set_interrupted()`，确保跨大角度重锁首帧一步直达。
   - `JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml` & `RoboRTS-Base/roborts_base/config/base.yaml`：
     - 关闭固定 `[-45°, +45°]` 绝对限位（`yaw_limit_enabled: false`），恢复 360° 全向任意角度锁敌（可配置限位代码仍保留以便按需开启）；
-    - 开启 `tracker.hold_on_temp_lost: true`，收紧 `tracker.lost_time_thres: 0.35 → 0.20`、`tracker.max_linear_velocity: 6.0 → 3.5`（贴合实车移速、压制板侧转离开前的假平动速度并加速下一块板重锁）。
+    - 开启 `tracker.hold_on_temp_lost: true`，收紧 `tracker.lost_time_thres: 0.35 → 0.20`、`tracker.max_linear_velocity: 6.0 → 3.5`（贴合实车移速、压制板侧转离开前的假平动速度并加速下一块板重锁）；
+    - 实弹射击启用弹道重力下坠补偿：`solver.gravity: 0.0 → 9.8`。
   - `JF_vision/rm_auto_aim/armor_solver/test/test_small_armor_input.cpp`：扩展 `HoldsGimbalAttitudeOnLostAndSuppressesFireDuringTempLost`，验证 `+90°` 全向正常锁敌、丢失瞬间立刻 `distance < 0 / fire_advice = false` 保持 `+90°` 不甩飞，以及目标闪回无缝恢复追踪。
 - **验证**：`armor_solver` 编译通过，`armor_solver` CTest **8/8 通过**，`armor_detector` CTest **19/19 通过**，`scripts/check_virtual_launch.py` 通过（`"passed": true`）。
 

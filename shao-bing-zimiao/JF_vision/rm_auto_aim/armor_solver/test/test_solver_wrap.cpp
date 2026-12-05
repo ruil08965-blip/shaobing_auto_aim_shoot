@@ -80,6 +80,26 @@ TEST(LowPassFilterWrapTest, InterruptedResetsImmediatelyToWrappedAngle)
   EXPECT_NEAR(filter.getFilteredPitch(), -3.0f, 1e-3f);
 }
 
+TEST(LowPassFilterWrapTest, DtAwareScalingPreservesPhysicalTimeConstantAcrossRates)
+{
+  // One 4ms step at 250Hz must equal two 2ms steps and four 1ms steps on a step input,
+  // guaranteeing identical smoothing regardless of variable camera/timer cadence.
+  LowPassFilter ref_250hz(0.35f, 0.0f, 0.0f);
+  ref_250hz.update(20.0f, -10.0f, 0.004);
+
+  LowPassFilter fast_500hz(0.35f, 0.0f, 0.0f);
+  fast_500hz.update(20.0f, -10.0f, 0.002);
+  fast_500hz.update(20.0f, -10.0f, 0.002);
+
+  LowPassFilter burst_1000hz(0.35f, 0.0f, 0.0f);
+  for (int i = 0; i < 4; ++i) burst_1000hz.update(20.0f, -10.0f, 0.001);
+
+  EXPECT_NEAR(fast_500hz.getFilteredYaw(), ref_250hz.getFilteredYaw(), 1e-3f);
+  EXPECT_NEAR(fast_500hz.getFilteredPitch(), ref_250hz.getFilteredPitch(), 1e-3f);
+  EXPECT_NEAR(burst_1000hz.getFilteredYaw(), ref_250hz.getFilteredYaw(), 1e-3f);
+  EXPECT_NEAR(burst_1000hz.getFilteredPitch(), ref_250hz.getFilteredPitch(), 1e-3f);
+}
+
 TEST(SolverWrapTest, YawDiffFireAdviceAndFilteringStayContinuousAcross180)
 {
   logger::LoggerPool::registerLogger(
