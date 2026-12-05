@@ -6,7 +6,7 @@
 ## 0. 每个新终端先做（两行）
 
 ```bash
-cd "/home/z/桌面/shaobing/shao-bing-zimiao"
+cd "$(git rev-parse --show-toplevel)/shao-bing-zimiao"
 source scripts/env_auto_aim.bash
 ```
 
@@ -18,7 +18,7 @@ source scripts/env_auto_aim.bash
 只有改了 C++、消息、CMake 或移动了目录才需要编译；只改 YAML 参数不用编译。
 
 ```bash
-cd "/home/z/桌面/shaobing/shao-bing-zimiao"
+cd "$(git rev-parse --show-toplevel)/shao-bing-zimiao"
 source scripts/env_auto_aim.bash
 
 # 只编译自瞄相关的 12 个包

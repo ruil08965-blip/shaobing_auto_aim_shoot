@@ -13,6 +13,10 @@ import shutil
 def stale_build(root, source_root=None):
     """True means generated output belongs to another source/build location."""
     source_root = (source_root or root).resolve()
+    for name in ('build', 'install'):
+        path = root / name
+        if path.is_symlink() and not path.exists():
+            return True
     for cache in (root / 'build').glob('*/CMakeCache.txt'):
         for line in cache.read_text(errors='replace').splitlines():
             if line.startswith('CMAKE_CACHEFILE_DIR:INTERNAL='):

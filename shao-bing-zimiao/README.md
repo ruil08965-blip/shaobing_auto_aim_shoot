@@ -1,6 +1,6 @@
 # shaobing：代码总体脉络
 
-这是 RoboMaster 哨兵机器人的 ROS 2 工作区，包含视觉自瞄、下位机通信、雷达定位、导航、行为树决策和 Gazebo 仿真。当前本机目录是 `/home/z/桌面/shaobing/shao-bing-zimiao`，使用 Ubuntu 22.04 / ROS 2 Humble。
+这是 RoboMaster 哨兵机器人的 ROS 2 工作区，位于仓库的 `shao-bing-zimiao/` 子目录，包含视觉自瞄、下位机通信、雷达定位、导航、行为树决策和 Gazebo 仿真。使用 Ubuntu 22.04 / ROS 2 Humble。
 
 根目录的三份文档各自负责一件事：
 
@@ -141,15 +141,23 @@ flowchart LR
 仅重训时使用隔离环境（日常启动自瞄不需要安装PyTorch）：
 
 ```bash
-cd "/home/z/桌面/shaobing/shao-bing-zimiao"
-# 本机本轮已准备好这个训练环境；不要 source 它到ROS终端。
-/home/z/.cache/shaobing/led-training-venv/bin/python scripts/test_train_led_lenet.py
-/home/z/.cache/shaobing/led-training-venv/bin/python scripts/train_led_lenet.py \
+cd "$(git rev-parse --show-toplevel)/shao-bing-zimiao"
+# 使用工作区内独立的训练环境；不要 source 它到ROS终端。
+.venv-led-training/bin/python scripts/test_train_led_lenet.py
+.venv-led-training/bin/python scripts/train_led_lenet.py \
   --output JF_vision/rm_auto_aim/armor_detector/model/lenet_led_candidate.onnx \
   --report JF_vision/rm_auto_aim/armor_detector/model/led_training_candidate_report.json
 ```
 
-重建环境时用`python3 -m venv --system-site-packages`，在独立环境中安装`onnx==1.17.0`、`numpy<2`和CPU版`torch==2.5.1`（CPU轮子源`https://download.pytorch.org/whl/cpu`）。OpenCV复用本机绑定。训练输出为单独的`lenet_led.onnx`，原模型不会被训练脚本覆盖；更换样本后重新训练，再重启检测器加载。
+首次使用时在工作区根目录创建环境并安装依赖：
+
+```bash
+python3 -m venv --system-site-packages .venv-led-training
+.venv-led-training/bin/pip install onnx==1.17.0 "numpy<2"
+.venv-led-training/bin/pip install torch==2.5.1 --extra-index-url https://download.pytorch.org/whl/cpu
+```
+
+OpenCV复用本机绑定。训练输出为单独的`lenet_led.onnx`，原模型不会被训练脚本覆盖；更换样本后重新训练，再重启检测器加载。
 
 四点由当前数字前景轮廓的 `minAreaRect` 生成，再按数字自身方向固定为 **P0左下、P1左上、P2右上、P3右下**。默认 `classifier_deskew=true`，将矩形四个朝向直接仿射采样为20×28数字小图，再左右各补4像素，每个候选保留四方向分类；不旋转整帧或大ROI，不增加角度搜索。获胜朝向对应的原图四点仅循环移位，不再按屏幕位置重新排序。该框仍表示数字包围区域，未实现真实端点细化；旋正处理平面内歪斜，不等于透视角点校正。
 

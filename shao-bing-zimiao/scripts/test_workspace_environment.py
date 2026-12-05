@@ -92,6 +92,29 @@ class EnvironmentTests(unittest.TestCase):
 
 
 class BuildPathTests(unittest.TestCase):
+    def test_broken_copied_output_links_are_preserved_and_replaced(self):
+        with tempfile.TemporaryDirectory(prefix='autoaim-broken-links-') as directory:
+            root = Path(directory) / 'workspace'
+            root.mkdir()
+            for name in ('build', 'install'):
+                (root / name).symlink_to(root / 'old machine' / name, target_is_directory=True)
+
+            self.assertTrue(stale_build(root))
+            build, install = prepare_build_paths(root)
+
+            self.assertEqual(build, root / 'build')
+            self.assertEqual(install, root / 'install')
+            self.assertTrue(build.is_dir())
+            self.assertTrue(install.is_dir())
+            self.assertFalse(build.is_symlink())
+            self.assertFalse(install.is_symlink())
+            backups = list((root / '.local-deps/migration-backups').iterdir())
+            self.assertEqual(len(backups), 1)
+            self.assertTrue((backups[0] / 'build').is_symlink())
+            self.assertEqual(
+                os.readlink(backups[0] / 'build'),
+                str(root / 'old machine' / 'build'))
+
     def test_copied_ascii_workspace_does_not_reuse_another_sources_cache(self):
         with tempfile.TemporaryDirectory(prefix='autoaim-copy-') as directory:
             base = Path(directory)

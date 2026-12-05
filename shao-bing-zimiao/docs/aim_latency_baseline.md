@@ -25,7 +25,7 @@
 ## 3. 采集命令
 
 ```bash
-cd "/home/z/桌面/shaobing/shao-bing-zimiao"
+cd "$(git rev-parse --show-toplevel)/shao-bing-zimiao"
 source scripts/env_auto_aim.bash
 
 # 话题自检（5 秒）
