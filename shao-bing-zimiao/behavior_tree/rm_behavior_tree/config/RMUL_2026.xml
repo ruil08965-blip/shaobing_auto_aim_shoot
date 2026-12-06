@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <root BTCPP_format="4"
       main_tree_to_execute="BehaviorTree">
+  <!-- 26赛季上厂代码。战术说明：比赛进行时，无目标则开启云台扫描，发现装甲板后停止扫描并由自瞄追踪；状态满足
+  阈值且不在补给区时前往中心区，状态不满足时前往补给区，恢复后将区域标记为已离开补给区；比赛结束后停止扫描并将
+  区域标记为 home。 -->
   <BehaviorTree ID="BehaviorTree">
     <ReactiveSequence>
       <SubAllRobotHP topic_name="robot_hp"
