@@ -81,7 +81,10 @@ int main(int argc, char ** argv)
   BT::Groot2Publisher publisher(tree, port);
 
   while (rclcpp::ok()) {
-    tree.tickWhileRunning(std::chrono::milliseconds(50));
+    const auto status = tree.tickWhileRunning(std::chrono::milliseconds(50));
+    if (status == BT::NodeStatus::SKIPPED) {
+      rclcpp::sleep_for(std::chrono::milliseconds(50));
+    }
   }
 
   rclcpp::shutdown();

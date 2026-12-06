@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+//导航测试代码（在实验室外面的场地测试用的，不用了可以删除）
+<root BTCPP_format="4"
+      main_tree_to_execute="BehaviorTree">
+  <BehaviorTree ID="BehaviorTree">
+    <RunOnce>
+      <Sequence>
+        <!-- Replace these provisional poses with coordinates from the test-field map. -->
+        <!-- A: (0, 0), yaw 0. B: (2, 1), yaw 1 radian. -->
+        <SendGoal name="NavigateToB"
+                  goal_pose="2;1;0;0;0;0.47942554;0.87758256"/>
+        <Delay delay_msec="10000">
+          <AlwaysSuccess/>
+        </Delay>
+        <SendGoal name="ReturnToA"
+                  goal_pose="0;0;0;0;0;0;1"/>
+      </Sequence>
+    </RunOnce>
+  </BehaviorTree>
+
+  <TreeNodesModel>
+    <Action ID="AlwaysSuccess"/>
+    <Decorator ID="Delay">
+      <input_port name="delay_msec"
+                  default="10000"/>
+    </Decorator>
+    <Action ID="SendGoal">
+      <input_port name="goal_pose"/>
+    </Action>
+    <Decorator ID="RunOnce">
+      <input_port name="then_skip"
+                  default="true"/>
+    </Decorator>
+  </TreeNodesModel>
+</root>
