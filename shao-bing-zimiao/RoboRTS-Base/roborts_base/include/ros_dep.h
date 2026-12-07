@@ -46,6 +46,7 @@
 #include "roborts_msgs/msg/game_robot_hp.hpp"
 #include "roborts_msgs/msg/game_robot_bullet.hpp"
 #include "roborts_msgs/msg/game_zone_array.hpp"
+#include "roborts_msgs/msg/field_event.hpp"
 
 #include "roborts_msgs/msg/robot_status.hpp"
 #include "roborts_msgs/msg/robot_heat.hpp"

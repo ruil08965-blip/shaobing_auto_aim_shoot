@@ -2,6 +2,31 @@
 
 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
 
+## 2026-12-06：裁判系统 26 赛季协议迁移到 27 赛季协议（`RoboRTS-Base`）
+
+- **背景与目标**：`RoboRTS-Base` 的裁判数据处理仍按 26 赛季（及更早）结构体定义，与 `通信协议 V1.0.0（20261029）.pdf` 的 27 赛季协议存在长度和字段错位；`roborts_sdk` 的 `Protocol::Take` 对数据段长度做严格相等校验，长度不符的帧会被静默丢回队列，导致话题长期无数据且无报错。本次按 27 赛季协议逐条对齐，并补充编译期长度断言防止再次错位。
+- **核心改动**：
+  - `RoboRTS-Base/roborts_base/roborts_sdk/include/protocol_content.h`：
+    - `cmd_game_robot_HP`（0x0003）16 → 24 字节：1 号改为重装机器人、原 2 号位置变为保留位、12/16 字节改为 R/B 前哨血量、新增对方基地血量与双方累计控制度，伤害差改为 `int16_t`；
+    - `cmd_game_robot_status`（0x0201）13 → 17 字节：补回 `float bullet_speed_limit`（偏移 12-15）；
+    - `cmd_robot_hurt`（0x0206）1 → 7 字节：新增命中事件序号与命中位置 x/y（单位 mm，`int16_t`）；
+    - `cmd_shoot_data`（0x0207）保持 7 字节，字段名对齐协议 `shooter_number` / `launching_frequency` / `initial_speed`，`bullet_type` 语义由位掩码改为枚举（1=17mm，2=42mm）；
+    - `sentry_info`（0x020D）8 → 14 字节：按官方 `uint32 / uint16 / uint64` 三段还原，替换原先与协议位划分不一致的位域；
+    - 新增 `static_assert` 覆盖 0x0001/0x0002/0x0003/0x0201/0x0202/0x0206/0x0207/0x020D 的数据段长度；
+    - `cmd_game_event`（0x40/0x05）保留并注明 26/27 两版官方协议均已移除该命令，官方对应 0x0101，仅供旧固件兼容。
+  - `RoboRTS-Base/roborts_msgs/msg/referee_system/{GameRobotHP,RobotStatus,RobotDamage,RobotShoot,RobotSentryStatus}.msg`：同步 27 字段；`GameRobotHP` 保留 `ally_outpost_hp` 名称（映射 R 前哨）以免行为树 `IsOutpostOK` 编译中断；`RobotSentryStatus` 新增 `posture`、`rune_can_activate`、`posture_enhanced` 与六项姿态剩余时长。
+  - `RoboRTS-Base/roborts_msgs/msg/referee_system/{GameStatus,RobotDamage}.msg`：`GameStatus` 常量名保持不变、行尾标注协议原文语义；`RobotDamage` 的 `damage_source` 由错误的方位常量改为协议定义的装甲/测速模块 ID，扣血原因常量按 27 赛季（0/1/2/5）重写。
+  - `RoboRTS-Base/roborts_base/src/referee_system.cpp`：各回调按新字段填充，`RobotSentryCallback` 改为显式移位解析官方三段位域；`RobotShootCallback` 去掉会在真实 26/27 数据下 abort 的 `assert`，改为直接透传；`RobotHeatCallback` 的每帧 `INFO` 调试日志降为 `DEBUG`。
+- **验证**：`roborts_msgs`、`roborts_base`、`rm_behavior_tree` 三个包均编译通过（`static_assert` 全部满足）；新增 `scripts/check_referee_protocol.py`，用 PTY 回放 27 赛季格式的 0x0001/0x0002/0x0003/0x0201/0x0202/0x0206/0x0207/0x020D 帧，断言 `game_status`、`game_result`、`game_robot_hp`、`robot_status`、`robot_heat`、`robot_damage`、`robot_shoot`、`robot_sentry` 八个话题字段全部解码正确；另以 `offsetof` 逐字段核对全部结构体偏移与位域方向，与协议表格逐行一致。
+- **补全 0x0101 / 0x0208**：
+  - 新增 `cmd_field_event`（`REFEREE_BATTLEFIELD_CMD_SET` 0x41 / cmd_id 0x01，8 字节）与 `cmd_projectile_allowance`（`REFEREE_ROBOT_CMD_SET` 0x42 / cmd_id 0x08，8 字节），并纳入 `static_assert` 长度校验；
+  - 新增 `FieldEvent.msg` 与 `/field_event` 话题：完整转发两段原始位域，并解析出补给区、大小能量机关、R/B 堡垒与基地增益点、制高点、R/B 中央高地、R/B 前哨增益点与前哨阵地控制、R/B 基地阵地控制、对方飞镖击中时间与目标，以及 RMUL 专属的 R/B 高地控制区与中央控制区的激活/控制状态（协议表 1-9 全部位）；
+  - `/game_zone_array_status` 改为由 0x0101 驱动的便捷视图，`GameZone` 增加 `zone_id` 与 `control`，6 个槽位固定为补给区、R 高地、B 高地、中央控制区、R 前哨、B 前哨；
+  - `/game_robot_bullet` 改由 0x0208 驱动，`GameRobotBullet` 重定义为 17mm/42mm 允许发弹量、剩余金币、堡垒储备；
+  - 移除 0x40/0x05（`CMD_GAME_EVENT`）订阅与 `GameEventCallback`，`/game_lurk_status` 不再发布（27 赛季已无潜伏机制），`LurkStatus.msg` 保留仅作兼容。
+- **验证（补全后）**：`scripts/check_referee_protocol.py` 扩展到 10 条命令、11 个话题，PTY 回放后逐字段断言 `game_status`、`game_result`、`game_robot_hp`、`field_event`、`game_zone_array_status`、`game_robot_bullet`、`robot_status`、`robot_heat`、`robot_damage`、`robot_shoot`、`robot_sentry` 全部正确；`roborts_msgs`、`roborts_base`、`rm_behavior_tree` 编译通过。
+- **遗留**：`config/base.yaml` 仍需手动把 `referee_system` 加入 `load_module` 才会加载本模块。
+
 ## 2026-12-05：`armor_solver` 视觉帧到达零等待直发 + `6 ms` 防双包门限 + `LowPassFilter` 真实 `dt` 折算
 
 - **背景与目标**：此前 `armorsCallback` 更新完 EKF 与 `armor_target_` 后仅写入内存，须等待下一次异步 `4 ms`（`250 Hz`）定时器回调才解算下发 `/armor_solver/cmd_gimbal`，在 `~215 Hz` 相机流下给每帧引入 `0 ~ 4 ms`（平均 `2 ms`）纯排队等待延迟。

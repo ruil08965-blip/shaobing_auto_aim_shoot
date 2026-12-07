@@ -54,7 +54,7 @@ class RefereeSystem: public Module {
 
   void GameRobotHPCallback(const std::shared_ptr<roborts_sdk::cmd_game_robot_HP> raw_game_survivor);
 
-  void GameEventCallback(const std::shared_ptr<roborts_sdk::cmd_game_event> raw_game_event);
+  void FieldEventCallback(const std::shared_ptr<roborts_sdk::cmd_field_event> raw_field_event);
 
   /**  Robot Related  **/
   void RobotStatusCallback(const std::shared_ptr<roborts_sdk::cmd_game_robot_status> raw_robot_status);
@@ -64,6 +64,9 @@ class RefereeSystem: public Module {
   void RobotDamageCallback(const std::shared_ptr<roborts_sdk::cmd_robot_hurt> raw_robot_damage);
 
   void RobotShootCallback(const std::shared_ptr<roborts_sdk::cmd_shoot_data> raw_robot_shoot);
+
+  void ProjectileAllowanceCallback(
+    const std::shared_ptr<roborts_sdk::cmd_projectile_allowance> raw_projectile_allowance);
 
   void RobotSentryCallback(const std::shared_ptr<roborts_sdk::sentry_info> raw_sentry_info);
 
@@ -75,7 +78,7 @@ class RefereeSystem: public Module {
   rclcpp::Publisher<roborts_msgs::msg::GameRobotHP>::SharedPtr ros_game_robot_hp_pub_;
   rclcpp::Publisher<roborts_msgs::msg::GameRobotBullet>::SharedPtr ros_game_robot_bullet_pub_;
   rclcpp::Publisher<roborts_msgs::msg::GameZoneArray>::SharedPtr ros_game_zone_array_pub_;
-  rclcpp::Publisher<roborts_msgs::msg::LurkStatus>::SharedPtr ros_game_lurk_status_pub_;
+  rclcpp::Publisher<roborts_msgs::msg::FieldEvent>::SharedPtr ros_field_event_pub_;
 
   rclcpp::Publisher<roborts_msgs::msg::RobotStatus>::SharedPtr ros_robot_status_pub_;
   rclcpp::Publisher<roborts_msgs::msg::RobotHeat>::SharedPtr ros_robot_heat_pub_;

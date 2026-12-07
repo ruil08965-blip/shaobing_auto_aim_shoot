@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-//导航测试代码（在实验室外面的场地测试用的，不用了可以删除）
+<!-- 导航测试代码（在实验室外面的场地测试用的，不用了可以删除） -->
 <root BTCPP_format="4"
       main_tree_to_execute="BehaviorTree">
   <BehaviorTree ID="BehaviorTree">
@@ -9,9 +9,15 @@
         <!-- A: (0, 0), yaw 0. B: (2, 1), yaw 1 radian. -->
         <SendGoal name="NavigateToB"
                   goal_pose="2;1;0;0;0;0.47942554;0.87758256"/>
+        <RobotControl stop_gimbal_scan="False"
+                      chassis_spin_vel="0.5"
+                      mode="0"/>
         <Delay delay_msec="10000">
           <AlwaysSuccess/>
         </Delay>
+        <RobotControl stop_gimbal_scan="True"
+                      chassis_spin_vel="0.0"
+                      mode="0"/>
         <SendGoal name="ReturnToA"
                   goal_pose="0;0;0;0;0;0;1"/>
       </Sequence>
@@ -26,6 +32,14 @@
     </Decorator>
     <Action ID="SendGoal">
       <input_port name="goal_pose"/>
+    </Action>
+    <Action ID="RobotControl">
+      <input_port name="stop_gimbal_scan"
+                  default="False"/>
+      <input_port name="chassis_spin_vel"
+                  default="0.5"/>
+      <input_port name="mode"
+                  default="0"/>
     </Action>
     <Decorator ID="RunOnce">
       <input_port name="then_skip"

@@ -29,6 +29,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/referee_system/GameRobotBullet.msg"
   "msg/referee_system/GameZone.msg"
   "msg/referee_system/GameZoneArray.msg"
+  "msg/referee_system/FieldEvent.msg"
   "msg/referee_system/RobotStatus.msg"
   "msg/referee_system/RobotHeat.msg"
   "msg/referee_system/RobotDamage.msg"

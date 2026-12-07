@@ -405,15 +405,19 @@ typedef struct
 #define CMD_GAME_ROBOT_HP          (0X03u)
 typedef struct
 {
-  // 严格匹配2026官方V1.2.0协议0x0003命令码
-  uint16_t ally_1_robot_HP;    // 0-1字节：己方1号英雄
-  uint16_t ally_2_robot_HP;    // 2-3字节：己方2号工程
-  uint16_t ally_3_robot_HP;    // 4-5字节：己方3号步兵
-  uint16_t ally_4_robot_HP;    // 6-7字节：己方4号步兵
-  uint16_t reserved;            // 8-9字节：保留位
-  uint16_t ally_7_robot_HP;    // 10-11字节：己方7号哨兵
-  uint16_t ally_outpost_HP;    // 12-13字节：己方前哨站
-  uint16_t ally_base_HP;       // 14-15字节：己方基地
+  // 严格匹配27赛季官方协议 0x0003，数据段 24 字节
+  uint16_t ally_1_robot_HP;       // 0-1   己方1号重装机器人血量
+  uint16_t reserved;              // 2-3   保留位
+  uint16_t ally_3_robot_HP;       // 4-5   己方3号步兵机器人血量
+  uint16_t ally_4_robot_HP;       // 6-7   己方4号步兵机器人血量
+  int16_t damage_difference;      // 8-9   己方全队总伤害与对方全队总伤害之差
+  uint16_t ally_7_robot_HP;       // 10-11 己方7号哨兵机器人血量
+  uint16_t outpost_R_HP;          // 12-13 己方R前哨血量
+  uint16_t ally_base_HP;          // 14-15 己方基地血量
+  uint16_t outpost_B_HP;          // 16-17 己方B前哨血量
+  uint16_t enemy_base_HP;         // 18-19 对方基地血量
+  uint16_t ally_control_degree;   // 20-21 己方累计控制度
+  uint16_t enemy_control_degree;  // 22-23 对方累计控制度
 } cmd_game_robot_HP;
 
 
@@ -424,6 +428,10 @@ typedef struct
  *  receiver: MANIFOLD2_ADDRESS
  *  msg_type: cmd_game_event
  *  session:  no ack
+ *
+ *  历史遗留：0x0005 场地事件在 26/27 两版官方协议中均已移除，官方对应命令为
+ *  0x0101（8 字节，见 REFEREE_BATTLEFIELD_CMD_SET）。该订阅依赖下位机固件自行
+ *  转发，保留仅为兼容旧固件，不作为 27 赛季数据源。
  */
 #define CMD_GAME_EVENT          (0X05u)
 typedef struct
@@ -452,7 +460,22 @@ typedef struct
 } cmd_game_event;
 
 /*-------------------REFEREE_BATTLEFIELD_CMD_SET---- 0x41 -------------*/
-
+/*
+ *  cmd_set:  REFEREE_BATTLEFIELD_CMD_SET
+ *  cmd_id:   CMD_FIELD_EVENT
+ *  sender:   CHASSIS_ADDRESS
+ *  receiver: MANIFOLD2_ADDRESS
+ *  msg_type: cmd_field_event
+ *  session:  no ack
+ *  27赛季协议 0x0101 场地事件数据，固定 1Hz 发送，数据段 8 字节。
+ *  bit 定义见 RefereeSystem::FieldEventCallback。
+ */
+#define CMD_FIELD_EVENT            (0x01u)
+typedef struct
+{
+  uint32_t event_data;          // 0-3 场地事件位域 1
+  uint32_t event_data_2;        // 4-7 场地事件位域 2
+} cmd_field_event;
 
 /*------------------------REFEREE_ROBOT_CMD---- 0x42 -------------------*/
 /*
@@ -466,16 +489,17 @@ typedef struct
 #define CMD_ROBOT_STATUS           (0X01u)
 typedef struct
 { 
-  uint8_t robot_id; 
-  uint8_t robot_level; 
-  uint16_t current_HP; 
-  uint16_t maximum_HP; 
-  uint16_t shooter_barrel_cooling_value; 
-  uint16_t shooter_barrel_heat_limit; 
-  uint16_t chassis_power_limit; 
-  uint8_t power_management_gimbal_output : 1; 
-  uint8_t power_management_chassis_output : 1; 
-  uint8_t power_management_shooter_output : 1; 
+  uint8_t robot_id;                          // 0     本机器人 ID
+  uint8_t robot_level;                       // 1     机器人等级
+  uint16_t current_HP;                       // 2-3   机器人当前血量
+  uint16_t maximum_HP;                       // 4-5   机器人血量上限
+  uint16_t shooter_barrel_cooling_value;     // 6-7   射击热量每秒冷却值
+  uint16_t shooter_barrel_heat_limit;        // 8-9   射击热量上限
+  uint16_t chassis_power_limit;              // 10-11 底盘功率上限
+  float bullet_speed_limit;                  // 12-15 射击初速度上限
+  uint8_t power_management_gimbal_output : 1;   // 16 bit0 gimbal 口输出
+  uint8_t power_management_chassis_output : 1;  // 16 bit1 chassis 口输出
+  uint8_t power_management_shooter_output : 1;  // 16 bit2 shooter 口输出
  } cmd_game_robot_status;
 
 /*
@@ -487,7 +511,7 @@ typedef struct
  *  session:  no ack
  */
 #define CMD_ROBOT_POWER_HEAT         (0X02u)
-// ===================== 核心修改：2026新协议功率热量数据 =====================
+// 27赛季协议 0x0202，数据段 14 字节（与 26 赛季一致）
 typedef struct
 {
   uint16_t reserved1;       // 保留位1
@@ -509,8 +533,11 @@ typedef struct
 #define CMD_ROBOT_HURT                (0X06u)
 typedef struct
 {
-  uint8_t armor_id : 4;
-  uint8_t hurt_type : 4;
+  uint8_t armor_id : 4;         // 0 bit0-3  装甲模块/测速模块 ID
+  uint8_t hurt_type : 4;        // 0 bit4-7  0 弹丸攻击 1 装甲离线 2 电容离线 5 撞击
+  uint16_t hit_sequence;        // 1-2 命中事件序号，每发命中后递增 1
+  int16_t hit_position_x;       // 3-4 命中位置 x 坐标，单位 mm
+  int16_t hit_position_y;       // 5-6 命中位置 y 坐标，单位 mm
 } cmd_robot_hurt;
 
 /*
@@ -524,26 +551,57 @@ typedef struct
 #define CMD_ROBOT_SHOOT               (0X07u)
 typedef struct
 {
-  uint8_t bullet_type;
-  uint8_t shooter_id;
-  uint8_t bullet_freq;
-  float bullet_speed;
+  uint8_t bullet_type;          // 0 弹丸类型，27赛季为枚举：1=17mm，2=42mm
+  uint8_t shooter_number;       // 1 发射机构 ID：1=17mm，3=42mm
+  uint8_t launching_frequency;  // 2 弹丸射速，单位 Hz
+  float initial_speed;          // 3-6 弹丸初速度，单位 m/s
 } cmd_shoot_data;
 
+/*
+ *  cmd_set:  REFEREE_ROBOT_CMD
+ *  cmd_id:   SENTEY_INFO
+ *  msg_type: sentry_info
+ *  session:  no ack
+ *  27赛季协议 0x020D，数据段 14 字节，按官方三段拆分为
+ *  uint32 / uint16 / uint64，位定义见 RefereeSystem::RobotSentryCallback。
+ */
 #define SENTEY_INFO                   (0x0D)
 typedef struct
 {
-  unsigned int is_out_of_combat : 1; // bit 0: 哨兵当前是否处于脱战状态
-  unsigned int team_17mm_fire_remaining : 11; // bit 1-11: 队伍 17mm 允许发弹量的剩余可兑换数
-  unsigned int reserved_1 : 4; // bit 12-15: 保留位
-  unsigned int allowed_fire_count : 11;  // bit 16-26: 允许发弹量（不包括远程兑换）
-  unsigned int remote_fire_exchange_count : 4; // bit 27-30: 远程兑换允许发弹量次数
-  unsigned int remote_health_exchange_count : 4; // bit 31-34: 远程兑换血量次数
-  unsigned int can_confirm_free_revive : 1; // bit 35: 是否可以确认免费复活
-  unsigned int can_exchange_immediate_revive : 1; // bit 36: 是否可以兑换立即复活
-  unsigned int immediate_revive_cost : 10; // bit 37-46: 兑换立即复活需要的金币数
-  unsigned int reserved_2 : 17; // bit 47-63: 保留位
+  uint32_t sentry_info;         // 0-3
+  uint16_t sentry_info_2;       // 4-5
+  uint64_t sentry_info_3;       // 6-13
 } sentry_info;
+
+/*
+ *  cmd_set:  REFEREE_ROBOT_CMD
+ *  cmd_id:   CMD_PROJECTILE_ALLOWANCE
+ *  sender:   CHASSIS_ADDRESS
+ *  receiver: MANIFOLD2_ADDRESS
+ *  msg_type: cmd_projectile_allowance
+ *  session:  no ack
+ *  27赛季协议 0x0208 允许发弹量与剩余金币数，固定 10Hz 发送，数据段 8 字节。
+ */
+#define CMD_PROJECTILE_ALLOWANCE      (0x08u)
+typedef struct
+{
+  uint16_t projectile_allowance_17mm;     // 0-1 机器人自身拥有的 17mm 弹丸允许发弹量
+  uint16_t projectile_allowance_42mm;     // 2-3 42mm 弹丸允许发弹量
+  uint16_t remaining_gold_coin;           // 4-5 剩余金币数量
+  uint16_t projectile_allowance_fortress; // 6-7 堡垒增益点提供的储备允许发弹量
+} cmd_projectile_allowance;
+
+/* 编译期长度校验：与协议数据段长度不一致会导致 Protocol::Take 静默丢帧 */
+static_assert(sizeof(cmd_game_status) == 11, "0x0001 data length must be 11");
+static_assert(sizeof(cmd_game_result) == 1, "0x0002 data length must be 1");
+static_assert(sizeof(cmd_game_robot_HP) == 24, "0x0003 data length must be 24");
+static_assert(sizeof(cmd_field_event) == 8, "0x0101 data length must be 8");
+static_assert(sizeof(cmd_game_robot_status) == 17, "0x0201 data length must be 17");
+static_assert(sizeof(cmd_power_heat_data) == 14, "0x0202 data length must be 14");
+static_assert(sizeof(cmd_robot_hurt) == 7, "0x0206 data length must be 7");
+static_assert(sizeof(cmd_shoot_data) == 7, "0x0207 data length must be 7");
+static_assert(sizeof(cmd_projectile_allowance) == 8, "0x0208 data length must be 8");
+static_assert(sizeof(sentry_info) == 14, "0x020D data length must be 14");
 
 /*-----------------------------TEST_CMD---- 0xFF ---------------------*/
 #define TEXT_ECHO_TRANSMIT             (0x00u)
