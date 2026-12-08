@@ -2,6 +2,13 @@
 
 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
 
+## 2026-12-08：启用 `armor_solver` 实弹分段人工偏置 `solver.angle_offset`
+
+- **背景与目标**：为方便实弹校枪直接修正残余机械安装俯仰差、下位机 Pitch PD 重力下垂静差与弹丸下旋，取消注释并按 `ManualCompensator` 严格 6 列格式启用全覆盖分段模板。
+- **改动**：
+  - `JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml`：启用 `solver.angle_offset`，配置 `0.0~2.0 m`、`2.0~4.0 m`、`4.0~6.0 m`、`6.0~10.0 m` 四段无重叠水平距离区间（高度差 `-2.0 ~ 2.0 m`），初始 `pitch/yaw` 偏置均保持 `0.0 0.0`（零行为变动，按实弹落点直接填度数并重启自瞄即可生效）。
+- **验证**：`scripts/check_virtual_launch.py` 通过（`"passed": true`），启动日志无 `Manual compensator update failed!` 告警。
+
 ## 2026-12-06：按实车 `哨兵总装.STEP` 三维图纸精准标定相机 TF 外参（`odom2camera`）
 
 - **三维图纸实测（`/media/z/UBUNTU 22_0/哨兵总装.STEP`，479,356 实体）**：
