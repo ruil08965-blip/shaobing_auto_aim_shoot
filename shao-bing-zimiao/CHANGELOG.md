@@ -2,6 +2,29 @@
 
 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
 
+## 2026-12-08：精简重写 `read.md` 自瞄一键启动手册
+
+- **改动**：按用户要求重写 `read.md`，删除尚未完成的导航/雷达/底盘/行为树启动章节及过时诊断示例（同步修正原 `exposure_time 1500.0 / gain 8.0` 误导示例与断行表格），将虚拟云台自瞄、真实云台自瞄与 `/armor_detector/result_img` 识别框预览（以及单开相机 + `/image_raw` 预览）整合为单终端一键启动命令，并实测验证 `Ctrl+C` 干净退出零残留；保留无预览纯自瞄备选命令与 `README.md` 引用锚点，未改动任何代码或配置。
+
+## 2026-12-08：启用 `armor_solver` 实弹分段人工偏置 `solver.angle_offset`
+
+- **背景与目标**：为方便实弹校枪直接修正残余机械安装俯仰差、下位机 Pitch PD 重力下垂静差与弹丸下旋，取消注释并按 `ManualCompensator` 严格 6 列格式启用全覆盖分段模板。
+- **改动**：
+  - `JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml`：启用 `solver.angle_offset`，按每 `0.5 m` 一个区间细分为 `0.0 ~ 10.0 m` 共 20 段无重叠水平距离区间（高度差 `-2.0 ~ 2.0 m`），初始 `pitch/yaw` 偏置均保持 `0.0 0.0`（零行为变动，按实弹落点直接填度数并重启自瞄即可生效）。
+- **验证**：`scripts/check_virtual_launch.py` 通过（`"passed": true`），启动日志无 `Manual compensator update failed!` 告警。
+
+## 2026-12-06：按实车 `哨兵总装.STEP` 三维图纸精准标定相机 TF 外参（`odom2camera`）
+
+- **三维图纸实测（`/media/z/UBUNTU 22_0/哨兵总装.STEP`，479,356 实体）**：
+  - Yaw 轴承中心轴与 Pitch 轴承中心轴精准相交（异面距 `0.002 mm`），以该旋转轴交点为 `aim_link` 原点（`+X` 沿发射面朝前、`+Y` 朝左、`+Z` 朝上）；
+  - 相机机身位于 `X = +150.0 ~ +180.9 mm`、镜头位于 `X = +180.9 ~ +218.9 mm`（光心约 **`+195 mm`**，此前填的 `0.128 m` 偏后约 `67 mm`）；
+  - 相机镜头圆柱轴线为 `Y = 0.00 mm`、`Z = +40.74 mm`（炮口测速模块通道中心 `Z = +0.24 mm`，摩擦轮上下安装板中间面 `Z = +2.24 mm`），镜头轴线与摩擦轮发射面夹角为 `pitch = 0.0000°`、`yaw = 0.0000°`；
+  - 整车高度备忘：全向轮实测半径 `76.04 mm`，`aim_link` 离地 `362.55 mm`、离底盘中心板 `308.10 mm`（该总装未包含 `mid360` 雷达实体）。
+- **改动**：
+  - `JF_vision/rm_bringup/config/launch_params.yaml`：`odom2camera.xyz` 由 `"0.128 0.0  0.04036"` 更新为 **`"0.195 0.0  0.0407"`**（`rpy` 保持 `"0.0  0.0  0.0"`）。
+  - `JF_vision/rm_robot_description/urdf/auto_aim.urdf.xacro`：同步更新默认参数 `xyz` 为 `"0.195 0.0 0.0407"`。
+- **验证**：`xacro` 展开确认 `camera_joint` 原点为 `0.195 0.0 0.0407`，`scripts/check_virtual_launch.py` 通过（`"passed": true`）。
+
 ## 2026-12-05：`armor_solver` 视觉帧到达零等待直发 + `6 ms` 防双包门限 + `LowPassFilter` 真实 `dt` 折算
 
 - **背景与目标**：此前 `armorsCallback` 更新完 EKF 与 `armor_target_` 后仅写入内存，须等待下一次异步 `4 ms`（`250 Hz`）定时器回调才解算下发 `/armor_solver/cmd_gimbal`，在 `~215 Hz` 相机流下给每帧引入 `0 ~ 4 ms`（平均 `2 ms`）纯排队等待延迟。
