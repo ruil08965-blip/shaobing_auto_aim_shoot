@@ -1,6 +1,6 @@
 # 自瞄启动手册
 
-本手册仅保留当前自瞄（虚拟云台 / 真实云台）一键启动、常用调参与编译命令。导航、底盘与行为树暂未定型，待完成后再补充。
+本手册保留当前自瞄（虚拟云台 / 真实云台）一键启动、常用调参与编译命令。导航、底盘与行为树仍在验证，仿真导航操作见第 6 节。
 
 > 在 **VS Code 终端**或仓库内任意目录可直接复制下面命令一键执行；如果是在系统默认新终端（`~` 目录），先 `cd` 进仓库根目录后再执行。
 
@@ -104,7 +104,45 @@ cd "$(git rev-parse --show-toplevel)/shao-bing-zimiao" && bash scripts/build_aut
 
 ---
 
-## 6. 关闭与切换顺序
+## 6. RMUL 2026 仿真导航
+
+全新终端先按第 0 节加载环境。仿真入口会同时启动 Gazebo、FAST-LIO、AMCL、Nav2 和 RViz2；不要另开 `rm_simulation.launch.py`，以免重复启动 Gazebo。
+
+仿真模型使用 Gazebo ROS IMU 插件。若系统尚未安装：
+
+```bash
+sudo apt install ros-humble-gazebo-plugins
+```
+
+全向轮哨兵模型（SolidWorks 导出的 `base_link` / `wheel1..4` / `gimbal`，网格已并入 `rm_nav_bringup/meshes`）入口：
+
+```bash
+cd "$(git rev-parse --show-toplevel)/shao-bing-zimiao"
+source scripts/env_auto_aim.bash
+ros2 launch rm_nav_bringup bringup_sim_omnidirectional_wheel.launch.py \
+  mode:=nav localization:=amcl lio:=fastlio \
+  world:=RMUL_2026 nav_rviz:=true lio_rviz:=false
+```
+
+旧版仿真模型入口仍保留为：
+
+```bash
+ros2 launch rm_nav_bringup bringup_sim.launch.py \
+  mode:=nav localization:=amcl lio:=fastlio \
+  world:=RMUL_2026 nav_rviz:=true lio_rviz:=false
+```
+
+默认 RMUL_2026 的机器人出生点约为地图坐标 `(1.5, 0, 0.077)`；仿真 AMCL 会按 `(1.5, 0, 0)` 自动初始化并发布 `map -> odom`。若切换到 RMUL 或 RMUC 场地，请在 RViz 使用 **2D Pose Estimate** 设置对应出生位姿；定位确认后再用 **Nav2 Goal** 导航。
+
+全向轮模型使用现有 `planar_move` 简化 Gazebo 平面运动控制，不是逐轮动力学仿真；`planar_move` 直接驱动 `base_link`，轮子与云台为被动 `continuous` 关节。新模型的雷达安装在 `base_link` 前方 `(0.18, 0.0, 0.20)` 以避让云台，地面分割高度、LIO 外参和 Nav2 `robot_radius` 已按该模型同步更新。若修改模型尺寸或传感器安装位姿，需同步调整 `measurement_params_sim.yaml`、`segmentation_sim.yaml`、`fastlio_mid360_sim.yaml` / `pointlio_mid360_sim.yaml` 及 `nav2_params_sim.yaml`。
+
+如果启动后仍提示 `map` frame 不存在或持续 `Message Filter dropping message`，检查 `/livox/imu`、`/imu/data`、`/scan` 是否持续有数据，并确认 `odom -> base_link` TF 可用且朝向与 Gazebo 一致；不要用静态 `map -> odom` TF 掩盖定位链路问题。
+
+RMUL 2026 Gazebo 场地的静态障碍轮廓由 `map/RMUL_2026.pgm` 占据栅格生成，使用同一地图原点和分辨率，供碰撞与雷达测试；这是栅格几何近似，不是官方场地外观模型。要获得真实赛场视觉/障碍物高度，需要提供 RMUL 2026 的 STL/DAE 或 SDF 模型。
+
+旧场地仍可显式使用 `world:=RMUL`，RMUC 场地可使用 `world:=RMUC`。本仿真入口默认 `RMUL_2026`。
+
+## 7. 关闭与切换顺序
 
 - 在启动终端直接按 **`Ctrl+C`** 即可一次性干净关闭自瞄与预览窗口；
 - 切换虚拟/真实云台前必须先停掉旧实例，避免串口或相机被重复占用。

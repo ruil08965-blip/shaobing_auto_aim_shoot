@@ -25,7 +25,6 @@ def generate_launch_description():
     use_respawn = LaunchConfiguration('use_respawn')
     log_level = LaunchConfiguration('log_level')
     map = LaunchConfiguration('map')
-    print(map)
     lifecycle_nodes = ['map_server', 'amcl']
 
     remappings = [('/tf', 'tf'),

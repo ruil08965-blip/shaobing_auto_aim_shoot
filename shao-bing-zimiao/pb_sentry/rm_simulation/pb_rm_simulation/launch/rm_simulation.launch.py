@@ -6,7 +6,7 @@ import shlex
 from ament_index_python.packages import get_package_share_directory, get_package_share_path
 
 from launch import LaunchDescription
-from launch.substitutions import LaunchConfiguration, Command
+from launch.substitutions import LaunchConfiguration, Command, PythonExpression
 from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument, GroupAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
@@ -18,6 +18,7 @@ from launch.actions.append_environment_variable import AppendEnvironmentVariable
 class WorldType:
     RMUC = 'RMUC'
     RMUL = 'RMUL'
+    RMUL_2026 = 'RMUL_2026'
 
 def get_world_config(world_type):
     world_configs = {
@@ -35,6 +36,13 @@ def get_world_config(world_type):
             'yaw': '0.0',
             'world_path': 'RMUL2024_world/RMUL2024_world.world'
             # 'world_path': 'RMUL2024_world/RMUL2024_world_dynamic_obstacles.world'
+        },
+        WorldType.RMUL_2026: {
+            'x': '1.5',
+            'y': '0.0',
+            'z': '0.06',
+            'yaw': '0.0',
+            'world_path': 'RMUL_2026_world/RMUL_2026_world.world'
         }
     }
     return world_configs.get(world_type, None)
@@ -52,6 +60,7 @@ def generate_launch_description():
     use_sim_time = LaunchConfiguration('use_sim_time')
     use_rviz = LaunchConfiguration('rviz', default='false')
     robot_description = LaunchConfiguration('robot_description')
+    spawn_z_offset = LaunchConfiguration('spawn_z_offset')
 
     # Set Gazebo plugin path
     append_enviroment = AppendEnvironmentVariable(
@@ -67,8 +76,14 @@ def generate_launch_description():
 
     declare_world_cmd = DeclareLaunchArgument(
         'world',
-        default_value=WorldType.RMUC,
-        description='Choose <RMUC> or <RMUL>'
+        default_value=WorldType.RMUL_2026,
+        description='Choose RMUL_2026, RMUL (2024), or RMUC'
+    )
+
+    declare_spawn_z_offset_cmd = DeclareLaunchArgument(
+        'spawn_z_offset',
+        default_value='0.0',
+        description='Offset added to the world default spawn Z'
     )
 
     declare_rviz_config_file_cmd = DeclareLaunchArgument(
@@ -135,7 +150,7 @@ def generate_launch_description():
                         '-topic', 'robot_description',
                         '-x', world_config['x'],
                         '-y', world_config['y'],
-                        '-z', world_config['z'],
+                        '-z', PythonExpression([world_config['z'], ' + ', spawn_z_offset]),
                         '-Y', world_config['yaw']
                     ],
                 ),
@@ -148,6 +163,7 @@ def generate_launch_description():
 
     bringup_RMUC_cmd_group = create_gazebo_launch_group(WorldType.RMUC)
     bringup_RMUL_cmd_group = create_gazebo_launch_group(WorldType.RMUL)
+    bringup_RMUL_2026_cmd_group = create_gazebo_launch_group(WorldType.RMUL_2026)
 
     # Create the launch description and populate
     ld = LaunchDescription()
@@ -159,12 +175,14 @@ def generate_launch_description():
 
     ld.add_action(declare_use_sim_time_cmd)
     ld.add_action(declare_world_cmd)
+    ld.add_action(declare_spawn_z_offset_cmd)
     ld.add_action(declare_rviz_config_file_cmd)
     ld.add_action(declare_robot_description_cmd)
     ld.add_action(gazebo_client_launch)
     ld.add_action(start_joint_state_publisher_cmd)
     ld.add_action(start_robot_state_publisher_cmd)
     ld.add_action(bringup_RMUL_cmd_group) # type: ignore
+    ld.add_action(bringup_RMUL_2026_cmd_group) # type: ignore
     ld.add_action(bringup_RMUC_cmd_group) # type: ignore
 
     # Uncomment this line if you want to start RViz
