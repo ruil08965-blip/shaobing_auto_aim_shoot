@@ -1,0 +1,68 @@
+一、建图测试
+《
+1.让决策树别插手：bringup.launch.py 里把 bt_tree 那个 IncludeLaunchDescription 注释掉 
+
+2.让角速度透传：fake_vel_transform.cpp:73 改为 aft_tf_vel.angular.z = msg->angular.z;
+（这时 spin_speed 参数就失效了，测完记得改回来）。→ 解决坑 
+》
+二、实验室测试<-->赛场   建图<-->导航
+
+、、、解决串口问题
+# 临时（当前会话有效）
+sudo ln -sf /dev/ttyACM0 /dev/ttyCBoard
+ls -l /dev/ttyCBoard        # 应看到 -> /dev/ttyACM0
+、、、
+
+1.测试版 · 建图
+-----------------------------------------------------------
+# 终端1
+ros2 launch rm_nav_bringup bringup_real.launch.py \
+    world:=lab_new mode:=mapping lio:=fastlio nav_rviz:=True
+# 终端2
+ros2 run roborts_base roborts_base_node
+-----------------------------------------------------------
+文件 : 行	                          状态
+bringup_real.launch.py:359	         ld.add_action(start_robot_state_publisher_cmd) 启用
+chassis.cpp:127	                     // tf_broadcaster_->sendTransform(odom_tf_); 注释
+fake_vel_transform.cpp:73	         aft_tf_vel.angular.z = msg->angular.z; 透传
+行为树	                              不用管（bringup_real.launch.py 里没有）
+bringup.launch.py:72                 nav=0;
+存图
+---------------------------------------------------------------
+ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap \
+  "{name: {data: '/home/ch/jf_suanfa/pb_sentry/rm_nav_bringup/map/lab_new'}}"
+----------------------------------------------------------------
+
+2.测试版 · 导航
+------------------------------------------------------------------
+# 终端1
+ros2 launch rm_nav_bringup bringup_real.launch.py \
+    world:=lab_new mode:=nav lio:=fastlio localization:=amcl nav_rviz:=True
+# 终端2
+ros2 run roborts_base roborts_base_node
+-------------------------------------------------------------------
+3.赛场版 · 建图（赛前场地）
+-------------------------------------------------------------------
+# 终端1
+ros2 launch rm_nav_bringup bringup_real.launch.py \
+    world:=场地名 mode:=mapping lio:=fastlio nav_rviz:=True
+# 终端2
+ros2 run roborts_base roborts_base_node
+-------------------------------------------------------------------
+文件 : 行	                    状态
+fake_vel_transform.cpp:73	   aft_tf_vel.angular.z = (msg->angular.z != 0) ? spin_speed_ : 0; 恢复原样
+其余（RSP / chassis TF）	     与测试版相同，不用动
+存图
+---------------------------------------------------------------------
+ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap \
+  "{name: {data: '<绝对路径>/场地名'}}"
+---------------------------------------------------------------------
+4.赛场版 · 导航
+---------------------------------------------------------------------
+ros2 launch rm_bringup bringup.launch.py
+---------------------------------------------------------------------
+文件 : 行	                      要求
+bringup.launch.py:72	         nav =1
+bringup.launch.py:224	         'world': 'RMUL2026' → 改成你的赛场地图名
+bringup.launch.py:278 / :292	 bt_tree 取消注释
+launch_params.yaml:17	         navigation: false（避免两个 RSP 的 TF 环）
