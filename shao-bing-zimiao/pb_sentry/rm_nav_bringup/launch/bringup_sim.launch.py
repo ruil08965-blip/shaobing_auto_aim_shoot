@@ -7,7 +7,7 @@ from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument, GroupAction, TimerAction
 from launch_ros.actions import Node
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, Command
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, Command, PythonExpression
 from launch.conditions import LaunchConfigurationEquals, LaunchConfigurationNotEquals, IfCondition
 
 def generate_launch_description():
@@ -19,6 +19,7 @@ def generate_launch_description():
     # Create the launch configuration variables
     world = LaunchConfiguration('world')
     use_sim_time = LaunchConfiguration('use_sim_time')
+    gazebo_gui = LaunchConfiguration('gazebo_gui')
     output_dir = LaunchConfiguration('output_dir')
     use_lio_rviz = LaunchConfiguration('lio_rviz')
     use_nav_rviz = LaunchConfiguration('nav_rviz')
@@ -52,12 +53,12 @@ def generate_launch_description():
     ################################### slam_toolbox parameters end ###################################
 
     ################################### navigation2 parameters start ##################################
-    nav2_map_dir = PathJoinSubstitution([rm_nav_bringup_dir, 'map', world]), ".yaml"
+    nav2_map_dir = PythonExpression(["'", rm_nav_bringup_dir, "/map/", world, ".yaml'"])
     nav2_params_file_dir = os.path.join(rm_nav_bringup_dir, 'config', 'simulation', 'nav2_params_sim.yaml')
     ################################### navigation2 parameters end ####################################
 
     ################################ icp_registration parameters start ################################
-    icp_pcd_dir = PathJoinSubstitution([rm_nav_bringup_dir, 'PCD', world]), ".pcd"
+    icp_pcd_dir = PythonExpression(["'", rm_nav_bringup_dir, "/PCD/", world, ".pcd'"])
     icp_registration_params_dir = os.path.join(rm_nav_bringup_dir, 'config', 'simulation', 'icp_registration_sim.yaml')
     ################################# icp_registration parameters end #################################
 
@@ -76,6 +77,11 @@ def generate_launch_description():
         default_value='True',
         description='Use simulation (Gazebo) clock if true')
 
+    declare_gazebo_gui_cmd = DeclareLaunchArgument(
+        'gazebo_gui',
+        default_value='True',
+        description='Show the Gazebo Classic client')
+
     declare_use_lio_rviz_cmd = DeclareLaunchArgument(
         'lio_rviz',
         default_value='False',
@@ -88,8 +94,8 @@ def generate_launch_description():
 
     declare_world_cmd = DeclareLaunchArgument(
         'world',
-        default_value='RMUL',
-        description='Select world (map file, pcd file, world file share the same name prefix as the this parameter)')
+        default_value='RMUL_2026',
+        description='Select RMUL_2026, RMUL (2024), or RMUC; map/PCD/world use the same name')
 
     declare_mode_cmd = DeclareLaunchArgument(
         'mode',
@@ -113,6 +119,7 @@ def generate_launch_description():
             'use_sim_time': use_sim_time,
             'world': world,
             'robot_description': robot_description,
+            'gui': gazebo_gui,
             'rviz': 'False'}.items()
     )
 
@@ -122,6 +129,7 @@ def generate_launch_description():
         name='complementary_filter_gain_node',
         output='screen',
         parameters=[
+            {'use_sim_time': use_sim_time},
             {'do_bias_estimation': True},
             {'do_adaptive_gain': True},
             {'use_mag': False},
@@ -137,7 +145,7 @@ def generate_launch_description():
         package='linefit_ground_segmentation_ros',
         executable='ground_segmentation_node',
         output='screen',
-        parameters=[segmentation_params]
+        parameters=[segmentation_params, {'use_sim_time': use_sim_time}]
     )
 
     bringup_pointcloud_to_laserscan_node = Node(
@@ -145,6 +153,7 @@ def generate_launch_description():
         remappings=[('cloud_in',  ['/segmentation/obstacle']),
                     ('scan',  ['/scan'])],
         parameters=[{
+            'use_sim_time': use_sim_time,
             'target_frame': 'livox_frame',
             'transform_tolerance': 0.01,
             'min_height': -1.0,
@@ -320,6 +329,7 @@ def generate_launch_description():
     # Declare the launch options
     ld.add_action(declare_output_dir_cmd)
     ld.add_action(declare_use_sim_time_cmd)
+    ld.add_action(declare_gazebo_gui_cmd)
     ld.add_action(declare_use_lio_rviz_cmd)
     ld.add_action(declare_nav_rviz_cmd)
     ld.add_action(declare_world_cmd)

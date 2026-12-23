@@ -13,6 +13,10 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+install(DIRECTORY launch urdf meshes
+  DESTINATION share/${PROJECT_NAME}
+)
+
 ament_auto_package(
   INSTALL_TO_SHARE
   launch
@@ -21,6 +25,7 @@ ament_auto_package(
   PCD
   rviz
   urdf
+  meshes
   behavior_trees
 )
 

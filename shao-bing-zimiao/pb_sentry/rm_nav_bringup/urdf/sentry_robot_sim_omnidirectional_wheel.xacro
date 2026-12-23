@@ -1,0 +1,350 @@
+<?xml version="1.0"?>
+
+<robot name="sentry_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- base_link to livox_frame -->
+  <xacro:arg name="xyz" default="0.18 0.0 0.20" />
+  <xacro:arg name="rpy" default="0 0 0" />
+
+  <link name="dummy"/>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.0825" rpy="0 0 0" />
+      <mass value="45.1105216119775" />
+      <inertia
+        ixx="1.08378028172776"
+        ixy="0"
+        ixz="0"
+        iyy="1.08378028172776"
+        iyz="0"
+        izz="1.96287157164117" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/base_link.STL" />
+      </geometry>
+      <material name="white">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="dummy_joint" type="fixed">
+    <parent link="dummy"/>
+    <child link="base_link"/>
+  </joint>
+
+  <link name="wheel1">
+    <inertial>
+      <origin xyz="0.010607 -0.010607 0" rpy="0 0 0" />
+      <mass value="0.5588" />
+      <inertia
+        ixx="0.0012634"
+        ixy="-0.00039318"
+        ixz="0"
+        iyy="0.0012634"
+        iyz="0"
+        izz="0.00087018" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/wheel1.STL" />
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/wheel1.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="jointw1" type="continuous">
+    <origin xyz="0.16263 -0.16263 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="wheel1" />
+    <axis xyz="0.70711 -0.70711 0" />
+    <limit effort="100" velocity="100" />
+  </joint>
+
+  <link name="wheel2">
+    <inertial>
+      <origin xyz="-0.010607 -0.010607 0" rpy="0 0 0" />
+      <mass value="0.5588" />
+      <inertia
+        ixx="0.0012634"
+        ixy="0.00039318"
+        ixz="0"
+        iyy="0.0012634"
+        iyz="0"
+        izz="0.00087018" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/wheel2.STL" />
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/wheel2.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="jointw2" type="continuous">
+    <origin xyz="-0.16263 -0.16263 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="wheel2" />
+    <axis xyz="-0.70711 -0.70711 0" />
+    <limit effort="100" velocity="100" />
+  </joint>
+
+  <link name="wheel3">
+    <inertial>
+      <origin xyz="-0.010607 0.010607 0" rpy="0 0 0" />
+      <mass value="0.5588" />
+      <inertia
+        ixx="0.0012634"
+        ixy="-0.00039318"
+        ixz="0"
+        iyy="0.0012634"
+        iyz="0"
+        izz="0.00087018" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/wheel3.STL" />
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/wheel3.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="jointw3" type="continuous">
+    <origin xyz="-0.16263 0.16263 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="wheel3" />
+    <axis xyz="0.70711 -0.70711 0" />
+    <limit effort="100" velocity="100" />
+  </joint>
+
+  <link name="wheel4">
+    <inertial>
+      <origin xyz="0.010607 0.010607 0" rpy="0 0 0" />
+      <mass value="0.5588" />
+      <inertia
+        ixx="0.0012634"
+        ixy="0.00039318"
+        ixz="0"
+        iyy="0.0012634"
+        iyz="0"
+        izz="0.00087018" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/wheel4.STL" />
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/wheel4.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="jointw4" type="continuous">
+    <origin xyz="0.16263 0.16263 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="wheel4" />
+    <axis xyz="-0.70711 -0.70711 0" />
+    <limit effort="100" velocity="100" />
+  </joint>
+
+  <link name="gimbal">
+    <inertial>
+      <origin xyz="0 0 0.115" rpy="0 0 0" />
+      <mass value="1.0" />
+      <inertia
+        ixx="0.0063"
+        ixy="0"
+        ixz="0"
+        iyy="0.0063"
+        iyz="0"
+        izz="0.0038" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/gimbal.STL" />
+      </geometry>
+      <material name="dark_grey">
+        <color rgba="0.3 0.3 0.3 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file://$(find rm_nav_bringup)/meshes/gimbal.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="jointgim" type="continuous">
+    <origin xyz="0 0 0.165" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="gimbal" />
+    <axis xyz="0 0 -1" />
+    <limit effort="100" velocity="100" />
+  </joint>
+
+  <!-- IMU joint -->
+  <joint name="imu_joint" type="fixed">
+    <axis xyz="0 1 0" />
+    <origin xyz="0.12 0 0.125" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+  </joint>
+
+  <!-- IMU -->
+  <link name="imu_link">
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.05"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.05"/>
+      </geometry>
+      <material name="green">
+        <color rgba="0 1 0 1"/>
+      </material>
+    </visual>
+    <inertial>
+      <mass value="1e-2" />
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+    </inertial>
+  </link>
+
+  <!-- Gazebo插件设置相关 -->
+  <gazebo reference="base_link">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+  <gazebo reference="wheel1">
+    <material>Gazebo/Black</material>
+    <mu1>1.0</mu1>
+    <mu2>0.05</mu2>
+  </gazebo>
+  <gazebo reference="wheel2">
+    <material>Gazebo/Black</material>
+    <mu1>1.0</mu1>
+    <mu2>0.05</mu2>
+  </gazebo>
+  <gazebo reference="wheel3">
+    <material>Gazebo/Black</material>
+    <mu1>1.0</mu1>
+    <mu2>0.05</mu2>
+  </gazebo>
+  <gazebo reference="wheel4">
+    <material>Gazebo/Black</material>
+    <mu1>1.0</mu1>
+    <mu2>0.05</mu2>
+  </gazebo>
+  <gazebo reference="gimbal">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <gazebo reference="imu_link">
+    <material>Gazebo/BuildingFrame</material>
+  </gazebo>
+  <gazebo reference="livox_frame">
+    <material>Gazebo/LightBlueLaser</material>
+  </gazebo>
+
+  <!-- Drive controller plugin-->
+  <!-- https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Planar-Move -->
+  <gazebo>
+    <plugin name="mecanum_controller" filename="libgazebo_ros_planar_move.so">
+      <ros>
+        <!-- Add a namespace -->
+        <namespace>/</namespace>
+        <!-- Remap the default topic -->
+        <remapping>cmd_vel:=cmd_vel_chassis</remapping>
+        <remapping>odom:=odom</remapping>
+      </ros>
+
+      <!-- Set control loop update rate -->
+      <update_rate>100</update_rate>
+      <!-- Set odom publish rate -->
+      <publish_rate>10</publish_rate>
+
+      <!-- Set if odom required -->
+      <publish_odom>false</publish_odom>
+      <publish_odom_tf>false</publish_odom_tf>
+
+      <!-- Frame IDs -->
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+
+      <!-- Set odom covariance -->
+      <covariance_x>0.0001</covariance_x>
+      <covariance_y>0.0001</covariance_y>
+      <covariance_yaw>0.01</covariance_yaw>
+    </plugin>
+  </gazebo>
+
+  <!-- mid360_imu plugin -->
+  <!-- https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-IMU-Sensors -->
+  <gazebo reference="imu_link">
+    <sensor name="mid360_imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+        <ros>
+          <namespace>/</namespace>
+          <remapping>~/out:=/livox/imu</remapping>
+        </ros>
+        <frame_name>imu_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- Livox-Mid360  -->
+  <xacro:include filename="$(find ros2_livox_simulation)/urdf/mid360.xacro" />
+  <xacro:mid360 name="livox_frame" parent="base_link" topic="/livox/lidar">
+    <origin xyz="$(arg xyz)" rpy="$(arg rpy)" />
+  </xacro:mid360>
+
+</robot>

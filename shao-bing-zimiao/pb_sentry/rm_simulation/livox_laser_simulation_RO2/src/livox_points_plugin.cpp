@@ -87,7 +87,7 @@ namespace gazebo
         maxPointSize = aviaInfos.size();
 
         RayPlugin::Load(_parent, sdfPtr);
-        laserMsg.mutable_scan()->set_frame(_parent->ParentName());
+        laserMsg.mutable_scan()->set_frame(raySensor->Name());
         // parentEntity = world->GetEntity(_parent->ParentName());
         parentEntity = this->world->EntityByName(_parent->ParentName());
         //SendRosTf(sensor_pose, raySensor->ParentName(), raySensor->Name());

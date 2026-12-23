@@ -125,6 +125,7 @@ def generate_launch_description():
 
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(launch_dir, 'rviz_launch.py')),
+            launch_arguments={'use_sim_time': use_sim_time}.items(),
             condition=IfCondition(use_nav_rviz)
         ),
     ])

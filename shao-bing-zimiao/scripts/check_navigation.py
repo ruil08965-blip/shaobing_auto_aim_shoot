@@ -32,7 +32,7 @@ def main():
     node = rclpy.create_node('navigation_environment_check')
     maps = []
     subscription = node.create_subscription(OccupancyGrid, '/map', maps.append, 10)
-    map_path = Path(get_package_share_directory('rm_nav_bringup')) / 'map/RMUL.yaml'
+    map_path = Path(get_package_share_directory('rm_nav_bringup')) / 'map/RMUL_2026.yaml'
     try:
         with (output / 'map-server.log').open('w') as log:
             process = subprocess.Popen([
