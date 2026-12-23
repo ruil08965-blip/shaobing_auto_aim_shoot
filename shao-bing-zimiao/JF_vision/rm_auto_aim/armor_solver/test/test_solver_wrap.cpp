@@ -313,6 +313,145 @@ TEST(SolverSafetyTest, YawLimitClampsSpinningOvershootAndSuppressesFireAtBoundar
   EXPECT_NEAR(unlimited.yaw, 70.0, 0.05);
 }
 
+TEST(SolverFireControlTest, FireAdviceEvaluatedAfterManualAngleOffset)
+{
+  rclcpp::NodeOptions options;
+  options.parameter_overrides({
+    rclcpp::Parameter("solver.gravity", 0.0),
+    rclcpp::Parameter("solver.shooting_range_width", 0.32),
+    rclcpp::Parameter("solver.shooting_range_height", 0.32),
+    rclcpp::Parameter("filter.alpha", 1.0),
+    rclcpp::Parameter(
+      "solver.angle_offset", std::vector<std::string>{"0.0 10.0 -2.0 2.0 5.0 -4.0"}),
+  });
+  auto node = std::make_shared<rclcpp::Node>("test_fire_after_offset_node", options);
+  Solver solver(node);
+  const auto t0 = node->now();
+  const auto target = makeStaticTarget(t0, 0.0, 3.0);
+
+  // Un-offset direction (0, 0) is (4 deg, 5 deg) off from compensated aim (-4 deg, +5 deg).
+  solver.set_interrupted();
+  auto unaligned_buf = makeGimbalBuffer(node->get_clock(), 0.0, 0.0);
+  const auto unaligned_cmd = solver.solve(target, t0, unaligned_buf);
+  EXPECT_NEAR(unaligned_cmd.yaw, -4.0, 0.05);
+  EXPECT_NEAR(unaligned_cmd.pitch, 5.0, 0.05);
+  EXPECT_FALSE(unaligned_cmd.fire_advice);
+
+  // Once gimbal tracks to the compensated angle (-4 deg, +5 deg), fire_advice must turn true.
+  solver.set_interrupted();
+  auto aligned_buf = makeGimbalBuffer(node->get_clock(), -4.0, 5.0);
+  const auto aligned_cmd = solver.solve(target, t0, aligned_buf);
+  EXPECT_TRUE(aligned_cmd.fire_advice);
+}
+
+TEST(SolverFireControlTest, FireAdviceRespectsObliqueArmorAngleAndKeepsTracking)
+{
+  rclcpp::NodeOptions options;
+  options.parameter_overrides({
+    rclcpp::Parameter("solver.gravity", 0.0),
+    rclcpp::Parameter("solver.shooting_range_width", 0.32),
+    rclcpp::Parameter("solver.shooting_range_height", 0.32),
+    rclcpp::Parameter("solver.max_fire_armor_angle_deg", 60.0),
+    rclcpp::Parameter("filter.alpha", 1.0),
+  });
+  auto node = std::make_shared<rclcpp::Node>("test_fire_oblique_angle_node", options);
+  Solver solver(node);
+  const auto t0 = node->now();
+
+  rm_interfaces::msg::Target rotating_board;
+  rotating_board.header.stamp = t0;
+  rotating_board.header.frame_id = "odom";
+  rotating_board.tracking = true;
+  rotating_board.id = "3";
+  rotating_board.armors_num = 1;
+  rotating_board.position.x = 3.0;
+  rotating_board.position.y = 0.0;
+  rotating_board.position.z = 0.0;
+  rotating_board.radius_1 = 0.26;
+  rotating_board.radius_2 = 0.26;
+
+  // 1. Board rotated +50 deg (oblique ~54.0 deg <= 60 deg): fires when gimbal aims at armor.
+  rotating_board.yaw = 50.0 * kDegToRad;
+  const double ax_50 = 3.0 - 0.26 * std::cos(rotating_board.yaw);
+  const double ay_50 = -0.26 * std::sin(rotating_board.yaw);
+  const double aim_yaw_50_deg = std::atan2(ay_50, ax_50) / kDegToRad;
+  solver.set_interrupted();
+  const auto cmd_50 =
+    solver.solve(rotating_board, t0, makeGimbalBuffer(node->get_clock(), aim_yaw_50_deg, 0.0));
+  EXPECT_GT(cmd_50.distance, 2.5);
+  EXPECT_TRUE(cmd_50.fire_advice);
+
+  // 2. Board rotates past threshold to +60 deg (oblique ~64.5 deg > 60 deg):
+  //    gimbal still tracks (distance > 0), but fire_advice immediately drops to false.
+  rotating_board.yaw = 60.0 * kDegToRad;
+  const double ax_60 = 3.0 - 0.26 * std::cos(rotating_board.yaw);
+  const double ay_60 = -0.26 * std::sin(rotating_board.yaw);
+  const double aim_yaw_60_deg = std::atan2(ay_60, ax_60) / kDegToRad;
+  const auto cmd_60 = solver.solve(
+    rotating_board, t0 + rclcpp::Duration::from_seconds(0.004),
+    makeGimbalBuffer(node->get_clock(), aim_yaw_60_deg, 0.0));
+  EXPECT_GT(cmd_60.distance, 2.5);
+  EXPECT_FALSE(cmd_60.fire_advice);
+}
+
+TEST(SolverFireControlTest, FireAdviceHysteresisStrictEntrySmoothHoldAndReset)
+{
+  rclcpp::NodeOptions options;
+  options.parameter_overrides({
+    rclcpp::Parameter("solver.gravity", 0.0),
+    rclcpp::Parameter("solver.shooting_range_width", 0.32),
+    rclcpp::Parameter("solver.shooting_range_height", 0.32),
+    rclcpp::Parameter("solver.fire_hysteresis_scale", 1.25),
+    rclcpp::Parameter("filter.alpha", 1.0),
+  });
+  auto node = std::make_shared<rclcpp::Node>("test_fire_hysteresis_node", options);
+  Solver solver(node);
+  const auto t0 = node->now();
+  auto buf = makeGimbalBuffer(node->get_clock(), 0.0, 0.0);
+
+  // At 3.0m, 0.32m width -> entry half-angle = 3.052 deg, 1.25x hold half-angle = 3.814 deg.
+  solver.set_interrupted();
+  EXPECT_FALSE(solver.solve(makeStaticTarget(t0, 3.4, 3.0), t0, buf).fire_advice);
+  EXPECT_TRUE(solver.solve(makeStaticTarget(t0, 2.5, 3.0), t0, buf).fire_advice);
+  EXPECT_TRUE(solver.solve(makeStaticTarget(t0, 3.5, 3.0), t0, buf).fire_advice);
+  EXPECT_FALSE(solver.solve(makeStaticTarget(t0, 4.1, 3.0), t0, buf).fire_advice);
+
+  // After resetFireAdvice() (e.g., TEMP_LOST), strict 1.0x entry is enforced again.
+  EXPECT_TRUE(solver.solve(makeStaticTarget(t0, 2.5, 3.0), t0, buf).fire_advice);
+  solver.resetFireAdvice();
+  EXPECT_FALSE(solver.solve(makeStaticTarget(t0, 3.4, 3.0), t0, buf).fire_advice);
+
+  // Dynamic parameter validation rejects invalid width/hysteresis.
+  EXPECT_FALSE(
+    node->set_parameter(rclcpp::Parameter("solver.shooting_range_width", 0.0)).successful);
+  EXPECT_FALSE(
+    node->set_parameter(rclcpp::Parameter("solver.fire_hysteresis_scale", 0.8)).successful);
+}
+
+TEST(SolverFireControlTest, FireAdviceSuppressedDuringSlewRateClamp)
+{
+  rclcpp::NodeOptions options;
+  options.parameter_overrides({
+    rclcpp::Parameter("solver.gravity", 0.0),
+    rclcpp::Parameter("solver.shooting_range_width", 0.32),
+    rclcpp::Parameter("solver.shooting_range_height", 0.32),
+    rclcpp::Parameter("solver.max_yaw_rate_deg_s", 540.0),
+    rclcpp::Parameter("filter.alpha", 1.0),
+  });
+  auto node = std::make_shared<rclcpp::Node>("test_fire_slew_clamp_node", options);
+  Solver solver(node);
+  const auto t0 = node->now();
+  auto buf = makeGimbalBuffer(node->get_clock(), -35.0, 0.0);
+
+  solver.set_interrupted();
+  (void)solver.solve(makeStaticTarget(t0, 0.0, 3.0), t0, buf);
+  // Step target to -35 deg 4ms later -> rate-clamped to ~-2.16 deg -> must suppress fire_advice.
+  const auto clamped = solver.solve(
+    makeStaticTarget(t0 + rclcpp::Duration::from_seconds(0.004), -35.0, 3.0),
+    t0 + rclcpp::Duration::from_seconds(0.004), buf);
+  EXPECT_FALSE(clamped.fire_advice);
+}
+
 }  // namespace
 }  // namespace fyt::auto_aim
 

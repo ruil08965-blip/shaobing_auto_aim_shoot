@@ -331,9 +331,10 @@ void ArmorSolverNode::publishGimbalControl(bool from_measurement)
         solver_->set_interrupted();
       } else {
         control_msg = solver_->solve(armor_target_, this->now(), tf2_buffer_);
-        // TEMP_LOST 纯预测滑行期绝不盲目开火。
+        // TEMP_LOST 纯预测滑行期绝不盲目开火，并同步复位解算器开火滞回记忆。
         if (target_is_temp_lost_) {
           control_msg.fire_advice = false;
+          solver_->resetFireAdvice();
         }
       }
     } else if (another_target_.tracking) {

@@ -54,6 +54,7 @@ public:
 
   std::vector<std::pair<double, double>> getTrajectory() const noexcept;
   void set_interrupted();
+  void resetFireAdvice() noexcept { last_fire_advice_ = false; }
 
   // Select the best armor to shoot (public for direct unit verification).
   // Return: selected idx in {0, 1, ..., armors_num - 1}
@@ -73,7 +74,8 @@ private:
 
   bool isOnTarget(
     const double cur_yaw, const double cur_pitch, const double target_yaw,
-    const double target_pitch, const double distance) const noexcept;
+    const double target_pitch, const double distance,
+    const bool was_on_target = false) const noexcept;
 
   std::unique_ptr<TrajectoryCompensator> trajectory_compensator_;
   std::unique_ptr<ManualCompensator> manual_compensator_;
@@ -86,6 +88,8 @@ private:
 
   double shooting_range_w_{0.135};
   double shooting_range_h_{0.135};
+  double max_fire_armor_angle_deg_{60.0};
+  double fire_hysteresis_scale_{1.25};
 
   double max_tracking_v_yaw_{6.0};
   int overflow_count_{0};
@@ -107,6 +111,7 @@ private:
   double max_yaw_deg_{45.0};
 
   bool has_last_cmd_{false};
+  bool last_fire_advice_{false};
   double last_cmd_yaw_deg_{0.0};
   double last_cmd_pitch_deg_{0.0};
   rclcpp::Time last_cmd_time_{0, 0, RCL_ROS_TIME};

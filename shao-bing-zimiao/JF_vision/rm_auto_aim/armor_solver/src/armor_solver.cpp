@@ -35,6 +35,20 @@ Solver::Solver(std::weak_ptr<rclcpp::Node> n) : node_(n)
 
   shooting_range_w_ = node->declare_parameter("solver.shooting_range_width", 0.135);
   shooting_range_h_ = node->declare_parameter("solver.shooting_range_height", 0.135);
+  max_fire_armor_angle_deg_ = node->declare_parameter("solver.max_fire_armor_angle_deg", 60.0);
+  fire_hysteresis_scale_ = node->declare_parameter("solver.fire_hysteresis_scale", 1.25);
+  if (!std::isfinite(shooting_range_w_) || shooting_range_w_ <= 0.0) {
+    shooting_range_w_ = 0.135;
+  }
+  if (!std::isfinite(shooting_range_h_) || shooting_range_h_ <= 0.0) {
+    shooting_range_h_ = 0.135;
+  }
+  if (!std::isfinite(max_fire_armor_angle_deg_)) {
+    max_fire_armor_angle_deg_ = 60.0;
+  }
+  if (!std::isfinite(fire_hysteresis_scale_) || fire_hysteresis_scale_ < 1.0) {
+    fire_hysteresis_scale_ = 1.0;
+  }
   max_tracking_v_yaw_ = node->declare_parameter("solver.max_tracking_v_yaw", 6.0);
   prediction_delay_ = node->declare_parameter("solver.prediction_delay", 0.0);
   controller_delay_ = node->declare_parameter("solver.controller_delay", 0.0);
@@ -98,6 +112,18 @@ Solver::Solver(std::weak_ptr<rclcpp::Node> n) : node_(n)
           result.reason = "Solver parameters must be finite";
           return result;
         }
+        if (
+          (name == "solver.shooting_range_width" || name == "solver.shooting_range_height") &&
+          v <= 0.0) {
+          result.successful = false;
+          result.reason = "solver shooting_range_width/height must be positive";
+          return result;
+        }
+        if (name == "solver.fire_hysteresis_scale" && v < 1.0) {
+          result.successful = false;
+          result.reason = "solver fire_hysteresis_scale must be >= 1.0";
+          return result;
+        }
         if (name == "solver.min_yaw_deg")
           next_min_yaw_deg = v;
         else if (name == "solver.max_yaw_deg")
@@ -118,7 +144,15 @@ Solver::Solver(std::weak_ptr<rclcpp::Node> n) : node_(n)
         if (p.get_type() != rclcpp::ParameterType::PARAMETER_DOUBLE) continue;
         const double v = p.as_double();
         const auto & name = p.get_name();
-        if (name == "solver.max_tracking_v_yaw")
+        if (name == "solver.shooting_range_width" && v > 0.0)
+          shooting_range_w_ = v;
+        else if (name == "solver.shooting_range_height" && v > 0.0)
+          shooting_range_h_ = v;
+        else if (name == "solver.max_fire_armor_angle_deg")
+          max_fire_armor_angle_deg_ = v;
+        else if (name == "solver.fire_hysteresis_scale" && v >= 1.0)
+          fire_hysteresis_scale_ = v;
+        else if (name == "solver.max_tracking_v_yaw")
           max_tracking_v_yaw_ = v;
         else if (name == "solver.prediction_delay")
           prediction_delay_ = v;
@@ -230,8 +264,9 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
   gimbal_cmd.header = target.header;
   gimbal_cmd.header.stamp = current_time;
   gimbal_cmd.distance = distance;
-  gimbal_cmd.fire_advice = isOnTarget(rpy_[2], rpy_[1], yaw, pitch, distance);
+  gimbal_cmd.fire_advice = false;
 
+  bool armor_angle_ok = true;
   switch (state) {
     case TRACKING_ARMOR: {
       if (std::abs(target.v_yaw) > max_tracking_v_yaw_) {
@@ -264,6 +299,17 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
         }
         calcYawAndPitch(chosen_armor_position, rpy_, yaw, pitch);
       }
+      if (
+        target.armors_num > 0 && max_fire_armor_angle_deg_ > 0.0 &&
+        max_fire_armor_angle_deg_ < 180.0) {
+        const double sight_yaw = std::atan2(chosen_armor_position.y(), chosen_armor_position.x());
+        const double chosen_armor_yaw =
+          target_yaw +
+          static_cast<double>(idx) * (2.0 * M_PI / static_cast<double>(target.armors_num));
+        const double oblique_rad =
+          std::abs(angles::shortest_angular_distance(sight_yaw, chosen_armor_yaw));
+        armor_angle_ok = oblique_rad <= (max_fire_armor_angle_deg_ * M_PI / 180.0);
+      }
       break;
     }
     case TRACKING_CENTER: {
@@ -284,8 +330,6 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
       }
       calcYawAndPitch(target_position, rpy_, yaw, pitch);
       gimbal_cmd.distance = target_position.norm();
-      // 瞄准机器人中心模式同样必须对准目标后才允许开火，绝不无条件盲打。
-      gimbal_cmd.fire_advice = isOnTarget(rpy_[2], rpy_[1], yaw, pitch, gimbal_cmd.distance);
       break;
     }
   }
@@ -312,6 +356,7 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
   gimbal_cmd.yaw = cmd_yaw * 180.0 / M_PI;
   gimbal_cmd.pitch = cmd_pitch * 180.0 / M_PI;
 
+  bool cmd_clamped = false;
   // 绝对偏航角软限位：在进低通滤波之前先钳位目标，防止旋转靶车切板/外推把云台拖飞，
   // 同时避免超界后在边界盲打或滤波器跨 ±180° 反向回拉。
   if (yaw_limit_enabled_ && min_yaw_deg_ < max_yaw_deg_) {
@@ -319,7 +364,7 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
     const double clamped_yaw_deg = std::clamp(wrapped_yaw_deg, min_yaw_deg_, max_yaw_deg_);
     if (clamped_yaw_deg != wrapped_yaw_deg) {
       gimbal_cmd.yaw = clamped_yaw_deg;
-      gimbal_cmd.fire_advice = false;
+      cmd_clamped = true;
     }
   }
 
@@ -333,6 +378,7 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
     if (std::abs(acquire_delta) > max_acq) {
       gimbal_cmd.yaw =
         LowPassFilter::wrapDegrees(cur_yaw_deg + std::clamp(acquire_delta, -max_acq, max_acq));
+      cmd_clamped = true;
     }
   }
 
@@ -369,6 +415,7 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
       rate_clamped = true;
     }
     if (rate_clamped) {
+      cmd_clamped = true;
       low_pass_filter->initialize(
         static_cast<float>(filtered_yaw), static_cast<float>(filtered_pitch));
     }
@@ -378,7 +425,7 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
     const double clamped_out = std::clamp(wrapped_out, min_yaw_deg_, max_yaw_deg_);
     if (clamped_out != wrapped_out) {
       filtered_yaw = clamped_out;
-      gimbal_cmd.fire_advice = false;
+      cmd_clamped = true;
       low_pass_filter->initialize(
         static_cast<float>(filtered_yaw), static_cast<float>(filtered_pitch));
     }
@@ -387,6 +434,13 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
   last_cmd_yaw_deg_ = filtered_yaw;
   last_cmd_pitch_deg_ = filtered_pitch;
   last_cmd_time_ = current_time;
+
+  // 在弹道补偿 + 人工 angle_offset 生效后判定开火建议，并联动装甲板侧角门控、滞回防抖与限幅抑制。
+  const bool can_fire =
+    armor_angle_ok && !cmd_clamped &&
+    isOnTarget(rpy_[2], rpy_[1], cmd_yaw, cmd_pitch, gimbal_cmd.distance, last_fire_advice_);
+  gimbal_cmd.fire_advice = can_fire;
+  last_fire_advice_ = can_fire;
 
   gimbal_cmd.yaw = filtered_yaw;
   gimbal_cmd.pitch = filtered_pitch;
@@ -402,15 +456,22 @@ rm_interfaces::msg::GimbalCmd Solver::solve(
 
 bool Solver::isOnTarget(
   const double cur_yaw, const double cur_pitch, const double target_yaw, const double target_pitch,
-  const double distance) const noexcept
+  const double distance, const bool was_on_target) const noexcept
 {
-  // Judge whether to shoot
-  double shooting_range_yaw = std::abs(atan2(shooting_range_w_ / 2, distance));
-  double shooting_range_pitch = std::abs(atan2(shooting_range_h_ / 2, distance));
-  // Limit the shooting area to 1 degree to avoid not shooting when distance is
-  // too large
-  shooting_range_yaw = std::max(shooting_range_yaw, 1.0 * M_PI / 180);
-  shooting_range_pitch = std::max(shooting_range_pitch, 1.0 * M_PI / 180);
+  if (!std::isfinite(distance) || distance <= 0.0) {
+    return false;
+  }
+  // Judge whether to shoot (strict 1.0x entry, smooth fire_hysteresis_scale_ hold)
+  const double scale =
+    (was_on_target && std::isfinite(fire_hysteresis_scale_) && fire_hysteresis_scale_ > 1.0)
+      ? fire_hysteresis_scale_
+      : 1.0;
+  double shooting_range_yaw = std::abs(atan2((shooting_range_w_ * scale) / 2.0, distance));
+  double shooting_range_pitch = std::abs(atan2((shooting_range_h_ * scale) / 2.0, distance));
+  // Limit the shooting area to 1 degree (scaled on hold) to avoid not shooting at long distance
+  const double min_angle_rad = (1.0 * scale) * M_PI / 180.0;
+  shooting_range_yaw = std::max(shooting_range_yaw, min_angle_rad);
+  shooting_range_pitch = std::max(shooting_range_pitch, min_angle_rad);
   if (
     std::abs(angles::shortest_angular_distance(cur_yaw, target_yaw)) < shooting_range_yaw &&
     std::abs(cur_pitch - target_pitch) < shooting_range_pitch) {
@@ -516,6 +577,7 @@ void Solver::set_interrupted()
 {
   low_pass_filter->setInterrupted(1);
   has_last_cmd_ = false;
+  last_fire_advice_ = false;
 }
 
 }  // namespace fyt::auto_aim

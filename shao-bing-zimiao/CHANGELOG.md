@@ -2,6 +2,52 @@
 
 本文件记录当前工作区的本地修改。运行步骤统一在 [read.md](read.md)，代码结构统一在 [README.md](README.md)。下面区分已经执行的检查、旧文档记录的历史结果，以及尚待复核的分析，不把上游版本发布或历史硬件测试写成本轮成果。
 
+## 2026-12-22：`armor_solver` 开火建议 `fire_advice` 重构（装甲板转出即停、转正即连发）
+
+- **背景**：需求为“装甲板出现并瞄准后连发，一直跟到该板转过去就停”。原 `fire_advice` 存在 4 个缺陷：在叠加 `angle_offset` / `controller_delay` 之前判定（填偏置后永远不开火）；无装甲板侧角门控（板子转成侧面仍建议开火）；`0.160 m` 窗口偏窄且无滞回（移动靶临界处锯齿断火）；限速/首帧限幅截断时未联动停火。
+- **改动**：
+  - `JF_vision/rm_auto_aim/armor_solver/{include/armor_solver/armor_solver.hpp,src/armor_solver.cpp}`：
+    - `isOnTarget()` 移到弹道补偿 + `angle_offset` 之后，用真实云台角对比最终目标角（非低通滞后值）；
+    - 新增 `solver.max_fire_armor_angle_deg`（默认 `60°`）：选中装甲板法向与视线夹角超限时 `fire_advice=false`，但 `distance>0` 保持云台继续追踪；
+    - 新增 `solver.fire_hysteresis_scale`（默认 `1.25`）：未开火时 1.0 倍窗口严格入窗，已开火时 1.25 倍窗口保持；
+    - Yaw 软限位、首帧捕获限幅、单步角速度限幅任一触发即强制停火；`set_interrupted()` / 新增 `resetFireAdvice()` 清零滞回记忆；
+    - `shooting_range_width/height`、两项新参数支持在线动态调参并做合法性校验。
+  - `src/armor_solver_node.cpp`：`TEMP_LOST` 纯预测期停火时同步 `resetFireAdvice()`。
+  - `JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml`：`shooting_range_width/height: 0.160 → 0.320`，新增 `max_fire_armor_angle_deg: 60.0`、`fire_hysteresis_scale: 1.25`；同步将 `max_armor_distance: 10.0 → 12.0` 并将 `angle_offset` 分段表扩展至 `12.0 m`（24 段），与 `armor_detector_params.yaml` 的 `pose.max_distance_m: 10.0 → 12.0` 及下位机文档 `12.0 m` 有效射程统一对齐。曝光、识别阈值、弹道模型（`resistance`/`gravity`/`bullet_speed`）均未改动。
+  - `test/test_solver_wrap.cpp`：新增 4 组用例（偏置后开火、侧角超限停火但继续追踪、滞回严进稳连与复位、限速截断停火）。
+- **验证**：
+  - `-Wall -Werror -O3` 编译通过；`armor_solver` 8/8 测试项（4 组 gtest + cppcheck/clang_format/lint_cmake/xmllint）共 70 项用例 0 失败；
+  - `scripts/check_virtual_launch.py` 通过（`"passed": true`）；
+  - 真实 `armor_solver_node` 闭环转靶仿真（3 m、4 rad/s、云台一阶滞后 20 ms，起始偏 30°）：甩枪阶段误差 >5° 时 0 次开火；旋转全程 `distance>0` 追踪 100%；正对（<45°）帧开火 85%，未开火帧中 81% 为换板甩枪误差 >3°，其余为换板瞬间 1~2 帧（≈10 ms）切换；目标消失 150 ms 后 0 次开火。
+- **注意**：当前下位机 `gimbal_cmd.c` 仍以 `distance>0` 直接开火、忽略 `fire_advice`，需按配套下位机修改文档改完后本次上位机改动才会体现为“对准才打、转走即停”。
+
+## 2026-12-22：优化移动靶连续检出与开火稳定性（零新增延迟，纯 YAML 调优）
+
+- **背景与实车日志定位**：
+  - 2026-12-21 `21:35 ~ 21:41` 实车日志（`component_container_mt_8692`、378 s）显示相机 `225 ~ 234 FPS`、端到端识别帧龄 `5.4 ~ 6.6 ms` 均正常，但移动靶 189 个窗口中有 160 个 `pnp_ms` 均值仅 `0.01 ~ 0.05 ms`（约 55%~80% 空帧），且 `armor_solver` 出现 `State wrong!`；
+  - 叠加此前 `hold_on_temp_lost: true` 单帧漏检即发 `distance=-1` 与下位机 `gimbal_cmd.c` 零保持急刹拨弹盘，导致云台跟随但 M2006 拨弹盘频繁启停打不出弹；`tracking_thres: 2` 需连续 4 帧零漏检才锁入 `TRACKING`，在断帧率高时仅能偶尔开火。
+- **改动（全部为 YAML 参数，零 C++ 改动、无需编译）**：
+  - `JF_vision/rm_bringup/config/node_params/camera_driver_params.yaml`：保持 `exposure_time: 4000.0`、`gain: 2.0` 不动，并加注硬约束（调低至 `2500 us` 会与 LED 靶板扫描刷新率拍频产生黑纹导致无法识别）；
+  - `JF_vision/rm_bringup/config/node_params/armor_detector_params.yaml`：`classifier_threshold: 0.82 → 0.75`（后级保留 `led_physical_check_enabled: true` 物理把关），保持 `stabilization.suspect_policy: "skip"` 拦飞点并适度放宽移动形变容差 `gate_max_edge_change_ratio: 0.25 → 0.40`、`gate_max_area_change_ratio: 0.35 → 0.55`；
+  - `JF_vision/rm_bringup/config/node_params/armor_solver_params.yaml`：`tracker.tracking_thres: 2 → 1`（3 帧即锁入）、`tracker.hold_on_temp_lost: true → false`、`tracker.lost_time_thres: 0.20 → 0.10`（≤100 ms 短丢不断火，真消失 100 ms 立刻停火刹停防甩飞）、`tracker.nis_threshold: 20.0 → 35.0`；
+  - `read.md`：保留 `4000.0 / 2.0` 默认提示并补充勿调低曝光以免 LED 黑纹的提醒。
+- **验证**：
+  - YAML 解析、类型与 `install/` symlink-install 一致性校验全通过；
+  - `scripts/check_virtual_launch.py` 通过（`"passed": true`）；
+  - 隔离域 `ROS_DOMAIN_ID=195` 实机节点闭环测试：9 项运行参数全部实载无误；模拟 `1.5 m/s` 移动靶第 3 帧起锁，37.5% 占空比（50 ms 反复断帧）期间 `120/120` 包维持 `distance > 0`（0 次误停火、0 次 NIS 误拒），目标真消失后 `~0.10 s`（实测 `0.078 s`）立刻停火刹停（150 ms 后 0 包盲打），重现后第 3 帧秒速重锁。
+
+## 2026-12-21：优化 `read.md` 本机路径兜底与 `Ctrl+C` 一键完整清场（防二次启动降帧）
+
+- **背景与问题**：
+  - 此前 `read.md` 的 `trap` 仅结束 `view_image.py`，在连续按 `Ctrl+C`、节点退出慢或终端关闭时容易遗留后台 ROS 节点及 `/dev/shm/fastrtps_*` 共享内存段（实测曾残留 55 个 FastDDS 共享内存文件），导致二次启动卡顿或帧率下降；
+  - 此前命令仅写 `git rev-parse --show-toplevel`，在系统默认终端（`~` 目录）直接粘贴会报错；`/armor_solver/cmd_gimbal` 查看命令未显式指定 `--qos-profile sensor_data`。
+- **改动**：
+  - `read.md`：
+    - 全部一键启动与工具命令改为优先 `git rev-parse --show-toplevel`、不在仓库内时自动回退到 `$HOME/桌面/shaobing_auto_aim_shoot-zi_mizo`；
+    - 虚拟云台、真实云台（含无预览版本）与单开相机命令统一接入完整 `cleanup` 钩子（捕获 `EXIT INT TERM HUP`）：先向预览与全部自瞄节点发 `SIGTERM` 让海康相机优雅执行 `MV_CC_StopGrabbing / MV_CC_CloseDevice` 释放 USB 3.0 占用，最多等待 `2 s`，超时残留则 `SIGKILL` 强杀，并在确认零 ROS 进程后清理 `/dev/shm/fastrtps_*` 与 `/dev/shm/sem.fastrtps_*`；
+    - 第 4 节 `/armor_solver/cmd_gimbal` 补齐 `--qos-profile sensor_data`；第 2 节补充串口号排查与禁用 `bringup.launch.py` 提醒；第 6 节新增“紧急兜底强清”一键命令。
+- **验证**：交互式 PTY 连续 3 轮（分别从 `~`、仓库根目录、`shao-bing-zimiao` 启动，覆盖单次 `Ctrl+C` 与 150 ms 连按两次 `Ctrl+C`）全部通过，每次退出耗时 `1.09 ~ 1.10 s`，残留进程 `0`、残留 `/dev/shm/fastrtps_*` `0`；未修改任何 C++/Python/launch/YAML 文件。
+
 ## 2026-12-08：精简重写 `read.md` 自瞄一键启动手册
 
 - **改动**：按用户要求重写 `read.md`，删除尚未完成的导航/雷达/底盘/行为树启动章节及过时诊断示例（同步修正原 `exposure_time 1500.0 / gain 8.0` 误导示例与断行表格），将虚拟云台自瞄、真实云台自瞄与 `/armor_detector/result_img` 识别框预览（以及单开相机 + `/image_raw` 预览）整合为单终端一键启动命令，并实测验证 `Ctrl+C` 干净退出零残留；保留无预览纯自瞄备选命令与 `README.md` 引用锚点，未改动任何代码或配置。
